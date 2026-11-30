@@ -75,7 +75,8 @@ NOTES = {
 def main(out):
     shots = build()
     lines = ["# Shot list — He Sold the Eiffel Tower for Scrap", "",
-             f"{len(shots)} shots, {shots[-1].t0 + shots[-1].dur:.1f} s at 30 fps, 1080×1920. "
+             f"{len(shots)} shots, {shots[-1].t0 + shots[-1].dur:.1f} s at 30 fps, 1080×1920, timed to the voiceover's "
+             "word timestamps. "
              "Every boundary is a whip (blur-whip inside a location, zoom-whip between locations), 4–6 frames, "
              "built into the shot files.", "",
              "| # | time | framing | captions | on screen | expression | action | camera |",

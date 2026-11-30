@@ -1,6 +1,8 @@
 # The Man Who Sold the Eiffel Tower — script
 
-Mode: captions only, no voice (about 1.1 s per caption chunk). Runtime target: about 80 s, 71 caption chunks, about 151 words.
+Mode: voiceover + captions. Narrator: Kokoro-82M text-to-speech (free, open-source, Apache-2.0, run locally), voice `am_michael`, speed 1.0. Every caption chunk, shot cut and keyed action is timed to the narrator's word timestamps. Runtime 65 s, 71 caption chunks, 151 words.
+
+Pronunciation respellings fed to the narrator (captions keep the real spelling): Hôtel de Crillon → "Oh-tel de Kree-yohn", André Poisson → "Ahn-dray Pwah-sohn", 1925 → "nineteen twenty-five", 1947 → "nineteen forty-seven".
 
 ## Script
 

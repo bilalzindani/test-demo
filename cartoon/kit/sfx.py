@@ -310,8 +310,8 @@ def crackle(rng, d):
     return hiss + clicks + hum
 
 
-def mix(events, dur, seed=5, out_path="sfx.wav"):
-    """events: [(time_of_impact, name)]"""
+def mix(events, dur, seed=5, out_path="sfx.wav", voice=None, voice_sr=24000, sfx_gain=1.0):
+    """events: [(time_of_impact, name)]; voice: mono float array (ducks the effects)."""
     rng = np.random.default_rng(seed)
     n = int((dur + 3.0) * SR)
     L = np.zeros(n)
@@ -333,8 +333,18 @@ def mix(events, dur, seed=5, out_path="sfx.wav"):
             i0 = 0
         j = min(n, i0 + len(x))
         pan = 0.5 + 0.18 * math.sin(k * 1.7)
-        L[i0:j] += x[: j - i0] * math.sqrt(1 - pan) * 1.2
-        Rr[i0:j] += x[: j - i0] * math.sqrt(pan) * 1.2
+        L[i0:j] += x[: j - i0] * math.sqrt(1 - pan) * 1.2 * sfx_gain
+        Rr[i0:j] += x[: j - i0] * math.sqrt(pan) * 1.2 * sfx_gain
+    if voice is not None:
+        from scipy.signal import resample_poly
+        v = resample_poly(np.asarray(voice, float), SR, voice_sr)[:n]
+        v = np.pad(v, (0, n - len(v)))
+        env = _lp(_lp(np.abs(v), 12.0), 12.0)
+        duck = 1.0 - 0.5 * np.clip(env / (env.max() * 0.35 + 1e-9), 0, 1)   # about -6 dB under speech
+        L *= duck
+        Rr *= duck
+        L += v * 0.95
+        Rr += v * 0.95
     bed = crackle(rng, n / SR)
     L += bed
     Rr += bed * 0.97

@@ -349,6 +349,18 @@ class Shot:
         self.fade_out = 0.0
         self.notes = {}
         self.hide = set()       # set-layer keys to skip in this shot
+        self.warp = None        # (new_times, authored_times): re-timed to a voiceover
+
+    def ta(self, t):
+        """Shot time -> authored time (identity unless re-timed to a voiceover)."""
+        if self.warp is None:
+            return t
+        return float(np.interp(t, self.warp[0], self.warp[1]))
+
+    def to_new(self, t_authored):
+        if self.warp is None:
+            return t_authored
+        return float(np.interp(t_authored, self.warp[1], self.warp[0]))
 
     @property
     def nframes(self):
@@ -359,7 +371,7 @@ class Shot:
         return item
 
     def cam_at(self, f):
-        t = f / FPS
+        t = self.ta(f / FPS)
         x, y, z, r = self.cam.at(t)
         N = self.nframes
         blur = None
@@ -432,7 +444,8 @@ def render_frame(shot: Shot, f: int, fin: Finisher | None, *, caption=True):
             draw_part(bg, L.prt(), M)
         if S.life:
             S.life(bg, t + shot.t0, L, M, shot)
-    r = shot.dof.at(t)
+    ta = shot.ta(t)
+    r = shot.dof.at(ta)
     if r > 0.5:
         small = bg.resize((W // 2, H // 2), Image.BILINEAR).filter(ImageFilter.GaussianBlur(r / 2))
         bg = small.resize((W, H), Image.BILINEAR)
@@ -440,7 +453,7 @@ def render_frame(shot: Shot, f: int, fin: Finisher | None, *, caption=True):
     back = sorted([it for it in shot.items if not getattr(it, "front", False)], key=lambda it: it.z)
     front = sorted([it for it in shot.items if getattr(it, "front", False)], key=lambda it: it.z)
     for it in back:
-        it.draw(bg, t, AM)
+        it.draw(bg, ta, AM)
     fronts = [L for L in S.layers if L.front and L.key not in shot.hide]
     if fronts:
         fg = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -453,7 +466,7 @@ def render_frame(shot: Shot, f: int, fin: Finisher | None, *, caption=True):
             fg = fg.filter(ImageFilter.GaussianBlur(shot.fg_blur))
         bg.alpha_composite(fg)
     for it in front:
-        it.draw(bg, t, AM)
+        it.draw(bg, ta, AM)
     img = bg.convert("RGB")
     if blur is not None:
         if blur[0] == "dir":

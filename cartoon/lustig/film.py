@@ -20,7 +20,7 @@ from .rigs import rig
 CHUNKS = [
     ("A man", 1), ("is selling", 1), ("the Eiffel Tower.", 2), ("For scrap.", 2),
     ("Paris,", 3), ("1925.", 3), ("His name is", 4), ("Victor Lustig.", 4), ("Con man.", 5),
-    ("He reads", 6), ("the tower", 6), ("is rusting,", 7), ("and repairs", 7), ("cost a fortune.", 7),
+    ("He reads that", 6), ("the tower", 6), ("is rusting,", 7), ("and repairs", 7), ("cost a fortune.", 7),
     ("So he forges", 8), ("government papers.", 9),
     ("He invites", 10), ("the city's top", 10), ("scrap dealers", 10), ("to the", 11), ("Hôtel de Crillon.", 11),
     ("Top secret,", 12), ("he whispers.", 12), ("The city", 13), ("must sell.", 13),
@@ -286,7 +286,15 @@ def head_tooth(actor, expr):
 
 
 # ------------------------------------------------------------------ shots
-def build():
+def build(vo=None):
+    """vo: dict from out/vo_timing.json -> re-time every shot to the voiceover."""
+    if vo is None:
+        import json
+        import os
+        jp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "vo_timing.json")
+        if os.path.exists(jp) and not os.environ.get("NO_VO"):
+            with open(jp) as f:
+                vo = json.load(f)
     TL = timeline()
     shots = []
 
@@ -803,6 +811,22 @@ def build():
     sh.fade_out = 0.6
     sh.cap_y = 1640
     sh.sfx += [(sh.captions[1][0], "sting_end")]
+
+    # re-time to the voiceover: warp each shot's authored time through its caption starts
+    if vo:
+        for sh in shots:
+            v = vo["shots"][str(int(sh.id[1:]))]
+            old_caps, new_caps = sh.captions, [tuple(c) for c in v["caps"]]
+            src, dst = [0.0], [0.0]
+            for (oa, _, _), (na, _, _) in zip(old_caps[1:], new_caps[1:]):
+                src.append(oa)
+                dst.append(na)
+            src.append(sh.dur)
+            dst.append(v["dur"])
+            sh.warp = (np.array(dst), np.array(src))
+            sh.adur = sh.dur
+            sh.t0, sh.dur, sh.captions = v["t0"], v["dur"], new_caps
+            sh.sfx = [(sh.to_new(t), n) for t, n in sh.sfx]
 
     # whips between shots: zoom-whips at location changes, blur-whips otherwise
     dirs = [(1, 0), (-1, 0), (0, 1), (0, -1)]
