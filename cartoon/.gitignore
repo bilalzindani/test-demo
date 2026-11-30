@@ -1,0 +1,7 @@
+__pycache__/
+lustig/out/shots/
+lustig/out/video_silent.mp4
+lustig/out/sfx.wav
+lustig/cache/
+fonts/*.ttf
+lustig/out/*_master.mp4
