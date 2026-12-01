@@ -75,7 +75,7 @@ def upsample_fog(fog, zlo, zhi):
         for (uu, wu) in ((u0, 1 - fu), (u1, fu)):
             wb = wv[:, None] * wu[None, :]
             zl = lzl[vv][:, uu]
-            wd = np.exp(-((lzh - zl) / 0.12) ** 2)
+            wd = np.exp(-((lzh - zl) / 0.25) ** 2)
             wgt = wb * wd + 1e-6 * wb
             acc += fog[vv][:, uu] * wgt[..., None]
             wsum += wgt
@@ -124,11 +124,11 @@ def grade_params(f):
     """Per-frame grade: exposure (stops), shadow tint, highlight tint, saturation, fade."""
     cold = dict(exp=2.55, sh=np.array([0.88, 0.97, 1.10]), hi=np.array([0.97, 1.0, 1.04]), sat=0.88)
     if 97 <= f <= 216:
-        cold = dict(cold, exp=2.40)
+        cold = dict(cold, exp=2.10)
     if 217 <= f <= 288:
         cold = dict(cold, exp=2.35)
     if 289 <= f:
-        cold = dict(cold, exp=2.30)
+        cold = dict(cold, exp=1.85)
     warm = dict(exp=0.05, sh=np.array([1.03, 0.98, 0.97]), hi=np.array([1.03, 1.0, 0.95]), sat=1.05)
     t = smooth(343, 366, f) if f < 385 else 1.0
     if 385 <= f:
@@ -154,6 +154,12 @@ def composite_frame(f, bdir, fdir, odir, use_fog=True):
     global _VIG
     b, zb = read_exr(os.path.join(bdir, f'{f:04d}.exr'))
     H, W = b.shape[:2]
+    # Cycles' Z pass is not denoised: at defocused / motion-blurred edges each pixel's
+    # depth is a random pick between near and far samples. A median on log-depth gives
+    # a clean guide for both the transmittance and the fog upsampling.
+    lzb = np.log(np.clip(zb, 1e-4, 1e6)).astype(np.float32)
+    lzb = cv2.medianBlur(cv2.medianBlur(lzb, 5), 5)
+    zb = np.exp(lzb)
     rgb = b[..., :3]
     lens = float(load_lens()[f - 1])
     cam = CAMS[f - 1]
@@ -170,6 +176,9 @@ def composite_frame(f, bdir, fdir, odir, use_fog=True):
         lz = np.log(np.clip(zb, 1e-4, 1e6))
         zf = np.exp(cv2.resize(lz, (w, h), interpolation=cv2.INTER_AREA))
         fog_up = upsample_fog(fg[..., :3], zf, zb)
+        # match the softness of defocused edges in the beauty (hides depth-edge stair-steps)
+        T = cv2.GaussianBlur(T[..., 0], (0, 0), 1.2)[..., None]
+        fog_up = cv2.GaussianBlur(fog_up, (0, 0), 1.2)
         rgb = rgb * T + fog_up
     p = grade_params(f)
     rgb = bloom(rgb)

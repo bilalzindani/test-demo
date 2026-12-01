@@ -1,6 +1,6 @@
 # Little Light — story & shot list
 
-A ~22-second animated short. No dialogue. Everything (models, textures, rig,
+A 23-second animated short (20 s of story + a 3 s title). No dialogue. Everything (models, textures, rig,
 animation, lighting, score, sound effects) is generated from scratch by the
 scripts in `film/src` and `film/audio`.
 
@@ -36,12 +36,12 @@ light, big dark eyes, soft antennae and iridescent wings.
 
 | # | Frames | Time | Shot | Action |
 |---|--------|------|------|--------|
-| 1 | 1–96 | 0.0–4.0 s | Wide, low angle, slow push-in (35 mm) | Fade in. Cold misty forest floor, moon shafts. The unlit lantern sits alone beside a cluster of mushrooms, breathing, looking around. Distant owl. |
+| 1 | 1–96 | 0.0–4.0 s | Wide, low angle, slow push-in (30 mm) | Fade in. Cold misty forest floor, moon shafts. The unlit lantern sits alone beside a cluster of mushrooms, breathing, looking around. Distant owl. |
 | 2 | 97–216 | 4.0–9.0 s | Medium close-up, 3/4 front (85 mm) | Nervous glance. A twig SNAPS off-screen: the lantern startles (anticipation, stretch), then shrinks down, worried. It squeezes its eyes shut and tries to light itself: a tiny ember sputters inside… and dies. It sighs, handle drooping. |
-| 3 | 217–288 | 9.0–12.0 s | Over-the-shoulder, rack focus (100 mm) | In the dark mist, a small warm light blinks on and drifts closer. The lantern leans back, then forward, curious. |
-| 4 | 289–384 | 12.0–16.0 s | Close-up (100 mm) | The firefly hovers in front of its face (the lantern goes cross-eyed), loops around the handle, and drops into the top opening. Beat. Warm light blooms from inside the paper; eyes widen, then squint with joy. |
-| 5 | 385–480 | 16.0–20.0 s | Wide crane up and back (40 mm) | The glowing lantern does a happy hop. Warm light spills over moss and mushrooms, more fireflies rise from the grass around it. Fade out. |
-| T | 481–528 | 20.0–22.0 s | Title | "Little Light" on black. |
+| 3 | 217–288 | 9.0–12.0 s | Over-the-shoulder, rack focus (40 mm) | In the dark mist, a small warm light blinks on and drifts closer. The lantern leans back, then forward, curious. |
+| 4 | 289–384 | 12.0–16.0 s | Close-up (60 mm) | The firefly hovers in front of its face (the lantern goes cross-eyed), loops around the handle, and drops into the top opening. Beat. Warm light blooms from inside the paper; eyes widen, then squint with joy. |
+| 5 | 385–480 | 16.0–20.0 s | Wide crane up and back (32 mm) | The glowing lantern does a happy hop. Warm light spills over moss and mushrooms, more fireflies rise from the grass around it. Fade out. |
+| T | 481–552 | 20.0–23.0 s | Title | "Little Light" written in light on black. |
 
 ## Music & sound
 

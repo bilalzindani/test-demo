@@ -1,4 +1,4 @@
-# Little Light — a ~23-second animated short, built entirely from code
+# Little Light — a 23-second animated short, built entirely from code
 
 A tiny paper lantern, alone on a cold forest floor at night, has lost its
 flame. A firefly finds it, climbs inside, and gives it its light back.
@@ -27,6 +27,41 @@ instruments) as the orchestra's instrument samples.
 | Score | composed in code to picture, rendered with sampled instruments | `audio/score.py` |
 | Sound design | synthesised wind, crickets, owl, twig snap (modal synthesis), animation-driven paper foley, ember crackle, firefly hum, kindle bloom, glints | `audio/sfx.py` |
 | Mix | synthetic convolution reverbs, balance, −16 LUFS, true-peak limited to −1 dBTP | `audio/mix.py` |
+
+## Final render (this machine: 4-core 2.1 GHz Xeon, no GPU)
+
+Full log: [`out/render_final.log`](out/render_final.log). Total **169 min 12 s**:
+
+| Stage | Time |
+|-------|------|
+| Fog pass, 480 frames (quarter res, path-traced layered mist, 16 spp) | 17.6 min |
+| Beauty pass, 480 frames (1920×804, 4 spp + OIDN, motion blur, DOF); compositing ran alongside at low priority | 143.3 min |
+| Title + first encode | 1.3 min |
+| Fix-ups from review: stronger ember (29 frames re-rendered in parallel), re-grade of shot 2/4 frames, one frame caught by a grade race, title i-dots; re-encodes | ~7 min |
+
+## Review / QC
+
+Every one of the 552 frames was checked automatically at full resolution
+(`src/review_frames.py`, report in [`out/qc_report.json`](out/qc_report.json))
+and inspected on contact sheets; key frames were inspected at 100%.
+
+- no missing, black or NaN frames
+- **0** Monte-Carlo firefly pixels (single pixels brighter than all 8 neighbours)
+- no global flicker: frame-to-frame mean-luminance changes inside shots stay
+  below 2% (largest jumps are the cuts); local-change flags all coincide with
+  animated action
+- decoded MP4 frames match the graded masters at 43–46 dB PSNR
+- audio: −16.1 LUFS integrated, −1.0 dBTP true peak, no clipping
+
+Stills from the final film are in [`out/stills`](out/stills).
+
+## Known limitations
+
+- The render budget on 4 CPU cores forced 4 samples per pixel with
+  OpenImageDenoise; textures and silhouettes stay crisp, but very
+  defocused areas are smoother than a high-sample render would be.
+- Orchestral sounds come from a General-MIDI-class soundfont, so the strings
+  and horns are less nuanced than a dedicated orchestral sample library.
 
 ## Reproducing
 

@@ -174,7 +174,7 @@ def lantern_channels(ff):
     # failed ember: weak sputtering 168-196
     ember = pulse(F, 168, 6, 14, 7) * (0.55 + 0.45 * np.clip(value_noise(F, 9, 5.0, 3) * 1.6, -1, 1))
     ember *= 1 - 0.75 * smoothstep(184, 190, F) * (0.5 + 0.5 * np.sin(F * 1.7))
-    glow += 0.12 * np.clip(ember, 0, None)
+    glow += 0.45 * np.clip(ember, 0, None)
     # kindled: bloom 342-362 then steady with gentle life
     kind = smoothstep(341, 360, F) ** 1.4
     glow += kind * (1.0 + 0.10 * smoothstep(358, 364, F) * np.exp(-np.clip(F - 360, 0, None) / 10.0))

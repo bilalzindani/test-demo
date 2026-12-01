@@ -19,12 +19,12 @@ def load(path):
 
 
 def hot_pixels(img):
+    """True Monte-Carlo fireflies: single pixels much brighter than ALL 8 neighbours."""
     lum = img @ np.array([0.2126, 0.7152, 0.0722], np.float32)
-    med = cv2.medianBlur((lum * 255).astype(np.uint8), 5).astype(np.float32) / 255
-    out = (lum - med > 0.35) & (lum > 0.5)
-    # isolated only: dilate check
-    n = cv2.filter2D(out.astype(np.float32), -1, np.ones((3, 3), np.float32))
-    return int(np.sum(out & (n <= 2)))
+    k = np.ones((3, 3), np.uint8); k[1, 1] = 0
+    nmax = cv2.dilate(lum, k)
+    out = (lum - nmax > 0.25) & (lum > 0.35)
+    return int(out.sum())
 
 
 def main(fdir, odir):

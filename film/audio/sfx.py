@@ -150,7 +150,7 @@ def ember_sounds():
     glow = np.load('/home/user/film-work/glow.npy')
     t_fr = (np.arange(N) / SR) * FPS + 1
     g = np.interp(t_fr, np.arange(1, len(glow) + 1), glow)
-    g_ember = np.where(t_fr < 300, g, 0.0) / 0.12
+    g_ember = np.where(t_fr < 300, g, 0.0) / 0.45
     # crackle: sparse impulses, rate follows ember intensity
     rate = 45 * g_ember
     prob = rate / SR

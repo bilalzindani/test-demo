@@ -1,0 +1,30 @@
+2026-12-01 17:04:31 START final render
+2026-12-01 17:04:31 fog pass
+2026-12-01 17:22:06 fog pass done
+2026-12-01 17:22:06 beauty pass
+2026-12-01 19:45:23 beauty pass done
+2026-12-01 19:45:37 composite done
+2026-12-01 19:46:02 title done
+stream|codec_name=h264|width=1920|height=804|pix_fmt=yuv420p|r_frame_rate=24/1
+stream|codec_name=aac|r_frame_rate=0/0
+format|duration=23.000000|size=16381558
+2026-12-01 19:46:42 END final render; total 162 min 11 s
+2026-12-01 19:46:42 post-fix: ember frames 168-196 in place
+recomposite 58 frames
+2026-12-01 19:47:48 post-fix: sound
+MIX integrated -16.08 LUFS, true peak -1.00 dBTP, sample peak -1.01 dBFS, length 24.00s
+2026-12-01 19:47:57 post-fix: encode
+stream|codec_name=h264|width=1920|height=804|pix_fmt=yuv420p|r_frame_rate=24/1
+stream|codec_name=aac|r_frame_rate=0/0
+format|duration=23.000000|size=16318370
+2026-12-01 19:48:38 POST-FIX END; total final render time 164 min 7 s
+2026-12-01 19:50:53 fix: re-composite frame 318 (grade race) + re-encode
+stream|codec_name=h264|width=1920|height=804|pix_fmt=yuv420p|r_frame_rate=24/1
+stream|codec_name=aac|r_frame_rate=0/0
+format|duration=23.000000|size=16289477
+2026-12-01 19:51:34 FINAL END; total final render time 167 min 3 s
+2026-12-01 19:52:40 fix: title i-dots + re-encode
+stream|codec_name=h264|width=1920|height=804|pix_fmt=yuv420p|r_frame_rate=24/1
+stream|codec_name=aac|r_frame_rate=0/0
+format|duration=23.000000|size=16296210
+2026-12-01 19:53:43 FINAL END; total final render time 169 min 12 s
