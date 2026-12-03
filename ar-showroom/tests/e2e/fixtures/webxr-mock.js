@@ -10,17 +10,19 @@
  *
  * Test control: window.__xr
  *   pose            { x, y, z, yaw, pitch } of the phone in the 'local' space (radians, metres)
- *   floorY / wallZ  the room (floor 1.4 m below the start position, wall 2.6 m ahead)
+ *   floorY / wallZ  the room (floor 1.4 m below the start position, wall 4.6 m ahead)
  *   surfacesAfterMs how long the device "scans" before it reports surfaces
  *   lightEstimate   whether a light probe is offered
  *   requests        log of requestSession calls (mode, features, userActivation)
+ *   denyCamera      reject requestSession like a refused camera permission
+ *   failHitTest     make the session fail while starting
  *   session         the live session, or null
  */
 (() => {
   const ctl = {
-    pose: { x: 0, y: 0, z: 0, yaw: 0, pitch: -0.62 },
+    pose: { x: 0, y: 0, z: 0, yaw: 0, pitch: -0.38 },
     floorY: -1.4,
-    wallZ: -2.6,
+    wallZ: -4.6,
     ceilingHeight: 2.6,
     fovY: (68 * Math.PI) / 180,
     surfacesAfterMs: 900,
@@ -321,6 +323,7 @@
       return Promise.resolve(new MockSpace(type));
     }
     requestHitTestSource() {
+      if (ctl.failHitTest) return Promise.reject(new DOMException('Hit testing is unavailable', 'NotSupportedError'));
       return Promise.resolve({
         _cancelled: false,
         cancel() {
@@ -381,7 +384,8 @@
   window.XRRigidTransform = MockRigidTransform;
   window.XRWebGLLayer = MockWebGLLayer;
   delete window.XRWebGLBinding; // use the XRWebGLLayer path in three.js
+  // The browser's own makeXRCompatible() rejects on machines without XR hardware.
   for (const C of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) {
-    if (C && !C.prototype.makeXRCompatible) C.prototype.makeXRCompatible = () => Promise.resolve();
+    if (C) Object.defineProperty(C.prototype, 'makeXRCompatible', { configurable: true, writable: true, value: () => Promise.resolve() });
   }
 })();

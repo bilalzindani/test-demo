@@ -1,3 +1,6 @@
+> **Roomora: AR furniture showroom.** Pick furniture and see it in your room through the phone camera, at true size.
+> The app is in [`ar-showroom/`](ar-showroom/README.md).
+
 # Data Project Template
 
 <a target="_blank" href="https://datalumina.com/">
