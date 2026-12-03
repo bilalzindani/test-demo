@@ -38,7 +38,7 @@ export class ProductViewer {
   private readonly labelRenderer: CSS2DRenderer;
   private readonly resizeObserver: ResizeObserver;
   private readonly stage = new THREE.Group();
-  private readonly keyLight = new THREE.DirectionalLight('#ffffff', 1.5);
+  private readonly keyLight = new THREE.DirectionalLight('#ffffff', 1.25);
   private readonly shadowCatcher: THREE.Mesh;
   private readonly opts: Required<Pick<ViewerOptions, 'padding'>> & ViewerOptions;
 
@@ -94,7 +94,7 @@ export class ProductViewer {
     const pmrem = new THREE.PMREMGenerator(renderer);
     const room = new RoomEnvironment();
     this.scene.environment = pmrem.fromScene(room, 0.04).texture;
-    this.scene.environmentIntensity = 0.9;
+    this.scene.environmentIntensity = 0.75;
     room.dispose();
     pmrem.dispose();
 
