@@ -1,0 +1,44 @@
+# Local trial of the production image with its own Postgres:
+#   GUEST_TOKEN_SECRET=$(openssl rand -base64 48) docker compose up --build
+# then open http://localhost:3000. For a real deployment put the app behind https and set APP_ORIGIN.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tableflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tableflow}
+      POSTGRES_DB: tableflow
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U tableflow -d tableflow']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '${PORT:-3000}:3000'
+    environment:
+      DATABASE_URL: postgres://tableflow:${POSTGRES_PASSWORD:-tableflow}@db:5432/tableflow
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+      GUEST_TOKEN_SECRET: ${GUEST_TOKEN_SECRET:?Set GUEST_TOKEN_SECRET (at least 32 random characters)}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      SEED_PASSWORD: ${SEED_PASSWORD:-ember-demo-2026}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      WHATSAPP_TOKEN: ${WHATSAPP_TOKEN:-}
+      WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+      WHATSAPP_TEMPLATE_NAME: ${WHATSAPP_TEMPLATE_NAME:-}
+    restart: unless-stopped
+
+volumes:
+  db-data:

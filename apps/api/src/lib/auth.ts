@@ -1,6 +1,7 @@
 import { and, eq, gt } from 'drizzle-orm';
 import type { FastifyReply, FastifyRequest, preHandlerAsyncHookHandler } from 'fastify';
 import { can, type Permission } from '@tableflow/shared';
+import { servesHttps } from '../config';
 import type { AppContext, GuestPrincipal, StaffPrincipal } from '../context';
 import { schema } from '../db/client';
 import { randomToken, sha256, verifyGuestToken } from './crypto';
@@ -29,7 +30,7 @@ export async function createStaffSession(
     path: '/',
     httpOnly: true,
     sameSite: 'lax',
-    secure: ctx.config.NODE_ENV === 'production',
+    secure: servesHttps(ctx.config),
     expires: expiresAt,
     signed: false,
   });
@@ -40,7 +41,7 @@ export function clearStaffCookie(reply: FastifyReply, ctx: AppContext) {
     path: '/',
     httpOnly: true,
     sameSite: 'lax',
-    secure: ctx.config.NODE_ENV === 'production',
+    secure: servesHttps(ctx.config),
   });
 }
 

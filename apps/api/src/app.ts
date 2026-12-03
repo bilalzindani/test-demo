@@ -8,6 +8,7 @@ import fastifyStatic from '@fastify/static';
 import Fastify, { type FastifyError, type FastifyInstance, type FastifyServerOptions } from 'fastify';
 import { sql } from 'drizzle-orm';
 import { ZodError } from 'zod';
+import { servesHttps } from './config';
 import type { AppContext } from './context';
 import { AppError, forbidden } from './lib/errors';
 import { adminRoutes } from './modules/admin';
@@ -63,11 +64,11 @@ export async function buildApp(ctx: AppContext, opts: BuildOptions = {}): Promis
         'base-uri': ["'self'"],
         'form-action': ["'self'"],
         'object-src': ["'none'"],
-        ...(ctx.config.NODE_ENV === 'production' ? { 'upgrade-insecure-requests': [] } : {}),
+        ...(servesHttps(ctx.config) ? { 'upgrade-insecure-requests': [] } : {}),
       },
     },
     crossOriginEmbedderPolicy: false,
-    hsts: ctx.config.NODE_ENV === 'production' ? { maxAge: 15552000, includeSubDomains: true } : false,
+    hsts: servesHttps(ctx.config) ? { maxAge: 15552000, includeSubDomains: true } : false,
   });
   if (opts.rateLimit ?? true) {
     await app.register(rateLimit, { global: true, max: 600, timeWindow: '1 minute' });
@@ -151,7 +152,7 @@ export async function buildApp(ctx: AppContext, opts: BuildOptions = {}): Promis
   }
 
   app.setNotFoundHandler((req, reply) => {
-    if (!req.url.startsWith('/api/') && staticDir && req.method === 'GET') {
+    if (!req.url.startsWith('/api/') && staticDir && (req.method === 'GET' || req.method === 'HEAD')) {
       // Client-side routes (/t/:token, /kitchen, /admin/...) all serve the SPA shell.
       return reply.header('cache-control', 'no-cache').sendFile('index.html');
     }

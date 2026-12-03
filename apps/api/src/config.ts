@@ -38,7 +38,8 @@ const EnvSchema = z
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV === 'production') {
-      if (!env.APP_ORIGIN.startsWith('https://')) {
+      // Plain http is only acceptable for a local trial (docker compose on this machine).
+      if (!env.APP_ORIGIN.startsWith('https://') && !isLocalOrigin(env.APP_ORIGIN)) {
         ctx.addIssue({ code: 'custom', path: ['APP_ORIGIN'], message: 'must be https in production' });
       }
       if (env.STRIPE_SECRET_KEY && !env.STRIPE_WEBHOOK_SECRET) {
@@ -52,6 +53,20 @@ const EnvSchema = z
   });
 
 export type Config = z.infer<typeof EnvSchema>;
+
+function isLocalOrigin(origin: string): boolean {
+  try {
+    return ['localhost', '127.0.0.1', '[::1]'].includes(new URL(origin).hostname);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Whether the app is served over https. Secure cookies, HSTS and upgrade-insecure-requests follow
+ * the real origin rather than NODE_ENV, so a production build also runs on http://localhost.
+ */
+export const servesHttps = (config: Pick<Config, 'APP_ORIGIN'>) => config.APP_ORIGIN.startsWith('https://');
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const parsed = EnvSchema.safeParse(env);
