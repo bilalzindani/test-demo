@@ -47,10 +47,16 @@ export class StripePaymentProvider implements PaymentProvider {
   async createCheckout(req: CheckoutRequest): Promise<CheckoutSession> {
     const currency = req.currency.toLowerCase();
     const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [
-      { quantity: 1, price_data: { currency, unit_amount: req.amount, product_data: { name: req.description } } },
+      {
+        quantity: 1,
+        price_data: { currency, unit_amount: req.amount, product_data: { name: req.description } },
+      },
     ];
     if (req.tip > 0) {
-      lineItems.push({ quantity: 1, price_data: { currency, unit_amount: req.tip, product_data: { name: 'Tip for the team' } } });
+      lineItems.push({
+        quantity: 1,
+        price_data: { currency, unit_amount: req.tip, product_data: { name: 'Tip for the team' } },
+      });
     }
     const session = await this.stripe.checkout.sessions.create(
       {

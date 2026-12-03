@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
-import { createDb, type DbHandle } from './client';
+import type { DbHandle } from './client';
 
 /** Arbitrary constant: every instance contends for the same advisory lock while migrating. */
 const MIGRATION_LOCK_KEY = 727_100_001;
@@ -10,7 +10,9 @@ function migrationsFolder(): string {
   if (process.env.MIGRATIONS_DIR) return process.env.MIGRATIONS_DIR;
   const here = path.dirname(fileURLToPath(import.meta.url));
   // src/db → ../../drizzle in dev; dist → ../drizzle in the build.
-  return here.endsWith(path.join('src', 'db')) ? path.resolve(here, '../../drizzle') : path.resolve(here, '../drizzle');
+  return here.endsWith(path.join('src', 'db'))
+    ? path.resolve(here, '../../drizzle')
+    : path.resolve(here, '../drizzle');
 }
 
 /** Applies pending migrations under a Postgres advisory lock, so parallel boots are safe. */

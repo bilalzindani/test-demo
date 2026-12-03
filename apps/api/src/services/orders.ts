@@ -56,10 +56,14 @@ export async function loadOrders(
 }
 
 export async function loadOrder(db: DbOrTx, restaurantId: string, orderId: string, viewerDeviceId?: string) {
-  const [order] = await loadOrders(db, and(eq(schema.orders.id, orderId), eq(schema.orders.restaurantId, restaurantId)), {
-    limit: 1,
-    ...(viewerDeviceId ? { viewerDeviceId } : {}),
-  });
+  const [order] = await loadOrders(
+    db,
+    and(eq(schema.orders.id, orderId), eq(schema.orders.restaurantId, restaurantId)),
+    {
+      limit: 1,
+      ...(viewerDeviceId ? { viewerDeviceId } : {}),
+    },
+  );
   if (!order) throw notFound('Order');
   return order;
 }
@@ -68,7 +72,12 @@ export async function ordersPreparing(db: DbOrTx, restaurantId: string): Promise
   const [row] = await db
     .select({ n: sql<number>`count(*)::int` })
     .from(schema.orders)
-    .where(and(eq(schema.orders.restaurantId, restaurantId), inArray(schema.orders.status, ['PLACED', 'PREPARING'])));
+    .where(
+      and(
+        eq(schema.orders.restaurantId, restaurantId),
+        inArray(schema.orders.status, ['PLACED', 'PREPARING']),
+      ),
+    );
   return row?.n ?? 0;
 }
 
@@ -78,14 +87,20 @@ type PlaceOrderInput = z.output<typeof placeOrderSchema>;
  * Prices and stores a guest order. The client only sends ids and quantities;
  * every price, modifier and availability check happens here (constitution II).
  */
-export async function placeOrder(ctx: AppContext, guest: GuestPrincipal, input: PlaceOrderInput): Promise<{ order: OrderDto; replayed: boolean }> {
+export async function placeOrder(
+  ctx: AppContext,
+  guest: GuestPrincipal,
+  input: PlaceOrderInput,
+): Promise<{ order: OrderDto; replayed: boolean }> {
   const { restaurant, session, deviceId } = guest;
 
   const replay = async () => {
     const [existing] = await ctx.db
       .select({ id: schema.orders.id })
       .from(schema.orders)
-      .where(and(eq(schema.orders.sessionId, session.id), eq(schema.orders.idempotencyKey, input.idempotencyKey)));
+      .where(
+        and(eq(schema.orders.sessionId, session.id), eq(schema.orders.idempotencyKey, input.idempotencyKey)),
+      );
     return existing ? loadOrder(ctx.db, restaurant.id, existing.id, deviceId) : null;
   };
   const previous = await replay();
@@ -111,10 +126,14 @@ export async function placeOrder(ctx: AppContext, guest: GuestPrincipal, input: 
       throw badRequest('ITEM_NOT_FOUND', 'One of the items is no longer on the menu. Please refresh.');
     }
     if (!row.item.isAvailable) {
-      throw conflict('ITEM_UNAVAILABLE', `Sorry, "${row.item.name}" just sold out.`, { menuItemId: row.item.id });
+      throw conflict('ITEM_UNAVAILABLE', `Sorry, "${row.item.name}" just sold out.`, {
+        menuItemId: row.item.id,
+      });
     }
     if (!categoryOpenNow(row.category, restaurant.timezone, now)) {
-      throw conflict('ITEM_UNAVAILABLE', `"${row.item.name}" is not served at this time.`, { menuItemId: row.item.id });
+      throw conflict('ITEM_UNAVAILABLE', `"${row.item.name}" is not served at this time.`, {
+        menuItemId: row.item.id,
+      });
     }
     const selection = validateModifierSelection(groups.get(row.item.id) ?? [], line.optionIds);
     if (!selection.ok) throw badRequest(selection.code, `${row.item.name}: ${selection.message}`);
@@ -140,7 +159,8 @@ export async function placeOrder(ctx: AppContext, guest: GuestPrincipal, input: 
   try {
     const orderId = await ctx.db.transaction(async (tx) => {
       const live = await lockSession(tx, restaurant.id, session.id);
-      if (live.status === 'CLOSED') throw conflict('SESSION_CLOSED', 'This table has been cleared. Scan again to order.');
+      if (live.status === 'CLOSED')
+        throw conflict('SESSION_CLOSED', 'This table has been cleared. Scan again to order.');
 
       const [seq] = await tx
         .update(schema.restaurants)
@@ -163,11 +183,16 @@ export async function placeOrder(ctx: AppContext, guest: GuestPrincipal, input: 
         })
         .returning({ id: schema.orders.id });
 
-      await tx.insert(schema.orderItems).values(
-        lines.map(({ prepMinutes: _p, ...l }) => ({ ...l, orderId: order!.id })),
-      );
+      await tx
+        .insert(schema.orderItems)
+        .values(lines.map(({ prepMinutes: _p, ...l }) => ({ ...l, orderId: order!.id })));
       await syncSessionStatus(tx, live, restaurant);
-      await notify(tx, { type: 'order.created', restaurantId: restaurant.id, sessionId: session.id, entityId: order!.id });
+      await notify(tx, {
+        type: 'order.created',
+        restaurantId: restaurant.id,
+        sessionId: session.id,
+        entityId: order!.id,
+      });
       return order!.id;
     });
     return { order: await loadOrder(ctx.db, restaurant.id, orderId, deviceId), replayed: false };
@@ -208,11 +233,16 @@ export async function transitionOrder(ctx: AppContext, input: TransitionInput): 
     if (!order) throw notFound('Order');
 
     const actor: Actor =
-      input.actor.kind === 'guest' ? { kind: 'guest', ownsOrder: order.deviceId === input.actorDeviceId } : input.actor;
+      input.actor.kind === 'guest'
+        ? { kind: 'guest', ownsOrder: order.deviceId === input.actorDeviceId }
+        : input.actor;
     // Guests are scoped to their own table session.
     if (input.guestSessionId && order.sessionId !== input.guestSessionId) throw notFound('Order');
     if (!isLegalTransition(order.status, to)) {
-      throw conflict('INVALID_TRANSITION', `An order that is ${order.status.toLowerCase()} cannot become ${to.toLowerCase()}.`);
+      throw conflict(
+        'INVALID_TRANSITION',
+        `An order that is ${order.status.toLowerCase()} cannot become ${to.toLowerCase()}.`,
+      );
     }
     if (!canTransition(order.status, to, actor)) {
       throw actor.kind === 'guest'
@@ -241,10 +271,12 @@ export async function transitionOrder(ctx: AppContext, input: TransitionInput): 
         : [];
       // The order being accepted is itself still PLACED, so it is not part of the load ahead of it.
       const ahead = Math.max(0, (await ordersPreparing(tx, restaurant.id)) - 1);
-      patch.etaMinutes = input.etaMinutes ?? suggestEta(
-        prep.map((p) => p.prep),
-        ahead,
-      );
+      patch.etaMinutes =
+        input.etaMinutes ??
+        suggestEta(
+          prep.map((p) => p.prep),
+          ahead,
+        );
     }
     if (to === 'REJECTED' || to === 'CANCELLED') {
       patch.closedReason = input.reason || (actor.kind === 'guest' ? 'Cancelled by guest' : null);
@@ -255,7 +287,8 @@ export async function transitionOrder(ctx: AppContext, input: TransitionInput): 
       .set(patch)
       .where(and(eq(schema.orders.id, order.id), eq(schema.orders.status, order.status)))
       .returning({ id: schema.orders.id });
-    if (updated.length === 0) throw conflict('ORDER_CHANGED', 'Someone else just updated this order. Refreshing…');
+    if (updated.length === 0)
+      throw conflict('ORDER_CHANGED', 'Someone else just updated this order. Refreshing…');
 
     if ((to === 'REJECTED' || to === 'CANCELLED') && actor.kind === 'staff') {
       await audit(tx, {
@@ -264,14 +297,24 @@ export async function transitionOrder(ctx: AppContext, input: TransitionInput): 
         action: `order.${to.toLowerCase()}`,
         entityType: 'order',
         entityId: order.id,
-        data: { number: order.number, from: order.status, reason: patch.closedReason ?? null, subtotal: order.subtotal },
+        data: {
+          number: order.number,
+          from: order.status,
+          reason: patch.closedReason ?? null,
+          subtotal: order.subtotal,
+        },
       });
     }
     if (to === 'REJECTED' || to === 'CANCELLED') {
       const session = await lockSession(tx, restaurant.id, order.sessionId);
       await syncSessionStatus(tx, session, restaurant);
     }
-    await notify(tx, { type: 'order.updated', restaurantId: restaurant.id, sessionId: order.sessionId, entityId: order.id });
+    await notify(tx, {
+      type: 'order.updated',
+      restaurantId: restaurant.id,
+      sessionId: order.sessionId,
+      entityId: order.id,
+    });
   });
   return loadOrder(ctx.db, restaurant.id, orderId, input.actorDeviceId);
 }

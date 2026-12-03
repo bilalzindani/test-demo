@@ -15,7 +15,8 @@ export interface LinePrice {
 export function computeLinePrice({ basePrice, optionDeltas, quantity }: LineInput): LinePrice {
   assertMinor(basePrice, 'basePrice');
   optionDeltas.forEach((d) => assertMinor(d, 'optionDelta'));
-  if (!Number.isInteger(quantity) || quantity < 1) throw new RangeError('quantity must be a positive integer');
+  if (!Number.isInteger(quantity) || quantity < 1)
+    throw new RangeError('quantity must be a positive integer');
   const unitPrice = basePrice + optionDeltas.reduce((a, b) => a + b, 0);
   if (unitPrice < 0) throw new RangeError('unit price cannot be negative');
   return { unitPrice, lineTotal: unitPrice * quantity };

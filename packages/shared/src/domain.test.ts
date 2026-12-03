@@ -191,10 +191,22 @@ describe('modifiers', () => {
   });
 
   it('enforces max selections, availability, existence and duplicates', () => {
-    expect(validateModifierSelection(groups, ['half', 'full'])).toMatchObject({ ok: false, code: 'SELECTION_COUNT' });
-    expect(validateModifierSelection(groups, ['half', 'naan'])).toMatchObject({ ok: false, code: 'OPTION_UNAVAILABLE' });
-    expect(validateModifierSelection(groups, ['half', 'ghost'])).toMatchObject({ ok: false, code: 'OPTION_NOT_FOUND' });
-    expect(validateModifierSelection(groups, ['half', 'half'])).toMatchObject({ ok: false, code: 'DUPLICATE_OPTION' });
+    expect(validateModifierSelection(groups, ['half', 'full'])).toMatchObject({
+      ok: false,
+      code: 'SELECTION_COUNT',
+    });
+    expect(validateModifierSelection(groups, ['half', 'naan'])).toMatchObject({
+      ok: false,
+      code: 'OPTION_UNAVAILABLE',
+    });
+    expect(validateModifierSelection(groups, ['half', 'ghost'])).toMatchObject({
+      ok: false,
+      code: 'OPTION_NOT_FOUND',
+    });
+    expect(validateModifierSelection(groups, ['half', 'half'])).toMatchObject({
+      ok: false,
+      code: 'DUPLICATE_OPTION',
+    });
   });
 
   it('pre-selects required options', () => {
@@ -229,7 +241,10 @@ describe('time', () => {
 
   it('reads the wall clock in a timezone', () => {
     // 2026-03-01 20:30 UTC is 01:30 the next day in Karachi (UTC+5)
-    expect(localClock(new Date('2026-03-01T20:30:00Z'), 'Asia/Karachi')).toEqual({ date: '2026-03-02', minutes: 90 });
+    expect(localClock(new Date('2026-03-01T20:30:00Z'), 'Asia/Karachi')).toEqual({
+      date: '2026-03-02',
+      minutes: 90,
+    });
   });
 });
 
@@ -241,7 +256,9 @@ describe('schemas', () => {
 
   it('requires both ends of an availability window', () => {
     expect(categoryPatchSchema.safeParse({ availableFrom: '08:00' }).success).toBe(false);
-    expect(categoryPatchSchema.safeParse({ availableFrom: '08:00', availableTo: '12:00' }).success).toBe(true);
+    expect(categoryPatchSchema.safeParse({ availableFrom: '08:00', availableTo: '12:00' }).success).toBe(
+      true,
+    );
   });
 
   it('defaults option ids and rejects empty carts', () => {
@@ -254,7 +271,10 @@ describe('schemas', () => {
   });
 
   it('normalises empty optional settings to null and validates WhatsApp numbers', () => {
-    expect(settingsSchema.parse({ wifiPassword: '', whatsappTo: '' })).toEqual({ wifiPassword: null, whatsappTo: null });
+    expect(settingsSchema.parse({ wifiPassword: '', whatsappTo: '' })).toEqual({
+      wifiPassword: null,
+      whatsappTo: null,
+    });
     expect(settingsSchema.safeParse({ whatsappTo: '03001234567' }).success).toBe(false);
     expect(settingsSchema.safeParse({ timezone: 'Mars/Olympus' }).success).toBe(false);
   });

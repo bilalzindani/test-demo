@@ -41,7 +41,10 @@ export async function authRoutes(app: FastifyInstance) {
         throw new AppError(401, 'INVALID_CREDENTIALS', 'Email or password is incorrect.');
       }
 
-      await ctx.db.update(schema.users).set({ lastLoginAt: new Date() }).where(eq(schema.users.id, row.user.id));
+      await ctx.db
+        .update(schema.users)
+        .set({ lastLoginAt: new Date() })
+        .where(eq(schema.users.id, row.user.id));
       await createStaffSession(ctx, row.user.id, req, reply);
       return { user: toStaffUser(row.user), restaurant: toSettings(row.restaurant, ctx) };
     },
@@ -49,7 +52,8 @@ export async function authRoutes(app: FastifyInstance) {
 
   app.post('/auth/logout', async (req, reply) => {
     const token = req.cookies[STAFF_COOKIE];
-    if (token) await ctx.db.delete(schema.authSessions).where(eq(schema.authSessions.tokenHash, sha256(token)));
+    if (token)
+      await ctx.db.delete(schema.authSessions).where(eq(schema.authSessions.tokenHash, sha256(token)));
     clearStaffCookie(reply, ctx);
     reply.code(204);
   });

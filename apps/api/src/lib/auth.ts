@@ -10,7 +10,12 @@ export const STAFF_COOKIE = 'tf_session';
 export const STAFF_SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 export const GUEST_TOKEN_MAX_AGE_S = 12 * 60 * 60;
 
-export async function createStaffSession(ctx: AppContext, userId: string, req: FastifyRequest, reply: FastifyReply) {
+export async function createStaffSession(
+  ctx: AppContext,
+  userId: string,
+  req: FastifyRequest,
+  reply: FastifyReply,
+) {
   const token = randomToken(32);
   const expiresAt = new Date(Date.now() + STAFF_SESSION_TTL_MS);
   await ctx.db.insert(schema.authSessions).values({
@@ -31,7 +36,12 @@ export async function createStaffSession(ctx: AppContext, userId: string, req: F
 }
 
 export function clearStaffCookie(reply: FastifyReply, ctx: AppContext) {
-  reply.clearCookie(STAFF_COOKIE, { path: '/', httpOnly: true, sameSite: 'lax', secure: ctx.config.NODE_ENV === 'production' });
+  reply.clearCookie(STAFF_COOKIE, {
+    path: '/',
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: ctx.config.NODE_ENV === 'production',
+  });
 }
 
 async function loadStaff(ctx: AppContext, req: FastifyRequest): Promise<StaffPrincipal | null> {
@@ -73,7 +83,12 @@ export const requireGuest: preHandlerAsyncHookHandler = async function (req) {
   const token = header?.startsWith('Bearer ') ? header.slice(7) : undefined;
   if (!token) throw unauthorized('Scan the QR code on your table to continue.');
   const claims = verifyGuestToken(token, this.ctx.config.GUEST_TOKEN_SECRET, GUEST_TOKEN_MAX_AGE_S);
-  if (!claims) throw new AppError(401, 'GUEST_TOKEN_INVALID', 'Your table session expired. Please scan the QR code again.');
+  if (!claims)
+    throw new AppError(
+      401,
+      'GUEST_TOKEN_INVALID',
+      'Your table session expired. Please scan the QR code again.',
+    );
 
   const [row] = await this.ctx.db
     .select({ session: schema.diningSessions, restaurant: schema.restaurants })
@@ -81,9 +96,18 @@ export const requireGuest: preHandlerAsyncHookHandler = async function (req) {
     .innerJoin(schema.restaurants, eq(schema.restaurants.id, schema.diningSessions.restaurantId))
     .where(and(eq(schema.diningSessions.id, claims.s), eq(schema.diningSessions.restaurantId, claims.r)))
     .limit(1);
-  if (!row) throw new AppError(401, 'GUEST_TOKEN_INVALID', 'Your table session expired. Please scan the QR code again.');
+  if (!row)
+    throw new AppError(
+      401,
+      'GUEST_TOKEN_INVALID',
+      'Your table session expired. Please scan the QR code again.',
+    );
   if (row.session.status === 'CLOSED') {
-    throw new AppError(409, 'SESSION_CLOSED', 'This table has been cleared. Scan again to start a new order.');
+    throw new AppError(
+      409,
+      'SESSION_CLOSED',
+      'This table has been cleared. Scan again to start a new order.',
+    );
   }
   req.guest = { session: row.session, restaurant: row.restaurant, deviceId: claims.d };
 };

@@ -15,7 +15,12 @@ import { toReview } from './serializers';
 export async function submitReview(
   ctx: AppContext,
   guest: GuestPrincipal,
-  input: { rating: number; compliments: string[]; comment?: string | undefined; guestName?: string | undefined },
+  input: {
+    rating: number;
+    compliments: string[];
+    comment?: string | undefined;
+    guestName?: string | undefined;
+  },
 ): Promise<{ review: ReviewDto; googleReviewUrl: string | null }> {
   const { restaurant, session, deviceId } = guest;
 
@@ -53,9 +58,18 @@ export async function submitReview(
           input.comment ? `"${input.comment}"` : 'No comment left.',
           'The guest may still be seated. A quick visit can turn this around.',
         ].join('\n');
-        await enqueueMessage(tx, { restaurantId: restaurant.id, recipient: restaurant.whatsappTo, payload: { kind: 'low_rating', text } });
+        await enqueueMessage(tx, {
+          restaurantId: restaurant.id,
+          recipient: restaurant.whatsappTo,
+          payload: { kind: 'low_rating', text },
+        });
       }
-      await notify(tx, { type: 'review.created', restaurantId: restaurant.id, sessionId: session.id, entityId: created!.id });
+      await notify(tx, {
+        type: 'review.created',
+        restaurantId: restaurant.id,
+        sessionId: session.id,
+        entityId: created!.id,
+      });
       return created!;
     });
     return {
@@ -73,7 +87,10 @@ export async function submitReview(
 /** Public reputation block shown on the restaurant's guest pages. */
 export async function publicReviews(ctx: AppContext, restaurantId: string) {
   const [agg] = await ctx.db
-    .select({ avg: sql<string | null>`round(avg(${schema.reviews.rating})::numeric, 1)`, n: sql<number>`count(*)::int` })
+    .select({
+      avg: sql<string | null>`round(avg(${schema.reviews.rating})::numeric, 1)`,
+      n: sql<number>`count(*)::int`,
+    })
     .from(schema.reviews)
     .where(and(eq(schema.reviews.restaurantId, restaurantId), eq(schema.reviews.isPublic, true)));
   const recent = await ctx.db

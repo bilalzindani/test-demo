@@ -26,7 +26,14 @@ export function loggerOptions(ctx: AppContext): FastifyServerOptions['logger'] {
   return {
     level: ctx.config.LOG_LEVEL,
     redact: ['req.headers.authorization', 'req.headers.cookie', 'res.headers["set-cookie"]'],
-    ...(pretty ? { transport: { target: 'pino-pretty', options: { translateTime: 'HH:MM:ss', ignore: 'pid,hostname' } } } : {}),
+    ...(pretty
+      ? {
+          transport: {
+            target: 'pino-pretty',
+            options: { translateTime: 'HH:MM:ss', ignore: 'pid,hostname' },
+          },
+        }
+      : {}),
   };
 }
 
@@ -92,17 +99,25 @@ export async function buildApp(ctx: AppContext, opts: BuildOptions = {}): Promis
     }
     if (err instanceof AppError) {
       if (err.statusCode >= 500) req.log.error({ err }, err.message);
-      return reply.code(err.statusCode).send({ error: { code: err.code, message: err.message, ...(err.details ? { details: err.details } : {}) } });
+      return reply.code(err.statusCode).send({
+        error: { code: err.code, message: err.message, ...(err.details ? { details: err.details } : {}) },
+      });
     }
     const status = (err as FastifyError).statusCode ?? 500;
     if (status === 429) {
-      return reply.code(429).send({ error: { code: 'RATE_LIMITED', message: 'Too many requests. Please wait a moment and try again.' } });
+      return reply.code(429).send({
+        error: { code: 'RATE_LIMITED', message: 'Too many requests. Please wait a moment and try again.' },
+      });
     }
     if (status < 500) {
-      return reply.code(status).send({ error: { code: (err as FastifyError).code ?? 'BAD_REQUEST', message: err.message } });
+      return reply
+        .code(status)
+        .send({ error: { code: (err as FastifyError).code ?? 'BAD_REQUEST', message: err.message } });
     }
     req.log.error({ err }, 'Unhandled error');
-    return reply.code(500).send({ error: { code: 'INTERNAL_ERROR', message: 'Something went wrong on our side. Please try again.' } });
+    return reply.code(500).send({
+      error: { code: 'INTERNAL_ERROR', message: 'Something went wrong on our side. Please try again.' },
+    });
   });
 
   app.get('/api/health', { config: { rateLimit: false } }, async () => ({ status: 'ok' }));
@@ -125,7 +140,12 @@ export async function buildApp(ctx: AppContext, opts: BuildOptions = {}): Promis
       root: staticDir,
       wildcard: false,
       setHeaders: (res, filePath) => {
-        res.setHeader('cache-control', filePath.includes(`${path.sep}assets${path.sep}`) ? 'public, max-age=31536000, immutable' : 'no-cache');
+        res.setHeader(
+          'cache-control',
+          filePath.includes(`${path.sep}assets${path.sep}`)
+            ? 'public, max-age=31536000, immutable'
+            : 'no-cache',
+        );
       },
     });
   }

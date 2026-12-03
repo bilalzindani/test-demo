@@ -37,7 +37,10 @@ export class TestStripeProvider extends StripePaymentProvider {
   }
   override async createCheckout(req: CheckoutRequest) {
     this.checkouts.push(req);
-    return { providerRef: `cs_test_${req.paymentId.slice(0, 8)}`, url: `https://checkout.stripe.test/${req.paymentId}` };
+    return {
+      providerRef: `cs_test_${req.paymentId.slice(0, 8)}`,
+      url: `https://checkout.stripe.test/${req.paymentId}`,
+    };
   }
 }
 
@@ -79,7 +82,9 @@ export async function resetDb(handle: DbHandle) {
   await handle.db.execute(sql.raw(`truncate ${TABLES.join(', ')} restart identity cascade`));
 }
 
-export async function createTestEnv(opts: { rateLimit?: boolean; withStripe?: boolean } = {}): Promise<TestEnv> {
+export async function createTestEnv(
+  opts: { rateLimit?: boolean; withStripe?: boolean } = {},
+): Promise<TestEnv> {
   const config = loadConfig();
   const handle = createDb(config.DATABASE_URL, 5);
   const notifier = new RecordingNotifier();
@@ -98,7 +103,10 @@ export async function createTestEnv(opts: { rateLimit?: boolean; withStripe?: bo
   process.env.SEED_PASSWORD = PASSWORD;
   const restaurantId = await seedDemo(handle.db, { info: () => undefined }, PASSWORD);
   // Tests must not depend on the wall clock: open the time-windowed breakfast category all day.
-  await handle.db.update(schema.menuCategories).set({ availableFrom: null, availableTo: null }).where(eq(schema.menuCategories.name, 'Breakfast'));
+  await handle.db
+    .update(schema.menuCategories)
+    .set({ availableFrom: null, availableTo: null })
+    .where(eq(schema.menuCategories.name, 'Breakfast'));
   return {
     app,
     ctx,
@@ -131,7 +139,11 @@ export interface Guest {
 }
 
 export async function joinAs(env: TestEnv, label = 'T1', deviceId = 'device-one-0001'): Promise<Guest> {
-  const res = await env.app.inject({ method: 'POST', url: '/api/public/join', payload: { qrToken: await tableToken(env, label), deviceId } });
+  const res = await env.app.inject({
+    method: 'POST',
+    url: '/api/public/join',
+    payload: { qrToken: await tableToken(env, label), deviceId },
+  });
   if (res.statusCode !== 200) throw new Error(`join failed: ${res.body}`);
   const join = res.json() as JoinResponse;
   return { token: join.token, join, headers: { authorization: `Bearer ${join.token}` } };
@@ -139,7 +151,11 @@ export async function joinAs(env: TestEnv, label = 'T1', deviceId = 'device-one-
 
 export async function loginAs(env: TestEnv, role: Role): Promise<{ cookie: string }> {
   const email = DEMO_STAFF.find((s) => s.role === role)!.email;
-  const res = await env.app.inject({ method: 'POST', url: '/api/auth/login', payload: { email, password: PASSWORD } });
+  const res = await env.app.inject({
+    method: 'POST',
+    url: '/api/auth/login',
+    payload: { email, password: PASSWORD },
+  });
   if (res.statusCode !== 200) throw new Error(`login failed: ${res.body}`);
   const cookie = res.cookies.find((c) => c.name === 'tf_session')!;
   return { cookie: `tf_session=${cookie.value}` };
@@ -147,7 +163,9 @@ export async function loginAs(env: TestEnv, role: Role): Promise<{ cookie: strin
 
 export async function menuItem(env: TestEnv, guest: Guest, name: string): Promise<MenuItemDto> {
   const res = await env.app.inject({ method: 'GET', url: '/api/guest/menu', headers: guest.headers });
-  const item = (res.json() as { categories: { items: MenuItemDto[] }[] }).categories.flatMap((c) => c.items).find((i) => i.name === name);
+  const item = (res.json() as { categories: { items: MenuItemDto[] }[] }).categories
+    .flatMap((c) => c.items)
+    .find((i) => i.name === name);
   if (!item) throw new Error(`No menu item ${name}`);
   return item;
 }
@@ -162,18 +180,43 @@ export async function order(env: TestEnv, guest: Guest, lines: [string, number][
     const item = await menuItem(env, guest, name);
     items.push({ menuItemId: item.id, quantity, optionIds: [] });
   }
-  const res = await env.app.inject({ method: 'POST', url: '/api/guest/orders', headers: guest.headers, payload: { idempotencyKey: idemKey(), items } });
+  const res = await env.app.inject({
+    method: 'POST',
+    url: '/api/guest/orders',
+    headers: guest.headers,
+    payload: { idempotencyKey: idemKey(), items },
+  });
   if (res.statusCode !== 201) throw new Error(`order failed: ${res.body}`);
-  return res.json().order as { id: string; number: number; subtotal: number; status: string; sessionId: string };
+  return res.json().order as {
+    id: string;
+    number: number;
+    subtotal: number;
+    status: string;
+    sessionId: string;
+  };
 }
 
-export async function transition(env: TestEnv, staff: { cookie: string }, orderId: string, to: string, extra: Record<string, unknown> = {}) {
-  return env.app.inject({ method: 'POST', url: `/api/staff/orders/${orderId}/transition`, headers: staff, payload: { to, ...extra } });
+export async function transition(
+  env: TestEnv,
+  staff: { cookie: string },
+  orderId: string,
+  to: string,
+  extra: Record<string, unknown> = {},
+) {
+  return env.app.inject({
+    method: 'POST',
+    url: `/api/staff/orders/${orderId}/transition`,
+    headers: staff,
+    payload: { to, ...extra },
+  });
 }
 
 /** A second, unrelated restaurant for tenant-isolation tests. */
 export async function createOtherRestaurant(env: TestEnv) {
-  const [r] = await env.ctx.db.insert(schema.restaurants).values({ slug: 'other-place', name: 'Other Place', currency: 'PKR' }).returning();
+  const [r] = await env.ctx.db
+    .insert(schema.restaurants)
+    .values({ slug: 'other-place', name: 'Other Place', currency: 'PKR' })
+    .returning();
   await env.ctx.db.insert(schema.users).values({
     restaurantId: r!.id,
     name: 'Other Owner',
@@ -181,8 +224,14 @@ export async function createOtherRestaurant(env: TestEnv) {
     role: 'OWNER',
     passwordHash: await hashPassword(PASSWORD),
   });
-  await env.ctx.db.insert(schema.diningTables).values({ restaurantId: r!.id, label: 'A1', qrToken: base62Token() });
-  const res = await env.app.inject({ method: 'POST', url: '/api/auth/login', payload: { email: 'owner@other.test', password: PASSWORD } });
+  await env.ctx.db
+    .insert(schema.diningTables)
+    .values({ restaurantId: r!.id, label: 'A1', qrToken: base62Token() });
+  const res = await env.app.inject({
+    method: 'POST',
+    url: '/api/auth/login',
+    payload: { email: 'owner@other.test', password: PASSWORD },
+  });
   const cookie = res.cookies.find((c) => c.name === 'tf_session')!;
   return { restaurant: r!, staff: { cookie: `tf_session=${cookie.value}` } };
 }

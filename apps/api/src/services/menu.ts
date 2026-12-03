@@ -14,7 +14,10 @@ type ItemRow = typeof schema.menuItems.$inferSelect;
 type CategoryRow = typeof schema.menuCategories.$inferSelect;
 
 /** Loads modifier groups (with options) for a set of items, keyed by item id. */
-export async function loadModifierGroups(db: DbOrTx, itemIds: string[]): Promise<Map<string, MenuGroupDto[]>> {
+export async function loadModifierGroups(
+  db: DbOrTx,
+  itemIds: string[],
+): Promise<Map<string, MenuGroupDto[]>> {
   const byItem = new Map<string, MenuGroupDto[]>();
   if (itemIds.length === 0) return byItem;
   const groups = await db
@@ -42,7 +45,13 @@ export async function loadModifierGroups(db: DbOrTx, itemIds: string[]): Promise
   }
   for (const g of groups) {
     const list = byItem.get(g.itemId) ?? [];
-    list.push({ id: g.id, name: g.name, minSelect: g.minSelect, maxSelect: g.maxSelect, options: optionsByGroup.get(g.id) ?? [] });
+    list.push({
+      id: g.id,
+      name: g.name,
+      minSelect: g.minSelect,
+      maxSelect: g.maxSelect,
+      options: optionsByGroup.get(g.id) ?? [],
+    });
     byItem.set(g.itemId, list);
   }
   return byItem;
@@ -68,17 +77,27 @@ function itemDto(i: ItemRow, groups: MenuGroupDto[]): AdminMenuItemDto {
   };
 }
 
-export function categoryOpenNow(c: Pick<CategoryRow, 'availableFrom' | 'availableTo'>, timezone: string, now: Date): boolean {
+export function categoryOpenNow(
+  c: Pick<CategoryRow, 'availableFrom' | 'availableTo'>,
+  timezone: string,
+  now: Date,
+): boolean {
   return isWithinWindow(localClock(now, timezone).minutes, c.availableFrom, c.availableTo);
 }
 
 /** The menu a guest sees: active categories open right now, active items (sold-out ones flagged, not hidden). */
-export async function loadGuestMenu(db: DbOrTx, restaurant: { id: string; timezone: string }, now = new Date()) {
+export async function loadGuestMenu(
+  db: DbOrTx,
+  restaurant: { id: string; timezone: string },
+  now = new Date(),
+) {
   const categories = (
     await db
       .select()
       .from(schema.menuCategories)
-      .where(and(eq(schema.menuCategories.restaurantId, restaurant.id), eq(schema.menuCategories.isActive, true)))
+      .where(
+        and(eq(schema.menuCategories.restaurantId, restaurant.id), eq(schema.menuCategories.isActive, true)),
+      )
       .orderBy(asc(schema.menuCategories.sortOrder), asc(schema.menuCategories.name))
   ).filter((c) => categoryOpenNow(c, restaurant.timezone, now));
 
@@ -123,7 +142,10 @@ export async function loadGuestMenu(db: DbOrTx, restaurant: { id: string; timezo
 }
 
 /** Everything, including inactive categories and archived items, for the menu editor. */
-export async function loadAdminMenu(db: DbOrTx, restaurantId: string): Promise<{ categories: AdminMenuCategoryDto[] }> {
+export async function loadAdminMenu(
+  db: DbOrTx,
+  restaurantId: string,
+): Promise<{ categories: AdminMenuCategoryDto[] }> {
   const categories = await db
     .select()
     .from(schema.menuCategories)

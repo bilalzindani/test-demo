@@ -26,7 +26,16 @@ interface SeedCategory {
   items: SeedItem[];
 }
 
-const SPICE = { name: 'Spice level', min: 1, max: 1, options: [['Mild', 0], ['Medium', 0], ['Desi hot', 0]] as [string, number][] };
+const SPICE = {
+  name: 'Spice level',
+  min: 1,
+  max: 1,
+  options: [
+    ['Mild', 0],
+    ['Medium', 0],
+    ['Desi hot', 0],
+  ] as [string, number][],
+};
 
 export const DEMO_MENU: SeedCategory[] = [
   {
@@ -34,18 +43,68 @@ export const DEMO_MENU: SeedCategory[] = [
     description: 'Served 8am to noon',
     window: ['08:00', '12:00'],
     items: [
-      { name: 'Halwa Puri Platter', description: 'Two puris, suji halwa, chana and aloo bhujia', price: rs(650), prep: 12, veg: true, tags: ['bestseller'], allergens: ['gluten'] },
-      { name: 'Anda Paratha', description: 'Flaky lachha paratha with a masala omelette', price: rs(450), prep: 10, allergens: ['gluten', 'egg', 'dairy'] },
+      {
+        name: 'Halwa Puri Platter',
+        description: 'Two puris, suji halwa, chana and aloo bhujia',
+        price: rs(650),
+        prep: 12,
+        veg: true,
+        tags: ['bestseller'],
+        allergens: ['gluten'],
+      },
+      {
+        name: 'Anda Paratha',
+        description: 'Flaky lachha paratha with a masala omelette',
+        price: rs(450),
+        prep: 10,
+        allergens: ['gluten', 'egg', 'dairy'],
+      },
     ],
   },
   {
     name: 'Starters',
     items: [
-      { name: 'Chicken Malai Boti', description: 'Cream and cardamom marinated chicken, charred over coal', price: rs(1150), prep: 18, spice: 1, allergens: ['dairy'], tags: ['bestseller'] },
-      { name: 'Seekh Kebab (4 pcs)', description: 'Hand-minced beef with green chilli and coriander', price: rs(1050), prep: 15, spice: 2 },
-      { name: 'Fish Pakora', description: 'Ajwain-spiced river sole fritters with imli chutney', price: rs(1250), prep: 14, spice: 1, allergens: ['fish', 'gluten'] },
-      { name: 'Dahi Bhallay', description: 'Lentil dumplings in whipped yoghurt, tamarind and chaat masala', price: rs(450), prep: 5, veg: true, allergens: ['dairy'] },
-      { name: 'Samosa Chaat', description: 'Crushed samosa, chickpeas, chutneys and sev', price: rs(420), prep: 6, veg: true, spice: 1, allergens: ['gluten'] },
+      {
+        name: 'Chicken Malai Boti',
+        description: 'Cream and cardamom marinated chicken, charred over coal',
+        price: rs(1150),
+        prep: 18,
+        spice: 1,
+        allergens: ['dairy'],
+        tags: ['bestseller'],
+      },
+      {
+        name: 'Seekh Kebab (4 pcs)',
+        description: 'Hand-minced beef with green chilli and coriander',
+        price: rs(1050),
+        prep: 15,
+        spice: 2,
+      },
+      {
+        name: 'Fish Pakora',
+        description: 'Ajwain-spiced river sole fritters with imli chutney',
+        price: rs(1250),
+        prep: 14,
+        spice: 1,
+        allergens: ['fish', 'gluten'],
+      },
+      {
+        name: 'Dahi Bhallay',
+        description: 'Lentil dumplings in whipped yoghurt, tamarind and chaat masala',
+        price: rs(450),
+        prep: 5,
+        veg: true,
+        allergens: ['dairy'],
+      },
+      {
+        name: 'Samosa Chaat',
+        description: 'Crushed samosa, chickpeas, chutneys and sev',
+        price: rs(420),
+        prep: 6,
+        veg: true,
+        spice: 1,
+        allergens: ['gluten'],
+      },
     ],
   },
   {
@@ -60,8 +119,24 @@ export const DEMO_MENU: SeedCategory[] = [
         spice: 2,
         tags: ['signature'],
         groups: [
-          { name: 'Size', min: 1, max: 1, options: [['Half (serves 2)', 0], ['Full (serves 4)', rs(1400)]] },
-          { name: 'Style', min: 1, max: 1, options: [['Classic', 0], ['White (makhni)', rs(250)]] },
+          {
+            name: 'Size',
+            min: 1,
+            max: 1,
+            options: [
+              ['Half (serves 2)', 0],
+              ['Full (serves 4)', rs(1400)],
+            ],
+          },
+          {
+            name: 'Style',
+            min: 1,
+            max: 1,
+            options: [
+              ['Classic', 0],
+              ['White (makhni)', rs(250)],
+            ],
+          },
           SPICE,
         ],
       },
@@ -72,10 +147,36 @@ export const DEMO_MENU: SeedCategory[] = [
         prep: 35,
         spice: 2,
         tags: ['chef-special'],
-        groups: [{ name: 'Size', min: 1, max: 1, options: [['Half (serves 2)', 0], ['Full (serves 4)', rs(2500)]] }, SPICE],
+        groups: [
+          {
+            name: 'Size',
+            min: 1,
+            max: 1,
+            options: [
+              ['Half (serves 2)', 0],
+              ['Full (serves 4)', rs(2500)],
+            ],
+          },
+          SPICE,
+        ],
       },
-      { name: 'Daal Makhni', description: 'Black lentils simmered overnight with butter', price: rs(950), prep: 10, veg: true, allergens: ['dairy'] },
-      { name: 'Palak Paneer', description: 'Spinach puree with house-made paneer', price: rs(1150), prep: 12, veg: true, spice: 1, allergens: ['dairy'] },
+      {
+        name: 'Daal Makhni',
+        description: 'Black lentils simmered overnight with butter',
+        price: rs(950),
+        prep: 10,
+        veg: true,
+        allergens: ['dairy'],
+      },
+      {
+        name: 'Palak Paneer',
+        description: 'Spinach puree with house-made paneer',
+        price: rs(1150),
+        prep: 12,
+        veg: true,
+        spice: 1,
+        allergens: ['dairy'],
+      },
     ],
   },
   {
@@ -90,7 +191,13 @@ export const DEMO_MENU: SeedCategory[] = [
         tags: ['chef-special'],
         allergens: ['dairy', 'gluten'],
       },
-      { name: 'Beef Behari Boti', description: 'Papaya-tenderised beef with mustard oil and spices', price: rs(1350), prep: 20, spice: 3 },
+      {
+        name: 'Beef Behari Boti',
+        description: 'Papaya-tenderised beef with mustard oil and spices',
+        price: rs(1350),
+        prep: 20,
+        spice: 3,
+      },
       {
         name: 'Tandoori Chicken',
         description: 'Yoghurt and Kashmiri chilli marinade, clay oven roasted',
@@ -98,25 +205,77 @@ export const DEMO_MENU: SeedCategory[] = [
         prep: 22,
         spice: 2,
         allergens: ['dairy'],
-        groups: [{ name: 'Portion', min: 1, max: 1, options: [['Quarter', 0], ['Half', rs(550)]] }],
+        groups: [
+          {
+            name: 'Portion',
+            min: 1,
+            max: 1,
+            options: [
+              ['Quarter', 0],
+              ['Half', rs(550)],
+            ],
+          },
+        ],
       },
-      { name: 'Lamb Chops', description: 'Four chops, rosemary and kasuri methi rub', price: rs(3200), prep: 25, spice: 1, tags: ['new'] },
+      {
+        name: 'Lamb Chops',
+        description: 'Four chops, rosemary and kasuri methi rub',
+        price: rs(3200),
+        prep: 25,
+        spice: 1,
+        tags: ['new'],
+      },
     ],
   },
   {
     name: 'Rice & Breads',
     items: [
-      { name: 'Chicken Biryani', description: 'Sindhi-style with aloo, plum and saffron', price: rs(950), prep: 10, spice: 2, tags: ['bestseller'] },
-      { name: 'Garlic Naan', description: 'Butter and roasted garlic', price: rs(180), prep: 6, veg: true, allergens: ['gluten', 'dairy'] },
-      { name: 'Roghni Naan', description: 'Sesame topped, brushed with ghee', price: rs(150), prep: 6, veg: true, allergens: ['gluten', 'sesame', 'dairy'] },
-      { name: 'Tandoori Roti', description: 'Whole wheat, straight from the tandoor', price: rs(60), prep: 4, veg: true, allergens: ['gluten'] },
+      {
+        name: 'Chicken Biryani',
+        description: 'Sindhi-style with aloo, plum and saffron',
+        price: rs(950),
+        prep: 10,
+        spice: 2,
+        tags: ['bestseller'],
+      },
+      {
+        name: 'Garlic Naan',
+        description: 'Butter and roasted garlic',
+        price: rs(180),
+        prep: 6,
+        veg: true,
+        allergens: ['gluten', 'dairy'],
+      },
+      {
+        name: 'Roghni Naan',
+        description: 'Sesame topped, brushed with ghee',
+        price: rs(150),
+        prep: 6,
+        veg: true,
+        allergens: ['gluten', 'sesame', 'dairy'],
+      },
+      {
+        name: 'Tandoori Roti',
+        description: 'Whole wheat, straight from the tandoor',
+        price: rs(60),
+        prep: 4,
+        veg: true,
+        allergens: ['gluten'],
+      },
     ],
   },
   {
     name: 'Drinks',
     station: 'BAR',
     items: [
-      { name: 'Mint Margarita', description: 'Fresh mint, lime and crushed ice', price: rs(450), prep: 4, veg: true, tags: ['bestseller'] },
+      {
+        name: 'Mint Margarita',
+        description: 'Fresh mint, lime and crushed ice',
+        price: rs(450),
+        prep: 4,
+        veg: true,
+        tags: ['bestseller'],
+      },
       {
         name: 'Lassi',
         description: 'Thick churned yoghurt',
@@ -124,16 +283,44 @@ export const DEMO_MENU: SeedCategory[] = [
         prep: 4,
         veg: true,
         allergens: ['dairy'],
-        groups: [{ name: 'Flavour', min: 1, max: 1, options: [['Sweet', 0], ['Salted', 0], ['Mango', rs(120)]] }],
+        groups: [
+          {
+            name: 'Flavour',
+            min: 1,
+            max: 1,
+            options: [
+              ['Sweet', 0],
+              ['Salted', 0],
+              ['Mango', rs(120)],
+            ],
+          },
+        ],
       },
-      { name: 'Kashmiri Chai', description: 'Pink tea with pistachio and almond', price: rs(350), prep: 6, veg: true, allergens: ['dairy', 'nuts'] },
+      {
+        name: 'Kashmiri Chai',
+        description: 'Pink tea with pistachio and almond',
+        price: rs(350),
+        prep: 6,
+        veg: true,
+        allergens: ['dairy', 'nuts'],
+      },
       {
         name: 'Mineral Water',
         description: 'Chilled',
         price: rs(120),
         prep: 1,
         veg: true,
-        groups: [{ name: 'Size', min: 1, max: 1, options: [['Small', 0], ['Large', rs(80)]] }],
+        groups: [
+          {
+            name: 'Size',
+            min: 1,
+            max: 1,
+            options: [
+              ['Small', 0],
+              ['Large', rs(80)],
+            ],
+          },
+        ],
       },
       { name: 'Soft Drink', description: 'Chilled can', price: rs(200), prep: 1, veg: true },
     ],
@@ -141,9 +328,31 @@ export const DEMO_MENU: SeedCategory[] = [
   {
     name: 'Desserts',
     items: [
-      { name: 'Kheer', description: 'Slow-cooked rice pudding with cardamom and pistachio', price: rs(450), prep: 3, veg: true, allergens: ['dairy', 'nuts'] },
-      { name: 'Gulab Jamun (2 pcs)', description: 'Warm, in rose syrup', price: rs(400), prep: 3, veg: true, allergens: ['dairy', 'gluten'] },
-      { name: 'Gajar Halwa', description: 'Winter carrots, khoya and ghee', price: rs(550), prep: 4, veg: true, allergens: ['dairy', 'nuts'], tags: ['new'] },
+      {
+        name: 'Kheer',
+        description: 'Slow-cooked rice pudding with cardamom and pistachio',
+        price: rs(450),
+        prep: 3,
+        veg: true,
+        allergens: ['dairy', 'nuts'],
+      },
+      {
+        name: 'Gulab Jamun (2 pcs)',
+        description: 'Warm, in rose syrup',
+        price: rs(400),
+        prep: 3,
+        veg: true,
+        allergens: ['dairy', 'gluten'],
+      },
+      {
+        name: 'Gajar Halwa',
+        description: 'Winter carrots, khoya and ghee',
+        price: rs(550),
+        prep: 4,
+        veg: true,
+        allergens: ['dairy', 'nuts'],
+        tags: ['new'],
+      },
       {
         name: 'Kulfi',
         description: 'Traditional frozen milk dessert',
@@ -151,7 +360,17 @@ export const DEMO_MENU: SeedCategory[] = [
         prep: 2,
         veg: true,
         allergens: ['dairy', 'nuts'],
-        groups: [{ name: 'Extras', min: 0, max: 2, options: [['Falooda', rs(150)], ['Extra pistachio', rs(100)]] }],
+        groups: [
+          {
+            name: 'Extras',
+            min: 0,
+            max: 2,
+            options: [
+              ['Falooda', rs(150)],
+              ['Extra pistachio', rs(100)],
+            ],
+          },
+        ],
       },
     ],
   },
@@ -178,8 +397,15 @@ interface Log {
 }
 
 /** Seeds the fictional demo restaurant. Idempotent: does nothing if it already exists. */
-export async function seedDemo(db: Database, log: Log, password = process.env.SEED_PASSWORD ?? 'ember-demo-2026'): Promise<string> {
-  const [existing] = await db.select({ id: schema.restaurants.id }).from(schema.restaurants).where(eq(schema.restaurants.slug, DEMO_SLUG));
+export async function seedDemo(
+  db: Database,
+  log: Log,
+  password = process.env.SEED_PASSWORD ?? 'ember-demo-2026',
+): Promise<string> {
+  const [existing] = await db
+    .select({ id: schema.restaurants.id })
+    .from(schema.restaurants)
+    .where(eq(schema.restaurants.slug, DEMO_SLUG));
   if (existing) return existing.id;
 
   const passwordHash = await hashPassword(password);
@@ -242,15 +468,23 @@ export async function seedDemo(db: Database, log: Log, password = process.env.SE
             .insert(schema.modifierGroups)
             .values({ itemId: item!.id, name: g.name, minSelect: g.min, maxSelect: g.max, sortOrder: gi })
             .returning({ id: schema.modifierGroups.id });
-          await tx
-            .insert(schema.modifierOptions)
-            .values(g.options.map(([name, priceDelta], oi) => ({ groupId: group!.id, name, priceDelta, sortOrder: oi })));
+          await tx.insert(schema.modifierOptions).values(
+            g.options.map(([name, priceDelta], oi) => ({
+              groupId: group!.id,
+              name,
+              priceDelta,
+              sortOrder: oi,
+            })),
+          );
         }
       }
     }
     return rid;
   });
 
-  log.info({ restaurantId, logins: DEMO_STAFF.map((s) => `${s.role}: ${s.email}`) }, `Seeded demo restaurant "Ember & Saffron" (password: ${password})`);
+  log.info(
+    { restaurantId, logins: DEMO_STAFF.map((s) => `${s.role}: ${s.email}`) },
+    `Seeded demo restaurant "Ember & Saffron" (password: ${password})`,
+  );
   return restaurantId;
 }

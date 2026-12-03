@@ -10,7 +10,11 @@ import type { WebhookOutcome } from '../services/payment-provider';
 export async function webhookRoutes(app: FastifyInstance) {
   const { ctx } = app;
   app.removeContentTypeParser('application/json');
-  app.addContentTypeParser('application/json', { parseAs: 'buffer', bodyLimit: 512 * 1024 }, (_req, body, done) => done(null, body));
+  app.addContentTypeParser(
+    'application/json',
+    { parseAs: 'buffer', bodyLimit: 512 * 1024 },
+    (_req, body, done) => done(null, body),
+  );
 
   app.post('/webhooks/stripe', { config: { rateLimit: false } }, async (req) => {
     const provider = ctx.payments;

@@ -25,7 +25,12 @@ export function resolveRange(restaurant: Pick<RestaurantRow, 'timezone'>, from?:
 }
 
 /** Sales and operations metrics for local calendar dates [from, to] in the restaurant's timezone. */
-export async function computeAnalytics(db: DbOrTx, restaurant: RestaurantRow, from?: string, to?: string): Promise<AnalyticsDto> {
+export async function computeAnalytics(
+  db: DbOrTx,
+  restaurant: RestaurantRow,
+  from?: string,
+  to?: string,
+): Promise<AnalyticsDto> {
   const range = resolveRange(restaurant, from, to);
   const tz = restaurant.timezone;
   const rid = restaurant.id;
@@ -33,14 +38,38 @@ export async function computeAnalytics(db: DbOrTx, restaurant: RestaurantRow, fr
   const end = sql`(((${range.to})::date) + 1)::timestamp at time zone ${tz}`;
   const billable = sql`o.restaurant_id = ${rid} and o.placed_at >= ${start} and o.placed_at < ${end} and o.status not in ('REJECTED','CANCELLED')`;
 
-  const [sales, items, cancelled, sessions, ratingsAgg, prep, response, open, tips, byHour, byDay, topItems, mix, ratings] = await Promise.all([
-    rows<{ revenue: string; orders: string }>(db, sql`select coalesce(sum(o.subtotal),0)::bigint as revenue, count(*)::bigint as orders from orders o where ${billable}`),
-    rows<{ n: string }>(db, sql`select coalesce(sum(oi.quantity),0)::bigint as n from order_items oi join orders o on o.id = oi.order_id where ${billable}`),
+  const [
+    sales,
+    items,
+    cancelled,
+    sessions,
+    ratingsAgg,
+    prep,
+    response,
+    open,
+    tips,
+    byHour,
+    byDay,
+    topItems,
+    mix,
+    ratings,
+  ] = await Promise.all([
+    rows<{ revenue: string; orders: string }>(
+      db,
+      sql`select coalesce(sum(o.subtotal),0)::bigint as revenue, count(*)::bigint as orders from orders o where ${billable}`,
+    ),
+    rows<{ n: string }>(
+      db,
+      sql`select coalesce(sum(oi.quantity),0)::bigint as n from order_items oi join orders o on o.id = oi.order_id where ${billable}`,
+    ),
     rows<{ n: string }>(
       db,
       sql`select count(*)::bigint as n from orders o where o.restaurant_id = ${rid} and o.placed_at >= ${start} and o.placed_at < ${end} and o.status in ('REJECTED','CANCELLED')`,
     ),
-    rows<{ n: string }>(db, sql`select count(*)::bigint as n from dining_sessions s where s.restaurant_id = ${rid} and s.opened_at >= ${start} and s.opened_at < ${end}`),
+    rows<{ n: string }>(
+      db,
+      sql`select count(*)::bigint as n from dining_sessions s where s.restaurant_id = ${rid} and s.opened_at >= ${start} and s.opened_at < ${end}`,
+    ),
     rows<{ avg: string | null; n: string }>(
       db,
       sql`select round(avg(r.rating)::numeric, 2) as avg, count(*)::bigint as n from reviews r where r.restaurant_id = ${rid} and r.created_at >= ${start} and r.created_at < ${end}`,
@@ -55,7 +84,10 @@ export async function computeAnalytics(db: DbOrTx, restaurant: RestaurantRow, fr
       sql`select round(avg(extract(epoch from (r.acknowledged_at - r.created_at)) / 60)::numeric, 1) as m from service_requests r
           where r.restaurant_id = ${rid} and r.acknowledged_at is not null and r.created_at >= ${start} and r.created_at < ${end}`,
     ),
-    rows<{ n: string }>(db, sql`select count(*)::bigint as n from dining_sessions s where s.restaurant_id = ${rid} and s.status <> 'CLOSED'`),
+    rows<{ n: string }>(
+      db,
+      sql`select count(*)::bigint as n from dining_sessions s where s.restaurant_id = ${rid} and s.status <> 'CLOSED'`,
+    ),
     rows<{ n: string }>(
       db,
       sql`select coalesce(sum(p.tip),0)::bigint as n from payments p where p.restaurant_id = ${rid} and p.status = 'SUCCEEDED' and p.created_at >= ${start} and p.created_at < ${end}`,
@@ -121,7 +153,11 @@ export async function computeAnalytics(db: DbOrTx, restaurant: RestaurantRow, fr
       revenue: num(hourMap.get(hour)?.revenue),
       orders: num(hourMap.get(hour)?.orders),
     })),
-    byDay: allDays.map((date) => ({ date, revenue: num(dayMap.get(date)?.revenue), orders: num(dayMap.get(date)?.orders) })),
+    byDay: allDays.map((date) => ({
+      date,
+      revenue: num(dayMap.get(date)?.revenue),
+      orders: num(dayMap.get(date)?.orders),
+    })),
     topItems: topItems.map((t) => ({ name: t.name, quantity: num(t.quantity), revenue: num(t.revenue) })),
     paymentMix: mix.map((m) => ({ method: m.method, amount: num(m.amount), count: num(m.count) })),
     ratings: [5, 4, 3, 2, 1].map((rating) => ({ rating, count: ratingMap.get(rating) ?? 0 })),
@@ -129,7 +165,12 @@ export async function computeAnalytics(db: DbOrTx, restaurant: RestaurantRow, fr
 }
 
 /** Order-level CSV for accountants. */
-export async function exportOrdersCsv(db: DbOrTx, restaurant: RestaurantRow, from?: string, to?: string): Promise<string> {
+export async function exportOrdersCsv(
+  db: DbOrTx,
+  restaurant: RestaurantRow,
+  from?: string,
+  to?: string,
+): Promise<string> {
   const range = resolveRange(restaurant, from, to);
   const tz = restaurant.timezone;
   const data = await rows<Record<string, unknown>>(
@@ -143,13 +184,23 @@ export async function exportOrdersCsv(db: DbOrTx, restaurant: RestaurantRow, fro
           and o.placed_at < (((${range.to})::date) + 1)::timestamp at time zone ${tz}
         order by o.placed_at`,
   );
-  const header = ['order_number', 'placed_at', 'table', 'status', `subtotal_${restaurant.currency.toLowerCase()}_minor`, 'guest_name', 'items'];
+  const header = [
+    'order_number',
+    'placed_at',
+    'table',
+    'status',
+    `subtotal_${restaurant.currency.toLowerCase()}_minor`,
+    'guest_name',
+    'items',
+  ];
   const escape = (v: unknown) => {
     const s = String(v ?? '');
     // Neutralise spreadsheet formula injection, then quote.
     const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
     return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
   };
-  const lines = data.map((r) => [r.number, r.placed_at, r.table_label, r.status, r.subtotal, r.guest_name, r.items].map(escape).join(','));
+  const lines = data.map((r) =>
+    [r.number, r.placed_at, r.table_label, r.status, r.subtotal, r.guest_name, r.items].map(escape).join(','),
+  );
   return [header.join(','), ...lines].join('\n') + '\n';
 }

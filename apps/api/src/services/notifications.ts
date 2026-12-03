@@ -103,12 +103,18 @@ export function retryDelayMs(attempts: number): number {
  * Claims due messages with SKIP LOCKED and a short lease, sends them outside any transaction,
  * then records the outcome. Safe to run on many instances at once.
  */
-export async function processOutboxBatch(ctx: AppContext, log: FastifyBaseLogger, batchSize = 20): Promise<number> {
+export async function processOutboxBatch(
+  ctx: AppContext,
+  log: FastifyBaseLogger,
+  batchSize = 20,
+): Promise<number> {
   const claimed = await ctx.db.transaction(async (tx) => {
     const due = await tx
       .select({ id: schema.outboxMessages.id })
       .from(schema.outboxMessages)
-      .where(and(eq(schema.outboxMessages.status, 'PENDING'), lte(schema.outboxMessages.availableAt, sql`now()`)))
+      .where(
+        and(eq(schema.outboxMessages.status, 'PENDING'), lte(schema.outboxMessages.availableAt, sql`now()`)),
+      )
       .orderBy(schema.outboxMessages.availableAt)
       .limit(batchSize)
       .for('update', { skipLocked: true });
@@ -135,7 +141,10 @@ export async function processOutboxBatch(ctx: AppContext, log: FastifyBaseLogger
     } catch (err) {
       const attempts = msg.attempts + 1;
       const failed = attempts >= OUTBOX_MAX_ATTEMPTS;
-      log.warn({ err, outboxId: msg.id, attempts }, failed ? 'Outbox message failed permanently' : 'Outbox send failed, will retry');
+      log.warn(
+        { err, outboxId: msg.id, attempts },
+        failed ? 'Outbox message failed permanently' : 'Outbox send failed, will retry',
+      );
       await ctx.db
         .update(schema.outboxMessages)
         .set({
@@ -150,7 +159,11 @@ export async function processOutboxBatch(ctx: AppContext, log: FastifyBaseLogger
   return claimed.length;
 }
 
-export function startOutboxWorker(ctx: AppContext, log: FastifyBaseLogger, intervalMs = 2_000): () => Promise<void> {
+export function startOutboxWorker(
+  ctx: AppContext,
+  log: FastifyBaseLogger,
+  intervalMs = 2_000,
+): () => Promise<void> {
   let running: Promise<unknown> | null = null;
   const timer = setInterval(() => {
     if (running) return;

@@ -7,7 +7,11 @@ import { computeAnalytics } from './analytics';
 import { enqueueMessage } from './notifications';
 
 /** Plain-text end-of-day summary, written to read well on a phone. */
-export async function buildDailyReport(ctx: AppContext, restaurant: RestaurantRow, date: string): Promise<string> {
+export async function buildDailyReport(
+  ctx: AppContext,
+  restaurant: RestaurantRow,
+  date: string,
+): Promise<string> {
   const a = await computeAnalytics(ctx.db, restaurant, date, date);
   const m = (v: number) => formatMoney(v, restaurant.currency);
   const k = a.kpis;
@@ -24,7 +28,8 @@ export async function buildDailyReport(ctx: AppContext, restaurant: RestaurantRo
   ];
   if (a.paymentMix.length) {
     lines.push('', 'Payments:');
-    for (const p of a.paymentMix) lines.push(`• ${PAYMENT_METHOD_LABELS[p.method]}: ${m(p.amount)} (${p.count})`);
+    for (const p of a.paymentMix)
+      lines.push(`• ${PAYMENT_METHOD_LABELS[p.method]}: ${m(p.amount)} (${p.count})`);
   }
   if (a.topItems.length) {
     lines.push('', 'Top items:');
@@ -33,18 +38,33 @@ export async function buildDailyReport(ctx: AppContext, restaurant: RestaurantRo
   return lines.filter((l): l is string => l !== null).join('\n');
 }
 
-export async function enqueueDailyReport(ctx: AppContext, restaurant: RestaurantRow, date: string): Promise<void> {
+export async function enqueueDailyReport(
+  ctx: AppContext,
+  restaurant: RestaurantRow,
+  date: string,
+): Promise<void> {
   if (!restaurant.whatsappTo) return;
   const text = await buildDailyReport(ctx, restaurant, date);
-  await enqueueMessage(ctx.db, { restaurantId: restaurant.id, recipient: restaurant.whatsappTo, payload: { kind: 'daily_report', text } });
+  await enqueueMessage(ctx.db, {
+    restaurantId: restaurant.id,
+    recipient: restaurant.whatsappTo,
+    payload: { kind: 'daily_report', text },
+  });
 }
 
 /**
  * Runs once a minute on every instance. The unique (restaurant_id, report_date) row acts as the
  * distributed "already sent today" lock, so each restaurant gets exactly one report per local day.
  */
-export async function runDailyReportTick(ctx: AppContext, log: FastifyBaseLogger, now = new Date()): Promise<number> {
-  const restaurants = await ctx.db.select().from(schema.restaurants).where(isNotNull(schema.restaurants.whatsappTo));
+export async function runDailyReportTick(
+  ctx: AppContext,
+  log: FastifyBaseLogger,
+  now = new Date(),
+): Promise<number> {
+  const restaurants = await ctx.db
+    .select()
+    .from(schema.restaurants)
+    .where(isNotNull(schema.restaurants.whatsappTo));
   let sent = 0;
   for (const r of restaurants) {
     const clock = localClock(now, r.timezone);
@@ -65,7 +85,11 @@ export async function runDailyReportTick(ctx: AppContext, log: FastifyBaseLogger
   return sent;
 }
 
-export function startReportScheduler(ctx: AppContext, log: FastifyBaseLogger, intervalMs = 60_000): () => Promise<void> {
+export function startReportScheduler(
+  ctx: AppContext,
+  log: FastifyBaseLogger,
+  intervalMs = 60_000,
+): () => Promise<void> {
   let running: Promise<unknown> | null = null;
   const tick = () => {
     if (running) return;

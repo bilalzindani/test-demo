@@ -18,7 +18,10 @@ export async function findOrOpenSession(ctx: AppContext, qrToken: string) {
     .limit(1);
   if (!table) return null;
 
-  const [restaurant] = await ctx.db.select().from(schema.restaurants).where(eq(schema.restaurants.id, table.restaurantId));
+  const [restaurant] = await ctx.db
+    .select()
+    .from(schema.restaurants)
+    .where(eq(schema.restaurants.id, table.restaurantId));
   if (!restaurant) return null;
 
   const live = () =>
@@ -36,7 +39,12 @@ export async function findOrOpenSession(ctx: AppContext, qrToken: string) {
           .insert(schema.diningSessions)
           .values({ restaurantId: restaurant.id, tableId: table.id })
           .returning();
-        await notify(tx, { type: 'table.updated', restaurantId: restaurant.id, sessionId: created!.id, entityId: table.id });
+        await notify(tx, {
+          type: 'table.updated',
+          restaurantId: restaurant.id,
+          sessionId: created!.id,
+          entityId: table.id,
+        });
         return created!;
       });
     } catch (err) {
@@ -48,30 +56,54 @@ export async function findOrOpenSession(ctx: AppContext, qrToken: string) {
   return { table, restaurant, session };
 }
 
-export async function computeSessionBill(db: DbOrTx, sessionId: string, restaurant: Pick<RestaurantRow, 'taxBps' | 'serviceBps'>): Promise<Bill> {
+export async function computeSessionBill(
+  db: DbOrTx,
+  sessionId: string,
+  restaurant: Pick<RestaurantRow, 'taxBps' | 'serviceBps'>,
+): Promise<Bill> {
   const [orderRows, paymentRows] = await Promise.all([
-    db.select({ status: schema.orders.status, subtotal: schema.orders.subtotal }).from(schema.orders).where(eq(schema.orders.sessionId, sessionId)),
+    db
+      .select({ status: schema.orders.status, subtotal: schema.orders.subtotal })
+      .from(schema.orders)
+      .where(eq(schema.orders.sessionId, sessionId)),
     db
       .select({ status: schema.payments.status, amount: schema.payments.amount, tip: schema.payments.tip })
       .from(schema.payments)
       .where(eq(schema.payments.sessionId, sessionId)),
   ]);
-  return computeBill({ orders: orderRows, payments: paymentRows, taxBps: restaurant.taxBps, serviceBps: restaurant.serviceBps });
+  return computeBill({
+    orders: orderRows,
+    payments: paymentRows,
+    taxBps: restaurant.taxBps,
+    serviceBps: restaurant.serviceBps,
+  });
 }
 
 /**
  * Keeps the session status in step with its bill: fully paid → PAID; new charges on a paid
  * session → OPEN. Never touches CLOSED sessions. Returns the (possibly new) status.
  */
-export async function syncSessionStatus(tx: DbOrTx, session: SessionRow, restaurant: RestaurantRow): Promise<SessionStatus> {
+export async function syncSessionStatus(
+  tx: DbOrTx,
+  session: SessionRow,
+  restaurant: RestaurantRow,
+): Promise<SessionStatus> {
   if (session.status === 'CLOSED') return session.status;
   const bill = await computeSessionBill(tx, session.id, restaurant);
   let next: SessionStatus = session.status;
   if (bill.total > 0 && bill.balance === 0) next = 'PAID';
   else if (session.status === 'PAID' && bill.balance > 0) next = 'OPEN';
   if (next !== session.status) {
-    await tx.update(schema.diningSessions).set({ status: next }).where(eq(schema.diningSessions.id, session.id));
-    await notify(tx, { type: 'session.updated', restaurantId: restaurant.id, sessionId: session.id, entityId: session.tableId });
+    await tx
+      .update(schema.diningSessions)
+      .set({ status: next })
+      .where(eq(schema.diningSessions.id, session.id));
+    await notify(tx, {
+      type: 'session.updated',
+      restaurantId: restaurant.id,
+      sessionId: session.id,
+      entityId: session.tableId,
+    });
   }
   return next;
 }

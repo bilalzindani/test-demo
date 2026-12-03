@@ -14,7 +14,11 @@ export function suggestEta(prepMinutes: number[], ordersPreparing: number): numb
 }
 
 /** Remaining whole minutes until `acceptedAt + etaMinutes`, never negative. */
-export function minutesRemaining(acceptedAt: Date | string, etaMinutes: number, now: Date = new Date()): number {
+export function minutesRemaining(
+  acceptedAt: Date | string,
+  etaMinutes: number,
+  now: Date = new Date(),
+): number {
   const due = new Date(acceptedAt).getTime() + etaMinutes * 60_000;
   return Math.max(0, Math.ceil((due - now.getTime()) / 60_000));
 }

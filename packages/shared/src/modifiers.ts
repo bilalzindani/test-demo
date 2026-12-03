@@ -21,13 +21,20 @@ export interface SelectedModifier {
 
 export type ModifierValidation =
   | { ok: true; selected: SelectedModifier[] }
-  | { ok: false; code: 'OPTION_NOT_FOUND' | 'OPTION_UNAVAILABLE' | 'DUPLICATE_OPTION' | 'SELECTION_COUNT'; message: string };
+  | {
+      ok: false;
+      code: 'OPTION_NOT_FOUND' | 'OPTION_UNAVAILABLE' | 'DUPLICATE_OPTION' | 'SELECTION_COUNT';
+      message: string;
+    };
 
 /**
  * Checks a guest's option ids against an item's modifier groups.
  * Returns the selection as a price snapshot in group order, ready to store on the order line.
  */
-export function validateModifierSelection(groups: ModifierGroupDef[], optionIds: string[]): ModifierValidation {
+export function validateModifierSelection(
+  groups: ModifierGroupDef[],
+  optionIds: string[],
+): ModifierValidation {
   if (new Set(optionIds).size !== optionIds.length) {
     return { ok: false, code: 'DUPLICATE_OPTION', message: 'The same option was selected twice.' };
   }
@@ -38,9 +45,14 @@ export function validateModifierSelection(groups: ModifierGroupDef[], optionIds:
   const counts = new Map<string, number>();
   for (const id of optionIds) {
     const hit = owner.get(id);
-    if (!hit) return { ok: false, code: 'OPTION_NOT_FOUND', message: 'One of the selected options does not exist.' };
+    if (!hit)
+      return { ok: false, code: 'OPTION_NOT_FOUND', message: 'One of the selected options does not exist.' };
     if (!hit.option.isAvailable) {
-      return { ok: false, code: 'OPTION_UNAVAILABLE', message: `"${hit.option.name}" is not available right now.` };
+      return {
+        ok: false,
+        code: 'OPTION_UNAVAILABLE',
+        message: `"${hit.option.name}" is not available right now.`,
+      };
     }
     counts.set(hit.group.id, (counts.get(hit.group.id) ?? 0) + 1);
   }
@@ -62,7 +74,8 @@ export function validateModifierSelection(groups: ModifierGroupDef[], optionIds:
   const selected: SelectedModifier[] = [];
   for (const group of groups) {
     for (const option of group.options) {
-      if (chosen.has(option.id)) selected.push({ group: group.name, option: option.name, priceDelta: option.priceDelta });
+      if (chosen.has(option.id))
+        selected.push({ group: group.name, option: option.name, priceDelta: option.priceDelta });
     }
   }
   return { ok: true, selected };

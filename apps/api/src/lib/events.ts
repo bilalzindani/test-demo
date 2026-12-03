@@ -14,7 +14,8 @@ export async function notify(db: DbOrTx, event: RealtimeEvent): Promise<void> {
   await db.execute(sql`select pg_notify(${EVENTS_CHANNEL}, ${JSON.stringify(event)})`);
 }
 
-export type Audience = { kind: 'staff'; restaurantId: string } | { kind: 'guest'; restaurantId: string; sessionId: string };
+export type Audience =
+  { kind: 'staff'; restaurantId: string } | { kind: 'guest'; restaurantId: string; sessionId: string };
 
 interface Subscriber {
   audience: Audience;
@@ -60,7 +61,11 @@ export class EventHub {
  * Holds one dedicated LISTEN connection and republishes notifications into the hub.
  * Reconnects with capped exponential backoff, so a DB failover does not kill realtime.
  */
-export function startListener(connectionString: string, hub: EventHub, log: FastifyBaseLogger): () => Promise<void> {
+export function startListener(
+  connectionString: string,
+  hub: EventHub,
+  log: FastifyBaseLogger,
+): () => Promise<void> {
   let client: pg.Client | null = null;
   let stopped = false;
   let attempt = 0;
@@ -116,7 +121,12 @@ export function startListener(connectionString: string, hub: EventHub, log: Fast
 const HEARTBEAT_MS = 25_000;
 
 /** Turns the request into a Server-Sent Events stream for the given audience. */
-export function openEventStream(request: FastifyRequest, reply: FastifyReply, hub: EventHub, audience: Audience): void {
+export function openEventStream(
+  request: FastifyRequest,
+  reply: FastifyReply,
+  hub: EventHub,
+  audience: Audience,
+): void {
   reply.hijack();
   const res = reply.raw;
   res.writeHead(200, {

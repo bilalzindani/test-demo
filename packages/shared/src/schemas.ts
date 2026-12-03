@@ -151,15 +151,25 @@ export const modifierGroupSchema = z
       .min(1)
       .max(30),
   })
-  .refine((g) => g.minSelect <= g.maxSelect, { message: 'Minimum cannot exceed maximum', path: ['minSelect'] })
-  .refine((g) => g.maxSelect <= g.options.length, { message: 'Maximum exceeds number of options', path: ['maxSelect'] });
+  .refine((g) => g.minSelect <= g.maxSelect, {
+    message: 'Minimum cannot exceed maximum',
+    path: ['minSelect'],
+  })
+  .refine((g) => g.maxSelect <= g.options.length, {
+    message: 'Maximum exceeds number of options',
+    path: ['maxSelect'],
+  });
 
 const itemFields = {
   categoryId: z.uuid(),
   name: z.string().trim().min(1).max(80),
   description: optionalText(500),
   price: minor,
-  imageUrl: z.url({ protocol: /^https?$/ }).max(500).nullable().optional(),
+  imageUrl: z
+    .url({ protocol: /^https?$/ })
+    .max(500)
+    .nullable()
+    .optional(),
   isVeg: z.boolean(),
   spiceLevel: z.int().min(0).max(3),
   allergens: z.array(z.enum(ALLERGENS)),

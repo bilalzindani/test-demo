@@ -1,5 +1,10 @@
 import { and, asc, desc, eq, inArray, ne } from 'drizzle-orm';
-import { suggestEta, type FloorTableDto, type GuestSessionView, type SessionDetailDto } from '@tableflow/shared';
+import {
+  suggestEta,
+  type FloorTableDto,
+  type GuestSessionView,
+  type SessionDetailDto,
+} from '@tableflow/shared';
 import { computeBill } from '@tableflow/shared';
 import type { AppContext, GuestPrincipal, RestaurantRow } from '../context';
 import { schema } from '../db/client';
@@ -11,7 +16,10 @@ import { toPayment, toPublicRestaurant, toRequest, toReview, toSession, toTable 
 /** Everything a guest phone needs to render the table, in one round trip. */
 export async function loadGuestView(ctx: AppContext, guest: GuestPrincipal): Promise<GuestSessionView> {
   const { session, restaurant, deviceId } = guest;
-  const [table] = await ctx.db.select().from(schema.diningTables).where(eq(schema.diningTables.id, session.tableId));
+  const [table] = await ctx.db
+    .select()
+    .from(schema.diningTables)
+    .where(eq(schema.diningTables.id, session.tableId));
   if (!table) throw notFound('Table');
   const [orders, bill, requests, payments, myReview, preparing] = await Promise.all([
     loadOrders(ctx.db, eq(schema.orders.sessionId, session.id), { viewerDeviceId: deviceId }),
@@ -19,9 +27,15 @@ export async function loadGuestView(ctx: AppContext, guest: GuestPrincipal): Pro
     ctx.db
       .select()
       .from(schema.serviceRequests)
-      .where(and(eq(schema.serviceRequests.sessionId, session.id), ne(schema.serviceRequests.status, 'RESOLVED')))
+      .where(
+        and(eq(schema.serviceRequests.sessionId, session.id), ne(schema.serviceRequests.status, 'RESOLVED')),
+      )
       .orderBy(desc(schema.serviceRequests.createdAt)),
-    ctx.db.select().from(schema.payments).where(eq(schema.payments.sessionId, session.id)).orderBy(desc(schema.payments.createdAt)),
+    ctx.db
+      .select()
+      .from(schema.payments)
+      .where(eq(schema.payments.sessionId, session.id))
+      .orderBy(desc(schema.payments.createdAt)),
     ctx.db
       .select()
       .from(schema.reviews)
@@ -53,22 +67,38 @@ export async function loadFloor(ctx: AppContext, restaurant: RestaurantRow): Pro
   const sessions = await ctx.db
     .select()
     .from(schema.diningSessions)
-    .where(and(eq(schema.diningSessions.restaurantId, restaurant.id), ne(schema.diningSessions.status, 'CLOSED')));
+    .where(
+      and(eq(schema.diningSessions.restaurantId, restaurant.id), ne(schema.diningSessions.status, 'CLOSED')),
+    );
   const ids = sessions.map((s) => s.id);
   const [orders, payments, requests] = ids.length
     ? await Promise.all([
         ctx.db
-          .select({ sessionId: schema.orders.sessionId, status: schema.orders.status, subtotal: schema.orders.subtotal })
+          .select({
+            sessionId: schema.orders.sessionId,
+            status: schema.orders.status,
+            subtotal: schema.orders.subtotal,
+          })
           .from(schema.orders)
           .where(inArray(schema.orders.sessionId, ids)),
         ctx.db
-          .select({ sessionId: schema.payments.sessionId, status: schema.payments.status, amount: schema.payments.amount, tip: schema.payments.tip })
+          .select({
+            sessionId: schema.payments.sessionId,
+            status: schema.payments.status,
+            amount: schema.payments.amount,
+            tip: schema.payments.tip,
+          })
           .from(schema.payments)
           .where(inArray(schema.payments.sessionId, ids)),
         ctx.db
           .select({ sessionId: schema.serviceRequests.sessionId })
           .from(schema.serviceRequests)
-          .where(and(inArray(schema.serviceRequests.sessionId, ids), ne(schema.serviceRequests.status, 'RESOLVED'))),
+          .where(
+            and(
+              inArray(schema.serviceRequests.sessionId, ids),
+              ne(schema.serviceRequests.status, 'RESOLVED'),
+            ),
+          ),
       ])
     : [[], [], []];
 
@@ -98,17 +128,31 @@ export async function loadFloor(ctx: AppContext, restaurant: RestaurantRow): Pro
   });
 }
 
-export async function loadSessionDetail(ctx: AppContext, restaurant: RestaurantRow, sessionId: string): Promise<SessionDetailDto> {
+export async function loadSessionDetail(
+  ctx: AppContext,
+  restaurant: RestaurantRow,
+  sessionId: string,
+): Promise<SessionDetailDto> {
   const [row] = await ctx.db
     .select({ session: schema.diningSessions, table: schema.diningTables })
     .from(schema.diningSessions)
     .innerJoin(schema.diningTables, eq(schema.diningTables.id, schema.diningSessions.tableId))
-    .where(and(eq(schema.diningSessions.id, sessionId), eq(schema.diningSessions.restaurantId, restaurant.id)));
+    .where(
+      and(eq(schema.diningSessions.id, sessionId), eq(schema.diningSessions.restaurantId, restaurant.id)),
+    );
   if (!row) throw notFound('Table session');
   const [orders, payments, requests, bill] = await Promise.all([
     loadOrders(ctx.db, eq(schema.orders.sessionId, sessionId)),
-    ctx.db.select().from(schema.payments).where(eq(schema.payments.sessionId, sessionId)).orderBy(desc(schema.payments.createdAt)),
-    ctx.db.select().from(schema.serviceRequests).where(eq(schema.serviceRequests.sessionId, sessionId)).orderBy(desc(schema.serviceRequests.createdAt)),
+    ctx.db
+      .select()
+      .from(schema.payments)
+      .where(eq(schema.payments.sessionId, sessionId))
+      .orderBy(desc(schema.payments.createdAt)),
+    ctx.db
+      .select()
+      .from(schema.serviceRequests)
+      .where(eq(schema.serviceRequests.sessionId, sessionId))
+      .orderBy(desc(schema.serviceRequests.createdAt)),
     computeSessionBill(ctx.db, sessionId, restaurant),
   ]);
   return {

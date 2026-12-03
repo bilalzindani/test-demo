@@ -38,12 +38,22 @@ export function toPublicRestaurant(r: RestaurantRow, ctx: AppContext): PublicRes
 }
 
 export function toSettings(r: RestaurantRow, ctx: AppContext): RestaurantSettingsDto {
-  return { ...toPublicRestaurant(r, ctx), googlePlaceId: r.googlePlaceId, whatsappTo: r.whatsappTo, reportTime: r.reportTime };
+  return {
+    ...toPublicRestaurant(r, ctx),
+    googlePlaceId: r.googlePlaceId,
+    whatsappTo: r.whatsappTo,
+    reportTime: r.reportTime,
+  };
 }
 
 type TableRow = typeof schema.diningTables.$inferSelect;
 
-export const toTable = (t: TableRow): TableDto => ({ id: t.id, label: t.label, area: t.area, seats: t.seats });
+export const toTable = (t: TableRow): TableDto => ({
+  id: t.id,
+  label: t.label,
+  area: t.area,
+  seats: t.seats,
+});
 
 export const toAdminTable = (t: TableRow): AdminTableDto => ({
   ...toTable(t),
@@ -76,7 +86,12 @@ export const toOrderItem = (i: OrderItemRow): OrderItemDto => ({
   prepared: i.prepared,
 });
 
-export function toOrder(o: OrderRow, items: OrderItemRow[], tableLabel: string, viewerDeviceId?: string): OrderDto {
+export function toOrder(
+  o: OrderRow,
+  items: OrderItemRow[],
+  tableLabel: string,
+  viewerDeviceId?: string,
+): OrderDto {
   return {
     id: o.id,
     number: o.number,

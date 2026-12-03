@@ -85,7 +85,10 @@ export const users = pgTable(
     lastLoginAt: ts('last_login_at'),
     createdAt: createdAt(),
   },
-  (t) => [uniqueIndex('users_email_unique').on(sql`lower(${t.email})`), index('users_restaurant_idx').on(t.restaurantId)],
+  (t) => [
+    uniqueIndex('users_email_unique').on(sql`lower(${t.email})`),
+    index('users_restaurant_idx').on(t.restaurantId),
+  ],
 );
 
 export const authSessions = pgTable(
@@ -192,7 +195,10 @@ export const modifierGroups = pgTable(
   },
   (t) => [
     index('modifier_groups_item_idx').on(t.itemId),
-    check('modifier_groups_select_range', sql`${t.minSelect} >= 0 and ${t.maxSelect} >= 1 and ${t.minSelect} <= ${t.maxSelect}`),
+    check(
+      'modifier_groups_select_range',
+      sql`${t.minSelect} >= 0 and ${t.maxSelect} >= 1 and ${t.minSelect} <= ${t.maxSelect}`,
+    ),
   ],
 );
 
@@ -228,7 +234,9 @@ export const diningSessions = pgTable(
   },
   (t) => [
     // At most one live session per table: concurrent first scans cannot open two.
-    uniqueIndex('dining_sessions_one_live_per_table').on(t.tableId).where(sql`${t.status} <> 'CLOSED'`),
+    uniqueIndex('dining_sessions_one_live_per_table')
+      .on(t.tableId)
+      .where(sql`${t.status} <> 'CLOSED'`),
     index('dining_sessions_restaurant_idx').on(t.restaurantId, t.openedAt),
   ],
 );
@@ -348,7 +356,9 @@ export const payments = pgTable(
     confirmedBy: uuid('confirmed_by').references(() => users.id, { onDelete: 'set null' }),
   },
   (t) => [
-    uniqueIndex('payments_provider_ref_unique').on(t.provider, t.providerRef).where(sql`${t.providerRef} is not null`),
+    uniqueIndex('payments_provider_ref_unique')
+      .on(t.provider, t.providerRef)
+      .where(sql`${t.providerRef} is not null`),
     index('payments_session_idx').on(t.sessionId),
     index('payments_restaurant_created_idx').on(t.restaurantId, t.createdAt),
     check('payments_amount_positive', sql`${t.amount} > 0`),

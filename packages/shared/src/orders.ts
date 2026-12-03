@@ -30,7 +30,8 @@ const TRANSITIONS: Partial<Record<OrderStatus, Partial<Record<OrderStatus, Rule>
     PREPARING: staffWith('kds.operate'),
     REJECTED: staffWith('kds.operate'),
     // The guest who placed it can take it back until the kitchen picks it up; floor staff can too.
-    CANCELLED: (a) => (a.kind === 'guest' ? a.ownsOrder : can(a.role, 'requests.handle') || can(a.role, 'orders.cancel')),
+    CANCELLED: (a) =>
+      a.kind === 'guest' ? a.ownsOrder : can(a.role, 'requests.handle') || can(a.role, 'orders.cancel'),
   },
   PREPARING: {
     READY: staffWith('kds.operate'),

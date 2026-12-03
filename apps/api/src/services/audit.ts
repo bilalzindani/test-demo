@@ -23,7 +23,11 @@ export async function audit(db: DbOrTx, entry: AuditEntry): Promise<void> {
 }
 
 /** Shallow diff of the keys that actually changed, for audit payloads. */
-export function changedFields<T extends Record<string, unknown>>(before: T, patch: Partial<T>, mask: string[] = []) {
+export function changedFields<T extends Record<string, unknown>>(
+  before: T,
+  patch: Partial<T>,
+  mask: string[] = [],
+) {
   const changes: Record<string, { from: unknown; to: unknown }> = {};
   for (const [key, to] of Object.entries(patch)) {
     if (to === undefined) continue;

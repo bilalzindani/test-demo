@@ -45,13 +45,18 @@ async function main() {
     log.info('Database migrations applied');
   }
   if (config.SEED_DEMO) {
-    const [{ n } = { n: 0 }] = (await db.execute(sql`select count(*)::int as n from restaurants`)).rows as { n: number }[];
+    const [{ n } = { n: 0 }] = (await db.execute(sql`select count(*)::int as n from restaurants`)).rows as {
+      n: number;
+    }[];
     if (n === 0) {
       await seedDemo(db, log);
     }
   }
 
-  log.info({ payments: ctx.payments?.name ?? 'none', notifier: ctx.notifier.name }, 'Integrations configured');
+  log.info(
+    { payments: ctx.payments?.name ?? 'none', notifier: ctx.notifier.name },
+    'Integrations configured',
+  );
 
   const stoppers: (() => Promise<void>)[] = [startListener(config.DATABASE_URL, ctx.hub, log)];
   if (config.WORKERS_ENABLED) {

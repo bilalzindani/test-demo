@@ -48,9 +48,19 @@ export async function openServiceRequest(
           .update(schema.diningSessions)
           .set({ status: 'BILL_REQUESTED' })
           .where(and(eq(schema.diningSessions.id, session.id), eq(schema.diningSessions.status, 'OPEN')));
-        await notify(tx, { type: 'session.updated', restaurantId: restaurant.id, sessionId: session.id, entityId: session.tableId });
+        await notify(tx, {
+          type: 'session.updated',
+          restaurantId: restaurant.id,
+          sessionId: session.id,
+          entityId: session.tableId,
+        });
       }
-      await notify(tx, { type: 'request.created', restaurantId: restaurant.id, sessionId: session.id, entityId: created!.id });
+      await notify(tx, {
+        type: 'request.created',
+        restaurantId: restaurant.id,
+        sessionId: session.id,
+        entityId: created!.id,
+      });
       return created!;
     });
     return { request, created: true };
@@ -73,7 +83,9 @@ export async function transitionServiceRequest(
     const [req] = await tx
       .select()
       .from(schema.serviceRequests)
-      .where(and(eq(schema.serviceRequests.id, requestId), eq(schema.serviceRequests.restaurantId, restaurantId)))
+      .where(
+        and(eq(schema.serviceRequests.id, requestId), eq(schema.serviceRequests.restaurantId, restaurantId)),
+      )
       .for('update');
     if (!req) throw notFound('Request');
     if (req.status === 'RESOLVED') throw conflict('REQUEST_RESOLVED', 'This request is already resolved.');
@@ -100,17 +112,41 @@ export async function transitionServiceRequest(
 }
 
 /** Resolves any open requests of the given types for a session (e.g. bill requests once paid). */
-export async function resolveOpenRequests(tx: DbOrTx, restaurantId: string, sessionId: string, types?: RequestType[]) {
+/**
+ * Resolves a session's open requests as a side effect of something else (payment settled, table cleared).
+ * When a staff member's action settled them (`byUserId`), that action is also the response, so it counts
+ * towards waiter response time; system-driven resolutions (an online payment webhook) leave it unset.
+ */
+export async function resolveOpenRequests(
+  tx: DbOrTx,
+  restaurantId: string,
+  sessionId: string,
+  types?: RequestType[],
+  byUserId?: string,
+) {
   const rows = await tx
-    .select({ id: schema.serviceRequests.id, type: schema.serviceRequests.type })
+    .select({
+      id: schema.serviceRequests.id,
+      type: schema.serviceRequests.type,
+      acknowledgedAt: schema.serviceRequests.acknowledgedAt,
+      acknowledgedBy: schema.serviceRequests.acknowledgedBy,
+    })
     .from(schema.serviceRequests)
-    .where(and(eq(schema.serviceRequests.sessionId, sessionId), ne(schema.serviceRequests.status, 'RESOLVED')));
+    .where(
+      and(eq(schema.serviceRequests.sessionId, sessionId), ne(schema.serviceRequests.status, 'RESOLVED')),
+    );
   const now = new Date();
   for (const r of rows) {
     if (types && !types.includes(r.type)) continue;
     await tx
       .update(schema.serviceRequests)
-      .set({ status: 'RESOLVED', resolvedAt: now })
+      .set({
+        status: 'RESOLVED',
+        resolvedAt: now,
+        ...(byUserId && !r.acknowledgedAt
+          ? { acknowledgedAt: now, acknowledgedBy: r.acknowledgedBy ?? byUserId }
+          : {}),
+      })
       .where(eq(schema.serviceRequests.id, r.id));
     await notify(tx, { type: 'request.updated', restaurantId, sessionId, entityId: r.id });
   }

@@ -7,7 +7,9 @@ export default async function setup() {
   const url = process.env.TEST_DATABASE_URL ?? 'postgres://postgres:postgres@localhost:5432/tableflow_test';
   const admin = new pg.Client({ connectionString: url });
   await admin.connect();
-  await admin.query('drop schema if exists public cascade; drop schema if exists drizzle cascade; create schema public;');
+  await admin.query(
+    'drop schema if exists public cascade; drop schema if exists drizzle cascade; create schema public;',
+  );
   await admin.end();
   const handle = createDb(url, 2);
   await runMigrations(handle);
