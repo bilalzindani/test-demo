@@ -1,0 +1,219 @@
+{
+  "boucle": {
+    "tile": [
+      0.3358,
+      0.3309
+    ],
+    "tinted": true,
+    "mean": 0.819,
+    "roughMean": 0.7013,
+    "files": {
+      "color": "textures/boucle/color.jpg",
+      "normal": "textures/boucle/normal.jpg",
+      "rough": "textures/boucle/rough.jpg"
+    },
+    "credit": {
+      "name": "Curly Teddy Natural",
+      "url": "https://polyhaven.com/a/curly_teddy_natural",
+      "authors": [
+        "colormass",
+        "Rico Cilliers"
+      ],
+      "license": "CC0 1.0"
+    }
+  },
+  "velvet": {
+    "tile": [
+      0.2842,
+      0.2735
+    ],
+    "tinted": true,
+    "mean": 0.7949,
+    "roughMean": 0.7259,
+    "files": {
+      "color": "textures/velvet/color.jpg",
+      "normal": "textures/velvet/normal.jpg",
+      "rough": "textures/velvet/rough.jpg"
+    },
+    "credit": {
+      "name": "Velour Velvet",
+      "url": "https://polyhaven.com/a/velour_velvet",
+      "authors": [
+        "colormass",
+        "Rico Cilliers"
+      ],
+      "license": "CC0 1.0"
+    }
+  },
+  "linen": {
+    "tile": [
+      0.2707,
+      0.2713
+    ],
+    "tinted": true,
+    "mean": 0.7523,
+    "roughMean": 0.718,
+    "files": {
+      "color": "textures/linen/color.jpg",
+      "normal": "textures/linen/normal.jpg",
+      "rough": "textures/linen/rough.jpg"
+    },
+    "credit": {
+      "name": "Rough Linen",
+      "url": "https://polyhaven.com/a/rough_linen",
+      "authors": [
+        "colormass",
+        "Rico Cilliers"
+      ],
+      "license": "CC0 1.0"
+    }
+  },
+  "leather": {
+    "tile": [
+      0.3,
+      0.3
+    ],
+    "tinted": true,
+    "mean": 0.7892,
+    "roughMean": 0.6177,
+    "files": {
+      "color": "textures/leather/color.jpg",
+      "normal": "textures/leather/normal.jpg",
+      "rough": "textures/leather/rough.jpg"
+    },
+    "credit": {
+      "name": "Leather White",
+      "url": "https://polyhaven.com/a/leather_white",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0 1.0"
+    }
+  },
+  "wool": {
+    "tile": [
+      0.2701,
+      0.2757
+    ],
+    "tinted": true,
+    "mean": 0.6048,
+    "roughMean": 0.8605,
+    "files": {
+      "color": "textures/wool/color.jpg",
+      "normal": "textures/wool/normal.jpg",
+      "rough": "textures/wool/rough.jpg"
+    },
+    "credit": {
+      "name": "Poly Wool Herringbone",
+      "url": "https://polyhaven.com/a/poly_wool_herringbone",
+      "authors": [
+        "colormass",
+        "Rico Cilliers"
+      ],
+      "license": "CC0 1.0"
+    }
+  },
+  "jute": {
+    "tile": [
+      0.2688,
+      0.2672
+    ],
+    "tinted": false,
+    "meanColor": [
+      0.2732,
+      0.1941,
+      0.1039
+    ],
+    "roughMean": 0.5842,
+    "files": {
+      "color": "textures/jute/color.jpg",
+      "normal": "textures/jute/normal.jpg",
+      "rough": "textures/jute/rough.jpg"
+    },
+    "credit": {
+      "name": "Hessian 230",
+      "url": "https://polyhaven.com/a/hessian_230",
+      "authors": [
+        "colormass",
+        "Rico Cilliers"
+      ],
+      "license": "CC0 1.0"
+    }
+  },
+  "oak": {
+    "tile": [
+      1.83,
+      1.83
+    ],
+    "tinted": false,
+    "meanColor": [
+      0.3588,
+      0.21,
+      0.0981
+    ],
+    "roughMean": 0.5304,
+    "files": {
+      "color": "textures/oak/color.jpg",
+      "normal": "textures/oak/normal.jpg",
+      "rough": "textures/oak/rough.jpg"
+    },
+    "credit": {
+      "name": "Oak Veneer 01",
+      "url": "https://polyhaven.com/a/oak_veneer_01",
+      "authors": [
+        "Jenelle van Heerden"
+      ],
+      "license": "CC0 1.0"
+    }
+  },
+  "walnut": {
+    "tile": [
+      1.8,
+      1.8
+    ],
+    "tinted": false,
+    "meanColor": [
+      0.2561,
+      0.1426,
+      0.0819
+    ],
+    "roughMean": 0.5763,
+    "files": {
+      "color": "textures/walnut/color.jpg",
+      "normal": "textures/walnut/normal.jpg",
+      "rough": "textures/walnut/rough.jpg"
+    },
+    "credit": {
+      "name": "Walnut Veneer",
+      "url": "https://polyhaven.com/a/walnut_veneer",
+      "authors": [
+        "Jenelle van Heerden"
+      ],
+      "license": "CC0 1.0"
+    }
+  },
+  "marble": {
+    "tile": [
+      1.2,
+      1.2
+    ],
+    "tinted": false,
+    "meanColor": [
+      0.9002,
+      0.8918,
+      0.8591
+    ],
+    "roughness": 0.12,
+    "files": {
+      "color": "textures/marble/color.jpg"
+    },
+    "credit": {
+      "name": "Procedural white marble",
+      "url": "",
+      "authors": [
+        "Roomora"
+      ],
+      "license": "CC0 1.0"
+    }
+  }
+}

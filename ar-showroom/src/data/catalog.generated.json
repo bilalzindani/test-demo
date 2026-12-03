@@ -1,0 +1,1129 @@
+{
+  "generatedAt": "2026-12-03",
+  "units": "meters",
+  "products": [
+    {
+      "id": "chester-leather-sofa",
+      "name": "Chester Leather Sofa",
+      "category": "sofas",
+      "price": 1890,
+      "placement": "floor",
+      "badge": "Bestseller",
+      "description": "Deep-buttoned leather sofa on a carved wooden frame. A compact 2.5-seater that brings warmth and character to living rooms and studies.",
+      "highlights": [
+        "Button-tufted leather",
+        "Carved wood frame",
+        "Seats 2–3"
+      ],
+      "model": "models/chester-leather-sofa.glb",
+      "thumbnail": "thumbs/chester-leather-sofa.webp",
+      "dimensions": {
+        "width": 1.8072,
+        "depth": 0.8178,
+        "height": 0.7095
+      },
+      "triangles": 2728,
+      "fileSize": 854480,
+      "materials": [
+        "leather",
+        "wood",
+        "fabric"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/sofa_02",
+        "authors": [
+          "Kirill Sannikov"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "victoria-loveseat",
+      "name": "Victoria Loveseat",
+      "category": "sofas",
+      "price": 1290,
+      "placement": "floor",
+      "description": "An elegant two-seater with soft grey upholstery and a scrolled, carved frame. Small footprint, big presence: ideal for entryways and bedrooms.",
+      "highlights": [
+        "Soft grey upholstery",
+        "Carved wooden frame",
+        "Seats 2"
+      ],
+      "model": "models/victoria-loveseat.glb",
+      "thumbnail": "thumbs/victoria-loveseat.webp",
+      "dimensions": {
+        "width": 1.5715,
+        "depth": 0.658,
+        "height": 0.7965
+      },
+      "triangles": 4101,
+      "fileSize": 1444964,
+      "materials": [
+        "wood",
+        "fabric"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/Sofa_01",
+        "authors": [
+          "Kirill Sannikov"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "regal-three-seater",
+      "name": "Regal Three-Seater",
+      "category": "sofas",
+      "price": 2650,
+      "placement": "floor",
+      "description": "A statement sofa with patterned cushions, scrolled arms and a richly carved base. Generous proportions for large living and drawing rooms.",
+      "highlights": [
+        "Patterned cushions",
+        "Carved scroll arms",
+        "Seats 3–4"
+      ],
+      "model": "models/regal-three-seater.glb",
+      "thumbnail": "thumbs/regal-three-seater.webp",
+      "dimensions": {
+        "width": 2.7312,
+        "depth": 0.9251,
+        "height": 1.1183
+      },
+      "triangles": 8004,
+      "fileSize": 830172,
+      "materials": [
+        "leather",
+        "wood",
+        "fabric"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/sofa_03",
+        "authors": [
+          "Fran Calvente"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "oslo-lounge-chair",
+      "name": "Oslo Lounge Chair",
+      "category": "armchairs",
+      "price": 890,
+      "placement": "floor",
+      "badge": "New",
+      "description": "Clean-lined lounge chair with a warm oak frame and plush black leather cushions. Laid-back angle for reading corners.",
+      "highlights": [
+        "Oak frame",
+        "Leather cushions",
+        "Reclined lounge angle"
+      ],
+      "model": "models/oslo-lounge-chair.glb",
+      "thumbnail": "thumbs/oslo-lounge-chair.webp",
+      "dimensions": {
+        "width": 0.8203,
+        "depth": 0.9866,
+        "height": 1.0229
+      },
+      "triangles": 8916,
+      "fileSize": 1722496,
+      "materials": [
+        "wood",
+        "leather"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/modern_arm_chair_01",
+        "authors": [
+          "Vibrant Nordic"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "midcentury-swivel-lounger",
+      "name": "Mid-Century Swivel Lounger",
+      "category": "armchairs",
+      "price": 1150,
+      "placement": "floor",
+      "description": "Moulded wooden shell, worn-in brown leather cushions and a five-star swivel base. A mid-century classic for the corner of your living room.",
+      "highlights": [
+        "Swivel base",
+        "Leather cushions",
+        "Wooden shell"
+      ],
+      "model": "models/midcentury-swivel-lounger.glb",
+      "thumbnail": "thumbs/midcentury-swivel-lounger.webp",
+      "dimensions": {
+        "width": 1.0086,
+        "depth": 1.1903,
+        "height": 1.1691
+      },
+      "triangles": 6148,
+      "fileSize": 1326272,
+      "materials": [
+        "leather",
+        "wood",
+        "metal"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/mid_century_lounge_chair",
+        "authors": [
+          "Kuutti Siitonen"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "classic-upholstered-armchair",
+      "name": "Classic Upholstered Armchair",
+      "category": "armchairs",
+      "price": 740,
+      "placement": "floor",
+      "description": "Victorian-style armchair with a varnished carved frame and pale grey upholstered seat and back.",
+      "highlights": [
+        "Carved varnished frame",
+        "Upholstered seat & back"
+      ],
+      "model": "models/classic-upholstered-armchair.glb",
+      "thumbnail": "thumbs/classic-upholstered-armchair.webp",
+      "dimensions": {
+        "width": 0.8484,
+        "depth": 0.7658,
+        "height": 1.0651
+      },
+      "triangles": 5626,
+      "fileSize": 2084792,
+      "materials": [
+        "wood",
+        "fabric"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/ArmChair_01",
+        "authors": [
+          "Kirill Sannikov"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "emerald-carved-armchair",
+      "name": "Emerald Carved Armchair",
+      "category": "armchairs",
+      "price": 690,
+      "placement": "floor",
+      "description": "Carved wooden armchair upholstered in deep green fabric. A rich accent piece for any room.",
+      "highlights": [
+        "Green upholstery",
+        "Carved wood details"
+      ],
+      "model": "models/emerald-carved-armchair.glb",
+      "thumbnail": "thumbs/emerald-carved-armchair.webp",
+      "dimensions": {
+        "width": 0.6731,
+        "depth": 0.6644,
+        "height": 1.0585
+      },
+      "triangles": 4213,
+      "fileSize": 1477020,
+      "materials": [
+        "wood",
+        "fabric"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/GreenChair_01",
+        "authors": [
+          "Kirill Sannikov"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "heritage-rocking-chair",
+      "name": "Heritage Rocking Chair",
+      "category": "armchairs",
+      "price": 520,
+      "placement": "floor",
+      "description": "Solid wood rocking chair with a slatted back, turned spindles and curved runners.",
+      "highlights": [
+        "Solid wood",
+        "Slatted back",
+        "Curved runners"
+      ],
+      "model": "models/heritage-rocking-chair.glb",
+      "thumbnail": "thumbs/heritage-rocking-chair.webp",
+      "dimensions": {
+        "width": 0.7081,
+        "depth": 0.8335,
+        "height": 0.9949
+      },
+      "triangles": 11866,
+      "fileSize": 409972,
+      "materials": [
+        "wood"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/Rockingchair_01",
+        "authors": [
+          "Jorge Camacho"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "tiered-leather-ottoman",
+      "name": "Tiered Leather Ottoman",
+      "category": "armchairs",
+      "price": 390,
+      "placement": "floor",
+      "description": "Stacked, cushioned dark-brown leather ottoman with visible stitching. Footrest, extra seat or side table.",
+      "highlights": [
+        "Dark brown leather",
+        "Stitched tiers"
+      ],
+      "model": "models/tiered-leather-ottoman.glb",
+      "thumbnail": "thumbs/tiered-leather-ottoman.webp",
+      "dimensions": {
+        "width": 0.8846,
+        "depth": 0.6211,
+        "height": 0.6243
+      },
+      "triangles": 4240,
+      "fileSize": 1824976,
+      "materials": [
+        "leather"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/Ottoman_01",
+        "authors": [
+          "Caspian Fortune"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "tufted-leather-dining-chair",
+      "name": "Tufted Leather Dining Chair",
+      "category": "dining",
+      "price": 245,
+      "placement": "floor",
+      "description": "High-backed dining chair with tufted brown leather and dark wooden legs.",
+      "highlights": [
+        "Tufted leather",
+        "High back",
+        "Dark wood legs"
+      ],
+      "model": "models/tufted-leather-dining-chair.glb",
+      "thumbnail": "thumbs/tufted-leather-dining-chair.webp",
+      "dimensions": {
+        "width": 0.4336,
+        "depth": 0.5764,
+        "height": 0.9734
+      },
+      "triangles": 22013,
+      "fileSize": 407680,
+      "materials": [
+        "leather",
+        "wood"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/dining_chair_02",
+        "authors": [
+          "James Ray Cock"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "farmhouse-dining-chair",
+      "name": "Farmhouse Dining Chair",
+      "category": "dining",
+      "price": 129,
+      "placement": "floor",
+      "description": "Distressed white painted chair with a slatted seat and decorative back splat.",
+      "highlights": [
+        "Painted wood",
+        "Distressed finish"
+      ],
+      "model": "models/farmhouse-dining-chair.glb",
+      "thumbnail": "thumbs/farmhouse-dining-chair.webp",
+      "dimensions": {
+        "width": 0.4318,
+        "depth": 0.5398,
+        "height": 0.9565
+      },
+      "triangles": 724,
+      "fileSize": 433240,
+      "materials": [
+        "wood"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/painted_wooden_chair_01",
+        "authors": [
+          "Kuutti Siitonen"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "beaded-bar-stool",
+      "name": "Beaded Bar Stool",
+      "category": "dining",
+      "price": 179,
+      "placement": "floor",
+      "description": "Bar-height wooden stool with a round seat, beaded trim and a circular footrest.",
+      "highlights": [
+        "Bar height",
+        "Footrest ring",
+        "Solid wood"
+      ],
+      "model": "models/beaded-bar-stool.glb",
+      "thumbnail": "thumbs/beaded-bar-stool.webp",
+      "dimensions": {
+        "width": 0.4832,
+        "depth": 0.486,
+        "height": 0.7505
+      },
+      "triangles": 14373,
+      "fileSize": 643136,
+      "materials": [
+        "wood"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/bar_chair_round_01",
+        "authors": [
+          "Dairon Sanchez"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "bistro-round-table",
+      "name": "Bistro Round Table",
+      "category": "dining",
+      "price": 349,
+      "placement": "floor",
+      "description": "Round dining table for two with a dark-stained top, panelled pedestal and slim metal legs.",
+      "highlights": [
+        "Seats 2",
+        "Dark-stained top",
+        "Pedestal base"
+      ],
+      "model": "models/bistro-round-table.glb",
+      "thumbnail": "thumbs/bistro-round-table.webp",
+      "dimensions": {
+        "width": 0.7962,
+        "depth": 0.7962,
+        "height": 0.746
+      },
+      "triangles": 4254,
+      "fileSize": 659372,
+      "materials": [
+        "wood",
+        "metal"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/round_wooden_table_02",
+        "authors": [
+          "Ulan Cabanilla"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "marble-loop-coffee-table",
+      "name": "Marble Loop Coffee Table",
+      "category": "tables",
+      "price": 820,
+      "placement": "floor",
+      "badge": "Bestseller",
+      "description": "Round white marble top on sculptural looping metal legs. A light, contemporary centrepiece.",
+      "highlights": [
+        "White marble top",
+        "Looping metal legs"
+      ],
+      "model": "models/marble-loop-coffee-table.glb",
+      "thumbnail": "thumbs/marble-loop-coffee-table.webp",
+      "dimensions": {
+        "width": 1.3013,
+        "depth": 1.3013,
+        "height": 0.491
+      },
+      "triangles": 4044,
+      "fileSize": 475576,
+      "materials": [
+        "stone",
+        "metal"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/coffee_table_round_01",
+        "authors": [
+          "Ulan Cabanilla"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "stone-oak-coffee-table",
+      "name": "Stone & Oak Coffee Table",
+      "category": "tables",
+      "price": 560,
+      "placement": "floor",
+      "description": "Rectangular coffee table with a textured stone top on an angular warm-wood frame.",
+      "highlights": [
+        "Textured stone top",
+        "Wooden frame"
+      ],
+      "model": "models/stone-oak-coffee-table.glb",
+      "thumbnail": "thumbs/stone-oak-coffee-table.webp",
+      "dimensions": {
+        "width": 1.2018,
+        "depth": 0.6,
+        "height": 0.39
+      },
+      "triangles": 4504,
+      "fileSize": 228016,
+      "materials": [
+        "stone",
+        "wood"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/modern_coffee_table_01",
+        "authors": [
+          "Amin"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "inlay-square-coffee-table",
+      "name": "Inlay Square Coffee Table",
+      "category": "tables",
+      "price": 690,
+      "placement": "floor",
+      "description": "Low square coffee table with a dark stone body and an intricate concentric wooden inlay.",
+      "highlights": [
+        "Wood inlay pattern",
+        "Dark stone base"
+      ],
+      "model": "models/inlay-square-coffee-table.glb",
+      "thumbnail": "thumbs/inlay-square-coffee-table.webp",
+      "dimensions": {
+        "width": 1.1991,
+        "depth": 1.1997,
+        "height": 0.3692
+      },
+      "triangles": 13645,
+      "fileSize": 412608,
+      "materials": [
+        "stone",
+        "wood"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/modern_coffee_table_02",
+        "authors": [
+          "Amin"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "industrial-end-table",
+      "name": "Industrial End Table",
+      "category": "tables",
+      "price": 310,
+      "placement": "floor",
+      "description": "Perforated steel frame with a bolted rustic wood top. Workshop character beside a sofa or bed.",
+      "highlights": [
+        "Perforated steel",
+        "Rustic wood top"
+      ],
+      "model": "models/industrial-end-table.glb",
+      "thumbnail": "thumbs/industrial-end-table.webp",
+      "dimensions": {
+        "width": 0.7783,
+        "depth": 0.7579,
+        "height": 0.6384
+      },
+      "triangles": 41300,
+      "fileSize": 646960,
+      "materials": [
+        "steel",
+        "wood"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/industrial_coffee_table",
+        "authors": [
+          "Ulan Cabanilla"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "oak-two-tier-side-table",
+      "name": "Oak Two-Tier Side Table",
+      "category": "tables",
+      "price": 189,
+      "placement": "floor",
+      "description": "Minimal two-shelf side table in a warm oak finish.",
+      "highlights": [
+        "Two shelves",
+        "Oak finish"
+      ],
+      "model": "models/oak-two-tier-side-table.glb",
+      "thumbnail": "thumbs/oak-two-tier-side-table.webp",
+      "dimensions": {
+        "width": 0.55,
+        "depth": 0.45,
+        "height": 0.5507
+      },
+      "triangles": 2756,
+      "fileSize": 430908,
+      "materials": [
+        "wood"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/side_table_01",
+        "authors": [
+          "James Ray Cock"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "brass-medallion-side-table",
+      "name": "Brass Medallion Side Table",
+      "category": "tables",
+      "price": 229,
+      "placement": "floor",
+      "description": "Tall round side table with slender curved legs, a lower shelf and brass medallions.",
+      "highlights": [
+        "Brass details",
+        "Lower shelf"
+      ],
+      "model": "models/brass-medallion-side-table.glb",
+      "thumbnail": "thumbs/brass-medallion-side-table.webp",
+      "dimensions": {
+        "width": 0.384,
+        "depth": 0.384,
+        "height": 0.7612
+      },
+      "triangles": 6408,
+      "fileSize": 383264,
+      "materials": [
+        "wood",
+        "brass"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/side_table_tall_01",
+        "authors": [
+          "James Ray Cock"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "carved-console-table",
+      "name": "Carved Console Table",
+      "category": "tables",
+      "price": 760,
+      "placement": "floor",
+      "description": "Ornate carved console with cabriole legs. Perfect for hallways or behind a sofa.",
+      "highlights": [
+        "Hand-carved look",
+        "Cabriole legs"
+      ],
+      "model": "models/carved-console-table.glb",
+      "thumbnail": "thumbs/carved-console-table.webp",
+      "dimensions": {
+        "width": 1.543,
+        "depth": 0.5893,
+        "height": 0.9491
+      },
+      "triangles": 7566,
+      "fileSize": 491728,
+      "materials": [
+        "wood"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/ClassicConsole_01",
+        "authors": [
+          "Kirill Sannikov"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "fluted-sideboard",
+      "name": "Fluted Sideboard",
+      "category": "storage",
+      "price": 1690,
+      "placement": "floor",
+      "badge": "New",
+      "description": "Long, low sideboard with curved, fluted light-wood doors on a dark frame and slim metal legs.",
+      "highlights": [
+        "Fluted doors",
+        "Slim metal legs",
+        "Extra long"
+      ],
+      "model": "models/fluted-sideboard.glb",
+      "thumbnail": "thumbs/fluted-sideboard.webp",
+      "dimensions": {
+        "width": 2.44,
+        "depth": 0.52,
+        "height": 0.6801
+      },
+      "triangles": 24976,
+      "fileSize": 1075624,
+      "materials": [
+        "wood",
+        "metal"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/modern_wooden_cabinet",
+        "authors": [
+          "Patrik Pangerl"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "cube-display-shelf",
+      "name": "Cube Display Shelf",
+      "category": "storage",
+      "price": 240,
+      "placement": "floor",
+      "description": "Nine open cubbies plus three lower bins in light pine. Books, plants, baskets: it takes them all.",
+      "highlights": [
+        "9 cubbies + 3 bins",
+        "Light pine"
+      ],
+      "model": "models/cube-display-shelf.glb",
+      "thumbnail": "thumbs/cube-display-shelf.webp",
+      "dimensions": {
+        "width": 1.0778,
+        "depth": 0.3715,
+        "height": 1.5562
+      },
+      "triangles": 3174,
+      "fileSize": 404932,
+      "materials": [
+        "wood"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/wooden_display_shelves_01",
+        "authors": [
+          "James Ray Cock"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "industrial-shelf-drawers",
+      "name": "Industrial Shelf with Drawers",
+      "category": "storage",
+      "price": 590,
+      "placement": "floor",
+      "description": "Slim black metal frame with warm wooden drawers and open shelves.",
+      "highlights": [
+        "Metal frame",
+        "Wooden drawers"
+      ],
+      "model": "models/industrial-shelf-drawers.glb",
+      "thumbnail": "thumbs/industrial-shelf-drawers.webp",
+      "dimensions": {
+        "width": 1.1411,
+        "depth": 0.4881,
+        "height": 1.8813
+      },
+      "triangles": 26406,
+      "fileSize": 342352,
+      "materials": [
+        "wood",
+        "metal"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/drawer_cabinet",
+        "authors": [
+          "Ulan Cabanilla"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "heritage-glass-hutch",
+      "name": "Heritage Glass Hutch",
+      "category": "storage",
+      "price": 2190,
+      "placement": "floor",
+      "description": "Tall dark-wood dresser with glass-front upper doors, carved details and panelled lower cupboards.",
+      "highlights": [
+        "Glass upper doors",
+        "Carved details"
+      ],
+      "model": "models/heritage-glass-hutch.glb",
+      "thumbnail": "thumbs/heritage-glass-hutch.webp",
+      "dimensions": {
+        "width": 2.0218,
+        "depth": 0.6698,
+        "height": 2.2351
+      },
+      "triangles": 61096,
+      "fileSize": 912004,
+      "materials": [
+        "wood",
+        "glass",
+        "brass"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/vintage_cabinet_01",
+        "authors": [
+          "Rico Cilliers"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "farmhouse-cabinet",
+      "name": "Farmhouse Cabinet",
+      "category": "storage",
+      "price": 640,
+      "placement": "floor",
+      "description": "Weathered painted cabinet with two drawers and two doors, full of farmhouse charm.",
+      "highlights": [
+        "Chipped-paint finish",
+        "2 drawers + 2 doors"
+      ],
+      "model": "models/farmhouse-cabinet.glb",
+      "thumbnail": "thumbs/farmhouse-cabinet.webp",
+      "dimensions": {
+        "width": 1.1947,
+        "depth": 0.6166,
+        "height": 1.1819
+      },
+      "triangles": 2227,
+      "fileSize": 532504,
+      "materials": [
+        "wood"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/painted_wooden_cabinet",
+        "authors": [
+          "Kirill Sannikov"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "carved-four-poster-bed",
+      "name": "Carved Four-Poster Bed",
+      "category": "bedroom",
+      "price": 2490,
+      "placement": "floor",
+      "description": "Dark wood four-poster with an ornate carved headboard and footboard.",
+      "highlights": [
+        "Four posts",
+        "Carved head- & footboard"
+      ],
+      "model": "models/carved-four-poster-bed.glb",
+      "thumbnail": "thumbs/carved-four-poster-bed.webp",
+      "dimensions": {
+        "width": 1.4938,
+        "depth": 2.04,
+        "height": 1.5338
+      },
+      "triangles": 18745,
+      "fileSize": 1185004,
+      "materials": [
+        "wood"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/GothicBed_01",
+        "authors": [
+          "Kirill Sannikov"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "carved-nightstand",
+      "name": "Carved Nightstand",
+      "category": "bedroom",
+      "price": 280,
+      "placement": "floor",
+      "description": "Vintage-style nightstand with cabriole legs and an open shelf.",
+      "highlights": [
+        "Open shelf",
+        "Cabriole legs"
+      ],
+      "model": "models/carved-nightstand.glb",
+      "thumbnail": "thumbs/carved-nightstand.webp",
+      "dimensions": {
+        "width": 0.5678,
+        "depth": 0.4242,
+        "height": 0.7
+      },
+      "triangles": 2002,
+      "fileSize": 391576,
+      "materials": [
+        "wood"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/ClassicNightstand_01",
+        "authors": [
+          "Kirill Sannikov"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "tall-pedestal-plant",
+      "name": "Tall Pedestal Plant",
+      "category": "decor",
+      "price": 149,
+      "placement": "floor",
+      "description": "Lush green plant in a weathered terracotta pedestal pot.",
+      "highlights": [
+        "Terracotta pedestal pot"
+      ],
+      "model": "models/tall-pedestal-plant.glb",
+      "thumbnail": "thumbs/tall-pedestal-plant.webp",
+      "dimensions": {
+        "width": 0.5874,
+        "depth": 0.6336,
+        "height": 1.3502
+      },
+      "triangles": 176226,
+      "fileSize": 1473148,
+      "materials": [
+        "ceramic"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/potted_plant_01",
+        "authors": [
+          "Rico Cilliers"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "heart-leaf-plant",
+      "name": "Heart-Leaf Plant",
+      "category": "decor",
+      "price": 89,
+      "placement": "floor",
+      "description": "Variegated heart-shaped leaves in a rustic terracotta pot.",
+      "highlights": [
+        "Terracotta pot"
+      ],
+      "model": "models/heart-leaf-plant.glb",
+      "thumbnail": "thumbs/heart-leaf-plant.webp",
+      "dimensions": {
+        "width": 0.7012,
+        "depth": 0.6574,
+        "height": 0.8412
+      },
+      "triangles": 69806,
+      "fileSize": 914324,
+      "materials": [
+        "ceramic"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/potted_plant_02",
+        "authors": [
+          "Rico Cilliers"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "zebra-succulent",
+      "name": "Zebra Succulent",
+      "category": "decor",
+      "price": 24,
+      "placement": "floor",
+      "description": "A small zebra haworthia in a ceramic pot. Place it on a desk, shelf or table.",
+      "highlights": [
+        "Tabletop size"
+      ],
+      "model": "models/zebra-succulent.glb",
+      "thumbnail": "thumbs/zebra-succulent.webp",
+      "dimensions": {
+        "width": 0.1679,
+        "depth": 0.1848,
+        "height": 0.2675
+      },
+      "triangles": 8929,
+      "fileSize": 640008,
+      "materials": [
+        "ceramic"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/potted_plant_04",
+        "authors": [
+          "James Ray Cock"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "pipe-table-lamp",
+      "name": "Pipe Table Lamp",
+      "category": "decor",
+      "price": 119,
+      "placement": "floor",
+      "description": "Industrial pipe lamp with a heavy bolted base and an exposed filament bulb.",
+      "highlights": [
+        "Exposed bulb",
+        "Metal pipe body"
+      ],
+      "model": "models/pipe-table-lamp.glb",
+      "thumbnail": "thumbs/pipe-table-lamp.webp",
+      "dimensions": {
+        "width": 0.183,
+        "depth": 0.2621,
+        "height": 0.3641
+      },
+      "triangles": 8626,
+      "fileSize": 511532,
+      "materials": [
+        "metal",
+        "glass"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/industrial_pipe_lamp",
+        "authors": [
+          "Mateusz Sadek"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "fluted-ceramic-vase",
+      "name": "Fluted Ceramic Vase",
+      "category": "decor",
+      "price": 59,
+      "placement": "floor",
+      "description": "Tall glossy white vase with a fluted rim.",
+      "highlights": [
+        "Glossy glaze"
+      ],
+      "model": "models/fluted-ceramic-vase.glb",
+      "thumbnail": "thumbs/fluted-ceramic-vase.webp",
+      "dimensions": {
+        "width": 0.2036,
+        "depth": 0.2036,
+        "height": 0.4003
+      },
+      "triangles": 10296,
+      "fileSize": 151964,
+      "materials": [
+        "ceramic"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/ceramic_vase_01",
+        "authors": [
+          "James Ray Cock"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "arched-gilt-mirror",
+      "name": "Arched Gilt Mirror",
+      "category": "decor",
+      "price": 210,
+      "placement": "wall",
+      "description": "Arched wall mirror with a gilded floral crest and rope trim. Point your phone at a wall to hang it.",
+      "highlights": [
+        "Wall-mounted",
+        "Gilded frame"
+      ],
+      "model": "models/arched-gilt-mirror.glb",
+      "thumbnail": "thumbs/arched-gilt-mirror.webp",
+      "dimensions": {
+        "width": 0.4865,
+        "depth": 0.026,
+        "height": 0.7442
+      },
+      "triangles": 14246,
+      "fileSize": 304484,
+      "materials": [
+        "metal",
+        "glass"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/ornate_mirror_01",
+        "authors": [
+          "James Ray Cock"
+        ],
+        "license": "CC0 1.0"
+      }
+    },
+    {
+      "id": "framed-landscape-painting",
+      "name": "Framed Landscape Painting",
+      "category": "decor",
+      "price": 180,
+      "placement": "wall",
+      "description": "Classic oil landscape in an ornate gilt frame. Try it above your sofa before you drill a hole.",
+      "highlights": [
+        "Wall-mounted",
+        "Gilt frame"
+      ],
+      "model": "models/framed-landscape-painting.glb",
+      "thumbnail": "thumbs/framed-landscape-painting.webp",
+      "dimensions": {
+        "width": 0.603,
+        "depth": 0.02,
+        "height": 0.4641
+      },
+      "triangles": 938,
+      "fileSize": 596272,
+      "materials": [
+        "wood",
+        "metal"
+      ],
+      "credit": {
+        "source": "Poly Haven",
+        "url": "https://polyhaven.com/a/fancy_picture_frame_01",
+        "authors": [
+          "Rob Tuytel",
+          "Rico Cilliers"
+        ],
+        "license": "CC0 1.0"
+      }
+    }
+  ]
+}
