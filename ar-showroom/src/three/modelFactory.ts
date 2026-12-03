@@ -43,6 +43,7 @@ export async function buildProductModel(
   } else {
     const { loadStudioObject } = await import('../studio/studioModels');
     object.add(await loadStudioObject(product.studioId));
+    owned = true; // parsed fresh for every use, so free it with the model
     onProgress?.(1);
   }
 

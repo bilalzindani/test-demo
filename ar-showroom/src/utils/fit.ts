@@ -1,4 +1,4 @@
-import type { Dimensions } from './units';
+import { INCH, type Dimensions, type UnitSystem } from './units';
 
 /** The free space a shopper measured, in metres. Height is optional (e.g. under a window sill). */
 export interface FitSpace {
@@ -38,13 +38,25 @@ export function checkFit(item: Dimensions, space: FitSpace): FitResult {
   return { fits: false, rotated: false, spare: normal.spare, limiting: normal.limiting };
 }
 
-/** Practical clearance advice per category (metres), shown next to the fit result. */
+/**
+ * Practical clearance advice per category. Lengths in the text are written as {metres} or
+ * {min-max} placeholders and shown in the reader's units by clearanceText().
+ */
 export const CLEARANCE_TIPS: Record<string, { text: string; meters: number } | undefined> = {
-  sofas: { text: 'Leave about 45 cm between a sofa and its coffee table, and 75–90 cm for walkways.', meters: 0.45 },
-  armchairs: { text: 'Leave about 45 cm to a coffee table and 75 cm for walkways.', meters: 0.45 },
-  dining: { text: 'Allow about 90 cm between the table edge and walls so chairs can slide out.', meters: 0.9 },
-  bedroom: { text: 'Leave 60–75 cm on each side of a bed to get in and out comfortably.', meters: 0.6 },
-  storage: { text: 'Leave 75–90 cm in front so doors and drawers can open fully.', meters: 0.75 },
-  tables: { text: 'Keep a coffee table 40–45 cm from the sofa: close enough to reach a cup.', meters: 0.4 },
+  sofas: { text: 'Leave about {0.45} between a sofa and its coffee table, and {0.75-0.9} for walkways.', meters: 0.45 },
+  armchairs: { text: 'Leave about {0.45} to a coffee table and {0.75} for walkways.', meters: 0.45 },
+  dining: { text: 'Allow about {0.9} between the table edge and walls so chairs can slide out.', meters: 0.9 },
+  bedroom: { text: 'Leave {0.6-0.75} on each side of a bed to get in and out comfortably.', meters: 0.6 },
+  storage: { text: 'Leave {0.75-0.9} in front so doors and drawers can open fully.', meters: 0.75 },
+  tables: { text: 'Keep a coffee table {0.4-0.45} from the sofa: close enough to reach a cup.', meters: 0.4 },
   rugs: { text: 'In living rooms, the front legs of sofas and chairs should sit on the rug.', meters: 0 },
 };
+
+/** Fills a tip's {metres} and {min-max} placeholders in whole centimetres or inches. */
+export function clearanceText(text: string, system: UnitSystem): string {
+  const n = (m: number) => (system === 'imperial' ? Math.round(m / INCH) : Math.round(m * 100));
+  const unit = system === 'imperial' ? 'in' : 'cm';
+  return text.replace(/\{([\d.]+)(?:-([\d.]+))?\}/g, (_, a: string, b: string | undefined) =>
+    b === undefined ? `${n(Number(a))} ${unit}` : `${n(Number(a))}–${n(Number(b))} ${unit}`,
+  );
+}

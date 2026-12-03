@@ -4,14 +4,21 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { assetUrl } from '../utils/assets';
 
 let gltfLoader: GLTFLoader | undefined;
+let dracoLoader: DRACOLoader | undefined;
+
+/** Shared Draco decoder (WASM, served from /draco/). */
+export function getDracoLoader(): DRACOLoader {
+  if (!dracoLoader) {
+    dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath(assetUrl('draco/'));
+  }
+  return dracoLoader;
+}
 
 export function getGLTFLoader(): GLTFLoader {
   if (!gltfLoader) {
-    const draco = new DRACOLoader();
-    draco.setDecoderPath(assetUrl('draco/'));
-    draco.setDecoderConfig({ type: 'wasm' });
     gltfLoader = new GLTFLoader();
-    gltfLoader.setDRACOLoader(draco);
+    gltfLoader.setDRACOLoader(getDracoLoader());
   }
   return gltfLoader;
 }
