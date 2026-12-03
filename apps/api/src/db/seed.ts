@@ -1,9 +1,7 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { eq } from 'drizzle-orm';
 import type { Role } from '@tableflow/shared';
 import { base62Token, hashPassword } from '../lib/crypto';
-import { createDb, schema, type Database } from './client';
+import { schema, type Database } from './client';
 
 /** Rupees → paisa. */
 const rs = (rupees: number) => Math.round(rupees * 100);
@@ -255,26 +253,4 @@ export async function seedDemo(db: Database, log: Log, password = process.env.SE
 
   log.info({ restaurantId, logins: DEMO_STAFF.map((s) => `${s.role}: ${s.email}`) }, `Seeded demo restaurant "Ember & Saffron" (password: ${password})`);
   return restaurantId;
-}
-
-const isEntry = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
-if (isEntry) {
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error('DATABASE_URL is required');
-  const { db, pool } = createDb(url, 2);
-  seedDemo(db, { info: (o, m) => console.log(m ?? '', JSON.stringify(o, null, 2)) })
-    .then(async (id) => {
-      const tables = await db
-        .select({ label: schema.diningTables.label, token: schema.diningTables.qrToken })
-        .from(schema.diningTables)
-        .where(eq(schema.diningTables.restaurantId, id));
-      console.log('\nGuest links (open on a phone or in a browser):');
-      const origin = process.env.APP_ORIGIN ?? 'http://localhost:5173';
-      for (const t of tables) console.log(`  ${t.label.padEnd(4)} ${origin}/t/${t.token}`);
-    })
-    .catch((err) => {
-      console.error(err);
-      process.exitCode = 1;
-    })
-    .finally(() => pool.end());
 }

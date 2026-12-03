@@ -24,17 +24,3 @@ export async function runMigrations({ db, pool }: DbHandle): Promise<void> {
     client.release();
   }
 }
-
-const isEntry = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
-if (isEntry) {
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error('DATABASE_URL is required');
-  const handle = createDb(url, 2);
-  runMigrations(handle)
-    .then(() => console.log('Migrations applied'))
-    .catch((err) => {
-      console.error(err);
-      process.exitCode = 1;
-    })
-    .finally(() => handle.pool.end());
-}
