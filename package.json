@@ -1,0 +1,34 @@
+{
+  "name": "tableflow",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Smart QR ordering, kitchen display and owner dashboard for restaurants",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @tableflow/api --filter @tableflow/web dev",
+    "build": "pnpm --filter @tableflow/web build && pnpm --filter @tableflow/api build",
+    "start": "pnpm --filter @tableflow/api start",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "pnpm -r test",
+    "test:e2e": "playwright test",
+    "db:migrate": "pnpm --filter @tableflow/api db:migrate",
+    "db:generate": "pnpm --filter @tableflow/api db:generate",
+    "db:seed": "pnpm --filter @tableflow/api db:seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "1.63.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.6.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

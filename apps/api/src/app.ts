@@ -1,0 +1,142 @@
+import { randomUUID } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import cookie from '@fastify/cookie';
+import helmet from '@fastify/helmet';
+import rateLimit from '@fastify/rate-limit';
+import fastifyStatic from '@fastify/static';
+import Fastify, { type FastifyError, type FastifyInstance, type FastifyServerOptions } from 'fastify';
+import { sql } from 'drizzle-orm';
+import { ZodError } from 'zod';
+import type { AppContext } from './context';
+import { AppError, forbidden } from './lib/errors';
+import { adminRoutes } from './modules/admin';
+import { authRoutes } from './modules/auth';
+import { guestRoutes, publicRoutes } from './modules/guest';
+import { staffRoutes } from './modules/staff';
+import { webhookRoutes } from './modules/webhooks';
+
+export interface BuildOptions {
+  logger?: FastifyServerOptions['logger'];
+  rateLimit?: boolean;
+}
+
+export function loggerOptions(ctx: AppContext): FastifyServerOptions['logger'] {
+  const pretty = ctx.config.NODE_ENV === 'development';
+  return {
+    level: ctx.config.LOG_LEVEL,
+    redact: ['req.headers.authorization', 'req.headers.cookie', 'res.headers["set-cookie"]'],
+    ...(pretty ? { transport: { target: 'pino-pretty', options: { translateTime: 'HH:MM:ss', ignore: 'pid,hostname' } } } : {}),
+  };
+}
+
+export async function buildApp(ctx: AppContext, opts: BuildOptions = {}): Promise<FastifyInstance> {
+  const app = Fastify({
+    logger: opts.logger ?? loggerOptions(ctx),
+    trustProxy: ctx.config.TRUST_PROXY,
+    requestIdHeader: 'x-request-id',
+    genReqId: () => randomUUID(),
+    forceCloseConnections: true,
+    bodyLimit: 256 * 1024,
+  });
+  app.decorate('ctx', ctx);
+
+  await app.register(cookie);
+  await app.register(helmet, {
+    contentSecurityPolicy: {
+      useDefaults: false,
+      directives: {
+        'default-src': ["'self'"],
+        'script-src': ["'self'"],
+        'style-src': ["'self'", "'unsafe-inline'"],
+        'img-src': ["'self'", 'data:', 'blob:', 'https:'],
+        'font-src': ["'self'", 'data:'],
+        'connect-src': ["'self'"],
+        'frame-ancestors': ["'none'"],
+        'base-uri': ["'self'"],
+        'form-action': ["'self'"],
+        'object-src': ["'none'"],
+        ...(ctx.config.NODE_ENV === 'production' ? { 'upgrade-insecure-requests': [] } : {}),
+      },
+    },
+    crossOriginEmbedderPolicy: false,
+    hsts: ctx.config.NODE_ENV === 'production' ? { maxAge: 15552000, includeSubDomains: true } : false,
+  });
+  if (opts.rateLimit ?? true) {
+    await app.register(rateLimit, { global: true, max: 600, timeWindow: '1 minute' });
+  }
+
+  // CSRF defence in depth for cookie-authenticated routes (SameSite=Lax is the first line).
+  const allowedOrigin = new URL(ctx.config.APP_ORIGIN).origin;
+  app.addHook('onRequest', async (req) => {
+    if (req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') return;
+    if (req.url.startsWith('/api/webhooks/')) return;
+    const origin = req.headers.origin;
+    if (origin && origin !== allowedOrigin) throw forbidden('Cross-site request blocked.');
+  });
+
+  app.addHook('onSend', async (req, reply) => {
+    reply.header('x-request-id', req.id);
+    if (req.url.startsWith('/api/')) reply.header('cache-control', 'no-store');
+  });
+
+  app.setErrorHandler((err: FastifyError | AppError | ZodError, req, reply) => {
+    if (err instanceof ZodError) {
+      return reply.code(400).send({
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: err.issues[0]?.message ?? 'Invalid request.',
+          details: err.issues.map((i) => ({ path: i.path.join('.'), message: i.message })),
+        },
+      });
+    }
+    if (err instanceof AppError) {
+      if (err.statusCode >= 500) req.log.error({ err }, err.message);
+      return reply.code(err.statusCode).send({ error: { code: err.code, message: err.message, ...(err.details ? { details: err.details } : {}) } });
+    }
+    const status = (err as FastifyError).statusCode ?? 500;
+    if (status === 429) {
+      return reply.code(429).send({ error: { code: 'RATE_LIMITED', message: 'Too many requests. Please wait a moment and try again.' } });
+    }
+    if (status < 500) {
+      return reply.code(status).send({ error: { code: (err as FastifyError).code ?? 'BAD_REQUEST', message: err.message } });
+    }
+    req.log.error({ err }, 'Unhandled error');
+    return reply.code(500).send({ error: { code: 'INTERNAL_ERROR', message: 'Something went wrong on our side. Please try again.' } });
+  });
+
+  app.get('/api/health', { config: { rateLimit: false } }, async () => ({ status: 'ok' }));
+  app.get('/api/ready', { config: { rateLimit: false } }, async (_req, reply) => {
+    try {
+      await ctx.db.execute(sql`select 1`);
+      return { status: 'ready' };
+    } catch {
+      return reply.code(503).send({ status: 'unavailable' });
+    }
+  });
+
+  for (const routes of [publicRoutes, guestRoutes, authRoutes, staffRoutes, adminRoutes, webhookRoutes]) {
+    await app.register(routes, { prefix: '/api' });
+  }
+
+  const staticDir = ctx.config.STATIC_DIR ? path.resolve(ctx.config.STATIC_DIR) : null;
+  if (staticDir && existsSync(path.join(staticDir, 'index.html'))) {
+    await app.register(fastifyStatic, {
+      root: staticDir,
+      wildcard: false,
+      setHeaders: (res, filePath) => {
+        res.setHeader('cache-control', filePath.includes(`${path.sep}assets${path.sep}`) ? 'public, max-age=31536000, immutable' : 'no-cache');
+      },
+    });
+  }
+
+  app.setNotFoundHandler((req, reply) => {
+    if (!req.url.startsWith('/api/') && staticDir && req.method === 'GET') {
+      // Client-side routes (/t/:token, /kitchen, /admin/...) all serve the SPA shell.
+      return reply.header('cache-control', 'no-cache').sendFile('index.html');
+    }
+    return reply.code(404).send({ error: { code: 'NOT_FOUND', message: 'Route not found.' } });
+  });
+
+  return app;
+}
