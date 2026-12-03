@@ -1,5 +1,6 @@
 import generated from './catalog.generated.json';
 import { MADE_TO_MEASURE, configurableDimensions, configurablePrice } from './madeToMeasure';
+import { CUSTOM_PRODUCTS } from './customProducts';
 import type { Category, CategoryId, ModelProduct, Product, Selection } from './types';
 import type { Dimensions } from '../utils/units';
 
@@ -25,8 +26,8 @@ const MODEL_PRODUCTS: ModelProduct[] = (generated.products as Omit<ModelProduct,
   category: p.category as CategoryId,
 }));
 
-/** Built-in catalogue: made-to-measure products first, then ready-made models. */
-export const BUILTIN_PRODUCTS: Product[] = [...MADE_TO_MEASURE, ...MODEL_PRODUCTS];
+/** Built-in catalogue: made-to-measure products first, then ready-made models, then your own. */
+export const BUILTIN_PRODUCTS: Product[] = [...MADE_TO_MEASURE, ...MODEL_PRODUCTS, ...CUSTOM_PRODUCTS];
 
 export function findBuiltinProduct(id: string): Product | undefined {
   return BUILTIN_PRODUCTS.find((p) => p.id === id);

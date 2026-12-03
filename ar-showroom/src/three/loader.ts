@@ -1,16 +1,19 @@
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-import { assetUrl } from '../utils/assets';
+// The glTF-only Draco decoder that ships with three.js: always matches the installed DRACOLoader,
+// and the build gives it a content-hashed URL, so browsers can cache it for good.
+import dracoWasmUrl from 'three/examples/jsm/libs/draco/gltf/draco_decoder.wasm?url';
+import dracoWrapperUrl from 'three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js?url';
 
 let gltfLoader: GLTFLoader | undefined;
 let dracoLoader: DRACOLoader | undefined;
 
-/** Shared Draco decoder (WASM, served from /draco/). */
+/** Shared Draco decoder (WebAssembly, in a worker). */
 export function getDracoLoader(): DRACOLoader {
   if (!dracoLoader) {
     dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath(assetUrl('draco/'));
+    dracoLoader.setDecoderPath({ js: dracoWrapperUrl, wasm: dracoWasmUrl });
   }
   return dracoLoader;
 }

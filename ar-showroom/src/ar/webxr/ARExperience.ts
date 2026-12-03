@@ -77,10 +77,22 @@ export class ARExperience implements ARController {
     });
     return sessionPromise.then(
       async (session) => {
-        const exp = new ARExperience(session, overlay);
-        ARExperience.current = exp;
-        setARController(exp);
-        await exp.init();
+        let exp: ARExperience | null = null;
+        try {
+          exp = new ARExperience(session, overlay);
+          ARExperience.current = exp;
+          setARController(exp);
+          await exp.init();
+        } catch (err) {
+          // The camera session is open but we can't draw into it: close it so the page comes back.
+          if (exp) exp.onSessionEnd();
+          else {
+            overlay.root.dataset.active = 'false';
+            arStore.set({ ...INITIAL_AR_STATE });
+          }
+          session.end().catch(() => undefined);
+          throw err;
+        }
         void exp.addProduct(first.product, first.selection);
         return exp;
       },
@@ -600,6 +612,19 @@ export class ARExperience implements ARController {
     return { x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, visible };
   }
 
+  /** Positions a label at a projected point, kept fully on screen. */
+  private placeLabel(el: HTMLElement, p: { x: number; y: number; visible: boolean }): void {
+    el.style.display = p.visible ? '' : 'none';
+    if (!p.visible) return;
+    const w = this.overlay.root.clientWidth || window.innerWidth;
+    const h = this.overlay.root.clientHeight || window.innerHeight;
+    const halfW = el.offsetWidth / 2 + 6;
+    const halfH = el.offsetHeight / 2 + 6;
+    const x = Math.min(Math.max(p.x, halfW), w - halfW);
+    const y = Math.min(Math.max(p.y, halfH), h - halfH);
+    el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
+  }
+
   private updateLabels(): void {
     const units = unitsStore.get();
     for (const item of [...this.items, ...(this.pending ? [this.pending] : [])]) {
@@ -607,22 +632,18 @@ export class ARExperience implements ARController {
       item.holder.updateWorldMatrix(true, false);
       for (const l of item.labels) {
         const world = l.position.clone().applyMatrix4(item.holder.matrixWorld);
-        const p = this.project(world);
-        l.el.style.display = p.visible ? '' : 'none';
-        l.el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, -50%)`;
         const text = formatLength(l.meters, units);
         if (l.el.textContent !== text) l.el.textContent = text;
+        this.placeLabel(l.el, this.project(world));
       }
     }
     if (this.measureLabel) {
       const pts = this.measureGroup.userData.ends as THREE.Vector3[] | undefined;
       if (pts && pts.length === 2) {
         const mid = pts[0].clone().add(pts[1]).multiplyScalar(0.5);
-        const p = this.project(mid);
-        this.measureLabel.style.display = p.visible ? '' : 'none';
-        this.measureLabel.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, -50%)`;
         const text = formatDistance(pts[0].distanceTo(pts[1]), units);
         if (this.measureLabel.textContent !== text) this.measureLabel.textContent = text;
+        this.placeLabel(this.measureLabel, this.project(mid));
       } else {
         this.measureLabel.style.display = 'none';
       }

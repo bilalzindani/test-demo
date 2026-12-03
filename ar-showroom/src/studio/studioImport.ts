@@ -154,7 +154,7 @@ export function turn(current: QuarterRotation, axis: 'x' | 'y' | 'z', quarterTur
   );
   const r = toMatrix4(current).premultiply(m);
   const e = r.elements; // column-major
-  return [e[0], e[4], e[8], e[1], e[5], e[9], e[2], e[6], e[10]].map((v) => Math.round(v));
+  return [e[0], e[4], e[8], e[1], e[5], e[9], e[2], e[6], e[10]].map((v) => Math.round(v) + 0); // + 0 turns -0 into 0
 }
 
 function toMatrix4(r: QuarterRotation): THREE.Matrix4 {

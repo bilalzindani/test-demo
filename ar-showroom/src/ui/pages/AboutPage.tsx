@@ -66,7 +66,7 @@ export default function AboutPage() {
               <td>Place several pieces, move, turn, copy, measure, dimension guides, real-light shading</td>
             </tr>
             <tr>
-              <td>iPhone / iPad (iOS 12+, Safari or Chrome)</td>
+              <td>iPhone / iPad (iOS 12+, Safari)</td>
               <td>Apple AR Quick Look</td>
               <td>Place, move, turn; size locked at 100%; buy button in the AR view</td>
             </tr>

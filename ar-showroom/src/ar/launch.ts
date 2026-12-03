@@ -93,8 +93,11 @@ export function launchAR(product: Product, selection: Selection, { support, onNe
       ARExperience.start({ product, selection }).catch((err: Error) => {
         console.warn('WebXR AR failed to start', err);
         if (err.name === 'NotAllowedError') toast('Camera permission is needed to place furniture in your room.', 5000);
-        else if (support.isAndroid) sceneViewer();
-        else toast('AR could not start on this device.', 4000);
+        // Catalogue models can still open in Google's own AR viewer.
+        else if (support.isAndroid && product.kind === 'model') sceneViewer();
+        else if (support.isAndroid)
+          toast('AR couldn’t start. Check that “Google Play Services for AR” is installed and up to date, then try again.', 6000);
+        else toast('AR couldn’t start on this device.', 4000);
       });
       return;
     case 'quicklook':

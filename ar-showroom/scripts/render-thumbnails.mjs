@@ -27,7 +27,9 @@ async function productIds() {
   const catalog = JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/catalog.generated.json'), 'utf8'));
   const src = await fs.readFile(path.join(ROOT, 'src/data/madeToMeasure.ts'), 'utf8');
   const configurable = [...src.matchAll(/kind: 'configurable',\s*id: '([^']+)'/g)].map((m) => m[1]);
-  return [...configurable, ...catalog.products.map((p) => p.id)];
+  const customSrc = await fs.readFile(path.join(ROOT, 'src/data/customProducts.ts'), 'utf8');
+  const custom = [...customSrc.matchAll(/^\s*id: '([^']+)'/gm)].map((m) => m[1]); // skips commented-out examples
+  return [...configurable, ...catalog.products.map((p) => p.id), ...custom];
 }
 
 const ids = only ?? (await productIds());

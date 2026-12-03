@@ -17,6 +17,8 @@ export function exportUSDZ(key: string, makeObject: () => Promise<THREE.Object3D
       const [{ USDZExporter }, object] = await Promise.all([import('three/addons/exporters/USDZExporter.js'), makeObject()]);
       const scene = new THREE.Scene();
       scene.add(object);
+      // The exporter writes each node's local matrix as it stands: make sure they are current.
+      scene.updateMatrixWorld(true);
       const exporter = new USDZExporter();
       const data = await exporter.parseAsync(scene, {
         ar: {

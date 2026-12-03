@@ -916,10 +916,10 @@
       "dimensions": {
         "width": 0.5874,
         "depth": 0.6336,
-        "height": 1.3502
+        "height": 1.3365
       },
-      "triangles": 176226,
-      "fileSize": 1473148,
+      "triangles": 176094,
+      "fileSize": 1476772,
       "materials": [
         "ceramic"
       ],

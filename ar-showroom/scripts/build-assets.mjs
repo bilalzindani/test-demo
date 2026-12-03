@@ -15,7 +15,7 @@
  */
 import { NodeIO, getBounds } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-import { center, dedup, draco, listTextureSlots, prune } from '@gltf-transform/functions';
+import { center, compactPrimitive, dedup, draco, listTextureSlots, prune } from '@gltf-transform/functions';
 import draco3d from 'draco3dgltf';
 import sharp from 'sharp';
 import fs from 'node:fs/promises';
@@ -145,6 +145,46 @@ async function optimizeTextures(doc, maxPx) {
   }
 }
 
+/**
+ * Zero-area triangles draw nothing, but their vertices still count towards the bounding box, and
+ * Draco drops them when it encodes. Left in, they shift the measured size and the floor origin
+ * (Poly Haven's potted_plant_01 has some 1.4 cm below the pot, so the plant would hover).
+ * Removes them, then the vertices only they used.
+ */
+function removeDegenerateTriangles(doc) {
+  let removed = 0;
+  const a = [];
+  const b = [];
+  const c = [];
+  for (const mesh of doc.getRoot().listMeshes()) {
+    for (const prim of mesh.listPrimitives()) {
+      const indices = prim.getIndices();
+      const position = prim.getAttribute('POSITION');
+      if (!indices || !position || prim.getMode() !== 4 /* TRIANGLES */) continue;
+      const kept = [];
+      for (let t = 0; t + 2 < indices.getCount(); t += 3) {
+        const i0 = indices.getScalar(t);
+        const i1 = indices.getScalar(t + 1);
+        const i2 = indices.getScalar(t + 2);
+        position.getElement(i0, a);
+        position.getElement(i1, b);
+        position.getElement(i2, c);
+        const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+        const ac = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+        const cross = Math.hypot(ab[1] * ac[2] - ab[2] * ac[1], ab[2] * ac[0] - ab[0] * ac[2], ab[0] * ac[1] - ab[1] * ac[0]);
+        if (cross > 1e-12) kept.push(i0, i1, i2);
+      }
+      const dropped = indices.getCount() / 3 - kept.length / 3;
+      if (dropped === 0) continue;
+      removed += dropped;
+      const ArrayType = position.getCount() > 65535 ? Uint32Array : Uint16Array;
+      prim.setIndices(doc.createAccessor().setType('SCALAR').setArray(new ArrayType(kept)).setBuffer(indices.getBuffer()));
+      compactPrimitive(prim);
+    }
+  }
+  return removed;
+}
+
 /** Vertex colours that are all white only cost bytes and force extra material variants in three.js. */
 function stripWhiteVertexColors(doc) {
   let removed = 0;
@@ -217,6 +257,7 @@ async function processItem(io, item) {
   }
 
   const glass = simplifyGlass(doc);
+  removeDegenerateTriangles(doc);
   stripWhiteVertexColors(doc);
   fixFakeAlphaMasks(doc);
   await doc.transform(dedup(), prune());

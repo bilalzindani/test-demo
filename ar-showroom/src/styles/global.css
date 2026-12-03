@@ -1310,10 +1310,6 @@ h3 {
   display: block;
 }
 
-.ar-root:xr-overlay {
-  background: transparent;
-}
-
 .ar-gesture-layer {
   position: absolute;
   inset: 0;

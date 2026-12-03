@@ -737,8 +737,8 @@ function PublishHelp({ product, onClose }: { product: StudioProduct; onClose: ()
       </p>
       <pre>{snippet}</pre>
       <p className="tip">
-        Or add it to this showroom’s catalogue for everyone: put the GLB in <code>public/models</code> and add an entry to the catalogue
-        (see the README).
+        Or add it to this showroom’s catalogue for everyone: put the GLB in <code>public/models</code> and add an entry to{' '}
+        <code>src/data/customProducts.ts</code> (steps in the README).
       </p>
     </Modal>
   );

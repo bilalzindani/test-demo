@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import type { Selection } from '../../data/types';
 import { RUG_SIZES, rugDimensions } from '../../data/madeToMeasure';
 import { footprintUVs, group, projectUVs } from './geometry';
@@ -26,7 +27,6 @@ export async function buildRug(sel: Selection, lib: FinishLibrary): Promise<THRE
     pts.push(new THREE.Vector2(0, T));
     geometry = new THREE.LatheGeometry(pts, 160);
   } else {
-    const { RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js');
     geometry = new RoundedBoxGeometry(W, T, D, 3, T / 2);
     geometry.translate(0, T / 2, 0);
   }

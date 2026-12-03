@@ -108,12 +108,14 @@ function CenterMessage({ s }: { s: ARState }) {
       </>
     );
   } else if (s.measuring) {
-    content = (
-      <div className="ar-message">
-        {s.measure.points === 0 ? 'Aim the circle at the first point' : s.measure.points === 1 ? 'Now aim at the second point' : 'Measured'}
-        <small>Tap “Add point” or anywhere on the screen.</small>
-      </div>
-    );
+    // Once both points are set the result speaks for itself (label in the room + pill below).
+    content =
+      s.measure.points < 2 ? (
+        <div className="ar-message">
+          {s.measure.points === 0 ? 'Aim the circle at where to measure from' : 'Now aim at the other end'}
+          <small>Tap “Add point” or anywhere on the screen.</small>
+        </div>
+      ) : null;
   } else if (s.pending && !s.surfaceFound) {
     content = (
       <>

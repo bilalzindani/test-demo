@@ -52,6 +52,8 @@ function loadTexture(path: string, srgb: boolean): Promise<THREE.Texture> {
       tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
       tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
       tex.userData.shared = true; // cached for the session; never disposed with a model
+      // iPhone AR (USDZ export): store these photo textures as JPEG, several times smaller than PNG.
+      tex.userData.mimeType = 'image/jpeg';
       return tex;
     });
     p.catch(() => textureCache.delete(path));
