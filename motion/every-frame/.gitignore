@@ -1,0 +1,13 @@
+node_modules
+.DS_Store
+# build products (build.sh regenerates them)
+out/qa
+out/render
+public/audio/mix.wav
+public/audio/mix-nobgm.wav
+# third-party music: used inside the film under the Mixkit licence, not redistributed as a file
+audio-src/*.mp3
+public/audio/bgm-arranged.wav
+
+# the repo root ignores lib/ (Python template); this project needs its src/lib
+!src/lib/

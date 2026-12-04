@@ -1,0 +1,8 @@
+# audio pipeline (scripts/arrange_bgm.py, scripts/mix.py)
+numpy
+scipy
+librosa
+soundfile
+pyloudnorm
+fonttools
+brotli

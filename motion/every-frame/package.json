@@ -1,0 +1,24 @@
+{
+  "name": "every-frame-is-a-decision",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EVERY FRAME IS A DECISION — a 52 s kinetic manifesto on motion design (Remotion). Shot grammar from video-shotcraft, directing and sound method from lemo-opuscar.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "build": "./build.sh",
+    "qa": "node scripts/qa.mjs",
+    "still": "remotion still src/index.ts EveryFrame"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.484",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "remotion": "4.0.484"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "4.0.484",
+    "@remotion/renderer": "4.0.484",
+    "@types/react": "19.2.17",
+    "typescript": "6.0.3"
+  }
+}

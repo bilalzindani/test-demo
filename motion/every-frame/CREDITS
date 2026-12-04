@@ -1,0 +1,49 @@
+EVERY FRAME IS A DECISION — Study Nº 01
+Credits and licences for everything in the film that was not made for it.
+
+MUSIC
+  "Cat Walk" by Arulo — Mixkit (https://mixkit.co), Mixkit Stock Music Free License.
+  Source: https://assets.mixkit.co/music/371/371.mp3
+  Edits: rearranged on the film's beat grid by scripts/arrange_bgm.py (bars 8–23, 48–51, 60–;
+  a 0.30 s tape-stop before HOLD; silences at the opening and at HOLD; fade on the tail).
+  The track is used inside the film. It is not redistributed as a file in this repository:
+  build.sh downloads it from Mixkit.
+
+SOUND EFFECTS (Freesound, CC0 1.0 — public domain dedication, no attribution required; credited anyway)
+  534094  clock-tick-01.flac — pbimal                 https://freesound.org/people/pbimal/sounds/534094/
+  815493  Mechanical switch (latch) 02 — xkeril       https://freesound.org/people/xkeril/sounds/815493/
+  700527  Rewind Short.wav — LuKaiX                   https://freesound.org/people/LuKaiX/sounds/700527/   (varispeed ×2)
+  683101  quick woosh — florianreichelt               https://freesound.org/people/florianreichelt/sounds/683101/
+  877978  Whoosh Fast Pass-By — Qvantor               https://freesound.org/people/Qvantor/sounds/877978/
+  446010  Backwards Whoosh — SlavicMagic              https://freesound.org/people/SlavicMagic/sounds/446010/
+  685256  Riser sound effect short.wav — syntheffects https://freesound.org/people/syntheffects/sounds/685256/
+  856174  Subterranean Deep Sub-Bass Rumble Drop — brktkrgll https://freesound.org/people/brktkrgll/sounds/856174/
+  157245  boom.wav — Snapper4298                      https://freesound.org/people/Snapper4298/sounds/157245/
+  792463  Rubber sound — hz37                         https://freesound.org/people/hz37/sounds/792463/   (trimmed, faded in)
+  520684  Contarex camera shutter.wav — Tonik1105     https://freesound.org/people/Tonik1105/sounds/520684/
+  872341  Click_9 — SignatureSoundsOrg                https://freesound.org/people/SignatureSoundsOrg/sounds/872341/
+  Files are the Freesound HQ MP3 previews (public/audio/sfx, manifest in audio-manifest.json).
+  The projector, claw, paper ticks, thuds, ratchet clicks and film-tail flapping are procedural (scripts/foley.py).
+
+FONTS (SIL Open Font License 1.1 — licence texts in public/fonts/)
+  Archivo (variable, wght 100–900, wdth 62–125) — The Archivo Project Authors, Omnibus-Type
+  Instrument Serif (Regular, Italic) — The Instrument Serif Project Authors
+  JetBrains Mono (variable) — The JetBrains Mono Project Authors
+
+CODE AND METHOD
+  Lemo-Opuscar by Lemomo (LemoLab) — https://github.com/lemomo-ai/lemo-opuscar
+    · scripts/foley.py adapts click/clack/whoosh/thump/creak/limit/add from core/audio/sfx.py
+      (MIT License; notice in scripts/LICENSE-lemo-opuscar-MIT.txt). Changed: seeded RNG, extra parameters,
+      new projector/spin/claw/paper_tick/tail_flap voices.
+    · The directing method (DIRECTOR.md) and the Swiss Motion style sheet were followed, not copied
+      (docs: CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, used under the library's
+      additional permission for making films). Nothing from its demo films is in this film.
+  video-shotcraft by Vincentwei1021 — https://github.com/Vincentwei1021/video-shotcraft (Apache License 2.0)
+    · The easing set in src/lib/ease.ts (bezier solver, EASE curves, ramp) follows demos/_fixtures/Polish.tsx,
+      with its tuned values; shot grammar from its recipe cards (text-as-mask rush, sakuga on threes/ones,
+      split-text stagger, overshoot settle, 3D type wall) and its aesthetic rules (R/Q/S/P) as the review checklist.
+  Remotion (https://remotion.dev) — rendering. Remotion is free for individuals and small companies; larger
+  companies need a Remotion company licence (https://remotion.pro/license).
+
+Everything else — story, design, animation, layout, sound design and mix — was made for this film.
+The person who publishes the film is responsible for the materials used in it.
