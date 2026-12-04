@@ -1,5 +1,5 @@
 import React from "react";
-import { C, FONT, GRADIENT_TEXT } from "../theme";
+import { C, FONT, GRADIENT_TEXT, serifPx } from "../theme";
 import { ease, phraseWords, tw } from "../lib/time";
 
 export type WordStyle = "normal" | "dim" | "accent" | "serif" | "ink" | "inkDim" | "inkAccent";
@@ -30,14 +30,14 @@ const wordCss = (s: WordStyle, size: number): React.CSSProperties => {
     case "inkDim":
       return { color: "rgba(23,20,28,0.45)" };
     case "serif":
-      return { fontFamily: FONT.serif, fontStyle: "italic", fontWeight: 400, fontSize: size * 1.14, letterSpacing: "-0.01em" };
+      return { fontFamily: FONT.serif, fontStyle: "italic", fontWeight: "var(--serif-weight)", fontSize: serifPx(size * 1.14), letterSpacing: "var(--serif-track)" };
     case "inkAccent":
       return {
         fontFamily: FONT.serif,
         fontStyle: "italic",
-        fontWeight: 400,
-        fontSize: size * 1.16,
-        letterSpacing: "-0.01em",
+        fontWeight: "var(--serif-weight)",
+        fontSize: serifPx(size * 1.16),
+        letterSpacing: "var(--serif-track)",
         backgroundImage: "linear-gradient(100deg, #FF6A3D 0%, #E8506E 45%, #A9408F 80%, #FF6A3D 100%)",
         backgroundSize: "220% 100%",
         WebkitBackgroundClip: "text",
@@ -49,9 +49,9 @@ const wordCss = (s: WordStyle, size: number): React.CSSProperties => {
       return {
         fontFamily: FONT.serif,
         fontStyle: "italic",
-        fontWeight: 400,
-        fontSize: size * 1.16,
-        letterSpacing: "-0.01em",
+        fontWeight: "var(--serif-weight)",
+        fontSize: serifPx(size * 1.16),
+        letterSpacing: "var(--serif-track)",
         backgroundImage: GRADIENT_TEXT,
         backgroundSize: "220% 100%",
         WebkitBackgroundClip: "text",
@@ -89,9 +89,9 @@ export const Words: React.FC<Props> = ({
     <div
       style={{
         fontFamily: FONT.sans,
-        fontWeight: 520,
+        fontWeight: "var(--head-weight)" as unknown as number,
         fontSize: size,
-        letterSpacing: "-0.042em",
+        letterSpacing: "var(--head-track)",
         lineHeight,
         textAlign: align,
         whiteSpace: "pre-wrap",

@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import { FPS, tw } from "./lib/time";
 import { loadFonts } from "./lib/fonts";
-import { C } from "./theme";
+import { C, Cut, TYPE } from "./theme";
 import { Finish, WarmAurora } from "./components/Atmos";
 import { Effortless, HiPenny, Problem } from "./scenes/Intro";
 import { Connect, Rest, Show, Snap } from "./scenes/Workflow";
@@ -34,13 +34,13 @@ const SCENES: SceneDef[] = [
   { from: 40.3, to: 45.0, C: Cta },
 ];
 
-export const Penny: React.FC = () => {
+export const Penny: React.FC<{ cut?: Cut }> = ({ cut = "v1" }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   // Persistent warm aurora behind the product walkthrough (S4 → S10).
   const wf = tw(t, [7.3, 7.7]) * (1 - tw(t, [22.2, 22.7]));
   return (
-    <AbsoluteFill style={{ background: C.ink }}>
+    <AbsoluteFill style={{ background: C.ink, ...TYPE[cut] }}>
       {wf > 0 ? (
         <AbsoluteFill style={{ opacity: wf }}>
           <WarmAurora t={t} rise={0.82 + Math.sin(t * 0.4) * 0.04} intensity={0.95} />
@@ -54,7 +54,8 @@ export const Penny: React.FC = () => {
         ) : null,
       )}
       <Finish frame={frame} vignette={0.5 - 0.38 * tw(t, [4.35, 4.6]) * (1 - tw(t, [7.35, 7.6]))} />
-      <Audio src={staticFile("audio/mix.wav")} />
+      {/* v1: synthesized SFX · v2: CC0 library SFX (assets/sfx) */}
+      <Audio src={staticFile(cut === "v2" ? "audio/mix_v2.wav" : "audio/mix.wav")} />
     </AbsoluteFill>
   );
 };

@@ -8,6 +8,9 @@
     "vo": "python3 tools/build_vo.py",
     "audio": "python3 tools/build_audio.py",
     "render": "remotion render Penny out/penny.mp4 --crf=18 --audio-bitrate=320k",
+    "fetch-sfx": "python3 tools/fetch_sfx.py",
+    "audio:v2": "python3 tools/build_audio.py --sfx library",
+    "render:v2": "remotion render PennyV2 out/penny_v2.mp4 --crf=18 --audio-bitrate=320k",
     "still": "remotion still Penny"
   },
   "dependencies": {

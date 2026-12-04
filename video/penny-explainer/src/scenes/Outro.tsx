@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { ArrowRight, CircleCheck, Clock, Coins, FileText, Receipt, TriangleAlert } from "lucide-react";
-import { C, FONT, GRADIENT_TEXT, glass } from "../theme";
+import { C, FONT, GRADIENT_TEXT, glass, serifPx } from "../theme";
 import { ease, ev, rand, spr, tw, wordAt } from "../lib/time";
 import { Words } from "../components/Words";
 import { Orb } from "../components/Orb";
@@ -138,8 +138,8 @@ export const StopStart: React.FC<{ t: number }> = ({ t }) => {
               style={{
                 fontFamily: FONT.serif,
                 fontStyle: "italic",
-                fontSize: 96,
-                letterSpacing: "-0.01em",
+                fontSize: serifPx(96),
+                letterSpacing: "var(--serif-track)",
                 color: "rgba(246,241,234,0.42)",
                 opacity: weeks * (1 - weeksOut),
                 filter: weeks < 1 ? `blur(${(1 - weeks) * 10}px)` : undefined,
@@ -155,8 +155,8 @@ export const StopStart: React.FC<{ t: number }> = ({ t }) => {
               style={{
                 fontFamily: FONT.serif,
                 fontStyle: "italic",
-                fontSize: 104,
-                letterSpacing: "-0.01em",
+                fontSize: serifPx(104),
+                letterSpacing: "var(--serif-track)",
                 backgroundImage: GRADIENT_TEXT,
                 WebkitBackgroundClip: "text",
                 backgroundClip: "text",
@@ -331,7 +331,7 @@ export const Cta: React.FC<{ t: number }> = ({ t }) => {
           textAlign: "center",
           fontFamily: FONT.serif,
           fontStyle: "italic",
-          fontSize: 50,
+          fontSize: serifPx(50),
           color: C.textDim,
           opacity: tag,
           transform: `translateY(${(1 - tag) * 20}px)`,

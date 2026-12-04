@@ -65,7 +65,7 @@ const Sheet = () => {
               borderRight: "1px solid rgba(255,255,255,0.06)",
               borderBottom: "1px solid rgba(255,255,255,0.06)",
               color: c.startsWith("#") || c.startsWith("=") ? C.red : i < 3 ? "rgba(237,231,223,0.5)" : "#EDE7DF",
-              fontFamily: c.startsWith("=") || c.startsWith("#") ? "monospace" : FONT.sans,
+              fontFamily: c.startsWith("=") || c.startsWith("#") ? FONT.mono : FONT.sans,
             }}
           >
             {c}

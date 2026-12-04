@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { ArrowLeftRight, ArrowUp, FileText, LayoutDashboard, MessageCircle, Receipt, Sun, TrendingUp, Zap } from "lucide-react";
-import { C, FONT, glass } from "../theme";
+import { C, FONT, glass, label } from "../theme";
 import { ease, ev, keys, spr, tw, wordAt } from "../lib/time";
 import { Words } from "../components/Words";
 import { Orb } from "../components/Orb";
@@ -75,7 +75,7 @@ const Tile: React.FC<{ x: number; y: number; w: number; h: number; children: Rea
 );
 
 const Label: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div style={{ fontSize: 22, color: C.textDim, fontWeight: 500, display: "flex", alignItems: "center", gap: 10 }}>{children}</div>
+  <div style={{ ...label(22), color: C.textDim, fontWeight: 500, display: "flex", alignItems: "center", gap: 10 }}>{children}</div>
 );
 
 const IN = [42, 48, 45, 52, 58, 55, 61, 64, 60, 68, 72, 78];
@@ -242,7 +242,7 @@ export const Dashboard: React.FC<{ t: number }> = ({ t }) => {
             <Tile x={270} y={545} w={1300} h={330} hi={chartFocus}>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
                 <Label>Cash flow · last 12 months</Label>
-                <div style={{ display: "flex", gap: 22, fontSize: 18, color: C.textDim }}>
+                <div style={{ display: "flex", gap: 22, ...label(18), color: C.textDim }}>
                   <span><span style={{ color: C.teal }}>●</span> In</span>
                   <span><span style={{ color: C.copper }}>●</span> Out</span>
                   <span><span style={{ color: C.amber }}>●</span> Net</span>
@@ -257,7 +257,7 @@ export const Dashboard: React.FC<{ t: number }> = ({ t }) => {
                   <g key={i}>
                     <rect x={x - 22} y={chartY + ch - (v / 90) * ch * g} width={18} height={(v / 90) * ch * g} rx={5} fill="rgba(95,227,204,0.55)" />
                     <rect x={x + 2} y={chartY + ch - (OUT[i] / 90) * ch * g} width={18} height={(OUT[i] / 90) * ch * g} rx={5} fill="rgba(255,122,69,0.55)" />
-                    <text x={x} y={chartY + ch + 34} fill="rgba(246,241,234,0.4)" fontSize={17} textAnchor="middle" fontFamily="Inter Var">
+                    <text x={x} y={chartY + ch + 34} fill="rgba(246,241,234,0.4)" fontSize={17} textAnchor="middle" style={{ fontFamily: "var(--font-label)" }}>
                       {MONTHS[i]}
                     </text>
                   </g>

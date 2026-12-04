@@ -220,7 +220,7 @@ export const Paper: React.FC<{ w?: number; merchant: string; total: string; scan
         clipPath: `polygon(0% 0%, 100% 0%, ${zig})`,
         padding: w * 0.09,
         boxSizing: "border-box",
-        fontFamily: "'Courier New', monospace",
+        fontFamily: FONT.receipt,
         color: "#2B2620",
         position: "relative",
       }}

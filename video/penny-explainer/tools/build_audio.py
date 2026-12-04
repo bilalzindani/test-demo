@@ -3,9 +3,11 @@
 
 Reads  src/data/events.json  (the same named moments the scenes animate to)
        public/audio/vo.wav   (built by tools/build_vo.py)
-Writes public/audio/mix.wav  (48 kHz stereo, about -14 LUFS, -1 dBTP)
+Writes public/audio/mix.wav     (v1: SFX synthesized here)
+       public/audio/mix_v2.wav  (v2, --sfx library: SFX are CC0 library recordings from assets/sfx)
+       48 kHz stereo, about -14 LUFS, -1.2 dBTP
 
-    python3 tools/build_audio.py [--stems DIR]
+    python3 tools/build_audio.py [--sfx synth|library] [--stems DIR]
 
 Music: 120 BPM in F major. Bar lines fall on 0.5 + 2k seconds, so both drops (4.5, 24.5),
 the breakdown (22.5), the muffled "weeks" bar (34.5) and the logo hit (40.5) land on the grid
@@ -858,11 +860,120 @@ def limiter(x, ceiling_db=-1.2, look=0.004, rel=0.09):
     return x * out[:, None], float(20 * np.log10(out.min()))
 
 
+# ───────────────────────────── library SFX (v2) ─────────────────────────────
+# v2 plays real recordings from public CC0 libraries (assets/sfx, see sources.json) instead of the synths above.
+
+_LIB: dict[str, np.ndarray] = {}
+
+
+def lib_sample(key: str) -> np.ndarray:
+    if key not in _LIB:
+        y, sr = sf.read(ROOT / "assets/sfx" / f"{key}.wav", always_2d=True)
+        assert sr == SR, key
+        _LIB[key] = y if y.shape[1] == 2 else y[:, 0]
+    return _LIB[key].copy()
+
+
+def repitch(y: np.ndarray, st: float) -> np.ndarray:
+    """Varispeed pitch shift (like a sampler): +st semitones plays faster."""
+    if not st:
+        return y
+    from fractions import Fraction
+    fr = Fraction(2 ** (-st / 12)).limit_denominator(240)
+    return signal.resample_poly(y, fr.numerator, fr.denominator, axis=0)
+
+
+def loudest_at(y: np.ndarray) -> float:
+    m = y if y.ndim == 1 else y.mean(axis=1)
+    w = N(0.02)
+    e = np.convolve(m ** 2, np.ones(w) / w, "same")
+    return float(np.argmax(e) / SR)
+
+
+def cap(y: np.ndarray, d: float | None, fade: float = 0.12) -> np.ndarray:
+    if d is None or len(y) <= N(d):
+        return y
+    y = y[: N(d)].copy()
+    n = N(min(fade, d / 3))
+    ramp = np.linspace(1, 0, n)
+    y[-n:] *= ramp[:, None] if y.ndim == 2 else ramp
+    return y
+
+
+def library_cue(name: str, e: dict, spec: dict, seed: int) -> tuple[np.ndarray, float]:
+    """Return (audio, start time) for one events.json cue."""
+    t, dur = e["t"], e.get("dur", 0.5)
+    y = lib_sample(spec["sample"])
+    if spec.get("pitch"):
+        y = repitch(y, e.get("pitch", 0))
+    align = spec.get("align", "onset")
+    if align == "roll":  # a counter / sweep: the same tick, re-triggered
+        r = np.random.default_rng(seed)
+        rate = 23.0 if dur > 0.8 else 30.0
+        out = np.zeros(N(dur + 0.1) + len(y))
+        k = 0.0
+        while k < dur:
+            x = repitch(y, 4 * k / dur + r.uniform(-0.3, 0.3))
+            g = r.uniform(0.6, 1.0) * min(1, (k + 0.05) / 0.1) * min(1, (dur - k) / 0.2 + 0.2)
+            i = N(k)
+            out[i: i + len(x)] += (x if x.ndim == 1 else x.mean(axis=1)) * g
+            k += 1 / rate
+        return out, t
+    if align == "segment":  # a slice of a longer take (typing)
+        a = N(spec.get("from", 0.0))
+        y = y[a: a + N(dur + 0.05)].copy()
+        n = N(0.02)
+        ramp = np.linspace(0, 1, n)
+        y[:n] *= ramp[:, None] if y.ndim == 2 else ramp
+        return cap(y, dur + 0.05, 0.05), t
+    y = cap(y, spec.get("max"))
+    if spec.get("layer"):
+        z = cap(lib_sample(spec["layer"]), spec.get("max")) * db(spec.get("layer_gain", -6))
+        if z.ndim == 1 and y.ndim == 2:
+            z = np.stack([z, z], axis=1)
+        if y.ndim == 1 and z.ndim == 2:
+            y = np.stack([y, y], axis=1)
+        n = max(len(y), len(z))
+        y = np.pad(y, ((0, n - len(y)),) + ((0, 0),) * (y.ndim - 1)) + np.pad(z, ((0, n - len(z)),) + ((0, 0),) * (z.ndim - 1))
+    if align == "peak":
+        return y, t + spec.get("lead", 0.1) - loudest_at(y)
+    if align == "end":  # risers: the climax lands exactly on t + dur, then cut for the hit
+        pk = loudest_at(y)
+        y = y[: N(pk + 0.03)].copy()
+        n = N(0.025)
+        ramp = np.linspace(1, 0, n)
+        y[-n:] *= ramp[:, None] if y.ndim == 2 else ramp
+        start = t + dur - pk
+        if start < t:  # longer than the cue: fade it in from the cue time
+            k = N(t - start + 0.25)
+            fin = np.clip(np.arange(len(y)) / max(1, k), 0, 1) ** 2
+            y *= fin[:, None] if y.ndim == 2 else fin
+        return y, start
+    return y, t
+
+
+def library_sfx(events: dict, dur: float) -> Bus:
+    cfg = json.loads((ROOT / "src/data/sfx_library.json").read_text())
+    bus = Bus(dur)
+    for name, e in events.items():
+        kind = e.get("sfx")
+        if not kind:
+            continue
+        spec = {**cfg["kinds"][kind], **cfg["events"].get(name, {})}
+        x, start = library_cue(name, e, spec, zlib.crc32(name.encode()) % 100000)
+        x = x * min(db(-11.0 - max_momentary(x)), 1 / (np.max(np.abs(x)) + 1e-9))
+        bus.add(x, start, e.get("gain", 0) + spec.get("trim", 0), e.get("pan", 0), SEND.get(kind, 0.08) * 0.5)
+    return bus
+
+
 # ───────────────────────────── main ─────────────────────────────
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stems", type=Path)
+    ap.add_argument("--sfx", choices=["synth", "library"], default="synth",
+                    help="synth: v1 sound design synthesized here · library: v2, recordings from CC0 libraries")
+    ap.add_argument("--out", type=Path, help="default public/audio/mix.wav (synth) or mix_v2.wav (library)")
     args = ap.parse_args()
 
     vo_json = json.loads((ROOT / "src/data/vo.json").read_text())
@@ -889,17 +1000,20 @@ def main():
     g = db(-23.0 - lufs(music))
     music, music_send = music * g, music_send * g
 
-    print("sfx…")
-    sfx = Bus(dur)
-    for name, e in events.items():
-        kind = e.get("sfx")
-        if not kind:
-            continue
-        seed = zlib.crc32(name.encode()) % 100000
-        x = SFX[kind](e, seed)
-        # level by loudness (so a long bell and a 5 ms click with the same gain feel alike), peak-capped at 0 dBFS
-        x = x * min(db(-11.0 - max_momentary(x)), 1 / (np.max(np.abs(x)) + 1e-9))
-        sfx.add(x, e["t"] + OFFSET.get(kind, 0.0), e.get("gain", 0), e.get("pan", 0), SEND.get(kind, 0.08))
+    print(f"sfx ({args.sfx})…")
+    if args.sfx == "library":
+        sfx = library_sfx(events, dur)
+    else:
+        sfx = Bus(dur)
+        for name, e in events.items():
+            kind = e.get("sfx")
+            if not kind:
+                continue
+            seed = zlib.crc32(name.encode()) % 100000
+            x = SFX[kind](e, seed)
+            # level by loudness (so a long bell and a 5 ms click with the same gain feel alike), peak-capped at 0 dBFS
+            x = x * min(db(-11.0 - max_momentary(x)), 1 / (np.max(np.abs(x)) + 1e-9))
+            sfx.add(x, e["t"] + OFFSET.get(kind, 0.0), e.get("gain", 0), e.get("pan", 0), SEND.get(kind, 0.08))
 
     sfx_rev = reverb(sfx.send) * 0.55
     music_rev = reverb(music_send) * 0.5
@@ -928,7 +1042,7 @@ def main():
     print(f"integrated {lufs(mix):.2f} LUFS · true peak {20 * np.log10(true_peak(mix)):.2f} dBTP · max GR {gr:.1f} dB")
     print(f"vo {lufs(vo_st):.1f} · bed {lufs(bed):.1f} · sfx {lufs(fx):.1f} (pre-master)")
 
-    out = ROOT / "public/audio/mix.wav"
+    out = args.out or ROOT / ("public/audio/mix_v2.wav" if args.sfx == "library" else "public/audio/mix.wav")
     sf.write(out, mix.astype(np.float32), SR, subtype="PCM_16")
     print("wrote", out)
     if args.stems:
