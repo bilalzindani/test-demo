@@ -1,0 +1,69 @@
+ROOMORA: AR FURNITURE SHOWROOM
+How to run it on your computer
+===============================
+
+1. INSTALL NODE.JS (once)
+   Download the "LTS" version from https://nodejs.org and install it.
+   Roomora needs version 22.12 or newer.
+
+2. START ROOMORA
+   First unzip the download. On Windows: right-click the zip file, choose
+   "Extract All", and open the extracted folder. A Mac unzips it when you
+   double-click it.
+
+   Windows:  double-click START-WINDOWS.bat
+             If Windows says it protected your PC: click "More info", then
+             "Run anyway".
+   Mac:      double-click START-MAC.command
+             If the Mac says it can't check the file: open System Settings,
+             go to Privacy & Security, scroll down and click "Open Anyway".
+
+   Choose 1 to use it on this computer. Your browser opens at
+   http://localhost:5173.
+
+   The first start installs what Roomora needs. That takes a few minutes and
+   needs the internet. After that it starts in seconds.
+
+   Keep the black window open while you use Roomora. Close it to stop.
+
+   Without the start files (Linux, or any computer), open a terminal in this
+   folder and run:
+       npm install
+       npm run dev
+   Then open http://localhost:5173
+
+3. TRY AR ON YOUR PHONE
+   You need Android with Chrome, or an iPhone/iPad with Safari, on the same
+   Wi-Fi as the computer.
+
+   a. Start Roomora and choose 2 (or run: npm run dev:https).
+   b. The window shows a "Network" address, like https://192.168.1.20:5173
+      Open that address in the browser on your COMPUTER.
+   c. Open a product, click "View in your room" and scan the QR code with
+      your phone's camera.
+   d. The browser warns that the connection is not private. That's expected:
+      the security certificate was made on your own computer.
+        Computer and Android: click "Advanced", then "Proceed".
+        iPhone: tap "Show Details", then "visit this website".
+   e. On the phone, tap "View in your room", allow the camera, and point the
+      phone at the floor.
+
+   Windows may ask whether Node.js can use the network. Click "Allow",
+   otherwise the phone can't connect.
+
+IF SOMETHING GOES WRONG
+   "node is not recognized" or "command not found":
+       Install Node.js (step 1), then close the window and start again.
+   The install fails:
+       Check the internet connection, delete the "node_modules" folder and
+       start again.
+   The phone can't open the page:
+       Use the https:// Network address, not "localhost". Check that both are
+       on the same Wi-Fi, and that Node.js is allowed through the firewall.
+   "Port 5173 is in use":
+       Roomora is already running in another window. Close it first.
+
+MORE
+   README.md                       everything else: adding your own furniture,
+                                   your brand name and colours, putting it online
+   docs/DEVICE-TEST-CHECKLIST.md   testing AR on real phones, including true size

@@ -58,6 +58,8 @@ test.describe('shop', () => {
     expect(link).toContain('size=4-seater');
     expect(link).toContain('fabric=velvet-emerald');
     expect(link).toContain('ar=1');
+    // Running on this computer (localhost): explains how to reach it from a phone.
+    await expect(dialog.getByRole('note')).toContainText('only works on this computer');
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
   });

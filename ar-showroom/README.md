@@ -47,7 +47,12 @@ AR needs **HTTPS** (browsers only give the camera to secure sites); `localhost` 
 
 ## Run it
 
-Needs Node 20 or newer.
+Needs [Node.js](https://nodejs.org) 22.12 or newer (the LTS version is fine).
+
+**Easiest:** double-click `START-WINDOWS.bat` (Windows) or `START-MAC.command` (Mac). They install what's needed the first time,
+then let you choose between this computer and your phone. Plain-language steps are in [`HOW-TO-RUN.txt`](HOW-TO-RUN.txt).
+
+**From a terminal:**
 
 ```bash
 cd ar-showroom
@@ -55,8 +60,9 @@ npm install
 npm run dev          # http://localhost:5173
 ```
 
-**On your phone:** `npm run dev:https` serves on your local network over HTTPS (self-signed certificate: tap through the warning).
-Open the `https://<your-computer's-IP>:5173` address it prints on a phone on the same Wi-Fi.
+**On your phone:** `npm run dev:https` serves on your local network over HTTPS, which phones need for the camera. Open the
+`https://<your-computer's-IP>:5173` Network address it prints on the computer and scan a product's QR code, or type the address
+on a phone on the same Wi-Fi. The certificate is self-signed, so browsers warn first: continue anyway.
 
 | Command | |
 | --- | --- |
