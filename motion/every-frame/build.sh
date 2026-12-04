@@ -17,12 +17,12 @@ python3 scripts/mix.py
 cp out/render/mix.wav out/render/mix-nobgm.wav public/audio/
 
 # 3. picture: rendered muted; the mix is muxed with ffmpeg so sync is sample-exact (measured lag: 0 samples)
-npx remotion render src/index.ts EveryFrame out/render/picture.mp4 --muted --crf=21 --x264-preset=slow
+npx remotion render src/index.ts EveryFrame out/render/picture.mp4 --muted --crf=24 --x264-preset=slow
 
 # 4. deliverables
 ffmpeg -v error -y -i out/render/picture.mp4 -i out/render/mix.wav -map 0:v -map 1:a -c:v copy \
   -c:a aac -b:a 256k -ar 48000 -shortest -movflags +faststart out/every-frame.mp4
 ffmpeg -v error -y -i out/render/mix-nobgm.wav -c:a aac -b:a 256k out/every-frame-sfx-stem.m4a
-npx remotion still src/index.ts EveryFrame out/render/poster.png --frame=940 --scale=1
+npx remotion still src/index.ts EveryFrame out/render/poster.png --frame=425 --scale=1
 convert out/render/poster.png -quality 90 poster.jpg
 echo "done: out/every-frame.mp4, out/every-frame-sfx-stem.m4a, poster.jpg"

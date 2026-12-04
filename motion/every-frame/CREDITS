@@ -26,16 +26,18 @@ SOUND EFFECTS (Freesound, CC0 1.0 — public domain dedication, no attribution r
   The projector, claw, paper ticks, thuds, ratchet clicks and film-tail flapping are procedural (scripts/foley.py).
 
 FONTS (SIL Open Font License 1.1 — licence texts in public/fonts/)
-  Archivo (variable, wght 100–900, wdth 62–125) — The Archivo Project Authors, Omnibus-Type
-  Instrument Serif (Regular, Italic) — The Instrument Serif Project Authors
-  JetBrains Mono (variable) — The JetBrains Mono Project Authors
+  Fraunces (variable roman and italic: opsz, wght, SOFT, WONK) — The Fraunces Project Authors
+    (github.com/undercasetype/Fraunces); latin subset as packaged by Fontsource (@fontsource-variable/fraunces)
+  Caveat (variable, wght 400–700) — The Caveat Project Authors (github.com/googlefonts/caveat);
+    latin subset as packaged by Fontsource (@fontsource-variable/caveat)
 
 CODE AND METHOD
   Lemo-Opuscar by Lemomo (LemoLab) — https://github.com/lemomo-ai/lemo-opuscar
     · scripts/foley.py adapts click/clack/whoosh/thump/creak/limit/add from core/audio/sfx.py
       (MIT License; notice in scripts/LICENSE-lemo-opuscar-MIT.txt). Changed: seeded RNG, extra parameters,
       new projector/spin/claw/paper_tick/tail_flap voices.
-    · The directing method (DIRECTOR.md) and the Swiss Motion style sheet were followed, not copied
+    · The directing method (DIRECTOR.md) and the risograph, crayon-book, marker-paper and iPad-sketch style sheets
+      (and, for the first cut, the Swiss Motion style sheet) were followed, not copied
       (docs: CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, used under the library's
       additional permission for making films). Nothing from its demo films is in this film.
   video-shotcraft by Vincentwei1021 — https://github.com/Vincentwei1021/video-shotcraft (Apache License 2.0)

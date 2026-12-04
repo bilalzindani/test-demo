@@ -1,15 +1,16 @@
 // OUTRO — "Don't just move it. Mean ıt." The dot steps aside, waits for its line, winds up and lands as the
-// tittle of the dotless ı (the payoff planted in WEIGHT). Then the camera pulls all the way back: this frame is
-// one cell of a strip of film, the frames we made to its left, blank frames to its right. The gate stays; the
-// claw pulls the strip on by one, and a blank frame stops in the gate. The next one is yours.
-// Lemo: an ending that echoes the opening (a dot on a line of frames → a frame on a line of frames), scale reveal.
+// tittle of the dotless ı (the payoff planted in WEIGHT), exactly where Fraunces Italic puts its own. Then the
+// camera pulls all the way back: this frame is one sheet of animation paper on the desk, the drawings we made
+// laid out to its left, blank sheets to its right. A pink marker frame stays where the camera was; the row
+// slides on by one, and a blank sheet stops inside it. The next one is yours.
+// Lemo: an ending that echoes the opening (a dot on a line of frames → a sheet in a row of sheets), scale reveal.
 import React from 'react';
 import { AbsoluteFill, Freeze, useCurrentFrame } from 'remotion';
-import { C, GROUND, archivo, mono, serifItalic, alpha } from '../lib/tokens';
-import { EASE, bezier, clamp01, mix, ramp } from '../lib/ease';
+import { C, GLYPH, GROUND, alpha, display } from '../lib/tokens';
+import { EASE, bezier, clamp01, hash, mix, ramp } from '../lib/ease';
 import { lf, SHOTS, TOTAL } from '../lib/timeline';
-import { measure } from '../lib/measure';
-import { Caption, Dot, Reveal } from '../components/Caption';
+import { baseline, measure } from '../lib/measure';
+import { Dot, Hand, Sheet, Stroke, roughArrow, roughPoly } from '../components/hand';
 import { Stagger } from './Stagger';
 import { Anticipate } from './Anticipate';
 import { Overshoot } from './Overshoot';
@@ -19,22 +20,21 @@ import { Hold } from './Hold';
 
 const L = lf(100);
 const SNAP = bezier(0.7, 0, 0.2, 1);
-const L1 = archivo(112, 800, 100, -0.035);
 const S2 = 380;
-const ST2 = serifItalic(S2);
+const ST2 = display(S2, 800, -0.02, true);
 const LEFT = 150;
-const TOP1 = 300;
-const TOP2 = 440;
+const TOP1 = 262;
+const TOP2 = 400;
 const D0 = 48;
-const DT = 40; // tittle size
 const WAIT = { x: 1560, y: 300 };
 const LAND = L(103.5);
 const LEAP = LAND - 10;
 const PULL0 = L(106);
 const PULL1 = L(108.6);
 const S_END = 0.16;
-const G = 170; // gap between cells, full scale
-const ADV0 = PULL1 + 4; // the claw pulls one frame on
+const G = 260; // gap between sheets, full scale
+const MARGIN = 150; // punched margin above each sheet
+const ADV0 = PULL1 + 4;
 const ADV1 = ADV0 + 7;
 
 const CELLS: { C: React.FC; at: number; k: keyof typeof SHOTS }[] = [
@@ -46,15 +46,26 @@ const CELLS: { C: React.FC; at: number; k: keyof typeof SHOTS }[] = [
   { C: Stagger, at: 90, k: 'stagger' },
 ];
 
+// a sheet of animation paper's punched margin
+const Punch: React.FC<{ under: string }> = ({ under }) => (
+  <div style={{ position: 'absolute', left: 0, top: -MARGIN, width: 1920, height: MARGIN, background: C.paper }}>
+    <div style={{ position: 'absolute', left: 943, top: 52, width: 34, height: 34, borderRadius: '50%', background: under }} />
+    <div style={{ position: 'absolute', left: 264, top: 54, width: 112, height: 30, borderRadius: 15, background: under }} />
+    <div style={{ position: 'absolute', left: 1544, top: 54, width: 112, height: 30, borderRadius: 15, background: under }} />
+  </div>
+);
+
 export const Outro: React.FC = () => {
   const f = useCurrentFrame();
-  const g = GROUND.ink;
+  const g = GROUND.cream;
   const globalF = SHOTS.outro.from + f;
 
-  // tittle position of the dotless ı (Instrument Serif Italic: tittle centre at 0.2105 em, 0.6575 em)
-  const penX = LEFT + measure('Mean', ST2).w + S2 * 0.26;
-  const tx = penX + 0.2105 * S2;
-  const ty = TOP2 + 0.84 * S2 - 0.6575 * S2;
+  // tittle of the dotless ı, Fraunces Italic 800
+  const base2 = baseline(ST2);
+  const [idx, idy, idd] = GLYPH.iDotItalic800;
+  const tx = LEFT + measure('Mean ', ST2).w + idx * S2;
+  const ty = TOP2 + base2 - idy * S2;
+  const DT = idd * S2;
 
   // dot: hit → step aside → hover → wind-up → leap → land → settle
   let x = 960, y = 540, sx = 1, sy = 1, d = D0;
@@ -84,68 +95,75 @@ export const Outro: React.FC = () => {
   const pk = ramp(f, PULL0, PULL1 - PULL0, EASE.smooth);
   const s = Math.exp(Math.log(S_END) * pk);
   const adv = SNAP(clamp01((f - ADV0) / (ADV1 - ADV0)));
-  const shiftCells = adv; // strip moves one cell left
-  const showStrip = f >= PULL0 + 2;
+  const showRow = f >= PULL0 + 2;
   const stride = 1920 + G;
-
+  const row = `translate(960px, 540px) scale(${s.toFixed(5)}) translate(${(-960 - adv * stride).toFixed(2)}px, -540px)`;
+  const tilt = (i: number) => (i === 0 ? 0 : (hash(i * 13 + 5) - 0.5) * 3.2);
+  const lift = (i: number) => (i === 0 ? 0 : (hash(i * 7 + 2) - 0.5) * 90);
   const cellStyle = (i: number): React.CSSProperties => ({
-    position: 'absolute', left: i * stride, top: 0, width: 1920, height: 1080, overflow: 'hidden',
+    position: 'absolute', left: i * stride, top: lift(i), width: 1920, height: 1080,
+    transform: `rotate(${tilt(i).toFixed(2)}deg)`, transformOrigin: '50% 40%',
   });
-
-  const strip = `translate(960px, 540px) scale(${s.toFixed(5)}) translate(${(-960 - shiftCells * stride).toFixed(2)}px, -540px)`;
-  const holes = Array.from({ length: 70 }, (_, k) => -35 + k);
+  const num: React.CSSProperties = { position: 'absolute', top: 1080 + 90, width: 1920, textAlign: 'center' };
 
   const endIn = f >= PULL1 - 2;
+  const gateW = 1920 * S_END + 34, gateH = (1080 + MARGIN) * S_END + 34;
+  const gateX = 960 - gateW / 2, gateY = 540 - (1080 * S_END) / 2 - MARGIN * S_END - 17;
+  const yourArrow = roughArrow(1360, 300, 960 + gateW / 2 + 16, gateY + 40, 91, -0.3, 22);
 
   return (
-    <AbsoluteFill style={{ background: g.bg, overflow: 'hidden' }}>
-      <div style={{ position: 'absolute', left: 0, top: 0, width: 0, height: 0, transform: strip, transformOrigin: '0 0' }}>
-        {showStrip && (
+    <AbsoluteFill style={{ background: C.blueDeep, overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, width: 0, height: 0, transform: row, transformOrigin: '0 0' }}>
+        {showRow && (
           <>
-            {/* film base + perforations */}
-            <div style={{ position: 'absolute', left: -12 * stride, top: -360, width: 25 * stride, height: 1800, background: '#1a1917' }} />
-            {holes.map((k) => (
-              <React.Fragment key={k}>
-                <div style={{ position: 'absolute', left: k * (stride / 4) + 60, top: -270, width: 150, height: 190, borderRadius: 26, background: C.ink }} />
-                <div style={{ position: 'absolute', left: k * (stride / 4) + 60, top: 1080 + 80, width: 150, height: 190, borderRadius: 26, background: C.ink }} />
-              </React.Fragment>
-            ))}
-            {/* past frames (frozen) */}
             {CELLS.map(({ C: Comp, at, k }, n) => (
               <React.Fragment key={k}>
                 <div style={cellStyle(-(n + 1))}>
-                  <Freeze frame={at}><Comp /></Freeze>
+                  <Punch under={C.blueDeep} />
+                  <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}><Freeze frame={at}><Comp /></Freeze></div>
                 </div>
-                <div style={{ position: 'absolute', left: -(n + 1) * stride, top: 1080 + 330, width: 1920, ...mono(150, 560, 0.06), color: g.dim }}>{String(SHOTS[k].from + at).padStart(4, '0')}</div>
+                <Hand text={String(SHOTS[k].from + at).padStart(4, '0')} x={-(n + 1) * stride + 960} y={num.top as number} align="center" color={alpha(C.paper, 0.7)} size={190} wght={600} start={-99} seed={300 + n} />
               </React.Fragment>
             ))}
-            {/* frames still to come */}
             {Array.from({ length: 8 }, (_, n) => n + 1).map((n) => (
               <React.Fragment key={n}>
-                <div style={{ ...cellStyle(n), background: C.ink, boxShadow: `inset 0 0 0 6px ${alpha(C.bone, 0.06)}` }} />
-                <div style={{ position: 'absolute', left: n * stride, top: 1080 + 330, width: 1920, ...mono(150, 560, 0.06), color: alpha(C.bone, 0.22) }}>{String(TOTAL + n).padStart(4, '0')}</div>
+                <div style={{ ...cellStyle(n), background: C.paper }}><Punch under={C.blueDeep} /></div>
+                <Hand text={String(TOTAL + n - 1).padStart(4, '0')} x={n * stride + 960} y={num.top as number} align="center" color={alpha(C.paper, 0.3)} size={190} wght={600} start={-99} seed={320 + n} />
               </React.Fragment>
             ))}
-            <div style={{ position: 'absolute', left: 0, top: 1080 + 330, width: 1920, ...mono(150, 640, 0.06), color: C.bone }}>{String(Math.min(globalF, TOTAL - 1)).padStart(4, '0')}</div>
+            <Hand text={String(Math.min(globalF, TOTAL - 1)).padStart(4, '0')} x={960} y={num.top as number} align="center" color={C.paper} size={190} wght={700} start={-99} seed={340} />
           </>
         )}
-        {/* this frame */}
-        <div style={{ ...cellStyle(0), background: g.bg }}>
-          <Caption text="Don't just move it." start={L(100.5)} each={16} gap={4} color={C.bone} left={LEFT} top={TOP1} size={112} style={L1} />
-          <Caption text="Mean ıt." start={L(102)} each={20} gap={6} color={C.bone} left={LEFT} top={TOP2} size={S2} style={{ ...ST2 }} />
-          <Dot x={x} y={y} d={d} color={C.signal} sx={sx} sy={sy} />
+        {/* this sheet */}
+        <div style={{ ...cellStyle(0), background: g.bg, overflow: 'visible' }}>
+          {showRow && <Punch under={C.blueDeep} />}
+          <Hand text="Don't just move it." x={LEFT} y={TOP1} color={C.graphite} size={120} wght={600} start={L(100.5)} cpf={0.9} seed={350} rot={-1.5} />
+          <div style={{ position: 'absolute', left: LEFT, top: TOP2, ...ST2, color: C.blue, textShadow: `9px 8px 0 ${C.yellow}` }}>
+            {['Mean', 'ıt.'].map((wd, i) => {
+              const p = ramp(f, L(102) + i * 6, 16, EASE.overshoot);
+              return (
+                <React.Fragment key={wd}>
+                  {i > 0 && ' '}
+                  <span style={{ display: 'inline-block', opacity: clamp01((f - L(102) - i * 6) / 3), transform: `translateY(${((1 - p) * 0.4).toFixed(3)}em) rotate(${((1 - p) * 8 - 1.2).toFixed(2)}deg)`, transformOrigin: '40% 85%' }}>{wd}</span>
+                </React.Fragment>
+              );
+            })}
+          </div>
+          <Dot x={x} y={y} d={d} sx={sx} sy={sy} />
         </div>
       </div>
 
-      {/* the gate stays where it is; the film runs through it */}
-      {endIn && (
-        <div style={{ position: 'absolute', left: 960 - (1920 * S_END) / 2 - 10, top: 540 - (1080 * S_END) / 2 - 10, width: 1920 * S_END + 20, height: 1080 * S_END + 20, border: `1.5px solid ${alpha(C.bone, 0.55)}`, opacity: ramp(f, PULL1 - 2, 10, EASE.out) }} />
-      )}
+      {/* the marker frame stays where the camera was; the row runs through it */}
       {endIn && (
         <>
-          <Reveal start={PULL1 + 2} style={{ position: 'absolute', left: LEFT, top: 820, ...archivo(64, 800, 100, -0.03), color: C.bone }}>Every frame is a decision.</Reveal>
-          <Reveal start={PULL1 + 6} style={{ position: 'absolute', left: LEFT + 2, top: 912, ...mono(32, 560, 0.08), color: g.dim }}>{'STUDY Nº 01  ·  ON MOTION DESIGN  ·  1,560 FRAMES  ·  130 BPM'}</Reveal>
-          <Reveal start={ADV1 + 1} style={{ position: 'absolute', left: LEFT + 2, top: 200, ...mono(34, 600, 0.12), color: alpha(C.bone, 0.8) }}>NEXT FRAME: YOURS</Reveal>
+          <Sheet style={{ opacity: ramp(f, PULL1 - 2, 10, EASE.out) }}>
+            <Stroke d={roughPoly([[gateX, gateY], [gateX + gateW, gateY], [gateX + gateW, gateY + gateH], [gateX, gateY + gateH]], 95)} p={ramp(f, PULL1 - 2, 12, EASE.smooth)} color={C.pink} w={6} />
+            <Stroke d={yourArrow.shaft} p={ramp(f, ADV1 + 3, 8, EASE.smooth)} color={C.yellow} w={4.5} />
+            <Stroke d={yourArrow.head} p={ramp(f, ADV1 + 10, 4, EASE.out)} color={C.yellow} w={4.5} />
+          </Sheet>
+          <div style={{ position: 'absolute', left: LEFT, top: 800, ...display(76, 800, -0.02), color: C.paper, textShadow: `5px 4px 0 ${C.pink}`, opacity: clamp01((f - PULL1 - 2) / 4) }}>Every frame is a decision.</div>
+          <Hand text="study no. 1 · on motion design · 1,560 frames · 130 bpm" x={LEFT + 4} y={906} color={alpha(C.paper, 0.7)} size={44} start={PULL1 + 6} cpf={0.3} seed={360} />
+          <Hand text="next frame: yours" x={1380} y={250} color={C.yellow} size={64} wght={700} start={ADV1 + 1} cpf={0.8} seed={370} rot={-4} />
         </>
       )}
     </AbsoluteFill>

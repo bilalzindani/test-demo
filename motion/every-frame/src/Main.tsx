@@ -2,9 +2,10 @@ import React from 'react';
 import { AbsoluteFill, Sequence, useCurrentFrame } from 'remotion';
 import { FontGate } from './lib/fonts';
 import { PULL_BEATS, SHOTS, ShotKey, TOTAL } from './lib/timeline';
-import { groundAt } from './lib/ground';
+import { SHOT_GROUND, groundAt } from './lib/ground';
+import { C, GROUND } from './lib/tokens';
 import { Hud } from './components/Hud';
-import { Grain, Vignette } from './components/Texture';
+import { BoilDefs, RisoGrain, boilId } from './components/Texture';
 import { Chapter, PRE } from './components/PullDown';
 import { Soundtrack } from './Soundtrack';
 import { Prologue } from './shots/Prologue';
@@ -19,7 +20,7 @@ import { Hold } from './shots/Hold';
 import { Rhythm } from './shots/Rhythm';
 import { Outro } from './shots/Outro';
 
-const COMPONENTS: Partial<Record<ShotKey, React.FC>> = {
+const COMPONENTS: Record<ShotKey, React.FC> = {
   prologue: Prologue,
   title: Title,
   stagger: Stagger,
@@ -34,46 +35,45 @@ const COMPONENTS: Partial<Record<ShotKey, React.FC>> = {
 };
 
 const PULLS = new Set(PULL_BEATS);
+const KEYS = Object.keys(SHOTS) as ShotKey[];
 
-// the last 9 frames go to ink under the grain, so the film ends on a breath, not a cut
+// the last 9 frames go down to the desk, so the film ends on a breath, not a cut
 const EndFade: React.FC = () => {
   const f = useCurrentFrame();
   const o = Math.min(1, Math.max(0, (f - (TOTAL - 10)) / 9));
-  return o > 0 ? <AbsoluteFill style={{ background: '#0d0d0c', opacity: o }} /> : null;
+  return o > 0 ? <AbsoluteFill style={{ background: C.blueDeep, opacity: o }} /> : null;
 };
 
-const Finish: React.FC = () => {
+// every line in the picture is redrawn a hair differently every two frames (the sheets boil inside Chapter)
+const Boiling: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const f = useCurrentFrame();
-  const gr = groundAt(f);
-  return (
-    <>
-      <Vignette strength={gr === 'ink' ? 0.5 : 0.16} color={gr === 'ink' ? '0,0,0' : '40,20,10'} inner={0.45} />
-      <Grain opacity={gr === 'ink' ? 0.1 : 0.07} blend={gr === 'ink' ? 'soft-light' : 'multiply'} />
-    </>
-  );
+  return <AbsoluteFill style={{ filter: `url(#${boilId(f)})` }}>{children}</AbsoluteFill>;
 };
 
 export const Main: React.FC<{ bgm?: boolean }> = ({ bgm = true }) => (
-  <AbsoluteFill style={{ background: '#0d0d0c' }}>
+  <AbsoluteFill style={{ background: C.paper }}>
     <FontGate>
-      {(Object.keys(SHOTS) as ShotKey[]).map((k) => {
-        const C = COMPONENTS[k];
-        if (!C) return null;
-        const { from, to, b0, b1 } = SHOTS[k];
-        const enter = PULLS.has(b0);
-        const exit = PULLS.has(b1);
-        const start = enter ? from - PRE : from;
-        return (
-          <Sequence key={k} from={start} durationInFrames={to - start} name={k}>
-            <Chapter enter={enter} exit={exit} dur={to - from} name={k}>
-              <C />
-            </Chapter>
-          </Sequence>
-        );
-      })}
-      <EndFade />
-      <Finish />
-      <Hud />
+      <BoilDefs />
+      <>
+        {KEYS.map((k, i) => {
+          const Comp = COMPONENTS[k];
+          const { from, to, b0 } = SHOTS[k];
+          const enter = PULLS.has(b0);
+          const start = enter ? from - PRE : from;
+          const g = GROUND[SHOT_GROUND[k]];
+          return (
+            <Sequence key={k} from={start} durationInFrames={to - start} name={k}>
+              <Chapter enter={enter} dur={to - from} name={k} bg={g.bg} under={GROUND[groundAt(from - 4)].bg} ink={g.hand}
+                label={`sheet ${String(from).padStart(4, '0')}  ·  sc. ${String(i).padStart(2, '0')}`} paperSeed={5 + i * 3}>
+                <Comp />
+              </Chapter>
+            </Sequence>
+          );
+        })}
+        <EndFade />
+        <Boiling><Hud /></Boiling>
+      </>
+      <RisoGrain />
     </FontGate>
     <Soundtrack bgm={bgm} />
   </AbsoluteFill>

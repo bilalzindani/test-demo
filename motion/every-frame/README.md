@@ -1,6 +1,8 @@
 # EVERY FRAME IS A DECISION — Study Nº 01
 
-A 52-second kinetic manifesto about motion design, made entirely in code (Remotion + React + SVG, sound in Python).
+A 52-second kinetic manifesto about motion design, made entirely in code (Remotion + React + SVG, sound in Python),
+drawn as an animator's **pencil test**: punched animation paper, three risograph inks, a soft wonky serif and a
+pencil hand, every line boiling on twos.
 
 ![poster](poster.jpg)
 
@@ -9,26 +11,45 @@ A 52-second kinetic manifesto about motion design, made entirely in code (Remoti
 
 ## The idea
 
-A keyframe dot moves linearly between two keys, correct and lifeless, while a wall clock ticks. *This is movement.*
-It stops. Silence. Rewind. A graph-editor curve bends from linear to `cubic-bezier(.16,1,.3,1)`, and on the first
-downbeat the dot launches on that curve: *This is motion.* From then on the dot is the only thing in the film that
-carries colour, and every principle that follows is something it causes:
+A pencil sketch of a dot moves linearly between two keys, correct and lifeless, while a wall clock ticks. *This is
+movement.* It stops. Silence. Rewind (the note is rubbed out). A hand-drawn curve bends from linear to
+`cubic-bezier(.16,1,.3,1)`, and on the first downbeat the dot is inked (fluorescent pink, with a cartoon shine) and
+launches on that curve: *This is motion.* From then on pink belongs to the dot alone, and every principle that
+follows is something it causes:
 
 | Chapter | What the dot does | Technique |
 |---|---|---|
-| TITLE | flies in and becomes the period of "Every frame is a decision." | arc flight, push-in |
-| 01 STAGGER | rolls under the word; each letter rises the moment it passes; a live dope sheet draws the offsets | ripple ordered by cause |
-| 02 ANTICIPATE | word and dot wind back over the riser (variable `wdth` 100→66, skew, tremble) and fire on the drop | anticipation → release |
-| 03 OVERSHOOT | the word re-enters on a damped spring, sails past the dot, settles; a live x(t) plot | spring + per-letter drag |
-| 04 WEIGHT | drops onto a dotless "ı" four times; each hit adds 200 `wght`; it stays as the tittle | mass told by timing |
-| 05 MASK | giant glyphs are windows onto lanes of its ghosts ratcheting on the beat; the camera rushes into the K | text-as-mask rush (signature) |
-| 06 TIMING | the same move on threes, a 2-frame impact frame, then on ones, with animator timing charts | sakuga |
-| 07 HOLD | one bar of real silence; it breathes | moving hold |
-| RHYTHM | hops across a tilted 3D wall of every principle, one word per beat; the wall collapses into it | the group photo |
-| END | "Don't just move it. *Mean ıt.*" — it lands as the tittle; pull back: this frame is one cell of a film strip, and the claw pulls a blank frame into the gate | scale reveal |
+| TITLE | flies in and becomes the full stop of "Every frame is a decision.", and is circled: *the hero* | arc flight, push-in |
+| 01 STAGGER | rolls under the word; each letter rises the moment it passes; an exposure sheet fills in with highlighter | ripple ordered by cause |
+| 02 ANTICIPATE | word and dot wind back over the riser (squash, lean, tremble), tension coloured in box by box, and fire on the drop | anticipation → release |
+| 03 OVERSHOOT | the word re-enters on a damped spring, sails past the dot, settles; the curve plotted by hand: *too far! +19%* | spring + per-letter drag |
+| 04 WEIGHT | drops onto a dotless "ı" four times, kicking up pencil dust; each hit adds 200 `wght` (crossed off the list); it stays as the tittle | mass told by timing |
+| 05 MASK | giant letters cut out of a blue flood are windows onto lanes of its ghosts ratcheting on the beat; the camera rushes into the k | text-as-mask rush (signature) |
+| 06 TIMING | the same move on threes, a 2-frame impact frame, then on ones, with the timing charts an animator pencils | sakuga |
+| 07 HOLD | one bar of real silence; it breathes (with little breath marks) | moving hold |
+| RHYTHM | hops across a tilted 3D wall of every principle in three voices (upright, italic, handwritten); the wall collapses into it | the group photo |
+| END | "Don't just move it. *Mean ıt.*" — it lands as the tittle; pull back: this frame is one sheet in a row of drawings on the desk, and a blank sheet slides into the pink marker frame: *next frame: yours* | scale reveal |
 
-Chapter changes are **film pull-downs** (7 frames, the next frame pulled up through the gate with its frame line and
-perforations, the claw seating it on the downbeat) — one transition grammar, native to the subject.
+Chapter changes are **sheet pulls** (7 frames, the next sheet of animation paper slid up onto the peg bar with its
+punched margin showing, landing a hair crooked and squaring up on the downbeat) — one transition grammar, native to
+the subject.
+
+## The look (and why)
+
+The first cut was ink-black, bone and vermilion, a Swiss grotesque and mono readouts: tidy, and exactly what
+machine-made motion design looks like. This version keeps every frame of timing and every sound, and changes what
+the film is made of:
+
+- **Paper and three riso inks.** Cream paper; blue is the key plate; yellow is the second plate, printed a few
+  pixels off under every big word (the riso double hit); fluorescent pink is the dot's alone. Floods of blue or yellow
+  change the ground per chapter.
+- **Two voices.** Fraunces (soft, wonky, optical size 144) for the words the film is about; Caveat for the animator's
+  hand: captions written on letter by letter, numbers, notes, labels. Nothing is a readout; things are circled,
+  crossed off, underlined, highlighted, taped on.
+- **It's drawn.** The whole drawing boils on twos (three drawings cycled, ±1.7 px), riso grain re-rolls with each
+  print, each sheet has its own paper. Speed lines, impact bursts, puffs of pencil dust, a shine on the ball.
+- **Exact where it matters.** The dot lands where Fraunces puts its own tittle and full stop, measured from the font
+  files with fontTools.
 
 ## How the two libraries shaped it
 
@@ -46,14 +67,15 @@ perforations, the claw seating it on the downbeat) — one transition grammar, n
 - sound first, three layers: a procedural 16 mm projector (ambience), frame-pinned foley, and the music arranged on
   the film's beat grid; two real silences; J-cut rewind, riser into the release, L-cut under the pull-back; −14 LUFS;
 - its procedural audio code (`core/audio/sfx.py`, MIT) is the base of `scripts/foley.py`;
-- the Swiss Motion style sheet: one family (Archivo, variable axes), flush-left on column 1, extreme scale contrast,
-  one signal colour that is the protagonist and the exception, clip-reveal entrances, the precise snap curve.
+- the hand-made style sheets (risograph, crayon book, marker on paper, iPad sketch): spot inks and misregistration,
+  grain that partly re-rolls, line first and colour second, letters that never flicker, a boil on twos, paper that
+  does not boil, the only shadow being the paper's own.
 
 ## Build
 
 ```bash
 pip install -r requirements.txt     # numpy scipy librosa soundfile pyloudnorm fonttools
-./build.sh                          # music → mix → picture → mux → poster (≈ 3 min on 4 cores)
+./build.sh                          # music → mix → picture → mux → poster (≈ 7 min on 4 cores)
 npm run studio                      # live preview (after one build, so the mix exists)
 node scripts/qa.mjs tag 420 940     # QA stills + contact sheet in out/qa/
 ```
@@ -64,10 +86,11 @@ ffmpeg, so sync is sample-exact (measured lag 0 samples at three points).
 ```
 src/
   lib/        timeline (beat grid, single source of time), tokens (palette, type), ease, ground, fonts, measure
-  components/ PullDown (chapter transition), Caption/Reveal/Dot, Hud, Texture (grain, vignette)
+  components/ PullDown (sheet pull), hand (pencil lines, circles, arrows, handwriting, tape, the dot), Hud (margin),
+              Texture (paper, riso grain, line boil)
   shots/      Prologue, Title, Stagger, Anticipate, Overshoot, Weight, Mask, Timing, Hold, Rhythm, Outro
 scripts/      arrange_bgm.py, mix.py, foley.py, qa.mjs
-public/       fonts (OFL), sfx (Freesound CC0)
+public/       fonts (OFL: Fraunces, Caveat), sfx (Freesound CC0)
 ```
 
 Music: "Cat Walk" by Arulo (Mixkit Stock Music Free License) is used inside the film and downloaded by `build.sh`;

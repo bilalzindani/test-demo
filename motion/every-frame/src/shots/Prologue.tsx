@@ -1,21 +1,20 @@
 // PROLOGUE — "This is movement." / "This is motion."
-// A single keyframe dot travels between two keyframes. First with linear interpolation:
-// evenly spaced onion-skin ghosts, every gap the same number, a caption that just pops on.
-// Rewind. A graph-editor curve bends from linear into cubic-bezier(.16,1,.3,1). On the first
-// downbeat of the music the same dot launches on that curve: the ghosts bunch up toward the
-// landing, the gap numbers fall, the caption arrives with care.
-// Shot grammar borrowed: speed-ramp-freeze (annotate the frame), blur-slide (caption),
-// draw-svg-trace (curve draw-on).
+// A pencil sketch of a dot travels between two keys with linear interpolation: evenly spaced onion skins,
+// every gap the same number, a note that just appears. Rewind (the note is rubbed out). A hand-drawn graph
+// bends from linear into cubic-bezier(.16,1,.3,1). On the first downbeat the same dot is inked (pink, with
+// a shine) and launches on that curve: the onion skins bunch up toward the landing, the gap numbers fall,
+// "motion." pops on. Line first, colour second: the drawing comes alive when it is coloured in.
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { C, GROUND, archivo, mono, serifItalic, alpha } from '../lib/tokens';
+import { C, GROUND, alpha, display } from '../lib/tokens';
 import { EASE, bezier, clamp01, mix, ramp } from '../lib/ease';
 import { bf } from '../lib/timeline';
+import { Dot, Hand, Sheet, Stroke, burstLines, roughArrow, roughLine, roughPoly, scribbleDisc, speedLines, wobblyCircle } from '../components/hand';
 
 export const X0 = 300;
 export const X1 = 1620;
 export const TY = 700;
-export const DOT = 44;
+export const DOT = 46;
 
 const LIN0 = bf(1);
 const LIN1 = bf(8);
@@ -48,92 +47,77 @@ const lerpColor = (a: string, b: string, t: number) => {
   return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
 };
 
-// One row of onion-skin ghosts with the spacing between them written underneath.
-const GhostRow: React.FC<{
-  f: number; times: number[]; y: number; color: string; filled: boolean; numColor: string; exit: number; labelsOn: number;
-}> = ({ f, times, y, color, filled, numColor, exit, labelsOn }) => {
+// One row of onion skins with the spacing between them written underneath.
+const GhostRow: React.FC<{ f: number; times: number[]; y: number; pencil: boolean; numColor: string; seed: number }> = ({ f, times, y, pencil, numColor, seed }) => {
   const xs = times.map((t) => dotX(t));
   return (
     <>
-      {times.map((t, i) => {
-        if (f < t) return null;
-        const born = ramp(f, t, 6, EASE.out);
-        const gone = 1 - ramp(f, EXIT0 + 2 + i * 1.2, 9, EASE.exit);
-        const s = (0.6 + 0.4 * born) * gone * (1 - exit * 0);
-        if (s <= 0.01) return null;
-        return (
-          <div key={i} style={{
-            position: 'absolute', left: xs[i] - DOT / 2, top: y - DOT / 2, width: DOT, height: DOT, borderRadius: '50%',
-            boxSizing: 'border-box', border: filled ? 'none' : `2px solid ${color}`, background: filled ? color : 'transparent',
-            transform: `scale(${s.toFixed(3)})`, opacity: born,
-          }} />
-        );
-      })}
+      <Sheet>
+        {times.map((t, i) => {
+          if (f < t) return null;
+          const born = ramp(f, t, 6, EASE.out);
+          const gone = 1 - ramp(f, EXIT0 + 2 + i * 1.2, 9, EASE.exit);
+          const s = (0.6 + 0.4 * born) * gone;
+          if (s <= 0.01) return null;
+          const rad = (DOT / 2) * s;
+          return pencil
+            ? <Stroke key={i} d={wobblyCircle(xs[i], y, rad, seed + i * 5)} color={alpha(C.graphite, 0.55)} w={2.2} opacity={born} />
+            : (
+              <g key={i} opacity={born}>
+                <circle cx={xs[i]} cy={y} r={rad} fill={alpha(C.pink, 0.3)} />
+                <Stroke d={wobblyCircle(xs[i], y, rad, seed + i * 5)} color={alpha(C.pink, 0.75)} w={2.4} />
+              </g>
+            );
+        })}
+        {times.slice(1).map((t, i) => {
+          if (f < t + 2) return null;
+          const gap = xs[i + 1] - xs[i];
+          if (gap < 20) return null;
+          const op = ramp(f, t + 2, 8, EASE.out) * (1 - ramp(f, EXIT0 + i * 1.2, 8, EASE.exit));
+          return <Stroke key={`b${i}`} d={roughLine(xs[i] + 8, y + 36, xs[i + 1] - 8, y + 36, seed + i * 9, 0.03, 0.5)} color={numColor} w={1.8} opacity={op * 0.6} />;
+        })}
+      </Sheet>
       {times.slice(1).map((t, i) => {
         if (f < t + 2) return null;
         const gap = xs[i + 1] - xs[i];
         if (gap < 20) return null;
-        const op = ramp(f, t + 2, 8, EASE.out) * labelsOn * (1 - ramp(f, EXIT0 + i * 1.2, 8, EASE.exit));
-        const l0 = xs[i] + 6, l1 = xs[i + 1] - 6;
-        return (
-          <React.Fragment key={`n${i}`}>
-            <div style={{ position: 'absolute', left: l0, width: Math.max(0, l1 - l0), top: y + 34, height: 1.5, background: numColor, opacity: op * 0.55 }} />
-            <div style={{
-              position: 'absolute', left: (xs[i] + xs[i + 1]) / 2 - 40, width: 80, top: y + 42, textAlign: 'center',
-              ...mono(17, 500, 0.02), color: numColor, opacity: op,
-            }}>{Math.round(gap)}</div>
-          </React.Fragment>
-        );
+        const op = ramp(f, t + 2, 8, EASE.out) * (1 - ramp(f, EXIT0 + i * 1.2, 8, EASE.exit));
+        return <Hand key={`n${i}`} text={String(Math.round(gap))} x={(xs[i] + xs[i + 1]) / 2} y={y + 40} align="center" color={numColor} size={30} wght={600} start={t + 2} seed={seed + i * 3} style={{ opacity: op }} />;
       })}
     </>
   );
 };
 
-const Diamond: React.FC<{ x: number; y: number; color: string; s: number; fill?: string }> = ({ x, y, color, s, fill }) => (
-  <div style={{
-    position: 'absolute', left: x - 10, top: y - 10, width: 20, height: 20, boxSizing: 'border-box',
-    border: `2px solid ${color}`, background: fill ?? GROUND.ink.bg, transform: `rotate(45deg) scale(${s})`,
-  }} />
-);
-
 export const Prologue: React.FC = () => {
   const f = useCurrentFrame();
-  const g = GROUND.ink;
+  const g = GROUND.cream;
 
-  // ── chrome of the stage ────────────────────────────────────────
+  // ── the stage, in pencil ───────────────────────────────────────
   const trackIn = ramp(f, 0, 16, EASE.out);
-  const trackOut = ramp(f, EXIT0 + 6, 18, EASE.smooth); // retracts toward the dot (right)
-  const keysIn = ramp(f, 8, 10, EASE.overshoot);
+  const trackOut = ramp(f, EXIT0 + 6, 18, EASE.smooth); // rubbed out from the left, toward the dot
+  const keysIn = ramp(f, 8, 10, EASE.out);
   const keysOut = 1 - ramp(f, EXIT0 + 4, 10, EASE.exit);
 
-  // previous take (linear) slides down into a second row on rewind
+  // the previous take slides down into a second row on rewind
   const demote = ramp(f, REW0, 18, EASE.smooth);
   const linRowY = TY + 120 * demote;
-  const linColor = alpha(C.bone, mix(0.55, 0.32, demote));
 
   // dot
   const x = dotX(f);
   const launched = f >= LAUNCH;
-  const dotColor = launched ? C.signal : C.bone;
   const dotIn = ramp(f, 6, 10, EASE.overshoot);
-  const trail = Array.from({ length: 7 }, (_, i) => dotX(f - (i + 1) / 12));
+  const inked = launched ? 1 + 0.3 * Math.exp(-(f - LAUNCH) / 3) * Math.cos((f - LAUNCH) / 1.4) : 1;
+  const v = dotX(f + 0.5) - dotX(f - 0.5);
 
   // captions
   const movementChars = 'This is movement.';
   const flatOn = f >= bf(2);
   const typed = f < REW0 ? movementChars.length : Math.max(0, movementChars.length - Math.floor((f - REW0) / 1.1));
   const capOut = ramp(f, EXIT0, 12, EASE.exit);
-  const word = (start: number) => {
-    const p = ramp(f, start, 18, EASE.snappy);
-    return {
-      display: 'inline-block', opacity: p * (1 - capOut),
-      filter: `blur(${((1 - p) * 16 + capOut * 10).toFixed(2)}px)`,
-      transform: `translateY(${((1 - p) * 0.38 - capOut * 0.12).toFixed(3)}em)`,
-    } as React.CSSProperties;
-  };
+  const motionPop = ramp(f, bf(18) + 8, 14, EASE.overshoot);
 
-  // graph editor
-  const GX = 1180, GY = 600, GS = 340; // origin bottom-left, size
+  // graph, drawn by hand
+  const GX = 1180, GY = 600, GS = 340;
   const graphIn = ramp(f, GRAPH0, 12, EASE.snappy);
   const graphOut = ramp(f, EXIT0, 14, EASE.exit);
   const graphOp = graphIn * (1 - graphOut);
@@ -141,114 +125,129 @@ export const Prologue: React.FC = () => {
   const m = ramp(f, MORPH0, MORPH1 - MORPH0, EASE.smooth);
   const p1 = [mix(1 / 3, 0.16, m), mix(1 / 3, 1, m)];
   const p2 = [mix(2 / 3, 0.3, m), mix(2 / 3, 1, m)];
-  const P = (u: number, v: number) => [GX + u * GS, GY - v * GS];
+  const P = (u: number, vv: number) => [GX + u * GS, GY - vv * GS];
   const [a0x, a0y] = P(0, 0), [a1x, a1y] = P(p1[0], p1[1]), [a2x, a2y] = P(p2[0], p2[1]), [a3x, a3y] = P(1, 1);
-  const curveColor = lerpColor('#8d877c', C.signal, m);
+  const curveColor = lerpColor(C.graphite, C.pink, m);
   const curvePath = `M${a0x} ${a0y} C${a1x} ${a1y} ${a2x} ${a2y} ${a3x} ${a3y}`;
   const handlesOp = ramp(f, MORPH0 - 4, 8, EASE.out);
   const head = launched ? clamp01((f - LAUNCH) / LAUNCH_DUR) : -1;
   const [hx, hy] = head >= 0 ? P(head, SIG(head)) : [0, 0];
-  const fmt = (n: number) => n.toFixed(2);
+  const fmt = (n: number) => n.toFixed(2).replace(/^0/, '').replace(/\.?0+$/, '') || '0';
   const label = f < MORPH0 - 4 ? 'linear' : `cubic-bezier(${fmt(p1[0])}, ${fmt(p1[1])}, ${fmt(p2[0])}, ${fmt(p2[1])})`;
 
-  // rewind indicator
   const rewOn = f >= REW0 && f < REW1 + 2 && Math.floor((f - REW0) / 4) % 2 === 0;
+  const rewArrow = roughArrow(X0 + 250, 228, X0 + 40, 236, 77, -0.25, 18);
+
+  const diamond = (cx: number, cy: number, s: number, seed: number) => roughPoly([[cx, cy - s], [cx + s, cy], [cx, cy + s], [cx - s, cy]], seed);
 
   return (
     <AbsoluteFill style={{ background: g.bg, overflow: 'hidden' }}>
-      {/* track: hairline + frame ticks between the two keyframes */}
-      <div style={{
-        position: 'absolute', left: X0, top: TY - 1, width: X1 - X0, height: 2, background: g.line,
-        transform: `scaleX(${(trackIn * (1 - trackOut)).toFixed(4)})`, transformOrigin: trackOut > 0 ? '100% 50%' : '50% 50%',
-      }} />
-      {Array.from({ length: 25 }, (_, i) => {
-        const tx = X0 + ((X1 - X0) * i) / 24;
-        const op = ramp(f, 4 + Math.abs(i - 12) * 0.6, 8, EASE.out) * (1 - ramp(f, EXIT0 + 6 + (24 - i) * 0.6, 8, EASE.exit));
-        return <div key={i} style={{ position: 'absolute', left: tx - 1, top: TY + (i % 4 === 0 ? -12 : -6), width: 2, height: i % 4 === 0 ? 24 : 12, background: g.line, opacity: op }} />;
-      })}
-      <Diamond x={X0} y={TY} color={g.dim} s={keysIn * keysOut} />
-      <Diamond x={X1} y={TY} color={g.dim} s={keysIn * keysOut} />
-      <div style={{ position: 'absolute', left: X0 - 60, top: TY - 56, width: 120, textAlign: 'center', ...mono(18), color: g.dim, opacity: keysIn * keysOut * (1 - demote) }}>KEY 01</div>
-      <div style={{ position: 'absolute', left: X1 - 60, top: TY - 56, width: 120, textAlign: 'center', ...mono(18), color: g.dim, opacity: keysIn * keysOut * (1 - demote) }}>KEY 02</div>
+      <Sheet>
+        {/* the track and its frame ticks */}
+        <Stroke d={roughLine(X0, TY, X1, TY, 4, 0.004, 0.8)} p={trackIn} a={trackOut} color={g.line} w={2.4} />
+        {Array.from({ length: 25 }, (_, i) => {
+          const tx = X0 + ((X1 - X0) * i) / 24;
+          const op = ramp(f, 4 + Math.abs(i - 12) * 0.6, 8, EASE.out) * (1 - ramp(f, EXIT0 + 6 + (24 - i) * 0.6, 8, EASE.exit));
+          const hgt = i % 4 === 0 ? 13 : 7;
+          return <Stroke key={i} d={roughLine(tx, TY - hgt, tx, TY + hgt, 50 + i, 0.05, 0.3)} color={g.line} w={2} opacity={op} />;
+        })}
+        <g opacity={keysIn * keysOut}>
+          <Stroke d={diamond(X0, TY, 13, 7)} color={g.dim} w={2.4} />
+          <Stroke d={diamond(X1, TY, 13, 19)} color={g.dim} w={2.4} />
+        </g>
+      </Sheet>
+      <Hand text="key 1" x={X0} y={TY - 82} align="center" color={g.dim} size={36} start={10} style={{ opacity: keysOut * (1 - demote) }} />
+      <Hand text="key 2" x={X1} y={TY - 82} align="center" color={g.dim} size={36} start={12} style={{ opacity: keysOut * (1 - demote) }} />
 
-      {/* take 1: linear */}
-      <GhostRow f={f} times={linGhosts} y={linRowY} color={linColor} filled={false} numColor={alpha(C.bone, mix(0.5, 0.36, demote))} exit={0} labelsOn={1} />
-      <div style={{ position: 'absolute', left: X0 - 250, width: 200, textAlign: 'right', top: linRowY - 18, ...mono(32, 520, 0.04), color: alpha(C.bone, 0.5), opacity: demote * (1 - ramp(f, EXIT0, 10, EASE.exit)) }}>linear</div>
+      {/* take 1: linear, in pencil */}
+      <GhostRow f={f} times={linGhosts} y={linRowY} pencil numColor={alpha(C.graphite, mix(0.62, 0.42, demote))} seed={100} />
+      {demote > 0 && <Hand text="linear" x={X0 - 56} y={linRowY - 26} align="right" color={alpha(C.graphite, 0.55)} size={44} start={REW0} style={{ opacity: 1 - ramp(f, EXIT0, 10, EASE.exit) }} />}
 
-      {/* take 2: eased */}
-      <GhostRow f={f} times={easeGhosts} y={TY} color={alpha(C.signal, 0.34)} filled numColor={alpha(C.signal, 0.85)} exit={0} labelsOn={1} />
-      <div style={{ position: 'absolute', left: X0 - 250, width: 200, textAlign: 'right', top: TY - 18, ...mono(32, 600, 0.04), color: C.signal, opacity: ramp(f, LAUNCH, 10, EASE.out) * (1 - ramp(f, EXIT0, 10, EASE.exit)) }}>eased</div>
+      {/* take 2: eased, in ink */}
+      <GhostRow f={f} times={easeGhosts} y={TY} pencil={false} numColor={C.blue} seed={300} />
+      <Hand text="eased!" x={X0 - 56} y={TY - 28} align="right" color={C.blue} size={48} wght={700} start={LAUNCH} style={{ opacity: 1 - ramp(f, EXIT0, 10, EASE.exit) }} />
 
-      {/* the dot (with sub-frame motion-blur samples) */}
-      {trail.map((tx, i) => Math.abs(tx - x) > 2 && (
-        <div key={i} style={{ position: 'absolute', left: tx - DOT / 2, top: TY - DOT / 2, width: DOT, height: DOT, borderRadius: '50%', background: dotColor, opacity: 0.16 * (1 - i / 8) }} />
-      ))}
-      <div style={{
-        position: 'absolute', left: x - DOT / 2, top: TY - DOT / 2, width: DOT, height: DOT, borderRadius: '50%',
-        background: dotColor, transform: `scale(${dotIn})`,
-        boxShadow: launched ? `0 0 40px ${alpha(C.signal, 0.35)}` : undefined,
-      }} />
+      {/* the dot: a pencil sketch until it is inked on the downbeat */}
+      <Sheet>
+        {launched && Math.abs(v) > 9 && speedLines(x, TY, v, 0, Math.min(150, Math.abs(v) * 2.2), 15, Math.floor(f / 2) * 3 + 1).map((d, i) => (
+          <Stroke key={i} d={d} color={alpha(C.graphite, 0.6)} w={2.6} />
+        ))}
+        {!launched && (
+          <g transform={`translate(${x} ${TY}) scale(${dotIn}) translate(${-x} ${-TY})`}>
+            <Stroke d={scribbleDisc(x, TY, DOT / 2 - 4, 9, 7)} color={alpha(C.graphite, 0.32)} w={2.4} />
+            <Stroke d={wobblyCircle(x, TY, DOT / 2, 13)} color={C.graphite} w={2.8} />
+          </g>
+        )}
+      </Sheet>
+      {launched && <Dot x={x} y={TY} d={DOT} sx={inked} sy={inked} />}
+      {launched && f < LAUNCH + 8 && (
+        <Sheet>{burstLines(X0, TY, 40, 70, 9, 5).map((d, i) => <Stroke key={i} d={d} color={C.pink} w={3.2} p={ramp(f, LAUNCH, 3, EASE.out)} a={ramp(f, LAUNCH + 3, 5, EASE.out)} />)}</Sheet>
+      )}
 
-      {/* caption 1: flat, unanimated on purpose */}
-      {flatOn && f < REW1 && (
-        <div style={{ position: 'absolute', left: X0, top: 318, ...archivo(88, 480, 100, -0.025), color: C.bone }}>
-          {movementChars.slice(0, typed)}
-          {f >= REW0 && <span style={{ display: 'inline-block', width: 5, height: 80, background: C.bone, marginLeft: 6, verticalAlign: '-10px' }} />}
-        </div>
+      {/* note 1: flat, unanimated on purpose */}
+      {flatOn && f < REW1 && typed > 0 && (
+        <Hand text={movementChars.slice(0, typed)} x={X0} y={312} color={C.graphite} size={96} wght={460} start={-99} jitter={1.2} seed={41} />
       )}
       {rewOn && (
-        <div style={{ position: 'absolute', left: X0, top: 250, ...mono(32, 650, 0.16), color: C.signal }}>◀◀  REWIND</div>
+        <>
+          <Hand text="rewind!" x={X0 + 270} y={196} color={C.blue} size={52} wght={700} start={-99} seed={17} />
+          <Sheet><Stroke d={rewArrow.shaft} color={C.blue} w={3.4} /><Stroke d={rewArrow.head} color={C.blue} w={3.4} /></Sheet>
+        </>
       )}
 
-      {/* caption 2: eased, word by word */}
+      {/* note 2: eased, and the word that is the dot's */}
       {f >= bf(18) && (
-        <div style={{ position: 'absolute', left: X0, top: 300, display: 'flex', alignItems: 'baseline', gap: 26, color: C.bone }}>
-          <span style={{ ...archivo(88, 480, 100, -0.025), ...word(bf(18)) }}>This</span>
-          <span style={{ ...archivo(88, 480, 100, -0.025), ...word(bf(18) + 4) }}>is</span>
-          <span style={{ ...serifItalic(120), color: C.signal, ...word(bf(18) + 8) }}>motion.</span>
+        <div style={{ opacity: 1 - capOut }}>
+          <Hand text="This is" x={X0} y={312} color={C.graphite} size={96} wght={520} start={bf(18)} cpf={1} seed={41} />
+          {motionPop > 0 && (
+            <div style={{
+              position: 'absolute', left: X0 + 318, top: 262, ...display(158, 800, -0.02, true), color: C.pink,
+              textShadow: `5px 4px 0 ${C.yellow}`, transform: `rotate(-4deg) scale(${motionPop.toFixed(4)})`, transformOrigin: '30% 70%',
+            }}>motion.</div>
+          )}
         </div>
       )}
 
-      {/* graph editor */}
+      {/* the graph */}
       {graphOp > 0.001 && (
-        <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0, opacity: graphOp, overflow: 'visible' }}>
+        <Sheet style={{ opacity: graphOp }}>
           <g transform={`translate(${GX + GS / 2} ${GY - GS / 2}) scale(${mix(0.94, 1, graphIn) * mix(1, 0.96, graphOut)}) translate(${-(GX + GS / 2)} ${-(GY - GS / 2)})`}>
-            {[0.25, 0.5, 0.75].map((q) => (
-              <g key={q} stroke={g.line} strokeWidth={1} strokeDasharray="3 6">
-                <line x1={GX + q * GS} y1={GY} x2={GX + q * GS} y2={GY - GS} />
-                <line x1={GX} y1={GY - q * GS} x2={GX + GS} y2={GY - q * GS} />
+            {[0.25, 0.5, 0.75].map((q, i) => (
+              <g key={q}>
+                <Stroke d={roughLine(GX + q * GS, GY, GX + q * GS, GY - GS, 200 + i, 0.01, 0.4)} color={alpha(C.graphite, 0.13)} w={1.6} />
+                <Stroke d={roughLine(GX, GY - q * GS, GX + GS, GY - q * GS, 210 + i, 0.01, 0.4)} color={alpha(C.graphite, 0.13)} w={1.6} />
               </g>
             ))}
-            <path d={`M${GX} ${GY - GS} V${GY} H${GX + GS}`} fill="none" stroke={g.dim} strokeWidth={2} />
-            <text x={GX} y={GY + 34} fill={g.dim} style={{ ...mono(17) }}>time →</text>
-            <text x={GX - 16} y={GY - GS} fill={g.dim} textAnchor="end" style={{ ...mono(17) }}>value</text>
-            {/* curve: draws on as a straight line, then bends */}
-            <path d={curvePath} fill="none" stroke={curveColor} strokeWidth={4.5} strokeLinecap="round"
-              strokeDasharray={1000} strokeDashoffset={1000 * (1 - diag)} />
-            {/* bezier handles */}
+            <Stroke d={roughLine(GX, GY + 6, GX, GY - GS - 20, 220, 0.01, 0.5)} color={g.dim} w={2.6} p={graphIn} />
+            <Stroke d={roughLine(GX - 6, GY, GX + GS + 22, GY, 221, 0.01, 0.5)} color={g.dim} w={2.6} p={graphIn} />
+            <Stroke d={`M${GX - 9} ${GY - GS - 6} L${GX} ${GY - GS - 22} L${GX + 9} ${GY - GS - 7}`} color={g.dim} w={2.6} p={graphIn} />
+            <Stroke d={`M${GX + GS + 7} ${GY - 9} L${GX + GS + 22} ${GY} L${GX + GS + 7} ${GY + 9}`} color={g.dim} w={2.6} p={graphIn} />
+            {/* the curve: drawn on as a straight line, then it bends */}
+            <path d={curvePath} fill="none" stroke={curveColor} strokeWidth={5} strokeLinecap="round" pathLength={1} strokeDasharray="1 2" strokeDashoffset={1 - diag} />
             <g opacity={handlesOp}>
-              <line x1={a0x} y1={a0y} x2={a1x} y2={a1y} stroke={alpha(C.bone, 0.55)} strokeWidth={1.5} />
-              <line x1={a3x} y1={a3y} x2={a2x} y2={a2y} stroke={alpha(C.bone, 0.55)} strokeWidth={1.5} />
-              <rect x={a1x - 8} y={a1y - 8} width={16} height={16} fill={C.ink} stroke={C.bone} strokeWidth={2} />
-              <rect x={a2x - 8} y={a2y - 8} width={16} height={16} fill={C.ink} stroke={C.bone} strokeWidth={2} />
+              <Stroke d={roughLine(a0x, a0y, a1x, a1y, 230, 0.01, 0.3)} color={alpha(C.graphite, 0.6)} w={1.8} />
+              <Stroke d={roughLine(a3x, a3y, a2x, a2y, 231, 0.01, 0.3)} color={alpha(C.graphite, 0.6)} w={1.8} />
+              <Stroke d={roughPoly([[a1x - 8, a1y - 8], [a1x + 8, a1y - 8], [a1x + 8, a1y + 8], [a1x - 8, a1y + 8]], 232)} color={C.graphite} w={2.2} />
+              <Stroke d={roughPoly([[a2x - 8, a2y - 8], [a2x + 8, a2y - 8], [a2x + 8, a2y + 8], [a2x - 8, a2y + 8]], 236)} color={C.graphite} w={2.2} />
             </g>
-            <circle cx={a0x} cy={a0y} r={6} fill={C.bone} opacity={diag > 0 ? 1 : 0} />
-            <circle cx={a3x} cy={a3y} r={6} fill={C.bone} opacity={diag >= 1 ? 1 : 0} />
-            {/* playhead riding the curve during the eased run */}
+            {diag > 0 && <circle cx={a0x} cy={a0y} r={6} fill={C.graphite} />}
+            {diag >= 1 && <circle cx={a3x} cy={a3y} r={6} fill={C.graphite} />}
             {head >= 0 && (
               <g>
-                <line x1={hx} y1={hy} x2={hx} y2={GY} stroke={alpha(C.signal, 0.6)} strokeWidth={1.5} strokeDasharray="4 5" />
-                <line x1={hx} y1={hy} x2={GX} y2={hy} stroke={alpha(C.signal, 0.6)} strokeWidth={1.5} strokeDasharray="4 5" />
-                <circle cx={hx} cy={hy} r={10} fill={C.signal} />
+                <Stroke d={roughLine(hx, hy, hx, GY, 240, 0, 0)} color={alpha(C.pink, 0.7)} w={2} />
+                <Stroke d={roughLine(hx, hy, GX, hy, 241, 0, 0)} color={alpha(C.pink, 0.7)} w={2} />
+                <circle cx={hx} cy={hy} r={11} fill={C.pink} />
               </g>
             )}
           </g>
-        </svg>
+        </Sheet>
       )}
       {graphOp > 0.001 && (
-        <div style={{ position: 'absolute', left: GX, top: GY - GS - 64, ...mono(24, 560, 0.02), color: m > 0.02 ? C.signal : g.dim, opacity: graphOp * ramp(f, GRAPH0 + 6, 10, EASE.out) }}>
-          {label}
-        </div>
+        <>
+          <Hand text="time" x={GX + GS - 40} y={GY + 14} color={g.dim} size={34} start={GRAPH0 + 4} style={{ opacity: graphOp }} />
+          <Hand text="value" x={GX - 20} y={GY - GS - 30} align="right" color={g.dim} size={34} start={GRAPH0 + 6} style={{ opacity: graphOp }} />
+          <Hand text={label} x={GX} y={GY - GS - 92} color={m > 0.02 ? C.pink : C.graphite} size={44} wght={640} start={GRAPH0 + 6} cpf={0.5} seed={61} style={{ opacity: graphOp }} />
+        </>
       )}
     </AbsoluteFill>
   );

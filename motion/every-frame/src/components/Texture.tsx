@@ -1,48 +1,71 @@
-// Grain + Vignette, carried over from video-shotcraft demos/_fixtures/Polish.tsx.
+// The print: paper with fibres and a slow mottle (a new sheet per chapter), riso ink grain that re-rolls on
+// twos, and the line boil (every edge in the picture redrawn a hair differently every two frames, three
+// drawings cycled). Lemo riso/crayon notes: grain partly boils, paper changes only at cuts, no vignette.
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
 import { hash } from '../lib/ease';
 
-const grainCache = new Map<string, string>();
-const grainTile = (variant: number, tile: number, freq: number) => {
-  const key = `${variant}|${tile}|${freq}`;
-  const hit = grainCache.get(key);
+const cache = new Map<string, string>();
+const svgUrl = (key: string, make: () => string) => {
+  const hit = cache.get(key);
   if (hit) return hit;
-  const svg =
-    `<svg xmlns='http://www.w3.org/2000/svg' width='${tile}' height='${tile}'>` +
-    `<filter id='g' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'>` +
-    `<feTurbulence type='fractalNoise' baseFrequency='${freq}' numOctaves='2' seed='${variant * 17 + 3}' stitchTiles='stitch'/>` +
-    `<feColorMatrix type='matrix' values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1'/>` +
-    `<feComponentTransfer><feFuncR type='linear' slope='2.4' intercept='-0.7'/><feFuncG type='linear' slope='2.4' intercept='-0.7'/>` +
-    `<feFuncB type='linear' slope='2.4' intercept='-0.7'/></feComponentTransfer></filter>` +
-    `<rect width='100%' height='100%' filter='url(#g)'/></svg>`;
-  const url = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
-  grainCache.set(key, url);
+  const url = `url("data:image/svg+xml;utf8,${encodeURIComponent(make())}")`;
+  cache.set(key, url);
   return url;
 };
 
-export const Grain: React.FC<{ opacity?: number; step?: number; blend?: React.CSSProperties['mixBlendMode'] }> = ({
-  opacity = 0.06, step = 2, blend = 'overlay',
-}) => {
-  const frame = useCurrentFrame();
-  const k = Math.floor(frame / Math.max(1, step));
-  const tile = 256;
+// paper: luminance only, close to white, multiplied over the picture
+const paperSvg = (seed: number) =>
+  `<svg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'>` +
+  `<filter id='p' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'>` +
+  `<feTurbulence type='fractalNoise' baseFrequency='0.0028 0.0042' numOctaves='3' seed='${seed}' result='m'/>` +
+  `<feColorMatrix in='m' type='matrix' values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1' result='mg'/>` +
+  `<feComponentTransfer in='mg' result='mott'><feFuncR type='linear' slope='0.12' intercept='0.925'/><feFuncG type='linear' slope='0.12' intercept='0.92'/><feFuncB type='linear' slope='0.12' intercept='0.91'/></feComponentTransfer>` +
+  `<feTurbulence type='fractalNoise' baseFrequency='0.018 0.11' numOctaves='2' seed='${seed + 7}' result='fb'/>` +
+  `<feColorMatrix in='fb' type='matrix' values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1' result='fbg'/>` +
+  `<feComponentTransfer in='fbg' result='fib'><feFuncR type='linear' slope='0.22' intercept='0.9'/><feFuncG type='linear' slope='0.22' intercept='0.9'/><feFuncB type='linear' slope='0.22' intercept='0.9'/></feComponentTransfer>` +
+  `<feBlend in='mott' in2='fib' mode='multiply'/>` +
+  `</filter><rect width='100%' height='100%' filter='url(#p)'/></svg>`;
+
+export const Paper: React.FC<{ seed: number; opacity?: number }> = ({ seed, opacity = 1 }) => (
+  <div style={{
+    position: 'absolute', inset: 0, pointerEvents: 'none', mixBlendMode: 'multiply', opacity,
+    backgroundImage: svgUrl(`paper${seed}`, () => paperSvg(seed)), backgroundSize: '1920px 1080px',
+  }} />
+);
+
+// riso grain: sparse specks. light = pinholes in the ink, dark = toner dust on the paper
+const speckSvg = (seed: number, light: boolean) =>
+  `<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512'>` +
+  `<filter id='g' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'>` +
+  `<feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='1' seed='${seed}' stitchTiles='stitch'/>` +
+  `<feColorMatrix type='matrix' values='0 0 0 0 ${light ? 1 : 0.12} 0 0 0 0 ${light ? 0.98 : 0.1} 0 0 0 0 ${light ? 0.94 : 0.14} ${light ? '0 0 -10 0 3.3' : '0 0 10 0 -6.7'}'/>` +
+  `</filter><rect width='100%' height='100%' filter='url(#g)'/></svg>`;
+
+export const RisoGrain: React.FC<{ light?: number; dark?: number }> = ({ light = 0.55, dark = 0.35 }) => {
+  const f = useCurrentFrame();
+  const k = Math.floor(f / 2) % 3; // the grain re-rolls with each print, on twos
+  const off = (s: number) => `${Math.floor(hash(k * 13 + s) * 512)}px ${Math.floor(hash(k * 29 + s) * 512)}px`;
   return (
-    <div style={{
-      position: 'absolute', inset: 0, pointerEvents: 'none', opacity, mixBlendMode: blend,
-      backgroundImage: grainTile(k % 6, tile, 0.85), backgroundSize: `${tile}px ${tile}px`,
-      backgroundPosition: `${Math.floor(hash(k * 3 + 1) * tile)}px ${Math.floor(hash(k * 7 + 2) * tile)}px`,
-    }} />
+    <>
+      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity: light, backgroundImage: svgUrl(`l${k}`, () => speckSvg(11 + k, true)), backgroundSize: '512px 512px', backgroundPosition: off(1) }} />
+      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity: dark, mixBlendMode: 'multiply', backgroundImage: svgUrl(`d${k}`, () => speckSvg(31 + k, false)), backgroundSize: '512px 512px', backgroundPosition: off(2) }} />
+    </>
   );
 };
 
-export const Vignette: React.FC<{ strength?: number; inner?: number; color?: string }> = ({ strength = 0.35, inner = 0.5, color = '0,0,0' }) => {
-  const mid = inner + (1 - inner) * 0.55;
-  return (
-    <div style={{
-      position: 'absolute', inset: 0, pointerEvents: 'none',
-      background: `radial-gradient(ellipse 72% 72% at 50% 46%, rgba(${color},0) ${inner * 100}%, ` +
-        `rgba(${color},${(strength * 0.32).toFixed(3)}) ${(mid * 100).toFixed(1)}%, rgba(${color},${strength.toFixed(3)}) 100%)`,
-    }} />
-  );
-};
+// line boil: three drawings, on twos. `drift` slow wobble + `edge` a ragged ink edge.
+export const BOIL_IDS = ['boil-0', 'boil-1', 'boil-2'];
+export const BoilDefs: React.FC<{ drift?: number; edge?: number }> = ({ drift = 3.4, edge = 1.8 }) => (
+  <svg width={0} height={0} style={{ position: 'absolute' }}>
+    {BOIL_IDS.map((id, i) => (
+      <filter key={id} id={id} x="-2%" y="-2%" width="104%" height="104%" colorInterpolationFilters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves={1} seed={3 + i * 17} result="lo" />
+        <feDisplacementMap in="SourceGraphic" in2="lo" scale={drift} xChannelSelector="R" yChannelSelector="G" result="d1" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves={1} seed={41 + i * 5} result="hi" />
+        <feDisplacementMap in="d1" in2="hi" scale={edge} xChannelSelector="G" yChannelSelector="R" />
+      </filter>
+    ))}
+  </svg>
+);
+export const boilId = (f: number) => BOIL_IDS[Math.floor(f / 2) % 3];

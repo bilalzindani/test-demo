@@ -159,13 +159,13 @@ for b in (32, 40, 56, 64):
     cue(fol, fx.claw(), bf(b), -12, 0.0, .045)
 
 # Stagger: a paper tick per letter as the dot passes under it (fontTools metrics, same maths as the shot)
-var = TTFont(os.path.join(ROOT, 'public/fonts/archivo-var.woff2'))
-inst = instancer.instantiateVariableFont(var, {'wght': 900, 'wdth': 108})
-gs, cm = inst.getGlyphSet(), inst.getBestCmap()
-SIZE, TRACK, LEFT = 300, -0.03, 150
-adv = [gs[cm[ord(c)]].width * SIZE / 1000 + TRACK * SIZE for c in 'STAGGER']
+var = TTFont(os.path.join(ROOT, 'public/fonts/fraunces-var.woff2'))
+inst = instancer.instantiateVariableFont(var, {'wght': 900, 'opsz': 144, 'SOFT': 100, 'WONK': 1})
+gs, cm, upm = inst.getGlyphSet(), inst.getBestCmap(), inst['head'].unitsPerEm
+SIZE, TRACK, LEFT = 300, -0.025, 150
+adv = [gs[cm[ord(c)]].width * SIZE / upm + TRACK * SIZE for c in 'stagger']
 xs = LEFT + np.concatenate([[0], np.cumsum(adv)[:-1]])
-centers = xs + np.array(adv) / 2 - SIZE * .015
+centers = xs + np.array(adv) / 2 - SIZE * .012
 L35, L36, L376 = bf(35) - bf(32), bf(36) - bf(32), bf(37.6) - bf(32)
 run1 = lambda k: -60 + (1790 + 60) * E_OUT(k / L35)  # noqa: E731
 run2 = lambda k: 1790 + (176 - 1790) * E_SMOOTH((k - L36) / (L376 - L36))  # noqa: E731

@@ -10,13 +10,13 @@ const [tag, ...frames] = process.argv.slice(2);
 const SHELL = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
 const out = path.resolve('out/qa');
 mkdirSync(out, { recursive: true });
-const serveUrl = await bundle({ entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve('public') });
+const serveUrl = await bundle({ entryPoint: path.resolve(process.env.ENTRY || 'src/index.ts'), publicDir: path.resolve('public') });
 const browserExecutable = existsSync(SHELL) ? SHELL : undefined;
 const composition = await selectComposition({ serveUrl, id: 'EveryFrame', inputProps: { bgm: true }, browserExecutable });
 const files = [];
 for (const fr of frames.map(Number)) {
   const output = path.join(out, `${tag}-${fr}.png`);
-  await renderStill({ composition, serveUrl, frame: fr, output, scale: 0.5, browserExecutable, inputProps: { bgm: true } });
+  await renderStill({ composition, serveUrl, frame: fr, output, scale: Number(process.env.SCALE || 0.5), browserExecutable, inputProps: { bgm: true } });
   files.push(output);
 }
 const sheet = path.join(out, `sheet-${tag}.png`);
