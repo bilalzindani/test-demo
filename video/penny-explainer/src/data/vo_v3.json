@@ -1,0 +1,57 @@
+{
+ "duration": 49.0,
+ "phrases": [
+  {
+   "id": "until",
+   "start": 2.95,
+   "end": 3.75
+  },
+  {
+   "id": "snap",
+   "start": 40.87,
+   "end": 41.19
+  },
+  {
+   "id": "match",
+   "start": 41.5,
+   "end": 41.94
+  },
+  {
+   "id": "close",
+   "start": 42.0,
+   "end": 42.46
+  }
+ ],
+ "words": [
+  {
+   "text": "Until",
+   "start": 2.95,
+   "end": 3.36,
+   "phrase": "until"
+  },
+  {
+   "text": "now.",
+   "start": 3.37,
+   "end": 3.75,
+   "phrase": "until"
+  },
+  {
+   "text": "Snap.",
+   "start": 40.87,
+   "end": 41.19,
+   "phrase": "snap"
+  },
+  {
+   "text": "Match.",
+   "start": 41.5,
+   "end": 41.94,
+   "phrase": "match"
+  },
+  {
+   "text": "Close.",
+   "start": 42.0,
+   "end": 42.46,
+   "phrase": "close"
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+  "_doc": "Penny v3 timeline. v3 plays the v2 timeline with two inserted bars (2 s at 120 BPM): 'Until now.' after the problem, and the 'Snap. Match. Close.' triple before 'Get your evenings back.'. Times in `inserts` are v2 seconds (music: 'silence' leaves the bar empty, 'repeat' plays the bar before it again); everything else here is v3 seconds. Read by src/PennyV3.tsx, tools/build_vo_v3.py and tools/build_audio.py --cut v3.",
+  "duration": 49.0,
+  "inserts": [
+    {
+      "id": "until",
+      "at": 2.42,
+      "len": 2.0,
+      "music": "silence"
+    },
+    {
+      "id": "triple",
+      "at": 38.5,
+      "len": 2.0,
+      "music": "repeat"
+    }
+  ],
+  "vo": {
+    "source": "takeC1.mp3",
+    "clips": [
+      {
+        "id": "until",
+        "from": 2.28,
+        "to": 3.3,
+        "anchor": 2.3,
+        "place": 2.95,
+        "words": [
+          [
+            "Until",
+            2.3,
+            2.71
+          ],
+          [
+            "now.",
+            2.72,
+            3.1
+          ]
+        ]
+      },
+      {
+        "id": "snap",
+        "from": 7.37,
+        "to": 7.8,
+        "anchor": 7.53,
+        "place": 41.0,
+        "words": [
+          [
+            "Snap.",
+            7.4,
+            7.72
+          ]
+        ]
+      },
+      {
+        "id": "match",
+        "from": 7.99,
+        "to": 8.49,
+        "anchor": 8.02,
+        "place": 41.5,
+        "words": [
+          [
+            "Match.",
+            8.02,
+            8.46
+          ]
+        ]
+      },
+      {
+        "id": "close",
+        "from": 8.61,
+        "to": 9.2,
+        "anchor": 8.63,
+        "place": 42.0,
+        "words": [
+          [
+            "Close.",
+            8.63,
+            9.09
+          ]
+        ]
+      }
+    ]
+  },
+  "cues": {
+    "untilCut": {
+      "t": 2.42,
+      "sfx": "boom",
+      "gain": -9,
+      "pan": 0
+    },
+    "untilNow": {
+      "t": 3.38,
+      "sfx": "sparkle",
+      "gain": -18,
+      "pan": 0.2,
+      "pitch": -2
+    },
+    "proofIn": {
+      "t": 29.95,
+      "sfx": "swish",
+      "gain": -13,
+      "pan": -0.4
+    },
+    "proofCount": {
+      "t": 30.15,
+      "sfx": "tickRoll",
+      "gain": -15,
+      "pan": -0.4,
+      "dur": 0.75
+    },
+    "proofDone": {
+      "t": 30.95,
+      "sfx": "ding",
+      "gain": -12,
+      "pan": -0.3,
+      "pitch": 2
+    },
+    "tripleIn": {
+      "t": 40.5,
+      "sfx": "whoosh",
+      "gain": -12,
+      "pan": 0
+    },
+    "tripleSnap": {
+      "t": 41.0,
+      "sfx": "shutter",
+      "gain": -1,
+      "pan": -0.2
+    },
+    "tripleMatch": {
+      "t": 41.5,
+      "sfx": "zip",
+      "gain": -5,
+      "pan": 0.2
+    },
+    "tripleClose": {
+      "t": 42.0,
+      "sfx": "thud",
+      "gain": -1,
+      "pan": 0
+    }
+  }
+}

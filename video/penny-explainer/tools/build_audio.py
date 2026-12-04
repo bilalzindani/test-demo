@@ -5,9 +5,11 @@ Reads  src/data/events.json  (the same named moments the scenes animate to)
        public/audio/vo.wav   (built by tools/build_vo.py)
 Writes public/audio/mix.wav     (v1: SFX synthesized here)
        public/audio/mix_v2.wav  (v2, --sfx library: SFX are CC0 library recordings from assets/sfx)
+       public/audio/mix_v3.wav  (v3, --cut v3: library SFX, the v2 timeline with the two bars from
+                                src/data/v3.json inserted, VO from public/audio/vo_v3.wav)
        48 kHz stereo, about -14 LUFS, -1.2 dBTP
 
-    python3 tools/build_audio.py [--sfx synth|library] [--stems DIR]
+    python3 tools/build_audio.py [--sfx synth|library] [--cut v3] [--stems DIR]
 
 Music: 120 BPM in F major. Bar lines fall on 0.5 + 2k seconds, so both drops (4.5, 24.5),
 the breakdown (22.5), the muffled "weeks" bar (34.5) and the logo hit (40.5) land on the grid
@@ -966,6 +968,28 @@ def library_sfx(events: dict, dur: float) -> Bus:
     return bus
 
 
+# ───────────────────────────── v3: inserted bars ─────────────────────────────
+# v3 is the v2 timeline with two extra bars (src/data/v3.json). The music is built on the v2 timeline,
+# then spliced: a "silence" insert leaves the bar empty, a "repeat" insert plays the bar before it again.
+
+def v2_to_v3(t: float, inserts: list[dict]) -> float:
+    return t + sum(i["len"] for i in inserts if t >= i["at"] - 1e-9)
+
+
+def splice(x: np.ndarray, inserts: list[dict], xf: float = 0.012) -> np.ndarray:
+    for ins in sorted(inserts, key=lambda i: -i["at"]):  # latest first, so earlier times stay valid
+        a, n = N(ins["at"]), N(ins["len"])
+        if ins.get("music") == "repeat":
+            block = x[a - n: a].copy()
+            k = N(xf)  # short crossfade where the bar starts over
+            ramp = np.linspace(0, 1, k)[:, None]
+            block[:k] = block[:k] * ramp + x[a: a + k] * (1 - ramp)
+        else:
+            block = np.zeros((n,) + x.shape[1:])
+        x = np.concatenate([x[:a], block, x[a:]])
+    return x
+
+
 # ───────────────────────────── main ─────────────────────────────
 
 def main():
@@ -973,14 +997,25 @@ def main():
     ap.add_argument("--stems", type=Path)
     ap.add_argument("--sfx", choices=["synth", "library"], default="synth",
                     help="synth: v1 sound design synthesized here · library: v2, recordings from CC0 libraries")
-    ap.add_argument("--out", type=Path, help="default public/audio/mix.wav (synth) or mix_v2.wav (library)")
+    ap.add_argument("--cut", choices=["v3"], help="v3: the 49 s cut (implies --sfx library)")
+    ap.add_argument("--out", type=Path, help="default public/audio/mix.wav (synth), mix_v2.wav (library) or mix_v3.wav (--cut v3)")
     args = ap.parse_args()
+    v3 = json.loads((ROOT / "src/data/v3.json").read_text()) if args.cut == "v3" else None
+    if v3:
+        args.sfx = "library"
 
-    vo_json = json.loads((ROOT / "src/data/vo.json").read_text())
-    dur = float(vo_json["duration"])
+    v2_dur = float(json.loads((ROOT / "src/data/vo.json").read_text())["duration"])
     events = {k: v for k, v in json.loads((ROOT / "src/data/events.json").read_text()).items() if isinstance(v, dict)}
+    fade_at = events["fadeOut"]["t"]
+    if v3:
+        dur = float(v3["duration"])
+        events = {k: {**v, "t": round(v2_to_v3(v["t"], v3["inserts"]), 3)} for k, v in events.items()}
+        events.update(v3["cues"])
+        fade_at = events["fadeOut"]["t"]
+    else:
+        dur = v2_dur
 
-    vo, sr = sf.read(ROOT / "public/audio/vo.wav", always_2d=False)
+    vo, sr = sf.read(ROOT / ("public/audio/vo_v3.wav" if v3 else "public/audio/vo.wav"), always_2d=False)
     assert sr == SR
     vo = np.pad(vo, (0, max(0, N(dur) - len(vo))))[: N(dur)]
     vo = vo * db(-16.5 - lufs(vo))
@@ -996,7 +1031,10 @@ def main():
     act = uniform_filter1d(maximum_filter1d(act, N(0.24)), N(0.14))[:, None]
 
     print("music…")
-    music, music_send = build_music(dur)
+    music, music_send = build_music(v2_dur)
+    if v3:
+        music, music_send = splice(music, v3["inserts"]), splice(music_send, v3["inserts"])
+        music, music_send = (np.pad(m, ((0, max(0, N(dur) - len(m))), (0, 0)))[: N(dur)] for m in (music, music_send))
     g = db(-23.0 - lufs(music))
     music, music_send = music * g, music_send * g
 
@@ -1019,14 +1057,15 @@ def main():
     music_rev = reverb(music_send) * 0.5
 
     duck_music = db(-6.0) ** act
-    duck_sfx = db(-1.5) ** act
+    # v3: SFX step further back while Penny speaks, so the words stay on top (v2's speech share measured 79%)
+    duck_sfx = db(-4.0 if v3 else -1.5) ** act
     bed = (music + music_rev) * duck_music
     fx = (sfx.y + sfx_rev) * duck_sfx
     mix = vo_st + bed + fx
 
     # end: fade with the picture
     t = tt(dur)
-    fade = np.clip((dur - t) / (dur - 44.3), 0, 1)
+    fade = np.clip((dur - t) / (dur - fade_at), 0, 1)
     mix *= (0.5 - 0.5 * np.cos(np.pi * fade))[:, None]
 
     # master to -14 LUFS, -1 dBTP
@@ -1042,7 +1081,7 @@ def main():
     print(f"integrated {lufs(mix):.2f} LUFS · true peak {20 * np.log10(true_peak(mix)):.2f} dBTP · max GR {gr:.1f} dB")
     print(f"vo {lufs(vo_st):.1f} · bed {lufs(bed):.1f} · sfx {lufs(fx):.1f} (pre-master)")
 
-    out = args.out or ROOT / ("public/audio/mix_v2.wav" if args.sfx == "library" else "public/audio/mix.wav")
+    out = args.out or ROOT / ("public/audio/mix_v3.wav" if v3 else "public/audio/mix_v2.wav" if args.sfx == "library" else "public/audio/mix.wav")
     sf.write(out, mix.astype(np.float32), SR, subtype="PCM_16")
     print("wrote", out)
     if args.stems:

@@ -11,6 +11,9 @@
     "fetch-sfx": "python3 tools/fetch_sfx.py",
     "audio:v2": "python3 tools/build_audio.py --sfx library",
     "render:v2": "remotion render PennyV2 out/penny_v2.mp4 --crf=18 --audio-bitrate=320k",
+    "vo:v3": "python3 tools/build_vo_v3.py",
+    "audio:v3": "python3 tools/build_audio.py --cut v3",
+    "render:v3": "remotion render PennyV3 out/penny_v3.mp4 --crf=18 --audio-bitrate=320k",
     "still": "remotion still Penny"
   },
   "dependencies": {
