@@ -5,17 +5,39 @@ import cookie from '@fastify/cookie';
 import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
 import fastifyStatic from '@fastify/static';
-import Fastify, { type FastifyError, type FastifyInstance, type FastifyServerOptions } from 'fastify';
+import Fastify, {
+  type FastifyError,
+  type FastifyInstance,
+  type FastifyRequest,
+  type FastifyServerOptions,
+} from 'fastify';
 import { sql } from 'drizzle-orm';
 import { ZodError } from 'zod';
 import { servesHttps } from './config';
 import type { AppContext } from './context';
+import { GUEST_TOKEN_MAX_AGE_S } from './lib/auth';
+import { verifyGuestToken } from './lib/crypto';
 import { AppError, forbidden } from './lib/errors';
 import { adminRoutes } from './modules/admin';
 import { authRoutes } from './modules/auth';
 import { guestRoutes, publicRoutes } from './modules/guest';
 import { staffRoutes } from './modules/staff';
 import { webhookRoutes } from './modules/webhooks';
+
+/**
+ * Rate limits follow the caller rather than only the network address. A restaurant's guests and staff
+ * usually share one public IP (the venue's Wi-Fi), so per-IP buckets would let one busy dining room lock
+ * itself out. A guest with a valid table token gets a bucket per device; the token is checked by its HMAC
+ * alone (no database), and anything unsigned or forged falls back to the IP, so inventing tokens buys nothing.
+ */
+export function rateLimitKey(req: FastifyRequest, guestTokenSecret: string): string {
+  const header = req.headers.authorization;
+  if (header?.startsWith('Bearer ')) {
+    const claims = verifyGuestToken(header.slice(7), guestTokenSecret, GUEST_TOKEN_MAX_AGE_S);
+    if (claims) return `guest:${claims.s}:${claims.d}`;
+  }
+  return `ip:${req.ip}`;
+}
 
 export interface BuildOptions {
   logger?: FastifyServerOptions['logger'];
@@ -71,7 +93,15 @@ export async function buildApp(ctx: AppContext, opts: BuildOptions = {}): Promis
     hsts: servesHttps(ctx.config) ? { maxAge: 15552000, includeSubDomains: true } : false,
   });
   if (opts.rateLimit ?? true) {
-    await app.register(rateLimit, { global: true, max: 600, timeWindow: '1 minute' });
+    await app.register(rateLimit, {
+      global: true,
+      max: 600,
+      timeWindow: '1 minute',
+      keyGenerator: (req) => rateLimitKey(req, ctx.config.GUEST_TOKEN_SECRET),
+      // The web app's files are static, cacheable and cheap: a dining room of phones opening the menu at
+      // once must not use up the budget the kitchen display and floor tablets share.
+      allowList: (req) => !req.url.startsWith('/api/'),
+    });
   }
 
   // CSRF defence in depth for cookie-authenticated routes (SameSite=Lax is the first line).

@@ -23,6 +23,48 @@ afterEach(async () => {
   await env.close();
 });
 
+describe('rate limits on a shared network', () => {
+  it('gives each guest device its own allowance, even when the whole room shares one IP', async () => {
+    const limited = await createTestEnv({ rateLimit: true });
+    try {
+      const a = await joinAs(limited, 'T1', 'device-aaaa-0001');
+      const b = await joinAs(limited, 'T2', 'device-bbbb-0002');
+      const call = (headers: Record<string, string>) =>
+        limited.app.inject({
+          method: 'POST',
+          url: '/api/guest/requests',
+          headers,
+          payload: { type: 'WATER' },
+        });
+      const codes: number[] = [];
+      for (let i = 0; i < 21; i++) codes.push((await call(a.headers)).statusCode);
+      expect(codes.slice(0, 20).every((c) => c < 300)).toBe(true);
+      expect(codes[20]).toBe(429);
+      // Same IP (inject always uses 127.0.0.1), different guest: unaffected.
+      expect((await call(b.headers)).statusCode).toBeLessThan(300);
+      // A forged token does not earn a fresh allowance: it is counted against the IP and refused.
+      const forged = await call({ authorization: 'Bearer forged.token' });
+      expect(forged.statusCode).toBe(401);
+    } finally {
+      await limited.close();
+    }
+  });
+
+  it('never rate-limits the web app’s own files', async () => {
+    const limited = await createTestEnv({ rateLimit: true });
+    try {
+      let limitedCount = 0;
+      for (let i = 0; i < 620; i++) {
+        const res = await limited.app.inject({ method: 'GET', url: `/assets/chunk-${i % 20}.js` });
+        if (res.statusCode === 429) limitedCount++;
+      }
+      expect(limitedCount).toBe(0);
+    } finally {
+      await limited.close();
+    }
+  });
+});
+
 describe('public demo directory', () => {
   it('is hidden unless DEMO_MODE is on', async () => {
     env.ctx.config.DEMO_MODE = false;

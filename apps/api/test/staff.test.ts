@@ -116,6 +116,13 @@ describe('US-12 staff auth', () => {
       }
       expect(codes.slice(0, 10).every((c) => c === 401)).toBe(true);
       expect(codes[10]).toBe(429);
+      // The lock is per account: colleagues on the same network (one public IP) can still sign in.
+      const colleague = await limited.app.inject({
+        method: 'POST',
+        url: '/api/auth/login',
+        payload: { email: 'kitchen@ember-saffron.test', password: PASSWORD },
+      });
+      expect(colleague.statusCode).toBe(200);
     } finally {
       await limited.close();
     }

@@ -7,6 +7,8 @@ import { guestPhone, staffDevice, STAFF, table } from './fixtures';
  */
 test('a table’s visit from QR scan to the owner’s dashboard', async ({ browser, request }) => {
   const t1 = await table(request, 'T1');
+  // Unique per run, so the suite can also be pointed at a long-running server (E2E_BASE_URL).
+  const comment = `Seekh kebabs were perfect (${Date.now().toString(36)})`;
   const guest = await guestPhone(browser, t1);
   const g = guest.page;
 
@@ -52,7 +54,7 @@ test('a table’s visit from QR scan to the owner’s dashboard', async ({ brows
   // ── Guest leaves a review ───────────────────────────────────────────────────
   await g.getByRole('radio', { name: /5 stars/ }).click();
   await g.getByRole('button', { name: 'Delicious food' }).click();
-  await g.getByLabel(/Anything else/).fill('Seekh kebabs were perfect.');
+  await g.getByLabel(/Anything else/).fill(comment);
   await g.getByRole('button', { name: 'Send feedback' }).click();
   await expect(g.getByText('Thank you for the feedback')).toBeVisible();
 
@@ -67,9 +69,9 @@ test('a table’s visit from QR scan to the owner’s dashboard', async ({ brows
   await expect(a.getByText('Rs 1,500').first()).toBeVisible(); // 1,050 + 450, before tax and service
   await expect(a.getByText('Seekh Kebab (4 pcs)').first()).toBeVisible();
   await a.getByRole('link', { name: 'Reviews' }).click();
-  await expect(a.getByText('Seekh kebabs were perfect.')).toBeVisible();
+  await expect(a.getByText(comment)).toBeVisible();
   await a.getByRole('link', { name: 'Audit log' }).click();
-  await expect(a.getByText('Confirmed payment')).toBeVisible();
+  await expect(a.getByText('Confirmed payment').first()).toBeVisible();
 
   for (const c of [guest, kitchen, cashier, owner]) await c.context.close();
 });

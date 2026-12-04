@@ -18,7 +18,10 @@ export async function authRoutes(app: FastifyInstance) {
         rateLimit: {
           max: 10,
           timeWindow: '15 minutes',
-          // Limit per IP and per account, so one attacker cannot spray many emails or hammer one.
+          // Counted per IP *and* account: one address cannot hammer an account, yet a restaurant's devices,
+          // which usually share one public IP, can all sign in at the start of a shift. Runs after the body
+          // is parsed, since the key needs the email.
+          hook: 'preHandler',
           keyGenerator: (req) => {
             const email = (req.body as { email?: unknown } | undefined)?.email;
             return `${req.ip}|${typeof email === 'string' ? email.toLowerCase() : ''}`;

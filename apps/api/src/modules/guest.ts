@@ -30,7 +30,8 @@ export async function publicRoutes(app: FastifyInstance) {
   /** Scanning a table QR lands here: join (or open) the table's live session. */
   app.post(
     '/public/join',
-    { config: { rateLimit: { max: 30, timeWindow: '1 minute' } } },
+    // Per IP, and guests on the venue's Wi-Fi share one: room for a full house scanning at once.
+    { config: { rateLimit: { max: 120, timeWindow: '1 minute' } } },
     async (req): Promise<JoinResponse> => {
       const body = parse(joinSchema, req.body);
       const found = await findOrOpenSession(ctx, body.qrToken);
