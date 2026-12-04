@@ -1,0 +1,25 @@
+{
+  "source": "takeB.mp3",
+  "note": "Each phrase: [id, firstWordIndex, lastWordIndex, outputStartSeconds]. Output times sit on a 120 BPM grid (0.5s beats); music drops at 4.5s and 24.5s.",
+  "phrases": [
+    ["problem",     0,  3,  0.40],
+    ["effortless",  4,  8,  2.45],
+    ["hi",          9,  14, 4.58],
+    ["show",        15, 21, 7.55],
+    ["connect",     22, 26, 9.55],
+    ["snap",        27, 29, 11.30],
+    ["rest",        30, 34, 12.60],
+    ["categorized", 35, 37, 14.55],
+    ["matched",     38, 40, 16.90],
+    ["reconciled",  41, 48, 19.00],
+    ["picture",     49, 54, 22.60],
+    ["dashboard",   55, 63, 24.60],
+    ["ask",         64, 68, 29.55],
+    ["pull",        69, 74, 31.70],
+    ["stop",        75, 80, 34.50],
+    ["start",       81, 84, 36.70],
+    ["evenings",    85, 88, 38.80],
+    ["cta",         89, 92, 41.00]
+  ],
+  "duration": 45.0
+}

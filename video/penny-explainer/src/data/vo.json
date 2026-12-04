@@ -1,0 +1,655 @@
+{
+ "duration": 45.0,
+ "phrases": [
+  {
+   "id": "problem",
+   "start": 0.4,
+   "end": 2.23
+  },
+  {
+   "id": "effortless",
+   "start": 2.45,
+   "end": 4.015
+  },
+  {
+   "id": "hi",
+   "start": 4.58,
+   "end": 7.235
+  },
+  {
+   "id": "show",
+   "start": 7.55,
+   "end": 9.07
+  },
+  {
+   "id": "connect",
+   "start": 9.55,
+   "end": 11.045
+  },
+  {
+   "id": "snap",
+   "start": 11.3,
+   "end": 12.45
+  },
+  {
+   "id": "rest",
+   "start": 12.6,
+   "end": 13.975
+  },
+  {
+   "id": "categorized",
+   "start": 14.55,
+   "end": 16.7
+  },
+  {
+   "id": "matched",
+   "start": 16.9,
+   "end": 18.675
+  },
+  {
+   "id": "reconciled",
+   "start": 19.0,
+   "end": 22.065
+  },
+  {
+   "id": "picture",
+   "start": 22.6,
+   "end": 24.495
+  },
+  {
+   "id": "dashboard",
+   "start": 24.6,
+   "end": 28.77
+  },
+  {
+   "id": "ask",
+   "start": 29.55,
+   "end": 31.345
+  },
+  {
+   "id": "pull",
+   "start": 31.7,
+   "end": 33.615
+  },
+  {
+   "id": "stop",
+   "start": 34.5,
+   "end": 36.41
+  },
+  {
+   "id": "start",
+   "start": 36.7,
+   "end": 38.415
+  },
+  {
+   "id": "evenings",
+   "start": 38.8,
+   "end": 40.135
+  },
+  {
+   "id": "cta",
+   "start": 41.0,
+   "end": 42.57
+  }
+ ],
+ "words": [
+  {
+   "text": "Bookkeeping",
+   "start": 0.4,
+   "end": 1.02,
+   "phrase": "problem"
+  },
+  {
+   "text": "is",
+   "start": 1.1,
+   "end": 1.18,
+   "phrase": "problem"
+  },
+  {
+   "text": "a",
+   "start": 1.26,
+   "end": 1.34,
+   "phrase": "problem"
+  },
+  {
+   "text": "mess.",
+   "start": 1.5,
+   "end": 2.18,
+   "phrase": "problem"
+  },
+  {
+   "text": "We",
+   "start": 2.45,
+   "end": 2.595,
+   "phrase": "effortless"
+  },
+  {
+   "text": "just",
+   "start": 2.675,
+   "end": 2.835,
+   "phrase": "effortless"
+  },
+  {
+   "text": "made",
+   "start": 2.915,
+   "end": 2.995,
+   "phrase": "effortless"
+  },
+  {
+   "text": "it",
+   "start": 3.075,
+   "end": 3.155,
+   "phrase": "effortless"
+  },
+  {
+   "text": "effortless.",
+   "start": 3.235,
+   "end": 4.035,
+   "phrase": "effortless"
+  },
+  {
+   "text": "Hi,",
+   "start": 4.58,
+   "end": 5.055,
+   "phrase": "hi"
+  },
+  {
+   "text": "I'm",
+   "start": 5.215,
+   "end": 5.375,
+   "phrase": "hi"
+  },
+  {
+   "text": "Penny,",
+   "start": 5.415,
+   "end": 5.815,
+   "phrase": "hi"
+  },
+  {
+   "text": "your",
+   "start": 5.935,
+   "end": 6.095,
+   "phrase": "hi"
+  },
+  {
+   "text": "AI",
+   "start": 6.255,
+   "end": 6.495,
+   "phrase": "hi"
+  },
+  {
+   "text": "bookkeeper.",
+   "start": 6.575,
+   "end": 7.255,
+   "phrase": "hi"
+  },
+  {
+   "text": "Let",
+   "start": 7.55,
+   "end": 7.65,
+   "phrase": "show"
+  },
+  {
+   "text": "me",
+   "start": 7.73,
+   "end": 7.81,
+   "phrase": "show"
+  },
+  {
+   "text": "show",
+   "start": 7.89,
+   "end": 7.97,
+   "phrase": "show"
+  },
+  {
+   "text": "you",
+   "start": 8.05,
+   "end": 8.13,
+   "phrase": "show"
+  },
+  {
+   "text": "how",
+   "start": 8.17,
+   "end": 8.21,
+   "phrase": "show"
+  },
+  {
+   "text": "it",
+   "start": 8.29,
+   "end": 8.37,
+   "phrase": "show"
+  },
+  {
+   "text": "works.",
+   "start": 8.45,
+   "end": 9.09,
+   "phrase": "show"
+  },
+  {
+   "text": "Connect",
+   "start": 9.55,
+   "end": 9.88,
+   "phrase": "connect"
+  },
+  {
+   "text": "your",
+   "start": 9.96,
+   "end": 10.04,
+   "phrase": "connect"
+  },
+  {
+   "text": "bank",
+   "start": 10.12,
+   "end": 10.2,
+   "phrase": "connect"
+  },
+  {
+   "text": "and",
+   "start": 10.28,
+   "end": 10.36,
+   "phrase": "connect"
+  },
+  {
+   "text": "cards,",
+   "start": 10.44,
+   "end": 11.08,
+   "phrase": "connect"
+  },
+  {
+   "text": "snap",
+   "start": 11.3,
+   "end": 11.675,
+   "phrase": "snap"
+  },
+  {
+   "text": "your",
+   "start": 11.715,
+   "end": 11.755,
+   "phrase": "snap"
+  },
+  {
+   "text": "receipts,",
+   "start": 11.995,
+   "end": 12.475,
+   "phrase": "snap"
+  },
+  {
+   "text": "and",
+   "start": 12.6,
+   "end": 12.715,
+   "phrase": "rest"
+  },
+  {
+   "text": "I'll",
+   "start": 12.795,
+   "end": 12.875,
+   "phrase": "rest"
+  },
+  {
+   "text": "handle",
+   "start": 12.955,
+   "end": 13.195,
+   "phrase": "rest"
+  },
+  {
+   "text": "the",
+   "start": 13.235,
+   "end": 13.275,
+   "phrase": "rest"
+  },
+  {
+   "text": "rest.",
+   "start": 13.475,
+   "end": 13.995,
+   "phrase": "rest"
+  },
+  {
+   "text": "Every",
+   "start": 14.55,
+   "end": 14.81,
+   "phrase": "categorized"
+  },
+  {
+   "text": "transaction,",
+   "start": 14.89,
+   "end": 15.69,
+   "phrase": "categorized"
+  },
+  {
+   "text": "categorized.",
+   "start": 15.73,
+   "end": 16.73,
+   "phrase": "categorized"
+  },
+  {
+   "text": "Every",
+   "start": 16.9,
+   "end": 17.185,
+   "phrase": "matched"
+  },
+  {
+   "text": "receipt,",
+   "start": 17.425,
+   "end": 17.905,
+   "phrase": "matched"
+  },
+  {
+   "text": "matched.",
+   "start": 17.985,
+   "end": 18.705,
+   "phrase": "matched"
+  },
+  {
+   "text": "Reconciled",
+   "start": 19.0,
+   "end": 19.67,
+   "phrase": "reconciled"
+  },
+  {
+   "text": "in",
+   "start": 19.75,
+   "end": 19.91,
+   "phrase": "reconciled"
+  },
+  {
+   "text": "real",
+   "start": 19.99,
+   "end": 20.15,
+   "phrase": "reconciled"
+  },
+  {
+   "text": "time,",
+   "start": 20.31,
+   "end": 20.79,
+   "phrase": "reconciled"
+  },
+  {
+   "text": "not",
+   "start": 20.87,
+   "end": 21.03,
+   "phrase": "reconciled"
+  },
+  {
+   "text": "at",
+   "start": 21.11,
+   "end": 21.19,
+   "phrase": "reconciled"
+  },
+  {
+   "text": "month",
+   "start": 21.31,
+   "end": 21.43,
+   "phrase": "reconciled"
+  },
+  {
+   "text": "end.",
+   "start": 21.51,
+   "end": 22.07,
+   "phrase": "reconciled"
+  },
+  {
+   "text": "Then",
+   "start": 22.6,
+   "end": 23.08,
+   "phrase": "picture"
+  },
+  {
+   "text": "you",
+   "start": 23.12,
+   "end": 23.16,
+   "phrase": "picture"
+  },
+  {
+   "text": "get",
+   "start": 23.24,
+   "end": 23.32,
+   "phrase": "picture"
+  },
+  {
+   "text": "the",
+   "start": 23.44,
+   "end": 23.56,
+   "phrase": "picture"
+  },
+  {
+   "text": "full",
+   "start": 23.64,
+   "end": 23.72,
+   "phrase": "picture"
+  },
+  {
+   "text": "picture.",
+   "start": 23.8,
+   "end": 24.52,
+   "phrase": "picture"
+  },
+  {
+   "text": "Live",
+   "start": 24.6,
+   "end": 24.95,
+   "phrase": "dashboard"
+  },
+  {
+   "text": "P&L,",
+   "start": 25.03,
+   "end": 25.75,
+   "phrase": "dashboard"
+  },
+  {
+   "text": "cash",
+   "start": 25.83,
+   "end": 26.07,
+   "phrase": "dashboard"
+  },
+  {
+   "text": "flow",
+   "start": 26.15,
+   "end": 26.39,
+   "phrase": "dashboard"
+  },
+  {
+   "text": "and",
+   "start": 26.47,
+   "end": 26.63,
+   "phrase": "dashboard"
+  },
+  {
+   "text": "runway,",
+   "start": 26.71,
+   "end": 27.35,
+   "phrase": "dashboard"
+  },
+  {
+   "text": "ready",
+   "start": 27.43,
+   "end": 27.75,
+   "phrase": "dashboard"
+  },
+  {
+   "text": "every",
+   "start": 27.91,
+   "end": 28.15,
+   "phrase": "dashboard"
+  },
+  {
+   "text": "morning.",
+   "start": 28.23,
+   "end": 28.79,
+   "phrase": "dashboard"
+  },
+  {
+   "text": "Need",
+   "start": 29.55,
+   "end": 29.685,
+   "phrase": "ask"
+  },
+  {
+   "text": "an",
+   "start": 29.765,
+   "end": 29.845,
+   "phrase": "ask"
+  },
+  {
+   "text": "answer?",
+   "start": 30.045,
+   "end": 30.565,
+   "phrase": "ask"
+  },
+  {
+   "text": "Just",
+   "start": 30.645,
+   "end": 30.725,
+   "phrase": "ask"
+  },
+  {
+   "text": "ask.",
+   "start": 30.805,
+   "end": 31.365,
+   "phrase": "ask"
+  },
+  {
+   "text": "I'll",
+   "start": 31.7,
+   "end": 31.875,
+   "phrase": "pull"
+  },
+  {
+   "text": "pull",
+   "start": 31.955,
+   "end": 32.035,
+   "phrase": "pull"
+  },
+  {
+   "text": "the",
+   "start": 32.075,
+   "end": 32.115,
+   "phrase": "pull"
+  },
+  {
+   "text": "numbers",
+   "start": 32.195,
+   "end": 32.515,
+   "phrase": "pull"
+  },
+  {
+   "text": "in",
+   "start": 32.635,
+   "end": 32.755,
+   "phrase": "pull"
+  },
+  {
+   "text": "seconds.",
+   "start": 32.835,
+   "end": 33.635,
+   "phrase": "pull"
+  },
+  {
+   "text": "Stop",
+   "start": 34.5,
+   "end": 34.84,
+   "phrase": "stop"
+  },
+  {
+   "text": "closing",
+   "start": 35.0,
+   "end": 35.16,
+   "phrase": "stop"
+  },
+  {
+   "text": "your",
+   "start": 35.24,
+   "end": 35.32,
+   "phrase": "stop"
+  },
+  {
+   "text": "books",
+   "start": 35.44,
+   "end": 35.56,
+   "phrase": "stop"
+  },
+  {
+   "text": "in",
+   "start": 35.64,
+   "end": 35.72,
+   "phrase": "stop"
+  },
+  {
+   "text": "weeks.",
+   "start": 35.8,
+   "end": 36.44,
+   "phrase": "stop"
+  },
+  {
+   "text": "Start",
+   "start": 36.7,
+   "end": 36.995,
+   "phrase": "start"
+  },
+  {
+   "text": "closing",
+   "start": 37.075,
+   "end": 37.395,
+   "phrase": "start"
+  },
+  {
+   "text": "in",
+   "start": 37.475,
+   "end": 37.635,
+   "phrase": "start"
+  },
+  {
+   "text": "hours.",
+   "start": 37.915,
+   "end": 38.435,
+   "phrase": "start"
+  },
+  {
+   "text": "Get",
+   "start": 38.8,
+   "end": 38.96,
+   "phrase": "evenings"
+  },
+  {
+   "text": "your",
+   "start": 39.04,
+   "end": 39.12,
+   "phrase": "evenings"
+  },
+  {
+   "text": "evenings",
+   "start": 39.2,
+   "end": 39.52,
+   "phrase": "evenings"
+  },
+  {
+   "text": "back.",
+   "start": 39.6,
+   "end": 40.16,
+   "phrase": "evenings"
+  },
+  {
+   "text": "Try",
+   "start": 41.0,
+   "end": 41.24,
+   "phrase": "cta"
+  },
+  {
+   "text": "Penny",
+   "start": 41.32,
+   "end": 41.56,
+   "phrase": "cta"
+  },
+  {
+   "text": "free",
+   "start": 41.64,
+   "end": 41.88,
+   "phrase": "cta"
+  },
+  {
+   "text": "today.",
+   "start": 41.96,
+   "end": 42.6,
+   "phrase": "cta"
+  }
+ ]
+}
