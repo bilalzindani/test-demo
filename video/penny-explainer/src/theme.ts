@@ -36,7 +36,7 @@ export const FONT = {
 
 export type Cut = "v1" | "v2";
 
-/** Accent-serif size: v1's Instrument Serif is condensed, so it runs larger than Newsreader does in v2. */
+/** Accent-serif size: v1's Instrument Serif is condensed, so it runs larger than DM Serif Display does in v2. */
 export const serifPx = (px: number) => `calc(${px}px * var(--serif-scale))`;
 
 /** Small UI labels: plain sans in v1, tracked uppercase Geist Mono in v2. */
@@ -65,19 +65,20 @@ export const TYPE: Record<Cut, React.CSSProperties> = {
     "--label-case": "none",
     "--label-track": "normal",
   }),
-  // Geist ≈ SF Pro Display (the references' face) · Newsreader italic ≈ the references' italic serif
-  // accents · Geist Mono for data labels, as in the IncomeAI reel. All three are SIL OFL 1.1.
+  // Geist ≈ SF Pro Display (the references' face) · DM Serif Display italic for the accent words:
+  // a bold, high-contrast display italic that carries the gradient · Geist Mono for data labels,
+  // as in the IncomeAI reel. All three are SIL OFL 1.1.
   v2: vars({
     "--font-sans": "'Geist', system-ui, sans-serif",
-    "--font-serif": "'Newsreader', Georgia, serif",
+    "--font-serif": "'DM Serif Display', Georgia, serif",
     "--font-mono": "'Geist Mono', ui-monospace, monospace",
     "--font-receipt": "'Geist Mono', ui-monospace, monospace",
     "--font-label": "'Geist Mono', ui-monospace, monospace",
     "--head-weight": 540,
     "--head-track": "-0.045em",
-    "--serif-scale": 0.9,
+    "--serif-scale": 0.87,
     "--serif-weight": 400,
-    "--serif-track": "-0.025em",
+    "--serif-track": "-0.02em",
     "--label-scale": 0.8,
     "--label-case": "uppercase",
     "--label-track": "0.06em",

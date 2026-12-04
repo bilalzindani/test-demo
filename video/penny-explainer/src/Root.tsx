@@ -8,7 +8,7 @@ export const RemotionRoot = () => (
   <>
     {/* v1: Inter + Instrument Serif, synthesized SFX */}
     <Composition id="Penny" {...common} defaultProps={{ cut: "v1" as const }} />
-    {/* v2: Geist + Newsreader italic + Geist Mono, CC0 library SFX */}
+    {/* v2: Geist + DM Serif Display italic + Geist Mono, CC0 library SFX */}
     <Composition id="PennyV2" {...common} defaultProps={{ cut: "v2" as const }} />
   </>
 );

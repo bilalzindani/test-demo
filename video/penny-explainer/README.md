@@ -7,7 +7,7 @@ Two cuts, same picture and voice (1920×1080, 30 fps, 45 s, AAC 320k):
 | Cut | File | Type | Sound effects |
 |---|---|---|---|
 | v1 | `render/penny.mp4` | Inter + Instrument Serif italic | 28 sound types synthesized in code |
-| v2 | `render/penny_v2.mp4` | Geist + Newsreader italic + Geist Mono | 45 real recordings from public CC0 libraries |
+| v2 | `render/penny_v2.mp4` | Geist + DM Serif Display italic + Geist Mono | 45 real recordings from public CC0 libraries |
 
 ## What was taken from the reference, and what changed
 
@@ -58,7 +58,7 @@ Apple platforms, so v2 uses the closest free faces:
 | Role | Face | Where |
 |---|---|---|
 | Headlines and UI | **Geist** (Vercel) | Every kinetic headline and all product UI |
-| Accent words | **Newsreader** italic, optical sizes 6–72 | *effortless*, *bookkeeper*, *categorized*, *real time*, *hours*, the tagline |
+| Accent words | **DM Serif Display** italic: bold, high-contrast, carries the copper gradient | *effortless*, *Penny*, *bookkeeper*, *categorized*, *matched*, *real time*, *full picture*, *hours*, *evenings back*, the tagline |
 | Data labels | **Geist Mono**, uppercase and tracked | Dashboard tile labels, chart axis and legend, receipts, sheet formulas |
 
 All three are SIL Open Font License 1.1 (licence texts in `public/fonts/licenses/`). Each cut sets its type
