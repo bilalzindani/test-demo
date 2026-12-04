@@ -27,20 +27,21 @@ because their cuts and motion describe the frame around the film, not the film i
 
 ## The numbers
 
-Median, with the middle half (25th to 75th percentile) in brackets. Penny v1 and v2 are measured with the
-same script.
+Median, with the middle half (25th to 75th percentile) in brackets. Penny v1, v2 and v3 are measured with the
+same script. v1 and v2 came first, and the notes below are about them. v3 is the cut made from this playbook
+(see "Penny against the library" at the end).
 
-| | SaaS launch reels | Evey (reference) | Penny v1 / v2 |
-|---|---|---|---|
-| Length | 64 s (47–112) | 48 s | 45 s |
-| A visual change every | **3.7 s** (2.4–6.7) | 2.9 s | **5.6 s** |
-| Motion (mean frame difference) | **3.0** (2.2–3.2) | 3.1 | **1.6** |
-| Share of frames that are dark | **4%** (0–43%) | 45% | **93%** |
-| Music tempo | 112 BPM (98–118) | 129 BPM | 118 BPM |
-| Visual changes that land on a strong hit | **27%** (20–40%) | 44% | **0% / 14%** |
-| …expected by chance | 25% | 28% | 21% / 23% |
-| Loudness | −14.1 LUFS | −14.1 LUFS | −14.1 LUFS |
-| VO speed (when there is VO) | 140 wpm (115–153) | 132 wpm | 133 wpm |
+| | SaaS launch reels | Evey (reference) | Penny v1 / v2 | Penny v3 |
+|---|---|---|---|---|
+| Length | 64 s (47–112) | 48 s | 45 s | 49 s |
+| A visual change every | **3.7 s** (2.4–6.7) | 2.9 s | **5.6 s** | 2.7 s |
+| Motion (mean frame difference) | **3.0** (2.2–3.2) | 3.1 | **1.6** | 2.7 |
+| Share of frames that are dark | **4%** (0–43%) | 45% | **93%** | 51% |
+| Music tempo | 112 BPM (98–118) | 129 BPM | 118 BPM | 118 BPM |
+| Visual changes that land on a strong hit | **27%** (20–40%) | 44% | **0% / 14%** | 41% |
+| …expected by chance | 25% | 28% | 21% / 23% | 22% |
+| Loudness | −14.1 LUFS | −14.1 LUFS | −14.1 LUFS | −14.1 LUFS |
+| VO speed (when there is VO) | 140 wpm (115–153) | 132 wpm | 133 wpm | 148 wpm |
 
 How to read it:
 
@@ -176,22 +177,32 @@ What Penny already does like the best reels:
 - 133 wpm
 - 45 s
 
-Where it is off the pattern, and what a v3 would change:
+Where v2 was off the pattern, and what v3 changed:
 
-1. **Change picture twice as often.** Target about 15–18 compositional changes in 45 s (one every 2.5–3 s, as in Evey)
-   instead of 7. Split the longer scenes (Workflow, Insights, Ask) into two or three framings each.
-2. **Put the changes on the music.** Move scene changes onto the strong hits. Target at least 40% on a hit, against 0% and 14% now.
-   The bar grid is already there (downbeats at 0.5 + 2k s). Cuts need to snap to it, not only the SFX.
-3. **Bring in light.** Keep the dark open (the mess) and the dusk close. Play the product half on a warm cream or
-   pastel floor with the dark UI cards on top, like Storlox and Booqra. The palette already has cream #FBF6EF, and the
-   orb was made for it. Target 40–60% dark instead of 93%.
-4. **More movement between frames.** Add camera pushes and parallax inside each scene. Motion is 1.6 against a median of 3.0.
-5. **Borrow one device per section:**
-   - the problem as a real-channel notification cascade
-   - "Until now." on its own before "We just made it effortless"
-   - the dashboard proof as a number moving from bad to good (days to close: 12 → 0.5)
-   - a triple close before the CTA
-6. **Post the re-cuts too:** a section-tab breakdown and an SFX-only version of the same render.
+1. **Change the picture twice as often.** v2 had 7 compositional changes in 45 s. v3 has 17 in 49 s: two new
+   one-bar inserts, a hard cut at each change of floor, and four punch-ins that land on a sound.
+2. **Put the changes on the music.** v3 lands 41% of its changes on a strong hit (chance: 22%). v2 landed 14%.
+   Every cut and punch-in sits on the 120 BPM grid or on the SFX it belongs to.
+3. **Bring in light.** v3 keeps the dark open and the dusk close, and plays the walkthrough and the insights on a
+   warm pastel floor with ink words and dark UI cards. It is 51% dark, against 93%.
+4. **More movement between frames.** Motion is 2.7, against 1.6 (library median 3.0).
+5. **One device per section:**
+   - "Until now." on its own bar before "We just made it effortless"
+   - the dashboard proof as a number moving from bad to good: month-end close counts down from 12 days and lands on 4 hrs
+   - a triple close before "Get your evenings back": "Snap. Match. Close.", one hard cut per word
+   - not done: the problem as a real-channel notification cascade
+6. **Not done yet: post the re-cuts too:** a section-tab breakdown and an SFX-only version of the same render.
 
-One measurement note: v2's speech share reads 79% against v1's 93% (same voice), and Whisper missed more of v2's
-words. The library SFX are probably masking the VO in places. A v3 mix should duck them under the voice.
+| Measure | Library median (p25–p75) | Penny v2 | Penny v3 |
+|---|---|---|---|
+| Length | 64 s (47–112) | 45 s | 49 s |
+| One visual change every | 3.7 s (2.4–6.7) | 5.6 s | 2.7 s |
+| Changes on a strong hit (chance) | 27% (20–40%) (25%) | 14% (23%) | 41% (22%) |
+| Dark frames | 4% (0–43%) | 93% | 51% |
+| Motion | 3.0 (2.2–3.2) | 1.6 | 2.7 |
+| VO pace | 140 wpm (115–153) | 156 wpm | 148 wpm |
+| Loudness | −14.1 LUFS | −14.1 | −14.1 |
+
+One measurement note: speech share (the time Whisper's speech segments cover) reads 93% for v1, 79% for v2 and
+80% for v3. It is not a clarity score. Whisper transcribed every word of all three cuts correctly. The share moves
+with how Whisper splits the audio into segments. v3 still ducks the SFX 4 dB under the voice (v2: 1.5 dB).

@@ -341,7 +341,8 @@ export const HiPenny: React.FC<{ t: number }> = ({ t }) => {
         </AbsoluteFill>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "#FFF8EE", opacity: enter }} />
-      <AbsoluteFill style={{ background: C.ink, opacity: tw(t, [zoom + 0.06, zoom + 0.26], [0, 1], ease.in) }} />
+      {/* v1/v2 zoom into the dark walkthrough; v3 into its light floor */}
+      <AbsoluteFill style={{ background: `var(--hi-exit, ${C.ink})`, opacity: tw(t, [zoom + 0.06, zoom + 0.26], [0, 1], ease.in) }} />
     </AbsoluteFill>
   );
 };

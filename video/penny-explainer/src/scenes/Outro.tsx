@@ -7,6 +7,7 @@ import { Words } from "../components/Words";
 import { Orb } from "../components/Orb";
 import { Glow } from "../components/Atmos";
 import { Cursor } from "../components/Cursor";
+import { useCut } from "../lib/cut";
 
 /* ───────────────────────── S14 · "Stop closing in weeks. Start closing in hours." ───────────────────────── */
 
@@ -24,6 +25,7 @@ const BUBBLES = [
 ];
 
 export const StopStart: React.FC<{ t: number }> = ({ t }) => {
+  const v3 = useCut() === "v3";
   const enter = tw(t, [33.8, 34.3], [0, 1], ease.out);
   const out = tw(t, [38.45, 38.85], [0, 1], ease.in);
   const startT = wordAt("start", 0);
@@ -39,7 +41,8 @@ export const StopStart: React.FC<{ t: number }> = ({ t }) => {
   return (
     <AbsoluteFill
       style={{
-        opacity: Math.min(1, enter * 1.4) * (1 - out),
+        // v3 cuts from the light floor to this dark scene on the beat instead of fading
+        opacity: (v3 ? (t >= 33.8 ? 1 : 0) : Math.min(1, enter * 1.4)) * (1 - out),
         filter: out > 0 ? `blur(${out * 18}px)` : enter < 1 ? `blur(${(1 - enter) * 12}px)` : undefined,
         transform: `scale(${1.1 - 0.1 * enter + out * 0.25})`,
         fontFamily: FONT.sans,
@@ -183,7 +186,8 @@ export const StopStart: React.FC<{ t: number }> = ({ t }) => {
 /* ───────────────────────── S15 · "Get your evenings back." ───────────────────────── */
 
 export const Evenings: React.FC<{ t: number }> = ({ t }) => {
-  const enter = tw(t, [38.5, 38.95], [0, 1], ease.out);
+  const v3 = useCut() === "v3"; // v3 cuts in here straight from "Close."
+  const enter = v3 ? 1 : tw(t, [38.5, 38.95], [0, 1], ease.out);
   const out = tw(t, [40.32, 40.62], [0, 1], ease.in);
   const moon = spr(t, ev("moon"), { stiffness: 240, damping: 13 });
   const sunset = tw(t, [38.5, 40.6], [0, 1], ease.soft);

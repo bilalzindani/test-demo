@@ -1,13 +1,15 @@
-# Penny: 45-second SaaS explainer
+# Penny: a SaaS explainer in three cuts
 
 A motion-graphics product explainer for **Penny, your AI bookkeeper**. The product is fictional. The video was built in [Remotion](https://www.remotion.dev/) and is studied from the craft of a reference reel (the "Evy" launch video by kendel4204, plus four more reels from the same profile). It keeps the reference's taste but uses its own concept, palette, copy, UI, music and sound.
 
-Two cuts, same picture and voice (1920×1080, 30 fps, 45 s, AAC 320k):
+Three cuts (1920×1080, 30 fps, AAC 320k). v1 and v2 share the picture and the voice. v3 re-cuts them using the
+[inspiration library](../inspiration/PLAYBOOK.md):
 
-| Cut | File | Type | Sound effects |
-|---|---|---|---|
-| v1 | `render/penny.mp4` | Inter + Instrument Serif italic | 28 sound types synthesized in code |
-| v2 | `render/penny_v2.mp4` | Geist + DM Serif Display italic + Geist Mono | 45 real recordings from public CC0 libraries |
+| Cut | File | Length | Type | Sound effects |
+|---|---|---|---|---|
+| v1 | `render/penny.mp4` | 45 s | Inter + Instrument Serif italic | 28 sound types synthesized in code |
+| v2 | `render/penny_v2.mp4` | 45 s | Geist + DM Serif Display italic + Geist Mono | 45 real recordings from public CC0 libraries |
+| v3 | `render/penny_v3.mp4` | 49 s | as v2 | as v2, sitting further under the voice |
 
 ## What was taken from the reference, and what changed
 
@@ -87,6 +89,43 @@ Pitched moments (chip pops, chart bars, bubbles) are varispeeded so they still c
 
 The music bed is the same original synthesized track in both cuts.
 
+## v3: re-cut from the inspiration library
+
+The [inspiration library](../inspiration/PLAYBOOK.md) measured 28 SaaS launch reels and put v2 next to them. v2 changed
+picture half as often as they do, landed few of its changes on the music, and was 93% dark where most of them are light.
+v3 keeps every v2 scene and plays them on a new clock with these changes:
+
+| | v2 | v3 | Library median |
+|---|---|---|---|
+| One visual change every | 5.6 s | 2.7 s | 3.7 s |
+| Changes on a strong hit (chance) | 14% (23%) | 41% (22%) | 27% (25%) |
+| Dark frames | 93% | 51% | 4% (a quarter of the reels: 43% or more) |
+| Motion | 1.6 | 2.7 | 3.0 |
+
+- **Two new bars.** "Until now." gets its own bar after "Bookkeeping is a mess", on black with a boom.
+  "Snap. Match. Close." gets one before "Get your evenings back", with a hard cut per word on the beat (cream, ink,
+  copper). Both lines come from a new take of the same voice (`assets/vo/takeC1.mp3`). The video grows to 49 s.
+- **A light floor.** The walkthrough (Show → Matched) and the insights (Dashboard, Ask) play on a warm pastel floor,
+  with ink words and dark UI cards. The problem, "Reconciled", the full-picture breakdown, Stop/Start and the dusk
+  ending stay dark. Each change of floor is a hard cut on a beat or a hit.
+- **Punch-ins.** Four one-frame reframes, each landing on a sound: the first toggle's click, the 100% chime, the
+  answer pop and the "hours" ding. Each holds with a slow push and lets go on the next scene change.
+- **A proof number.** In the dashboard, month-end close counts down from 12 days and lands on 4 hrs.
+- **Sound.** The music is spliced, not re-composed: the "Until now." bar is silent apart from its boom, and the triple
+  repeats the bar before it. Every v2 cue moves with its scene, and new cues mark the inserts and the proof number.
+  The SFX duck 4 dB under the voice (v2: 1.5 dB).
+
+How it is built:
+
+- `src/data/v3.json` holds the timeline: where the two bars go in v2 time, the new voice clips, and the new SFX cues.
+  The picture, the voice and the soundtrack all read it.
+- `src/PennyV3.tsx` maps v3 time to v2 time, plays the new scenes (`src/scenes/V3.tsx`) inside the inserts, and runs
+  the floor and the punch-ins.
+- The light floor works through CSS variables with the v2 values as fallbacks. Each light scene sets `LIGHT_FLOOR`
+  (`src/theme.ts`), and `glass()` cards keep their own light text. v1 and v2 render exactly as before.
+- A few v3-only details (hard cuts into Dashboard, Stop/Start and Evenings, the proof chip) check `useCut()`
+  (`src/lib/cut.ts`).
+
 ## Rebuild
 
 ```bash
@@ -100,6 +139,11 @@ npm run render    # → out/penny.mp4
 npm run fetch-sfx # sources.json → assets/sfx/*.wav (already committed; --force to refetch)
 npm run audio:v2  # vo.wav + events.json + sfx_library.json → public/audio/mix_v2.wav
 npm run render:v2 # → out/penny_v2.mp4
+
+# v3 (needs vo.wav from npm run vo)
+npm run vo:v3     # vo.wav + assets/vo/takeC1.mp3 + src/data/v3.json → public/audio/vo_v3.wav + src/data/vo_v3.json
+npm run audio:v3  # → public/audio/mix_v3.wav
+npm run render:v3 # → out/penny_v3.mp4
 
 node tools/stills.mjs out/stills 4.6 17.9 41.4              # quick review stills (v1)
 COMP=PennyV2 node tools/stills.mjs out/stills 4.6 17.9 41.4 # (v2)

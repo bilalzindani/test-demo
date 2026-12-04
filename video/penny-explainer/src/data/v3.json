@@ -117,8 +117,8 @@
     },
     "tripleIn": {
       "t": 40.5,
-      "sfx": "whoosh",
-      "gain": -12,
+      "sfx": "click",
+      "gain": -6,
       "pan": 0
     },
     "tripleSnap": {
@@ -138,6 +138,18 @@
       "sfx": "thud",
       "gain": -1,
       "pan": 0
+    },
+    "flipDark": {
+      "t": 21.0,
+      "sfx": "thud",
+      "gain": -10,
+      "pan": 0
+    },
+    "tripleMatchHit": {
+      "t": 41.5,
+      "sfx": "click",
+      "gain": -8,
+      "pan": 0.1
     }
   }
 }

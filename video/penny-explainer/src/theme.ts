@@ -34,7 +34,7 @@ export const FONT = {
   receipt: "var(--font-receipt)",
 };
 
-export type Cut = "v1" | "v2";
+export type Cut = "v1" | "v2" | "v3";
 
 /** Accent-serif size: v1's Instrument Serif is condensed, so it runs larger than DM Serif Display does in v2. */
 export const serifPx = (px: number) => `calc(${px}px * var(--serif-scale))`;
@@ -48,6 +48,22 @@ export const label = (px: number): React.CSSProperties => ({
 });
 
 const vars = (o: Record<string, string | number>) => o as React.CSSProperties;
+
+const V2_TYPE = vars({
+  "--font-sans": "'Geist', system-ui, sans-serif",
+  "--font-serif": "'DM Serif Display', Georgia, serif",
+  "--font-mono": "'Geist Mono', ui-monospace, monospace",
+  "--font-receipt": "'Geist Mono', ui-monospace, monospace",
+  "--font-label": "'Geist Mono', ui-monospace, monospace",
+  "--head-weight": 540,
+  "--head-track": "-0.045em",
+  "--serif-scale": 0.87,
+  "--serif-weight": 400,
+  "--serif-track": "-0.02em",
+  "--label-scale": 0.8,
+  "--label-case": "uppercase",
+  "--label-track": "0.06em",
+});
 
 export const TYPE: Record<Cut, React.CSSProperties> = {
   v1: vars({
@@ -68,27 +84,32 @@ export const TYPE: Record<Cut, React.CSSProperties> = {
   // Geist ≈ SF Pro Display (the references' face) · DM Serif Display italic for the accent words:
   // a bold, high-contrast display italic that carries the gradient · Geist Mono for data labels,
   // as in the IncomeAI reel. All three are SIL OFL 1.1.
-  v2: vars({
-    "--font-sans": "'Geist', system-ui, sans-serif",
-    "--font-serif": "'DM Serif Display', Georgia, serif",
-    "--font-mono": "'Geist Mono', ui-monospace, monospace",
-    "--font-receipt": "'Geist Mono', ui-monospace, monospace",
-    "--font-label": "'Geist Mono', ui-monospace, monospace",
-    "--head-weight": 540,
-    "--head-track": "-0.045em",
-    "--serif-scale": 0.87,
-    "--serif-weight": 400,
-    "--serif-track": "-0.02em",
-    "--label-scale": 0.8,
-    "--label-case": "uppercase",
-    "--label-track": "0.06em",
-  }),
+  v2: V2_TYPE,
+  // v3 keeps the v2 type
+  v3: V2_TYPE,
 };
 
+// v3's light floor: a warm pastel ground. Scenes on it get ink words and dark UI cards through these variables;
+// everywhere else the fallbacks (the v1/v2 values) apply, so v1 and v2 render exactly as before.
+export const FLOOR = { base: "#F4E7DB", deep: "#EBD9CA" };
+export const INK_ACCENT = "linear-gradient(100deg, #FF6A3D 0%, #E8506E 45%, #A9408F 80%, #FF6A3D 100%)";
+export const LIGHT_FLOOR = vars({
+  "--floor-fg": C.inkText,
+  "--floor-dim": "rgba(23,20,28,0.42)",
+  "--accent-grad": INK_ACCENT,
+  "--glass-bg": "linear-gradient(180deg, #241F2A 0%, #18151D 100%)",
+  "--glass-border": "1px solid rgba(255,255,255,0.08)",
+  "--glass-shadow": "0 44px 90px -24px rgba(74,38,26,0.5), 0 10px 24px -8px rgba(74,38,26,0.25), inset 0 1px 0 rgba(255,255,255,0.12)",
+  "--scene-bg": "transparent",
+  "--hi-exit": FLOOR.base,
+});
+
 export const glass = (radius = 28, strength = 1): React.CSSProperties => ({
-  background: `linear-gradient(180deg, rgba(255,255,255,${0.085 * strength}) 0%, rgba(255,255,255,${0.035 * strength}) 100%)`,
-  border: "1px solid rgba(255,255,255,0.13)",
+  background: `var(--glass-bg, linear-gradient(180deg, rgba(255,255,255,${0.085 * strength}) 0%, rgba(255,255,255,${0.035 * strength}) 100%))`,
+  border: "var(--glass-border, 1px solid rgba(255,255,255,0.13))",
   borderRadius: radius,
   boxShadow:
-    "0 50px 120px -20px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 0 rgba(255,255,255,0.03)",
+    "var(--glass-shadow, 0 50px 120px -20px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 0 rgba(255,255,255,0.03))",
+  // a card is dark in every cut, so words inside it stay light even on v3's light floor
+  ...vars({ "--floor-fg": C.text, "--floor-dim": C.textDim, "--accent-grad": GRADIENT_TEXT }),
 });

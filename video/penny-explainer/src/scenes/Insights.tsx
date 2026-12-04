@@ -1,12 +1,13 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { ArrowLeftRight, ArrowUp, FileText, LayoutDashboard, MessageCircle, Receipt, Sun, TrendingUp, Zap } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, ArrowUp, FileText, LayoutDashboard, MessageCircle, Receipt, Sun, Timer, TrendingUp, Zap } from "lucide-react";
 import { C, FONT, glass, label } from "../theme";
 import { ease, ev, keys, spr, tw, wordAt } from "../lib/time";
 import { Words } from "../components/Words";
 import { Orb } from "../components/Orb";
 import { Glow } from "../components/Atmos";
 import { Cursor } from "../components/Cursor";
+import { useCut } from "../lib/cut";
 
 const money = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 
@@ -83,6 +84,7 @@ const OUT = [38, 40, 44, 41, 45, 47, 46, 49, 50, 48, 51, 52];
 const MONTHS = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar"];
 
 export const Dashboard: React.FC<{ t: number }> = ({ t }) => {
+  const v3 = useCut() === "v3";
   const d0 = ev("drop2");
   const enter = tw(t, [d0 - 0.18, d0 + 0.45], [0, 1], ease.out);
   const out = tw(t, [ev("dashOut"), ev("dashOut") + 0.35], [0, 1], ease.in);
@@ -116,8 +118,9 @@ export const Dashboard: React.FC<{ t: number }> = ({ t }) => {
   const head = pts[headIdx];
 
   return (
-    <AbsoluteFill style={{ opacity: Math.min(1, enter * 1.3) * (1 - out) }}>
-      <AbsoluteFill style={{ background: "#08070B" }} />
+    // v3 cuts straight onto the dashboard on the drop
+    <AbsoluteFill style={{ opacity: (v3 ? 1 : Math.min(1, enter * 1.3)) * (1 - out) }}>
+      <AbsoluteFill style={{ background: "var(--scene-bg, #08070B)" }} />
       <Glow
         t={t}
         blobs={[
@@ -126,7 +129,7 @@ export const Dashboard: React.FC<{ t: number }> = ({ t }) => {
           { x: 1700, y: -100, w: 1100, h: 500, color: "rgba(156,140,255,0.18)", phase: 3 },
         ]}
       />
-      <AbsoluteFill style={{ perspective: 2400, filter: out > 0 ? `blur(${out * 18}px)` : enter < 1 ? `blur(${(1 - enter) * 16}px)` : undefined }}>
+      <AbsoluteFill style={{ perspective: 2400, filter: out > 0 ? `blur(${out * 18}px)` : enter < 1 && !v3 ? `blur(${(1 - enter) * 16}px)` : undefined }}>
         <div
           style={{
             position: "absolute",
@@ -297,7 +300,72 @@ export const Dashboard: React.FC<{ t: number }> = ({ t }) => {
           <div style={{ fontSize: 19, color: C.textDim, marginTop: 4 }}>Cash up $12.4k this week · 3 bills due Friday</div>
         </div>
       </div>
+      {v3 ? <ProofChip t={t} /> : null}
     </AbsoluteFill>
+  );
+};
+
+/** v3 only: the proof number. Month-end close counts down from 12 days and lands on 4 hours. */
+const ProofChip: React.FC<{ t: number }> = ({ t }) => {
+  const t0 = 27.95; // v3 cue proofIn
+  const c0 = 28.15; // proofCount
+  const c1 = 28.9; // proofDone (+0.05)
+  const inP = spr(t, t0, { stiffness: 210, damping: 20 });
+  const roll = tw(t, [c0, c1], [0, 1], ease.inOut);
+  const done = spr(t, c1 + 0.03, { stiffness: 320, damping: 13 });
+  const flipped = t >= c1 + 0.03;
+  const days = Math.max(1, Math.ceil(12 * (1 - roll) - 1e-6));
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 70,
+        bottom: 76,
+        width: 640,
+        ...glass(28),
+        background: "rgba(30,26,36,0.95)",
+        padding: "24px 30px",
+        boxSizing: "border-box",
+        display: "flex",
+        gap: 24,
+        alignItems: "center",
+        fontFamily: FONT.sans,
+        color: C.text,
+        transform: `translateX(${(1 - inP) * -780}px)`,
+        opacity: inP > 0.001 ? 1 : 0,
+        boxShadow: `0 40px 80px -20px rgba(74,38,26,0.55), 0 0 ${done * 60}px rgba(95,227,204,${done * 0.35})`,
+      }}
+    >
+      <div style={{ width: 68, height: 68, borderRadius: 20, background: `linear-gradient(135deg, ${C.teal}, ${C.tealDeep})`, display: "grid", placeItems: "center", flexShrink: 0 }}>
+        <Timer size={36} color="#fff" strokeWidth={2.2} />
+      </div>
+      <div style={{ flex: 1 }}>
+        <div style={{ ...label(21), color: C.textDim }}>Month-end close</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 4, height: 68 }}>
+          <span style={{ position: "relative", fontSize: 30, color: C.textFaint, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
+            12 days
+            <span style={{ position: "absolute", left: -3, top: "52%", height: 3, width: `${roll * 106}%`, background: C.red, borderRadius: 2 }} />
+          </span>
+          <ArrowRight size={28} color={C.textDim} />
+          <span
+            style={{
+              fontSize: 58,
+              fontWeight: 650,
+              letterSpacing: "-0.045em",
+              fontVariantNumeric: "tabular-nums",
+              whiteSpace: "nowrap",
+              color: flipped ? C.teal : C.text,
+              display: "inline-block",
+              transform: `scale(${flipped ? 0.7 + 0.3 * done : 1})`,
+              transformOrigin: "0% 60%",
+              textShadow: flipped ? `0 0 ${24 * done}px rgba(95,227,204,0.6)` : undefined,
+            }}
+          >
+            {flipped ? "4 hrs" : `${days} day${days === 1 ? "" : "s"}`}
+          </span>
+        </div>
+      </div>
+    </div>
   );
 };
 
@@ -332,7 +400,7 @@ export const Ask: React.FC<{ t: number }> = ({ t }) => {
         color: C.text,
       }}
     >
-      <AbsoluteFill style={{ background: "#08070B" }} />
+      <AbsoluteFill style={{ background: "var(--scene-bg, #08070B)" }} />
       <Glow
         t={t}
         blobs={[
@@ -377,7 +445,7 @@ export const Ask: React.FC<{ t: number }> = ({ t }) => {
           top: 318,
           fontSize: 28,
           opacity: think,
-          backgroundImage: `linear-gradient(90deg, ${C.textFaint} 0%, ${C.text} 50%, ${C.textFaint} 100%)`,
+          backgroundImage: `linear-gradient(90deg, var(--floor-dim, ${C.textFaint}) 0%, var(--floor-fg, ${C.text}) 50%, var(--floor-dim, ${C.textFaint}) 100%)`,
           backgroundSize: "200% 100%",
           backgroundPosition: `${200 - ((t * 140) % 200)}% 0`,
           WebkitBackgroundClip: "text",

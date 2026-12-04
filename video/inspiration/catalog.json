@@ -165,6 +165,49 @@
    "vo_words": 93,
    "vo_wpm": 156.0,
    "hook": "Bookkeeping is a mess."
+  },
+  "penny_v3": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "duration_s": 49.0,
+   "hard_cuts": 10,
+   "avg_shot_s": 4.45,
+   "visual_changes_per_10s": 3.47,
+   "avg_change_s": 2.72,
+   "motion_mean": 2.683,
+   "hold_share": 0.321,
+   "dark_share": 0.506,
+   "light_share": 0.367,
+   "palette_dominant": [
+    "#20161F",
+    "#EBDED3",
+    "#040406",
+    "#F6EADF",
+    "#0D0A0F"
+   ],
+   "palette_accents": [
+    "#663333",
+    "#FF9F54",
+    "#984A3D",
+    "#C7794B"
+   ],
+   "vivid_share": 0.0338,
+   "tempo_bpm": 117.5,
+   "onsets_per_s": 4.82,
+   "hits_per_s": 1.1,
+   "changes_on_hit": 0.412,
+   "chance_on_hit": 0.22,
+   "cuts_on_beat": 0.5,
+   "audio_in_download": true,
+   "lufs": -14.1,
+   "true_peak_dbfs": -1.1,
+   "lra": 2.7,
+   "voiceover": true,
+   "speech_share": 0.803,
+   "vo_words": 97,
+   "vo_wpm": 147.9,
+   "hook": "Bookkeeping is a mess Until now We just made it effortless Hi, I'm Penny, your AI bookkeeper."
   }
  },
  "reels": [

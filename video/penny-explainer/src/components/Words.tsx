@@ -24,7 +24,7 @@ type Props = {
 const wordCss = (s: WordStyle, size: number): React.CSSProperties => {
   switch (s) {
     case "dim":
-      return { color: C.textDim };
+      return { color: `var(--floor-dim, ${C.textDim})` };
     case "ink":
       return { color: C.inkText };
     case "inkDim":
@@ -52,7 +52,7 @@ const wordCss = (s: WordStyle, size: number): React.CSSProperties => {
         fontWeight: "var(--serif-weight)",
         fontSize: serifPx(size * 1.16),
         letterSpacing: "var(--serif-track)",
-        backgroundImage: GRADIENT_TEXT,
+        backgroundImage: `var(--accent-grad, ${GRADIENT_TEXT})`,
         backgroundSize: "220% 100%",
         WebkitBackgroundClip: "text",
         backgroundClip: "text",
@@ -60,7 +60,7 @@ const wordCss = (s: WordStyle, size: number): React.CSSProperties => {
         paddingRight: "0.08em",
       };
     default:
-      return { color: C.text };
+      return { color: `var(--floor-fg, ${C.text})` };
   }
 };
 
