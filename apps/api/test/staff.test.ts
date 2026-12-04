@@ -81,6 +81,25 @@ describe('US-12 staff auth', () => {
       payload: { name: 'Pwned' },
     });
     expect(res.statusCode).toBe(403);
+    // A foreign page aimed at the server's local-network address is refused too.
+    const viaLan = await env.app.inject({
+      method: 'PATCH',
+      url: '/api/admin/settings',
+      headers: { ...owner, host: '192.168.1.50:3000', origin: 'https://evil.example' },
+      payload: { name: 'Pwned' },
+    });
+    expect(viaLan.statusCode).toBe(403);
+  });
+
+  it('accepts same-origin requests from a phone using the local-network address', async () => {
+    const owner = await loginAs(env, 'OWNER');
+    const res = await env.app.inject({
+      method: 'PATCH',
+      url: '/api/admin/settings',
+      headers: { ...owner, host: '192.168.1.50:3000', origin: 'http://192.168.1.50:3000' },
+      payload: { tagline: 'Open late' },
+    });
+    expect(res.statusCode).toBe(200);
   });
 
   it('rate-limits login attempts', async () => {

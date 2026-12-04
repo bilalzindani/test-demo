@@ -1,6 +1,9 @@
-# Local trial of the production image with its own Postgres:
-#   GUEST_TOKEN_SECRET=$(openssl rand -base64 48) docker compose up --build
-# then open http://localhost:3000. For a real deployment put the app behind https and set APP_ORIGIN.
+# Local trial of the production image with its own Postgres.
+# Easiest: run ./run-with-docker.sh (Mac, Linux) or run-with-docker.cmd (Windows). They create .env.docker
+# with a random GUEST_TOKEN_SECRET and run:
+#   docker compose --env-file .env.docker up --build --detach --wait
+# then open http://localhost:3000. For a real deployment put the app behind https and set PUBLIC_ORIGIN.
+# (Variable names differ from the app's own .env on purpose, so a development .env never leaks in.)
 services:
   db:
     image: postgres:16-alpine
@@ -23,10 +26,10 @@ services:
       db:
         condition: service_healthy
     ports:
-      - '${PORT:-3000}:3000'
+      - '${HOST_PORT:-3000}:3000'
     environment:
       DATABASE_URL: postgres://tableflow:${POSTGRES_PASSWORD:-tableflow}@db:5432/tableflow
-      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+      APP_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3000}
       GUEST_TOKEN_SECRET: ${GUEST_TOKEN_SECRET:?Set GUEST_TOKEN_SECRET (at least 32 random characters)}
       TRUST_PROXY: ${TRUST_PROXY:-false}
       SEED_DEMO: ${SEED_DEMO:-true}

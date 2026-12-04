@@ -106,19 +106,47 @@ flowchart LR
   are treated as hints to refetch, and a full refresh runs on every reconnect, so a dropped connection never
   leaves stale data on screen.
 
-## Run it locally
+## Run it on your computer
 
-You need Node 22, pnpm 10 (`corepack enable`) and PostgreSQL 16.
+### The easy way: Docker (Windows, Mac or Linux)
 
-```bash
-pnpm install
-cp .env.example .env          # set GUEST_TOKEN_SECRET; the defaults suit local development
-createdb tableflow            # or point DATABASE_URL at any Postgres 16 database
-pnpm dev                      # API on :3000, web app on http://localhost:5173
-```
+You only need [Docker Desktop](https://www.docker.com/products/docker-desktop/) (on Linux, Docker Engine
+with the Compose plugin). No Node, no database to install.
 
-On first start the API runs its migrations and seeds Ember & Saffron. The landing page lists demo tables.
-Open one on your phone, or in a narrow browser window, to order as a guest.
+1. Install Docker Desktop, open it, and wait until it says it is running.
+2. Unzip TableFlow, then start it:
+   - **Windows:** double-click `run-with-docker.cmd`.
+   - **Mac or Linux:** open a terminal in the folder and run `sh run-with-docker.sh`.
+3. The first run downloads and builds everything, which takes a few minutes. Your browser then opens
+   <http://localhost:3000>.
+
+The script creates `.env.docker` once, with a random secret for signing guest tokens; keep that file private.
+
+| To... | Run |
+| --- | --- |
+| Stop (keeps your data) | `docker compose --env-file .env.docker down` |
+| Start again | the script again, or `docker compose --env-file .env.docker up -d` |
+| Erase all data and start fresh | `docker compose --env-file .env.docker down -v` |
+| See the app's log | `docker compose --env-file .env.docker logs -f app` |
+
+If port 3000 is already taken, edit `.env.docker`: set `HOST_PORT=3001` and
+`PUBLIC_ORIGIN=http://localhost:3001`, then run the script again.
+
+### Order from your phone
+
+The guest side is meant for phones, and it works on your home network:
+
+1. Connect your phone to the same Wi-Fi as the computer.
+2. Find the computer's local IP address: on Windows run `ipconfig` and read *IPv4 Address*; on a Mac run
+   `ipconfig getifaddr en0`; on Linux run `hostname -I`. It looks like `192.168.1.23`.
+3. On the computer, open `http://<that address>:3000`, sign in as the owner and open **Tables & QR**. The QR
+   codes now point at that address: scan one with your phone's camera. You can also open the same address
+   on the phone and pick a demo table from the home page.
+4. If your computer asks whether to allow Docker through the firewall, allow it on private networks.
+
+Keep the kitchen display (`/kitchen`) and the floor view (`/floor`) open on the computer to watch the order
+arrive. Online payment and WhatsApp stay off until you add real keys (see *Connecting the real services*);
+paying cash or at the counter works straight away.
 
 **Demo staff logins** (password `ember-demo-2026`, set with `SEED_PASSWORD`):
 
@@ -130,13 +158,18 @@ Open one on your phone, or in a narrow browser window, to order as a guest.
 | Waiter | `waiter@ember-saffron.test` | Floor |
 | Cashier | `cashier@ember-saffron.test` | Floor and payments |
 
-### Or with Docker
+### For development
+
+You need Node 22, pnpm 10 (`corepack enable`) and PostgreSQL 16.
 
 ```bash
-GUEST_TOKEN_SECRET=$(openssl rand -base64 48) docker compose up --build
+pnpm install
+cp .env.example .env          # set GUEST_TOKEN_SECRET; the defaults suit local development
+createdb tableflow            # or point DATABASE_URL at any Postgres 16 database
+pnpm dev                      # API on :3000, web app with hot reload on http://localhost:5173
 ```
 
-This runs the production image and Postgres, then serves everything on <http://localhost:3000>.
+On first start the API runs its migrations and seeds Ember & Saffron. The home page lists demo tables.
 
 ## Tests
 

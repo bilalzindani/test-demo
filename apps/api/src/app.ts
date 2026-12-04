@@ -75,12 +75,18 @@ export async function buildApp(ctx: AppContext, opts: BuildOptions = {}): Promis
   }
 
   // CSRF defence in depth for cookie-authenticated routes (SameSite=Lax is the first line).
+  // A state-changing request must come from the configured origin or be same-origin with the host it
+  // was sent to. The second case lets phones on the same network use the server by its local address
+  // (http://192.168.x.x:3000) while any other site's page is still refused: a browser always sends the
+  // real Origin, and cookies are never shared across hosts.
   const allowedOrigin = new URL(ctx.config.APP_ORIGIN).origin;
   app.addHook('onRequest', async (req) => {
     if (req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') return;
     if (req.url.startsWith('/api/webhooks/')) return;
     const origin = req.headers.origin;
-    if (origin && origin !== allowedOrigin) throw forbidden('Cross-site request blocked.');
+    if (!origin || origin === allowedOrigin) return;
+    if (origin === `${req.protocol}://${req.host}`) return;
+    throw forbidden('Cross-site request blocked.');
   });
 
   app.addHook('onSend', async (req, reply) => {
