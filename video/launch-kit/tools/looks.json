@@ -1,0 +1,108 @@
+{
+  "_doc": "Looks: whole visual and sonic styles for a film. A spec picks one with \"style\": \"swiss\", or mixes: {\"look\": \"swiss\", \"accent\": \"box\", \"score\": \"pop\"} (any key below can be overridden). tools/director.py picks a look and overrides that recent films have not used. Fields: floors (which floor each part of the arc gets: penny | stage | paper | print | blocks), palette.mode (how the brand palette is turned into this look's colours: brand | stage | signal | riso | hud | blocks), ground (the floor renderer), font (head: headlines, sans: UI, accent, mono), enter (how words arrive: blur | light | mask | slam | type | pop), accent (how the accent word is set: serif | signal | box | underline | double | scramble), cut (what a hard cut does: blur | expand | wipe | stamp | glitch | push | slide), mark (the product's mark: orb | tile | disc | stamp | reticle | ring), card (UI card treatment: glass | raised | flat | key | bracket | paper), reveal / payoff / end (the floors of those scenes), grain, vignette, glow (soft light fields, 0 = flat), push (slow drift per scene), punch (punch-in scale), score (the music preset in tools/audio.py), sfx (sound-effect swaps: kind → library sample or synth:<name>). The sources are credited in LEARNINGS.md; the descriptions are ours.",
+
+  "aurora": {
+    "about": "Liquid light. A dark floor lit by a low aurora, pastel daylight floors for the walkthrough, an italic serif accent with a moving gradient, and a liquid orb for a mark. Warm, premium and friendly: the Penny look.",
+    "best_for": ["consumer AI", "assistants", "finance", "wellbeing"],
+    "floors": "penny",
+    "palette": { "mode": "brand" },
+    "ground": "aurora",
+    "font": { "head": "Geist", "sans": "Geist", "accent": "DM Serif Display", "mono": "Geist Mono", "weight": 540, "tracking": -0.045, "accentItalic": true, "accentScale": 1.01, "upper": false },
+    "align": "center",
+    "enter": "blur", "accent": "serif", "cut": "blur", "mark": "orb", "card": "glass",
+    "reveal": "light", "payoff": "dusk", "end": "black",
+    "grain": 0.075, "vignette": 0.5, "glow": 1, "push": 0.035, "punch": 1.08,
+    "score": "bright",
+    "sfx": {}
+  },
+
+  "keynote": {
+    "about": "Dark keynote. A near-black stage with a hairline grid and one cool light; the interface is the star. Words sit ghosted on the stage and light up as they are spoken; the accent glows in the one brand colour. Cuts expand out of a card. Tuned mallets and a sub pulse, glass ticks for every UI event.",
+    "best_for": ["developer tools", "infrastructure", "B2B SaaS", "productivity"],
+    "floors": "stage",
+    "palette": { "mode": "stage", "ink": "#07080B", "card": "#121419", "text": "#ECEEF2" },
+    "ground": "stage",
+    "font": { "head": "Inter Tight", "sans": "Inter Tight", "accent": "Inter Tight", "mono": "JetBrains Mono", "weight": 600, "tracking": -0.04, "accentItalic": false, "accentScale": 1.0, "upper": false },
+    "align": "center",
+    "enter": "light", "accent": "signal", "cut": "expand", "mark": "tile", "card": "raised",
+    "reveal": "dark", "payoff": "dusk", "end": "black",
+    "grain": 0, "vignette": 0.55, "glow": 0.45, "push": 0.02, "punch": 1.06,
+    "score": "night",
+    "sfx": { "pop": "synth:glass", "tick": "synth:glass", "ding": "synth:glass", "bloop": "synth:glass", "thud": "synth:thud" }
+  },
+
+  "swiss": {
+    "about": "Swiss grid. Flat paper, black ink and one signal colour that only the most important thing may carry. Flush-left type rises out of a clip on the beat, no blur and no glow; cuts are knife wipes in the signal colour. A flat disc for a mark. A motorik groove with a mallet ostinato and dry print foley.",
+    "best_for": ["design tools", "agencies", "analytics", "anything that sells precision"],
+    "floors": "paper",
+    "palette": { "mode": "signal", "paper": "#EEECE7", "ink": "#111111", "card": "#161616", "text": "#F4F2EE" },
+    "ground": "paper",
+    "font": { "head": "Inter Tight", "sans": "Inter Tight", "accent": "Inter Tight", "mono": "JetBrains Mono", "weight": 700, "tracking": -0.045, "accentItalic": false, "accentScale": 1.0, "upper": false },
+    "align": "left",
+    "enter": "mask", "accent": "signal", "cut": "wipe", "mark": "disc", "card": "flat",
+    "reveal": "accent", "payoff": "accent", "end": "black",
+    "grain": 0, "vignette": 0, "glow": 0, "push": 0.012, "punch": 1.1,
+    "score": "motorik",
+    "sfx": { "pop": "synth:clack", "tick": "synth:clack", "bloop": "synth:clack", "whoosh": "paper_slide_photo", "whooshSoft": "paper_on_paper", "swish": "paper_on_paper", "thud": "synth:thud" }
+  },
+
+  "riso": {
+    "about": "Riso print. Warm paper and two spot inks that overprint where they meet, halftone grain and plates that never quite line up. Words are stamped in; the accent is a two-plate double hit that settles into register. Cards are paper slips with a black key line and an offset ink block. Lo-fi keys, a dusty groove, stamps and paper for effects.",
+    "best_for": ["creator tools", "indie products", "consumer apps", "community"],
+    "floors": "print",
+    "palette": { "mode": "riso", "paper": "#F4EEE2" },
+    "ground": "print",
+    "font": { "head": "Bricolage Grotesque", "sans": "Bricolage Grotesque", "accent": "Bricolage Grotesque", "mono": "JetBrains Mono", "weight": 800, "tracking": -0.04, "accentItalic": false, "accentScale": 1.0, "upper": false, "size": 0.94 },
+    "align": "center",
+    "enter": "slam", "accent": "double", "cut": "stamp", "mark": "stamp", "card": "key",
+    "reveal": "accent", "payoff": "accent", "end": "dark",
+    "grain": 0.1, "vignette": 0, "glow": 0, "push": 0.02, "punch": 1.1,
+    "score": "lofi",
+    "sfx": { "pop": "synth:stamp", "thud": "synth:stamp", "bloop": "synth:stamp", "whoosh": "paper_slide_photo", "whooshSoft": "paper_on_paper", "swish": "paper_on_paper" }
+  },
+
+  "hud": {
+    "about": "Scanner HUD. A dark field tinted by one cold hue, a fading dot grid and scanlines. Everything is set in a monospace, typed in on the voice; numbers and the accent word scramble from glyph noise and lock in a warm accent. Cards are hairline frames with corner brackets, the mark is a reticle, cuts glitch for three frames. A saw arpeggio and synth hats, blips and lock beeps.",
+    "best_for": ["security", "AI agents", "data and monitoring", "dev infrastructure"],
+    "floors": "stage",
+    "palette": { "mode": "hud" },
+    "ground": "hud",
+    "font": { "head": "JetBrains Mono", "sans": "JetBrains Mono", "accent": "JetBrains Mono", "mono": "JetBrains Mono", "weight": 650, "tracking": -0.03, "accentItalic": false, "accentScale": 1.0, "upper": true, "size": 0.8 },
+    "align": "center",
+    "enter": "type", "accent": "scramble", "cut": "glitch", "mark": "reticle", "card": "bracket",
+    "reveal": "dark", "payoff": "dark", "end": "black",
+    "grain": 0.05, "vignette": 0.6, "glow": 0.6, "push": 0.02, "punch": 1.12,
+    "score": "synth",
+    "sfx": { "pop": "synth:blip", "tick": "synth:blip", "click": "synth:blip", "bloop": "synth:blip", "chime": "synth:lock", "ding": "synth:lock", "notif": "synth:notif", "scan": "synth:scan" }
+  },
+
+  "block": {
+    "about": "Colour blocks. Every scene is a full-bleed saturated colour, and each cut pushes the next colour up from the bottom, so the film reads as chapters. Huge heavy type pops in word by word, the accent sits in an ink box, big geometric shapes slide behind. Bright percussion-led pop with claps and toms, punchy pops for effects.",
+    "best_for": ["consumer apps", "social", "education", "marketplaces"],
+    "floors": "blocks",
+    "palette": { "mode": "blocks" },
+    "ground": "block",
+    "font": { "head": "Inter Tight", "sans": "Inter Tight", "accent": "Inter Tight", "mono": "JetBrains Mono", "weight": 850, "tracking": -0.055, "accentItalic": false, "accentScale": 1.0, "upper": false },
+    "align": "center",
+    "enter": "pop", "accent": "box", "cut": "push", "mark": "disc", "card": "flat",
+    "reveal": "accent", "payoff": "accent", "end": "dark",
+    "grain": 0, "vignette": 0, "glow": 0, "push": 0.02, "punch": 1.08,
+    "score": "pop",
+    "sfx": { "pop": "pop_best_bubble", "whoosh": "swipe_fast", "thud": "synth:thud" }
+  },
+
+  "editorial": {
+    "about": "Editorial. Cream paper with hairline rules like a magazine page, large serif headlines that blur up word by word, the accent in an italic serif with a marker underline drawn under it. Cards are dark slips with a soft contact shadow; cuts slide the page. Felt keys, brushes and paper foley.",
+    "best_for": ["writing and research tools", "health", "finance", "professional services"],
+    "floors": "paper",
+    "palette": { "mode": "signal", "paper": "#F3EEE4", "ink": "#1B1814", "card": "#1F1C18", "text": "#F6F1E8", "signal": "deep" },
+    "ground": "editorial",
+    "font": { "head": "Instrument Serif", "sans": "Inter Tight", "accent": "Instrument Serif", "mono": "JetBrains Mono", "weight": 400, "tracking": -0.025, "accentItalic": true, "accentScale": 1.04, "upper": false, "size": 1.1 },
+    "align": "center",
+    "enter": "blur", "accent": "underline", "cut": "slide", "mark": "ring", "card": "paper",
+    "reveal": "light", "payoff": "light", "end": "light",
+    "grain": 0.05, "vignette": 0.12, "glow": 0.3, "push": 0.025, "punch": 1.05,
+    "score": "keys",
+    "sfx": { "whoosh": "paper_slide_photo", "whooshSoft": "paper_on_paper", "swish": "paper_on_paper", "pop": "synth:clack", "tick": "synth:tick" }
+  }
+}

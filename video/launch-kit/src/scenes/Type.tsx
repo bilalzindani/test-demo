@@ -1,12 +1,13 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { ease, keys, rand, spr, tw } from "../lib/time";
-import { FONT, alpha, glass, gradText, label, serifPx, usePal } from "../lib/brand";
+import { FONT, alpha, floorVars, glass, gradText, label, serifPx, usePal } from "../lib/brand";
+import { floorBg, useLook } from "../lib/look";
 import { ev } from "../lib/timeline";
 import type { Word } from "../lib/timeline";
-import { Glow } from "../components/Atmos";
+import { Glow, Ground } from "../components/Atmos";
 import { Icon } from "../components/Icon";
-import { Orb } from "../components/Orb";
+import { Mark as Orb } from "../components/Mark";
 import { Center, SceneProps, Say, Sparkle, leave } from "./common";
 
 /* ───────────────────────── problem: the mess ─────────────────────────
@@ -228,6 +229,21 @@ export const Statement: React.FC<SceneProps> = ({ b, t }) => {
     const flood = tw(t, [drop - 0.24, drop + 0.02], [0, 1], ease.in);
     const up = tw(t, [drop - 0.3, drop], [0, 1], ease.in);
     const shine = ev(b, "shine", acc.start + 0.1);
+    const look = useLook();
+    if (look.glow <= 0) {
+      // flat looks: a band of the accent rises from the bottom and the reveal's floor floods up on the drop
+      return (
+        <AbsoluteFill style={{ overflow: "hidden" }}>
+          <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: `${rise * 14}%`, background: p.a1 }} />
+          <Center>
+            <div style={{ transform: `translateY(${-up * 40}px)` }}>
+              <Say b={b} t={t} size={96} />
+            </div>
+          </Center>
+          <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: `${flood * 100}%`, background: floorBg(look.reveal, p) }} />
+        </AbsoluteFill>
+      );
+    }
     return (
       <AbsoluteFill style={{ overflow: "hidden" }}>
         <AbsoluteFill
@@ -247,7 +263,7 @@ export const Statement: React.FC<SceneProps> = ({ b, t }) => {
         <AbsoluteFill
           style={{
             opacity: flood,
-            background: `radial-gradient(ellipse ${60 + flood * 120}% ${40 + flood * 140}% at 50% 110%, #FFFFFF 0%, ${p.floor} 45%, ${alpha(p.a2, 0.6)} 75%, ${alpha(p.a1, 0)} 100%)`,
+            background: `radial-gradient(ellipse ${60 + flood * 120}% ${40 + flood * 140}% at 50% 110%, #FFFFFF 0%, ${floorBg(look.reveal, p)} 45%, ${alpha(p.a2, 0.6)} 75%, ${alpha(p.a1, 0)} 100%)`,
           }}
         />
       </AbsoluteFill>
@@ -375,7 +391,77 @@ export const Contrast: React.FC<SceneProps> = ({ b, t }) => {
  * parts: the three words. data.icons: three lucide icon names. Each word gets its own floor (light,
  * ink, accent) and a hard cut on its beat; a step marker counts 1/3, 2/3, 3/3.
  */
-export const Triple: React.FC<SceneProps> = ({ b, t }) => {
+const TRIPLE_FLOORS: Record<string, string[]> = { paper: ["light", "dark", "accent"], print: ["light", "accent", "dark"], stage: ["dark", "black", "accent"], blocks: ["c0", "c1", "c2"] };
+
+export const Triple: React.FC<SceneProps> = (props) => {
+  const look = useLook();
+  return look.name === "aurora" ? <TripleAurora {...props} /> : <TripleLook {...props} />;
+};
+
+/** The triple in any look but aurora: three floors of the look, the word in its head face, the middle one accented. */
+const TripleLook: React.FC<SceneProps> = ({ b, t, tl }) => {
+  const p = usePal();
+  const look = useLook();
+  const icons: string[] = b.data?.icons ?? ["sparkles", "zap", "circle-check-big"];
+  const parts = b.parts.length ? b.parts : b.words.map((w) => ({ start: w.start, end: w.end, words: [w] }));
+  const at = parts.map((q, i) => ev(b, `w${i}`, q.start - 0.02));
+  const floors = TRIPLE_FLOORS[look.floors] ?? ["light", "dark", "accent"];
+  const pre = t < at[0];
+  const k = pre ? -1 : Math.min(parts.length - 1, at.filter((x) => t >= x).length - 1);
+  const floor = pre ? (look.floors === "blocks" ? "c3" : "dark") : floors[k % 3];
+  const local = pre ? t - b.in : t - at[k];
+  const pop = tw(local, [0, 0.3], [1.12, 1], ease.out);
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", ...floorVars(floor, p, look) }}>
+      <Ground t={t} floor={floor as never} since={local} index={40 + Math.max(0, k)} label={tl.product} />
+      {pre ? (
+        <Center style={{ transform: `scale(${tw(t, [b.in, at[0]], [1, 1.04], (x) => x)})` }}>
+          <div style={{ display: "flex", gap: 56 }}>
+            {parts.map((_, i) => {
+              const s = spr(t, b.in + i * 0.07, { stiffness: 260, damping: 18 });
+              return (
+                <div key={i} style={{ ...glass(p, 60), width: 230, height: 230, display: "grid", placeItems: "center", opacity: s > 0.01 ? 1 : 0, transform: `translateY(${(1 - s) * 140}px) scale(${0.8 + 0.2 * s})` }}>
+                  <Icon name={icons[i] ?? "circle"} size={96} color={p.a1} strokeWidth={1.6} style={{ opacity: 0.5 }} />
+                </div>
+              );
+            })}
+          </div>
+        </Center>
+      ) : (
+        <Center style={{ transform: `scale(${pop * (1 + local * 0.03)})` }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 70 }}>
+            <div style={{ ...glass(p, 58), width: 224, height: 224, display: "grid", placeItems: "center", flexShrink: 0 }}>
+              <Icon name={icons[k] ?? "circle"} size={112} color={p.a1} strokeWidth={1.9} />
+            </div>
+            <div
+              style={{
+                fontFamily: FONT.head,
+                fontWeight: look.font.weight,
+                fontSize: look.font.upper ? 210 : 250,
+                letterSpacing: `${look.font.tracking - 0.01}em`,
+                textTransform: look.font.upper ? "uppercase" : undefined,
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+                color: k === 1 ? "var(--accent-solid)" : "var(--fg)",
+              }}
+            >
+              {parts[k].words.map((x) => x.text).join(" ").replace(/'/g, "’")}
+            </div>
+          </div>
+        </Center>
+      )}
+      {!pre ? (
+        <div style={{ position: "absolute", bottom: 86, width: 1920, display: "flex", justifyContent: "center", gap: 14 }}>
+          {parts.map((_, i) => (
+            <div key={i} style={{ width: i === k ? 64 : 14, height: 14, borderRadius: "calc(7px * var(--radius-k, 1))", background: i <= k ? "var(--fg)" : "var(--fg-faint)" }} />
+          ))}
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+const TripleAurora: React.FC<SceneProps> = ({ b, t }) => {
   const p = usePal();
   const icons: string[] = b.data?.icons ?? ["sparkles", "zap", "circle-check-big"];
   const parts = b.parts.length ? b.parts : b.words.map((w) => ({ start: w.start, end: w.end, words: [w] }));
@@ -478,11 +564,26 @@ export const Triple: React.FC<SceneProps> = ({ b, t }) => {
 /* ───────────────────────── payoff: the emotional line at dusk ─────────────────────────
  * A dusk sky in the palette's deep colours, the mark rising like a moon, stars twinkling in.
  */
-export const Payoff: React.FC<SceneProps> = ({ b, t }) => {
+export const Payoff: React.FC<SceneProps> = ({ b, t, tl }) => {
   const p = usePal();
+  const look = useLook();
   const u = t - b.in;
   const rise = tw(u, [0, 2.2], [0, 1], ease.out);
   const exitAt = b.out - 0.35;
+  if (look.payoff !== "dusk") {
+    const f = look.payoff;
+    return (
+      <AbsoluteFill style={{ overflow: "hidden", ...floorVars(f, p, look) }}>
+        <Ground t={t} floor={f} since={u} index={50} label={tl.product} />
+        <div style={{ position: "absolute", left: 960 - 100, top: 700 - rise * 420 }}>
+          <Orb size={200} t={t} glow={1} />
+        </div>
+        <Center style={{ ...leave(t, exitAt), paddingTop: 300 }}>
+          <Say b={b} t={t} size={104} maxWidth={1500} />
+        </Center>
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ background: `linear-gradient(180deg, #0B0A14 0%, ${p.deep} 52%, ${alpha(p.a1, 0.85)} 88%, ${p.tint} 100%)`, overflow: "hidden" }}>
       {Array.from({ length: 34 }).map((_, i) => {

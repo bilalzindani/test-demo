@@ -99,6 +99,116 @@ def palette_of(spec: dict) -> dict:
     return {**base, **{k: v for k, v in p.items() if k != "base"}}
 
 
+# ───────────────────────────── looks: the film's style ─────────────────────────────
+
+def look_of(spec: dict) -> dict:
+    """The spec's look (tools/looks.json), by name or as {"look": name, ...overrides}; aurora by default."""
+    looks = {k: v for k, v in json.loads((ROOT / "tools/looks.json").read_text()).items() if not k.startswith("_")}
+    st = spec.get("style", "aurora")
+    if isinstance(st, str):
+        st = {"look": st}
+    name = st.get("look", "aurora")
+    if name not in looks:
+        sys.exit(f"unknown look {name!r}: one of {', '.join(looks)}")
+    base = json.loads(json.dumps(looks[name]))
+    for k, v in st.items():
+        if k == "look":
+            continue
+        if isinstance(v, dict) and isinstance(base.get(k), dict):
+            base[k] = {**base[k], **v}
+        else:
+            base[k] = v
+    base["name"] = name
+    return base
+
+
+def _rgb(h: str) -> np.ndarray:
+    h = h.lstrip("#")
+    return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], float) / 255
+
+
+def _hex(c) -> str:
+    c = np.clip(np.asarray(c, float), 0, 1)
+    return "#" + "".join(f"{int(round(x * 255)):02X}" for x in c)
+
+
+def mix(a: str, b: str, t: float) -> str:
+    return _hex(_rgb(a) * (1 - t) + _rgb(b) * t)
+
+
+def lum(h: str) -> float:
+    c = _rgb(h)
+    c = np.where(c <= 0.03928, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    return float(0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2])
+
+
+def hue(h: str) -> float:
+    r, g, b = _rgb(h)
+    mx, mn = max(r, g, b), min(r, g, b)
+    if mx == mn:
+        return 0.0
+    d = mx - mn
+    if mx == r:
+        x = ((g - b) / d) % 6
+    elif mx == g:
+        x = (b - r) / d + 2
+    else:
+        x = (r - g) / d + 4
+    return 60 * x
+
+
+# Risograph spot inks and the partner each overprints best with
+RISO = {"pink": "#FF48B0", "blue": "#0078BF", "yellow": "#FFE800", "green": "#00A95C", "orange": "#FF6C2F",
+        "purple": "#765BA7", "teal": "#00838A", "red": "#FF665E", "federal": "#3D5588"}
+RISO_PAIR = {"pink": "blue", "blue": "pink", "yellow": "teal", "green": "pink", "orange": "federal",
+             "purple": "yellow", "teal": "orange", "red": "teal", "federal": "orange"}
+
+
+def look_palette(look: dict, p: dict) -> dict:
+    """Turn the brand palette into the look's colours (looks.json palette.mode)."""
+    cfg = look.get("palette", {})
+    mode = cfg.get("mode", "brand")
+    q = dict(p)
+    if mode == "stage":
+        q.update(ink=cfg.get("ink", "#07080B"), card=cfg.get("card", "#121419"), text=cfg.get("text", "#ECEEF2"),
+                 a2=mix(p["a1"], "#FFFFFF", 0.35), a3=p["a1"], tint=mix(p["a1"], "#FFFFFF", 0.6), deep=mix(p["a1"], "#07080B", 0.75))
+    elif mode == "signal":
+        # one signal colour: the bright brand colour on dark floors; on paper the deeper ink when the look asks
+        sig = p["a1"]
+        on_paper = p["inkAccent"][0] if cfg.get("signal") == "deep" else sig
+        paper, ink = cfg.get("paper", "#EEECE7"), cfg.get("ink", "#111111")
+        q.update(a1=sig, a2=sig, a3=sig, inkAccent=[on_paper, on_paper, on_paper], floor=paper, floorDeep=paper, ink=ink,
+                 card=cfg.get("card", "#161616"), text=cfg.get("text", "#F4F2EE"), inkText=ink,
+                 tint=mix(sig, paper, 0.55), deep=ink, extra=[mix(sig, ink, 0.35)], accentFloor=on_paper)
+    elif mode == "riso":
+        name = min(RISO, key=lambda k: min(abs(hue(RISO[k]) - hue(p["a1"])), 360 - abs(hue(RISO[k]) - hue(p["a1"]))))
+        i1, i2 = RISO[name], RISO[RISO_PAIR[name]]
+        light, dark = (i1, i2) if lum(i1) >= lum(i2) else (i2, i1)
+        paper = cfg.get("paper", "#F4EEE2")
+        # dark floors are the dark ink pushed towards black, so the brand ink still reads on them as a colour; the
+        # accent is the light ink on dark floors and the dark ink on paper; the accent floor is the brand's own ink
+        deep = mix(dark, "#141220", 0.62)
+        q.update(a1=light, a2=dark, a3=light, inkAccent=[mix(dark, "#1D1A2A", 0.1), light, dark], floor=paper,
+                 floorDeep=mix(paper, "#C9BBA0", 0.25), ink=deep, card=mix(dark, "#1D1A2A", 0.7), text=paper,
+                 inkText="#1D1A2A", tint=mix(light, paper, 0.5), deep=deep, extra=[i1], accentFloor=i1)
+    elif mode == "hud":
+        cold = [c for c in (p["a2"], p["a1"], p["a3"], p["good"]) if 150 <= hue(c) <= 260]
+        h = cold[0] if cold else "#5CF2D6"
+        warm = next((c for c in (p["a1"], p["a3"], p["a2"]) if hue(c) < 60 or hue(c) > 320), "#FF9F43")
+        ink = mix("#020405", h, 0.06)
+        q.update(a1=warm, a2=h, a3=h, good=h, goodDeep=mix(h, ink, 0.4), ink=ink, card=mix(ink, h, 0.07),
+                 text=mix("#FFFFFF", h, 0.18), tint=warm, deep=mix(h, ink, 0.8), inkAccent=[warm, warm, warm], extra=[warm])
+    elif mode == "blocks":
+        cand = [p["a1"], p["a3"], p["a2"], *(p.get("extra") or []), p["good"], p["inkAccent"][0]]
+        blocks: list[str] = []
+        for c in cand:
+            if all(abs(hue(c) - hue(b)) % 360 > 25 for b in blocks):
+                blocks.append(c)
+        q.update(blocks=blocks[:5], card=mix(p["ink"], "#000000", 0.2))
+    q.setdefault("accentFloor", q["a1"])
+    return q
+
+
 def word_index(words: list[dict], want, after: int = 0) -> int:
     if isinstance(want, int):
         return want
@@ -255,16 +365,36 @@ def plan(spec: dict, align: dict) -> dict:
 
 # ───────────────────────────── looks: floors and accents ─────────────────────────────
 
-def looks(beats: list[dict], spec: dict) -> None:
-    """Default floors follow Penny v3, whose floor flips (hard cuts on a beat) did more for its pace than
-    anything else: dark for the problem and the promise, light for the walkthrough with its last step dark,
-    dark for the breakdown, light for the insights, dark for the close, then the dusk and the black end card."""
+FLOOR_SCHEMES = {
+    # Penny v3: dark for the problem and the promise, light for the walkthrough with its last step dark,
+    # dark for the breakdown, light for the insights, dark for the close
+    "penny": dict(problem="dark", until="black", riser="dark", walk="light", walk_last="dark", breakdown="dark",
+                  proof="light", contrast="dark", other="dark"),
+    # one dark stage throughout (keynote, HUD): the picture changes through light, cuts and the UI, not floors
+    "stage": dict(problem="dark", until="black", riser="dark", walk="dark", walk_last="dark", breakdown="black",
+                  proof="dark", contrast="dark", other="dark"),
+    # paper with ink for the turns and the signal colour as a full-bleed floor at the two peaks
+    "paper": dict(problem="light", until="black", riser="dark", walk="light", walk_last="dark", breakdown="dark",
+                  proof="light", contrast="accent", other="light"),
+    # print: paper, and the inks as full fields
+    "print": dict(problem="light", until="dark", riser="accent", walk="light", walk_last="dark", breakdown="accent",
+                  proof="light", contrast="dark", other="light"),
+}
+
+
+def looks(beats: list[dict], spec: dict, look: dict) -> None:
+    """Floors by the look's scheme (FLOOR_SCHEMES; "blocks" gives every scene the next colour), accent words,
+    and the reveal's exit floor. A beat's "floor" in the spec wins."""
+    scheme = look.get("floors", "penny")
+    sch = FLOOR_SCHEMES.get(scheme, FLOOR_SCHEMES["penny"])
     seen_reveal, seen_breakdown = False, False
     prev = "dark"
     feats = [i for i, b in enumerate(beats) if b["scene"] in PRODUCT]
     bd = next((i for i, b in enumerate(beats) if b["scene"] == "statement" and b["data"].get("style") == "breakdown"), len(beats))
     before = [i for i in feats if i < bd]
     last_dark = before[-1] if len(before) >= 3 else None
+    n_blocks = max(1, len(look.get("_blocks") or [None] * 5))
+    k_block = 0
     for i, b in enumerate(beats):
         sb, s, style = b["_spec"], b["scene"], b["data"].get("style")
         if s == "reveal":
@@ -272,19 +402,35 @@ def looks(beats: list[dict], spec: dict) -> None:
         if s == "statement" and style == "breakdown":
             seen_breakdown = True
         if s == "same":
-            f = prev
+            role = None
         elif s in ("reveal", "triple", "payoff", "cta"):
-            f = "own"
-        elif s == "statement" and style == "until":
-            f = "black"
+            role = "own"
+        elif s == "statement" and style in ("until", "riser", "breakdown"):
+            role = style
+        elif s == "problem":
+            role = "problem"
+        elif s == "contrast":
+            role = "contrast"
         elif s in PRODUCT and seen_reveal and not seen_breakdown:
-            f = "dark" if i == last_dark else "light"
+            role = "walk_last" if i == last_dark else "walk"
         elif s in ("dashboard", "chat") or (s in PRODUCT and seen_breakdown):
-            f = "light"
-        elif s == "statement" and not style and seen_reveal:
-            f = prev if prev in ("dark", "light") else "light"
+            role = "proof"
+        elif s == "statement" and seen_reveal:
+            role = "plain"
         else:
-            f = "dark"
+            role = "other"
+        if role is None:
+            f = prev
+        elif role == "own":
+            f = "own"
+        elif scheme == "blocks":
+            f = "black" if role == "until" else f"c{k_block % n_blocks}"
+            if role != "until":
+                k_block += 1
+        elif role == "plain":
+            f = prev if prev not in ("own", "black") else sch["walk"]
+        else:
+            f = sch[role]
         b["floor"] = sb.get("floor", f)
         prev = b["floor"]
         # accent words: the spec's, else the last word of a statement / problem / payoff, the name in the reveal
@@ -302,7 +448,7 @@ def looks(beats: list[dict], spec: dict) -> None:
     for i, b in enumerate(beats):
         if b["scene"] == "reveal":
             nxt = next((x for x in beats[i + 1:] if x["scene"] != "same"), None)
-            b["data"].setdefault("next", "light" if nxt and nxt["floor"] == "light" else "dark")
+            b["data"].setdefault("next", nxt["floor"] if nxt else "dark")
 
 
 # ───────────────────────────── moments and sound cues ─────────────────────────────
@@ -587,7 +733,7 @@ def music(beats: list[dict], mk: dict, duration: float) -> dict:
 STRONG = {"click", "chime", "ding", "pop", "impact", "thud", "bloop", "shutter", "send", "boom", "zip"}
 
 
-def punch_ins(beats: list[dict], duration: float, cues: list[dict]) -> list[dict]:
+def punch_ins(beats: list[dict], duration: float, cues: list[dict], scale: float = 1.08) -> list[dict]:
     """A 1.08× reframe inside every hold of 3 s or more, landing on the strongest nearby sound (a click,
     a chime, a pop) so the change is heard as well as seen; on a beat when there is none."""
     punches = []
@@ -605,7 +751,7 @@ def punch_ins(beats: list[dict], duration: float, cues: list[dict]) -> list[dict
         x = 960 + (-90 if k % 2 else 90)
         # on a UI with its line at the top, push in from the line so it stays in frame
         y = 240 if b["scene"] in ("dashboard", "chat", "transform") else 540
-        punches.append({"at": r3(at), "until": r3(z), "s": 1.08, "x": x, "y": y})
+        punches.append({"at": r3(at), "until": r3(z), "s": scale, "x": x, "y": y})
     return punches
 
 
@@ -639,10 +785,17 @@ def main():
     slug = sys.argv[1]
     proj = ROOT / "projects" / slug
     spec = json.loads((proj / "spec.json").read_text())
+    if "--style" in sys.argv:  # try another look without touching the spec: --style swiss | '{"look": "swiss", ...}'
+        v = sys.argv[sys.argv.index("--style") + 1]
+        spec["style"] = json.loads(v) if v.lstrip().startswith("{") else v
     align = json.loads((proj / "build" / "align.json").read_text())
     p = plan(spec, align)
     beats, duration = p["beats"], p["duration"]
-    looks(beats, spec)
+    look = look_of(spec)
+    palette = look_palette(look, palette_of(spec))
+    look["_blocks"] = palette.get("blocks")
+    looks(beats, spec, look)
+    look.pop("_blocks", None)
     cues = moments(beats, duration, spec)
     tl = {
         "slug": slug,
@@ -654,11 +807,14 @@ def main():
         "duration": duration,
         "fps": FPS,
         "bpm": BPM,
-        "palette": palette_of(spec),
+        "palette": palette,
+        "look": {k: v for k, v in look.items() if k not in ("about", "best_for", "sfx")},
         "audio": f"projects/{slug}/mix.wav",
         "beats": [{k: v for k, v in b.items() if not k.startswith("_")} for b in beats],
-        "punches": punch_ins(beats, duration, cues),
-        "music": music(beats, p["markers"], duration),
+        "punches": punch_ins(beats, duration, cues, float(look.get("punch", 1.08))) if look.get("punch", 1.08) > 1 else [],
+        "music": {**music(beats, p["markers"], duration), "score": look.get("score", "bright"),
+                  **({"transpose": spec["transpose"]} if "transpose" in spec else {})},
+        "sfx": look.get("sfx", {}),
         "cues": cues,
         "vo": {"take": align["source"], "clips": [{k: r3(v) for k, v in c.items()} for c in p["clips"]]},
     }
@@ -674,9 +830,9 @@ def main():
         vo.parent.mkdir(parents=True, exist_ok=True)
         sf.write(vo, np.zeros(int(duration * SR), np.float32), SR, subtype="FLOAT")
     wins = [b for b in beats if b["scene"] != "same"]
-    print(f"{slug}: {duration:.1f} s · {len(wins)} scenes · {len(tl['punches'])} punch-ins · {len(cues)} sound cues")
+    print(f"{slug}: look {look['name']} · {duration:.1f} s · {len(wins)} scenes · {len(tl['punches'])} punch-ins · {len(cues)} sound cues")
     for b in beats:
-        print(f"  {b['in']:6.2f} → {b['out']:6.2f}  {b['scene']:<10} {b['floor']:<5}  {b['start']:6.2f}–{b['end']:6.2f}  {b['line'][:60]}")
+        print(f"  {b['in']:6.2f} → {b['out']:6.2f}  {b['scene']:<10} {b['floor']:<6} {b['start']:6.2f}–{b['end']:6.2f}  {b['line'][:60]}")
     print("  music:", " · ".join(f"{s['kind']} {s['from']:.2f}" for s in tl["music"]["sections"]))
 
 

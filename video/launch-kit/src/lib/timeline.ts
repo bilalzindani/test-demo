@@ -22,8 +22,9 @@ export type SceneType =
   | "cta"
   | "same";
 
-/** dark: ink with a low aurora · light: warm pastel · black: near-black · own: the scene paints its own ground */
-export type Floor = "dark" | "light" | "black" | "own";
+/** dark: the look's dark ground · light: its light ground · black: near-black · accent: a full field of the
+ * accent colour · c0–c4: the "block" look's colour fields · own: the scene paints its own ground */
+export type Floor = "dark" | "light" | "black" | "own" | "accent" | "c0" | "c1" | "c2" | "c3" | "c4";
 
 export type Part = { start: number; end: number; words: Word[] };
 
@@ -64,6 +65,31 @@ export type Palette = {
   deep: string;
   inkAccent: [string, string, string];
   extra: string[];
+  accentFloor?: string; // the "accent" floor's colour (defaults to a1)
+  blocks?: string[]; // the "block" look's colour fields
+};
+
+/** A look (tools/looks.json): the film's visual style. */
+export type Look = {
+  name: string;
+  floors: string;
+  ground: "aurora" | "stage" | "paper" | "print" | "hud" | "block" | "editorial";
+  font: { head: string; sans: string; accent: string; mono: string; weight: number; tracking: number; accentItalic: boolean; accentScale: number; upper: boolean; size?: number };
+  align: "center" | "left";
+  enter: "blur" | "light" | "mask" | "slam" | "type" | "pop";
+  accent: "serif" | "signal" | "box" | "underline" | "double" | "scramble";
+  cut: "blur" | "expand" | "wipe" | "stamp" | "glitch" | "push" | "slide";
+  mark: "orb" | "tile" | "disc" | "stamp" | "reticle" | "ring";
+  card: "glass" | "raised" | "flat" | "key" | "bracket" | "paper";
+  reveal: Floor;
+  payoff: "dusk" | "accent" | "dark" | "light";
+  end: "black" | "dark" | "light";
+  grain: number;
+  vignette: number;
+  glow: number;
+  push: number;
+  punch: number;
+  score: string;
 };
 
 export type Timeline = {
@@ -77,6 +103,7 @@ export type Timeline = {
   fps: number;
   bpm: number;
   palette: Palette;
+  look?: Look;
   audio: string | null;
   beats: Beat[];
   punches: Punch[];

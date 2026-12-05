@@ -4,8 +4,9 @@
     python3 tools/kit.py <slug> script            the voice script to send to ElevenLabs (vo/script.txt)
     python3 tools/kit.py <slug> estimate          no voice yet: plan from guessed word times (silent draft)
     python3 tools/kit.py <slug> align             find the script's words in projects/<slug>/vo/take.mp3
-    python3 tools/kit.py <slug> plan              timeline, cues and the cut voice track
+    python3 tools/kit.py <slug> plan [--style S]  timeline, cues and the cut voice track (--style: try another look)
     python3 tools/kit.py <slug> audio             music, sound effects, mix and master
+    python3 tools/kit.py <slug> stills T1 T2 …    half-size stills at those seconds, tiled into render/<slug>/stills/stills.jpg
     python3 tools/kit.py <slug> draft             half-size render + contact sheets to review
     python3 tools/kit.py <slug> render            the final 1080p render
     python3 tools/kit.py <slug> sheet [video]     contact sheets (a frame every 0.5 s) of a render
@@ -92,13 +93,15 @@ def main():
         print(f"\n(saved to projects/{slug}/vo/script.txt — generate it as ONE take and save it as projects/{slug}/vo/take.mp3)")
     elif step == "estimate":
         run([py, TOOLS / "align.py", slug, "--estimate"])
-        run([py, TOOLS / "plan.py", slug])
+        run([py, TOOLS / "plan.py", slug] + extra)
     elif step == "align":
         run([py, TOOLS / "align.py", slug])
     elif step == "plan":
-        run([py, TOOLS / "plan.py", slug])
+        run([py, TOOLS / "plan.py", slug] + extra)
     elif step == "audio":
         run([py, TOOLS / "audio.py", slug])
+    elif step == "stills":  # quick look at chosen seconds, one bundle: kit.py <slug> stills 3 9.5 14 …
+        run(["node", TOOLS / "stills.mjs", f"projects/{slug}/build/timeline.json", f"render/{slug}/stills", *extra, "--sheet"])
     elif step == "draft":
         sheet(slug, render(slug, True))
     elif step == "render":

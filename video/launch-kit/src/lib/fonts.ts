@@ -2,7 +2,8 @@ import { continueRender, delayRender, staticFile } from "remotion";
 
 let loaded = false;
 
-/** Geist (headlines, UI), Geist Mono (data labels), DM Serif Display italic (accent words). All SIL OFL 1.1. */
+/** Geist, Geist Mono and DM Serif Display italic (the aurora look); Inter Tight, JetBrains Mono, Bricolage Grotesque,
+ * Instrument Serif and Anton (the other looks). All SIL OFL 1.1, licences in public/fonts/licenses. */
 export const loadFonts = () => {
   if (loaded || typeof document === "undefined") return;
   loaded = true;
@@ -11,6 +12,13 @@ export const loadFonts = () => {
     new FontFace("Geist", `url(${staticFile("fonts/geist-var.woff2")}) format('woff2')`, { weight: "100 900", style: "normal" }),
     new FontFace("Geist Mono", `url(${staticFile("fonts/geist-mono-var.woff2")}) format('woff2')`, { weight: "100 900", style: "normal" }),
     new FontFace("DM Serif Display", `url(${staticFile("fonts/dm-serif-display-italic.woff2")}) format('woff2')`, { weight: "400", style: "italic" }),
+    // the other looks' faces (looks.json)
+    new FontFace("Inter Tight", `url(${staticFile("fonts/inter-tight-var.woff2")}) format('woff2')`, { weight: "100 900", style: "normal" }),
+    new FontFace("JetBrains Mono", `url(${staticFile("fonts/jetbrains-mono-var.woff2")}) format('woff2')`, { weight: "100 800", style: "normal" }),
+    new FontFace("Bricolage Grotesque", `url(${staticFile("fonts/bricolage-var.woff2")}) format('woff2')`, { weight: "200 800", style: "normal" }),
+    new FontFace("Instrument Serif", `url(${staticFile("fonts/instrument-serif.woff2")}) format('woff2')`, { weight: "400", style: "normal" }),
+    new FontFace("Instrument Serif", `url(${staticFile("fonts/instrument-serif-italic.woff2")}) format('woff2')`, { weight: "400", style: "italic" }),
+    new FontFace("Anton", `url(${staticFile("fonts/anton.woff2")}) format('woff2')`, { weight: "400", style: "normal" }),
   ];
   Promise.all(faces.map((f) => f.load()))
     .then((ff) => {

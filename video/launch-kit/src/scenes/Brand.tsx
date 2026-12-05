@@ -1,11 +1,12 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { ease, keys, spr, tw } from "../lib/time";
-import { FONT, alpha, lightVars, serifPx, usePal } from "../lib/brand";
+import { FONT, alpha, floorVars, serifPx, usePal } from "../lib/brand";
+import { floorBg, lum, useLook } from "../lib/look";
 import { ev, findWord } from "../lib/timeline";
 import { Glow } from "../components/Atmos";
 import { Icon } from "../components/Icon";
-import { Orb } from "../components/Orb";
+import { Mark as Orb } from "../components/Mark";
 import { Cursor } from "../components/Cursor";
 import { SceneProps, Say } from "./common";
 
@@ -29,10 +30,11 @@ export const Reveal: React.FC<SceneProps> = ({ b, t }) => {
   const orbSize = 150 + swapP * 210;
   const orbX = keys(swapP, [0, 1], [565, 960]);
   const orbY = keys(swapP, [0, 1], [540, 370]);
-  const next = b.data?.next === "dark" ? p.ink : p.floor;
+  const look = useLook();
+  const next = floorBg(b.data?.next ?? "dark", p);
   const first = hasSwap ? split - 1 : b.words.length - 1;
   return (
-    <AbsoluteFill style={{ background: p.floor, overflow: "hidden", ...lightVars(p) }}>
+    <AbsoluteFill style={{ background: floorBg(look.reveal, p), overflow: "hidden", ...floorVars(look.reveal, p, look) }}>
       <Glow
         t={t}
         blobs={[
@@ -92,8 +94,11 @@ export const Cta: React.FC<SceneProps> = ({ b, t, tl }) => {
   const orbY = 430 - dock * 20;
   const ctaText = tl.cta || `Try ${tl.product}`;
   const pillW = Math.max(400, ctaText.length * 21 + 140);
+  const look = useLook();
+  const endBg = look.end === "light" ? p.floor : look.end === "dark" ? p.ink : "#050407";
+  const pillInk = look.name === "aurora" ? p.ink : lum(p.a1) > 0.35 ? "#121014" : "#FFFFFF";
   return (
-    <AbsoluteFill style={{ background: "#050407", fontFamily: FONT.sans, color: p.text, overflow: "hidden" }}>
+    <AbsoluteFill style={{ background: endBg, fontFamily: FONT.sans, color: "var(--fg)", overflow: "hidden", ...floorVars(look.end === "light" ? "light" : "dark", p, look) }}>
       <div
         style={{
           position: "absolute",
@@ -102,7 +107,7 @@ export const Cta: React.FC<SceneProps> = ({ b, t, tl }) => {
           width: 3000,
           height: 3000,
           borderRadius: "50%",
-          background: "#050407",
+          background: endBg,
           boxShadow: `0 -2px 0 ${alpha(p.tint, 0.7 * horizon)}, 0 -30px 90px ${alpha(p.a1, 0.55 * horizon)}, 0 -120px 260px ${alpha(p.a3, 0.3 * horizon)}`,
         }}
       />
@@ -129,8 +134,10 @@ export const Cta: React.FC<SceneProps> = ({ b, t, tl }) => {
           left: left + 118 + 40,
           top: orbY - fs * 0.59,
           fontSize: fs,
-          fontWeight: 640,
-          letterSpacing: "-0.06em",
+          fontFamily: FONT.head,
+          fontWeight: look.font.weight < 500 ? look.font.weight : 640,
+          letterSpacing: `${look.font.tracking - 0.015}em`,
+          textTransform: look.font.upper ? "uppercase" : undefined,
           lineHeight: 1,
           whiteSpace: "nowrap",
           opacity: mark,
@@ -148,9 +155,9 @@ export const Cta: React.FC<SceneProps> = ({ b, t, tl }) => {
           top: 545,
           textAlign: "center",
           fontFamily: FONT.serif,
-          fontStyle: "italic",
+          fontStyle: "var(--accent-style)" as React.CSSProperties["fontStyle"],
           fontSize: serifPx(50),
-          color: alpha(p.text, 0.6),
+          color: "var(--fg-dim)",
           opacity: tag,
           transform: `translateY(${(1 - tag) * 20}px)`,
         }}
@@ -164,8 +171,9 @@ export const Cta: React.FC<SceneProps> = ({ b, t, tl }) => {
           top: 680,
           width: pillW,
           height: 104,
-          borderRadius: 52,
-          background: `linear-gradient(100deg, ${p.a1}, ${p.a2})`,
+          borderRadius: "calc(52px * var(--radius-k, 1))",
+          background: look.glow > 0 ? `linear-gradient(100deg, ${p.a1}, ${p.a2})` : p.a1,
+          border: look.card === "key" ? "3px solid #15121C" : undefined,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -173,7 +181,7 @@ export const Cta: React.FC<SceneProps> = ({ b, t, tl }) => {
           fontSize: 38,
           fontWeight: 650,
           letterSpacing: "-0.03em",
-          color: p.ink,
+          color: pillInk,
           overflow: "hidden",
           transform: `scale(${pill * press})`,
           boxShadow: `0 20px 60px ${alpha(p.a1, 0.45)}, 0 0 ${t > click ? 70 * (1 - tw(t, [click, click + 0.8])) : 0}px ${alpha(p.tint, 0.8)}`,
@@ -183,7 +191,7 @@ export const Cta: React.FC<SceneProps> = ({ b, t, tl }) => {
         <div style={{ position: "absolute", top: 0, bottom: 0, left: `${shimmer}%`, width: 120, background: "linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,0.65), rgba(255,255,255,0))", transform: "skewX(-20deg)" }} />
       </div>
       {tl.url ? (
-        <div style={{ position: "absolute", width: 1920, top: 815, textAlign: "center", fontFamily: FONT.mono, fontSize: 24, letterSpacing: "0.04em", color: alpha(p.text, 0.45), opacity: tw(t, [shimmerT + 0.2, shimmerT + 0.7]) }}>
+        <div style={{ position: "absolute", width: 1920, top: 815, textAlign: "center", fontFamily: FONT.mono, fontSize: 24, letterSpacing: "0.04em", color: "var(--fg-faint)", opacity: tw(t, [shimmerT + 0.2, shimmerT + 0.7]) }}>
           {tl.url}
         </div>
       ) : null}

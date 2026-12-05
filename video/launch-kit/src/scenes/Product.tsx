@@ -1,4 +1,5 @@
 import React from "react";
+import { useLook } from "../lib/look";
 import { AbsoluteFill } from "remotion";
 import { ease, rand, spr, tw } from "../lib/time";
 import { FONT, alpha, glass, label, solid, usePal } from "../lib/brand";
@@ -392,6 +393,7 @@ export const Progress: React.FC<SceneProps> = ({ b, t }) => {
  */
 export const Button: React.FC<SceneProps> = ({ b, t }) => {
   const p = usePal();
+  const look = useLook();
   const click = ev(b, "click", b.end - 0.2);
   const btn = spr(t, b.in + 0.1, { stiffness: 220, damping: 17 });
   const press = t > click - 0.06 && t < click + 0.14 ? 0.93 : 1;
@@ -410,8 +412,9 @@ export const Button: React.FC<SceneProps> = ({ b, t }) => {
             style={{
               width: w,
               height: 136,
-              borderRadius: 68,
-              background: `linear-gradient(100deg, ${p.a1}, ${p.a2} 60%, ${p.a3})`,
+              borderRadius: "calc(68px * var(--radius-k, 1))",
+              background: look.glow > 0 ? `linear-gradient(100deg, ${p.a1}, ${p.a2} 60%, ${p.a3})` : "var(--accent-solid)",
+              border: look.card === "key" ? "3px solid #15121C" : undefined,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -419,7 +422,7 @@ export const Button: React.FC<SceneProps> = ({ b, t }) => {
               fontSize: 50,
               fontWeight: 640,
               letterSpacing: "-0.035em",
-              color: p.ink,
+              color: look.glow > 0 ? p.ink : "var(--accent-on)",
               transform: `scale(${btn * press}) translateY(${(1 - btn) * 60}px)`,
               boxShadow: `0 30px 80px ${alpha(p.a1, 0.45)}, inset 0 2px 0 rgba(255,255,255,0.45)`,
             }}

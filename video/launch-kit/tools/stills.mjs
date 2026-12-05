@@ -1,0 +1,37 @@
+// Render chosen frames of a timeline as stills, bundling once (much faster than `remotion still` per frame).
+//   node tools/stills.mjs <timeline.json> <out-dir> <t1> [t2 …]    times in seconds; writes <out-dir>/t<sec>.jpg
+//   add --scale=0.5 for half size, --sheet to also tile them into <out-dir>/stills.jpg
+import { bundle } from "@remotion/bundler";
+import { renderStill, selectComposition } from "@remotion/renderer";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const args = process.argv.slice(2);
+const flags = Object.fromEntries(args.filter((a) => a.startsWith("--")).map((a) => a.slice(2).split("=")));
+const [tlPath, outDir, ...times] = args.filter((a) => !a.startsWith("--"));
+const props = JSON.parse(fs.readFileSync(path.resolve(root, tlPath), "utf8"));
+const scale = Number(flags.scale ?? 0.5);
+fs.mkdirSync(path.resolve(root, outDir), { recursive: true });
+const serveUrl = await bundle({ entryPoint: path.join(root, "src/index.ts"), publicDir: path.join(root, "public") });
+const browserExecutable = "/opt/pw-browsers/chromium";
+const composition = await selectComposition({ serveUrl, id: "Launch", inputProps: props, browserExecutable });
+const files = [];
+for (const s of times) {
+  const frame = Math.min(composition.durationInFrames - 1, Math.round(Number(s) * 30));
+  const output = path.resolve(root, outDir, `t${Number(s).toFixed(2)}.jpg`);
+  await renderStill({ serveUrl, composition, frame, output, inputProps: props, imageFormat: "jpeg", jpegQuality: 85, scale, browserExecutable });
+  files.push(output);
+  console.log(output);
+}
+if ("sheet" in flags && files.length) {
+  const cols = Math.min(4, files.length);
+  const inputs = files.flatMap((f) => ["-i", f]);
+  const rows = Math.ceil(files.length / cols);
+  const layout = files.map((_, i) => `${(i % cols) === 0 ? "0" : Array.from({ length: i % cols }, (_, k) => "w0").join("+")}_${Math.floor(i / cols) === 0 ? "0" : Array.from({ length: Math.floor(i / cols) }, () => "h0").join("+")}`).join("|");
+  const sheet = path.resolve(root, outDir, "stills.jpg");
+  execFileSync("ffmpeg", ["-v", "error", "-y", ...inputs, "-filter_complex", `xstack=inputs=${files.length}:layout=${layout}:fill=black`, "-frames:v", "1", sheet]);
+  console.log(sheet, `(${cols}×${rows})`);
+}

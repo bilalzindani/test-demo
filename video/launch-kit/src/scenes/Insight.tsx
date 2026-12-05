@@ -5,7 +5,7 @@ import { FONT, alpha, glass, label, solid, usePal } from "../lib/brand";
 import { ev } from "../lib/timeline";
 import type { Beat } from "../lib/timeline";
 import { Icon } from "../components/Icon";
-import { Orb } from "../components/Orb";
+import { Mark as Orb } from "../components/Mark";
 import { Chip, SceneProps, Say, countTo, popIn } from "./common";
 
 /** The scene's line, then each following ("same") beat's line in the same place. */
