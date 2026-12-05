@@ -357,5 +357,10 @@
       "scene": "cta",
       "line": "Notara. Try it free today."
     }
-  ]
+  ],
+  "style": {
+    "look": "keynote",
+    "cut": "glitch",
+    "mark": "reticle"
+  }
 }
