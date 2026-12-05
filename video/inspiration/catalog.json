@@ -213,6 +213,7 @@
  "reels": [
   {
    "code": "DcLzGYovY9B",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DcLzGYovY9B/",
    "creator": "sultanmotions",
    "date": "2026-08-18",
@@ -292,10 +293,12 @@
      "“Learn it. Do it.” two-beat CTA over a soft sky"
     ],
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DeOxEFsItr5",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DeOxEFsItr5/",
    "creator": "kendel4204",
    "date": "2026-10-08",
@@ -373,10 +376,12 @@
      "The CTA's key word in the brand-colour label box (\"Start your [Free trial] today.\")",
      "Open on the user's dopamine moment (\"You just got 19 leads\")"
     ]
-   }
+   },
+   "breakdown": "breakdowns/DeOxEFsItr5.md"
   },
   {
    "code": "DeG-RM-INce",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DeG-RM-INce/",
    "creator": "kendel4204",
    "date": "2026-10-05",
@@ -457,10 +462,12 @@
      "“Until now.” on its own as the turn from problem to product"
     ],
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DfZiBU0o2Cp",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DfZiBU0o2Cp/",
    "creator": "kendel4204",
    "date": "2026-11-06",
@@ -538,10 +545,12 @@
      "“Stop doing X. Start doing Y.” as the payoff before the CTA",
      "Every word lands on its spoken syllable"
     ]
-   }
+   },
+   "breakdown": "breakdowns/DfZiBU0o2Cp.md"
   },
   {
    "code": "DbpqhPXvkSs",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DbpqhPXvkSs/",
    "creator": "sultanmotions",
    "date": "2026-08-05",
@@ -621,10 +630,12 @@
      "\"Learn it. Make it Do.\" — the product name finishes the closing line",
      "A landscape that becomes the device wallpaper, so the UI lives inside the brand world"
     ]
-   }
+   },
+   "breakdown": "breakdowns/DbpqhPXvkSs.md"
   },
   {
    "code": "Dfo5LINtWGH",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/Dfo5LINtWGH/",
    "creator": "kendel4204",
    "date": "2026-11-12",
@@ -703,10 +714,12 @@
      "Tracked mono labels with corner ticks and grid lines (a \"spec sheet\" feel)",
      "“We're not upgrading X. We're reinventing it.” as the thesis line"
     ]
-   }
+   },
+   "breakdown": "breakdowns/Dfo5LINtWGH.md"
   },
   {
    "code": "DeblAWmI7qf",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DeblAWmI7qf/",
    "creator": "kendel4204",
    "date": "2026-10-13",
@@ -785,10 +798,12 @@
      "A glyph (the \"+\") that stands in for the AI inside sentences",
      "Close on three stacked verbs (\"Submit, Match, Close.\")"
     ]
-   }
+   },
+   "breakdown": "breakdowns/DeblAWmI7qf.md"
   },
   {
    "code": "DetjTlwtBCj",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DetjTlwtBCj/",
    "creator": "kendel4204",
    "date": "2026-10-20",
@@ -867,10 +882,12 @@
      "Open on a surprising fact tied to the brand name, then turn it into the promise",
      "Swap a letter of the wordmark for the hero object (planet as the U)"
     ]
-   }
+   },
+   "breakdown": "breakdowns/DetjTlwtBCj.md"
   },
   {
    "code": "Db0Sqe_vHNN",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/Db0Sqe_vHNN/",
    "creator": "sultanmotions",
    "date": "2026-08-09",
@@ -940,10 +957,12 @@
      "Watch this before mixing SFX; every word appearing and every sticker popping has its own sound"
     ],
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DfSCMz-vbau",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DfSCMz-vbau/",
    "creator": "sultanmotions",
    "date": "2026-11-03",
@@ -1022,10 +1041,12 @@
      "Two-word status payoffs (\"Bookings confirmed. Calendar synced.\")",
      "A stat that counts from bad to good (62% → 87%) instead of a single number"
     ]
-   }
+   },
+   "breakdown": "breakdowns/DfSCMz-vbau.md"
   },
   {
    "code": "DfzYBJHtCjU",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DfzYBJHtCjU/",
    "creator": "kendel4204",
    "date": "2026-11-16",
@@ -1102,10 +1123,12 @@
      "Natural window-light shadows over UI to make it feel physical"
     ],
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DdZBYYrvG9o",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DdZBYYrvG9o/",
    "creator": "sultanmotions",
    "date": "2026-09-17",
@@ -1184,10 +1207,12 @@
      "Big one-word verb swaps (Launch / Manage / Grow) masked in place",
      "Typographic glyphs (slashes, brackets) that assemble into the first word"
     ]
-   }
+   },
+   "breakdown": "breakdowns/DdZBYYrvG9o.md"
   },
   {
    "code": "Del5jxutfmh",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/Del5jxutfmh/",
    "creator": "kendel4204",
    "date": "2026-10-17",
@@ -1267,10 +1292,12 @@
      "Buying signals as pins rising out of a field of dots",
      "A cloud of verbs (scanning, calling, checking…) to show busywork"
     ]
-   }
+   },
+   "breakdown": "breakdowns/Del5jxutfmh.md"
   },
   {
    "code": "Dd6Jm5oI-L9",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/Dd6Jm5oI-L9/",
    "creator": "kendel4204",
    "date": "2026-09-30",
@@ -1349,10 +1376,12 @@
      "One brand colour, used only on the word or element that matters"
     ],
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DgITmXZPhv1",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DgITmXZPhv1/",
    "creator": "sultanmotions",
    "date": "2026-11-24",
@@ -1423,10 +1452,12 @@
      "Re-cut each launch as a \"breakdown\" post with section tabs; it doubles the content from one video"
     ],
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "Df4QCEPN8fU",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/Df4QCEPN8fU/",
    "creator": "kendel4204",
    "date": "2026-11-18",
@@ -1504,10 +1535,12 @@
      "A stack of identical status chips scrolling past (\"Booked\" ×5) to show volume",
      "The logo's geometry tiled into a pattern for the end"
     ]
-   }
+   },
+   "breakdown": "breakdowns/Df4QCEPN8fU.md"
   },
   {
    "code": "DejQ3hpNW-S",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DejQ3hpNW-S/",
    "creator": "kendel4204",
    "date": "2026-10-16",
@@ -1586,10 +1619,12 @@
      "Use the logo's shape as a window for words or footage",
      "A cloud of example prompts, each with one highlighted word"
     ]
-   }
+   },
+   "breakdown": "breakdowns/DejQ3hpNW-S.md"
   },
   {
    "code": "DdydsyEoaB7",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DdydsyEoaB7/",
    "creator": "kendel4204",
    "date": "2026-09-27",
@@ -1666,10 +1701,12 @@
      "Real-work stock photos under a dot-matrix filter so they feel like part of the UI world",
      "“And control.” as a two-word final beat before the logo"
     ]
-   }
+   },
+   "breakdown": "breakdowns/DdydsyEoaB7.md"
   },
   {
    "code": "DgM_PRGocHp",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DgM_PRGocHp/",
    "creator": "kendel4204",
    "date": "2026-11-26",
@@ -1749,10 +1786,12 @@
      "Text that physically reacts to its meaning (\"friction\" breaking apart)",
      "Warm off-white + one earthy accent reads premium and calm"
     ]
-   }
+   },
+   "breakdown": "breakdowns/DgM_PRGocHp.md"
   },
   {
    "code": "DgCmGSRIjes",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DgCmGSRIjes/",
    "creator": "kendel4204",
    "date": "2026-11-22",
@@ -1829,10 +1868,12 @@
      "A year counter rolling forward to say \"it's time\""
     ],
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DdWltN1NQ55",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DdWltN1NQ55/",
    "creator": "kendel4204",
    "date": "2026-09-16",
@@ -1911,10 +1952,12 @@
      "Make the price the hero object",
      "“No X. No Y.” beat with objects dropping in"
     ]
-   }
+   },
+   "breakdown": "breakdowns/DdWltN1NQ55.md"
   },
   {
    "code": "Ddv2ea-osYs",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/Ddv2ea-osYs/",
    "creator": "kendel4204",
    "date": "2026-09-26",
@@ -1993,10 +2036,12 @@
      "Red label boxes behind single words instead of a coloured font"
     ],
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DdSq9ivo7YJ",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DdSq9ivo7YJ/",
    "creator": "kendel4204",
    "date": "2026-09-15",
@@ -2076,10 +2121,12 @@
      "Coloured cursor name pills to show teammates"
     ],
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "Ddb0Ha4Nr6x",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/Ddb0Ha4Nr6x/",
    "creator": "kendel4204",
    "date": "2026-09-18",
@@ -2160,10 +2207,12 @@
      "Same sans + italic serif pairing as Penny, in a warm luxury palette"
     ],
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DeMJvRKIxZC",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DeMJvRKIxZC/",
    "creator": "kendel4204",
    "date": "2026-10-07",
@@ -2242,10 +2291,12 @@
      "Three stacked one-word adjectives as the close (\"Instant. Original. Hyped.\")",
      "Write the VO to the beat so every line lands on a bar"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "Dd1Gngnot-f",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/Dd1Gngnot-f/",
    "creator": "kendel4204",
    "date": "2026-09-28",
@@ -2323,10 +2374,12 @@
      "“But there's a problem” as a circle-wipe scene change"
     ],
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "Dd_YP9Wo8c-",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/Dd_YP9Wo8c-/",
    "creator": "kendel4204",
    "date": "2026-10-02",
@@ -2404,10 +2457,12 @@
      "Verb ladder (Post → Engage → Grow → Gate → Host) to list features with no VO",
      "Real landscape photography as a calm backdrop for dark UI"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DecFe8Lvxg3",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DecFe8Lvxg3/",
    "creator": "sultanmotions",
    "date": "2026-10-13",
@@ -2485,10 +2540,12 @@
      "A photo of real people inside a letter of a wide headline",
      "Show the brand construction (bezier, swatches, type specimen) as a 3-second interlude"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "De4AAyltWD0",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/De4AAyltWD0/",
    "creator": "kendel4204",
    "date": "2026-10-24",
@@ -2566,10 +2623,12 @@
      "Strike through the pains one by one",
      "Orbit of source chips around the logo for \"connects everything\""
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DVdHTEuDJtS",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DVdHTEuDJtS/",
    "creator": "sultanmotions",
    "date": "2026-03-04",
@@ -2647,10 +2706,12 @@
      "The brand glyph (sparkle) standing in for a letter of a word (\"sh✦p\")",
      "A motion-blurred scroll tunnel that settles on the first line"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DfRbYr0NcmX",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DfRbYr0NcmX/",
    "creator": "kendel4204",
    "date": "2026-11-03",
@@ -2726,10 +2787,12 @@
      "A button click as the turn of a sentence (\"Don't like the results?\" → Rerun backtest)",
      "A red number card on a real photo for the pain moment"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DeY9wycoUPA",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DeY9wycoUPA/",
    "creator": "kendel4204",
    "date": "2026-10-12",
@@ -2805,10 +2868,12 @@
      "Alternate weights inside one line to stress a word without colour",
      "A UI toggle that switches the logo on as the last beat"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DgXSXjGIqfi",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DgXSXjGIqfi/",
    "creator": "kendel4204",
    "date": "2026-11-30",
@@ -2887,10 +2952,12 @@
      "Feature names as coloured pills that the cursor clicks open",
      "The logo glyph used inline as a word in a sentence (\"Let ⟨logo⟩ handle…\")"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DeT6DTyxact",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DeT6DTyxact/",
    "creator": "kendel4204",
    "date": "2026-10-10",
@@ -2966,10 +3033,12 @@
      "Roller list (one item lit, others dim) for listing options",
      "“Keep more. Sell more. Earn more.” triple CTA"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DfMhSMuNoW4",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DfMhSMuNoW4/",
    "creator": "kendel4204",
    "date": "2026-11-01",
@@ -3046,10 +3115,12 @@
      "Repeat one word (\"Automatically.\") as a refrain"
     ],
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DegpiRstGDd",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DegpiRstGDd/",
    "creator": "kendel4204",
    "date": "2026-10-15",
@@ -3125,10 +3196,12 @@
      "Huge all-caps keyword over a full-bleed photo as a hook",
      "Seal / badge logo treatment"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "Df9gG1qoNBD",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/Df9gG1qoNBD/",
    "creator": "kendel4204",
    "date": "2026-11-20",
@@ -3203,10 +3276,12 @@
      "Introduce real people by name with avatar circles before showing the product",
      "Status chain on a card (Accepted → Completed → Paid) as the payoff"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DfHPfastMLW",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DfHPfastMLW/",
    "creator": "kendel4204",
    "date": "2026-10-30",
@@ -3282,10 +3357,12 @@
      "Glass UI floating next to a real person's phone instead of a mockup frame",
      "An arrow inside the sentence (\"Less back ⟶ forth.\")"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DcbGLYeNud5",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DcbGLYeNud5/",
    "creator": "kendel4204",
    "date": "2026-08-24",
@@ -3360,10 +3437,12 @@
     "steal": [
      "Alternate founder-to-camera lines with 2-3 s product graphics; the caption says founder-led videos perform ~70% better"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "Df2FG-mPgOo",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/Df2FG-mPgOo/",
    "creator": "sultanmotions",
    "date": "2026-11-17",
@@ -3443,10 +3522,12 @@
      "The inquiry email being typed as the CTA setup (what the viewer would write)",
      "Keyframe bars on a timeline as a \"we make motion\" motif"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DcgYItoPQ2y",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DcgYItoPQ2y/",
    "creator": "sultanmotions",
    "date": "2026-08-26",
@@ -3527,10 +3608,12 @@
      "Stretch the last word (\"moreeeee\") as a sonic and visual payoff",
      "Build the brand/bento grid tile by tile on the beat"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DQ0-lDajzHZ",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DQ0-lDajzHZ/",
    "creator": "sultanmotions",
    "date": "2025-11-09",
@@ -3605,10 +3688,12 @@
      "Build a workflow node graph (trigger → condition → action) before naming the product"
     ],
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DQa5Ctyjjfx",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DQa5Ctyjjfx/",
    "creator": "sultanmotions",
    "date": "2025-10-30",
@@ -3683,10 +3768,12 @@
     "steal": [
      "Interleave one big kinetic word between UI sections to keep the rhythm when there is no VO"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "Ddi-aWftF20",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/Ddi-aWftF20/",
    "creator": "kendel4204",
    "date": "2026-09-21",
@@ -3756,10 +3843,12 @@
      "A stat that climbs on screen (4% → 57%) as the proof beat"
     ],
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "De_ya01txTy",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/De_ya01txTy/",
    "creator": "kendel4204",
    "date": "2026-10-27",
@@ -3831,10 +3920,12 @@
     "steal": [
      "A single line that draws itself through the steps of a workflow"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DgHv4rMo5hr",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DgHv4rMo5hr/",
    "creator": "kendel4204",
    "date": "2026-11-24",
@@ -3908,10 +3999,12 @@
      "One hero object followed through the whole process",
      "“Nothing ships until it earns it.” style closing line"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DdoKBnZIFwJ",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DdoKBnZIFwJ/",
    "creator": "kendel4204",
    "date": "2026-09-23",
@@ -3981,10 +4074,12 @@
     "steal": [
      "Glow behind the one active UI element to direct the eye in dense dashboards"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DfAC5q6v0X7",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DfAC5q6v0X7/",
    "creator": "sultanmotions",
    "date": "2026-10-27",
@@ -4053,10 +4148,12 @@
     ],
     "structure": "Intro (reframe the everyday) → Behind the Brand (footage, packaging, characters, grid) → Outro (\"Good isn't enough\", logo)",
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DRqx1JPD7Ag",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DRqx1JPD7Ag/",
    "creator": "sultanmotions",
    "date": "2025-11-30",
@@ -4128,10 +4225,12 @@
     "steal": [
      "Stat counters rolling as a quick credibility beat"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DR88pTMDx_k",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DR88pTMDx_k/",
    "creator": "sultanmotions",
    "date": "2025-12-07",
@@ -4205,10 +4304,12 @@
     "steal": [
      "A counter that corrects itself (2+ → 6+) as a light joke"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C-7jUBqy4wP",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C-7jUBqy4wP/",
    "creator": "sultanmotions",
    "date": "2024-08-21",
@@ -4277,10 +4378,12 @@
     "steal": [
      "Show the whole system (type, app, web) in one reel"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C78Pq4KhsDA",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C78Pq4KhsDA/",
    "creator": "sultanmotions",
    "date": "2024-06-08",
@@ -4348,10 +4451,12 @@
     "steal": [
      "Lime on near-black is a strong single accent for finance"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DdYZBvYtjVu",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DdYZBvYtjVu/",
    "creator": "kendel4204",
    "date": "2026-09-17",
@@ -4418,10 +4523,12 @@
     ],
     "sound": "Licensed track (HUEGO, super slowed)",
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DYPTHZptwxr",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DYPTHZptwxr/",
    "creator": "kendel4204",
    "date": "2026-05-12",
@@ -4490,10 +4597,12 @@
      "Screen replacement on real footage as a teaser format for socials"
     ],
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "Dcnz0XqtH9N",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/Dcnz0XqtH9N/",
    "creator": "kendel4204",
    "date": "2026-08-29",
@@ -4559,10 +4668,12 @@
      "photography"
     ],
     "metrics_ok": false
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "DCv8o5LJ5OX",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/DCv8o5LJ5OX/",
    "creator": "sultanmotions",
    "date": "2024-11-24",
@@ -4633,10 +4744,12 @@
     "steal": [
      "Cycle a product's colour in place to show variants without a cut"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "Dfepl13IoKW",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/Dfepl13IoKW/",
    "creator": "kendel4204",
    "date": "2026-11-08",
@@ -4701,10 +4814,12 @@
      "typewriter-mono",
      "scattered-words"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C_fMFbOSudf",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C_fMFbOSudf/",
    "creator": "sultanmotions",
    "date": "2024-09-04",
@@ -4769,10 +4884,12 @@
      "single-phone",
      "in-place-screen-swaps"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C9G_Bq6yqMw",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C9G_Bq6yqMw/",
    "creator": "sultanmotions",
    "date": "2024-07-07",
@@ -4837,10 +4954,12 @@
      "glossy-blue",
      "single-phone"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C-e38ggviDt",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C-e38ggviDt/",
    "creator": "sultanmotions",
    "date": "2024-08-10",
@@ -4908,10 +5027,12 @@
     "steal": [
      "A real-feeling surface under the device makes a flat UI feel physical"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C317VG0rVUx",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C317VG0rVUx/",
    "creator": "sultanmotions",
    "date": "2024-02-27",
@@ -4975,10 +5096,12 @@
      "lilac",
      "iridescent-cards"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C6BEEPhrvGp",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C6BEEPhrvGp/",
    "creator": "sultanmotions",
    "date": "2024-04-21",
@@ -5043,10 +5166,12 @@
      "tilted-cards",
      "website-scroll"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C5f65PPS5lZ",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C5f65PPS5lZ/",
    "creator": "sultanmotions",
    "date": "2024-04-08",
@@ -5111,10 +5236,12 @@
      "condensed-caps",
      "sticker-badges"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C3rfuw9PCH0",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C3rfuw9PCH0/",
    "creator": "sultanmotions",
    "date": "2024-02-23",
@@ -5179,10 +5306,12 @@
      "card-fan",
      "line-chart"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C493-I6rhtX",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C493-I6rhtX/",
    "creator": "sultanmotions",
    "date": "2024-03-26",
@@ -5247,10 +5376,12 @@
      "colour-tiles",
      "website-scroll"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C4SSDe_rWge",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C4SSDe_rWge/",
    "creator": "sultanmotions",
    "date": "2024-03-09",
@@ -5315,10 +5446,12 @@
      "marquee",
      "cropped-giant-word"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C3b5pKRrGG4",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C3b5pKRrGG4/",
    "creator": "sultanmotions",
    "date": "2024-02-17",
@@ -5383,10 +5516,12 @@
      "condensed-caps",
      "circle-wipe"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C1E0sUVvd2h",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C1E0sUVvd2h/",
    "creator": "sultanmotions",
    "date": "2023-12-20",
@@ -5452,10 +5587,12 @@
      "screen-trio",
      "counter"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C1OolLcvqvI",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C1OolLcvqvI/",
    "creator": "sultanmotions",
    "date": "2023-12-24",
@@ -5520,10 +5657,12 @@
      "3d-sculpture",
      "dark-ui"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C1Q5vXny-88",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C1Q5vXny-88/",
    "creator": "sultanmotions",
    "date": "2023-12-25",
@@ -5588,10 +5727,12 @@
      "screen-wall",
      "touch-dot"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C2t2lKIBTj6",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C2t2lKIBTj6/",
    "creator": "sultanmotions",
    "date": "2024-01-30",
@@ -5659,10 +5800,12 @@
     "steal": [
      "A visible touch dot makes the flow readable without VO"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C3Cen4Dv6zN",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C3Cen4Dv6zN/",
    "creator": "sultanmotions",
    "date": "2024-02-07",
@@ -5728,10 +5871,12 @@
      "tilted-cards",
      "rock-backdrop"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C7tWL4wMZxu",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C7tWL4wMZxu/",
    "creator": "sultanmotions",
    "date": "2024-06-02",
@@ -5795,10 +5940,12 @@
      "orange-black",
      "website-scroll"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C2UDPdKBsOW",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C2UDPdKBsOW/",
    "creator": "sultanmotions",
    "date": "2024-01-20",
@@ -5862,10 +6009,12 @@
      "teal",
      "tile-assembly"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C3M2qcbJBiF",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C3M2qcbJBiF/",
    "creator": "sultanmotions",
    "date": "2024-02-11",
@@ -5930,10 +6079,12 @@
      "serif",
      "tall-scroll"
     ]
-   }
+   },
+   "breakdown": null
   },
   {
    "code": "C189ofECszo",
+   "platform": "instagram",
    "url": "https://www.instagram.com/reel/C189ofECszo/",
    "creator": "sultanmotions",
    "date": "2024-01-11",
@@ -5998,7 +6149,8 @@
      "photo-grid",
      "marquee"
     ]
-   }
+   },
+   "breakdown": null
   }
  ]
 }

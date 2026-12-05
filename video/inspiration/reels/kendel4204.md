@@ -1,10 +1,10 @@
 # @kendel4204
 
-39 reels, most useful first. Links open the original on Instagram.
+39 reels, most useful first. Links open the original post.
 
 ### Pulse content-funnel tracking (136K plays)
 
-[DeOxEFsItr5](https://www.instagram.com/reel/DeOxEFsItr5/) · 2026-10-08 · 16:9 · 52.1 s · 136063 plays · 5522 likes · relevance 5/5
+[DeOxEFsItr5](https://www.instagram.com/reel/DeOxEFsItr5/) · 2026-10-08 · 16:9 · 52.1 s · 136063 plays · 5522 likes · relevance 5/5 · **[frame-by-frame breakdown](../breakdowns/DeOxEFsItr5.md)**
 
 The most viewed kendel4204 reel. Opens dark with a creator photo and floating lead notifications, flips to white dashboards with one neon-green accent. Words in green label boxes, a source graph from YouTube / X / Instagram, a funnel of numbers with conversion arrows, and a "Free trial" label in the CTA.
 
@@ -58,7 +58,7 @@ Storyboard over final. Words scattered among floating 3D everyday objects (hair 
 
 ### Evey, AI interviewer launch
 
-[DfZiBU0o2Cp](https://www.instagram.com/reel/DfZiBU0o2Cp/) · 2026-11-06 · 16:9 · 48.5 s · 63239 plays · 2118 likes · relevance 5/5
+[DfZiBU0o2Cp](https://www.instagram.com/reel/DfZiBU0o2Cp/) · 2026-11-06 · 16:9 · 48.5 s · 63239 plays · 2118 likes · relevance 5/5 · **[frame-by-frame breakdown](../breakdowns/DfZiBU0o2Cp.md)**
 
 The reference reel for Penny. Problem line, a black beat, a bright reveal of the mascot orb, then a tight feature walkthrough with UI fragments, a "then you get everything" dashboard, a stop/start payoff and a demo CTA.
 
@@ -85,7 +85,7 @@ The reference reel for Penny. Problem line, a black beat, a bright reveal of the
 
 ### IncomeAI mortgage platform, black and white (27K plays)
 
-[Dfo5LINtWGH](https://www.instagram.com/reel/Dfo5LINtWGH/) · 2026-11-12 · 16:9 · 74.5 s · 27685 plays · 1264 likes · relevance 5/5
+[Dfo5LINtWGH](https://www.instagram.com/reel/Dfo5LINtWGH/) · 2026-11-12 · 16:9 · 74.5 s · 27685 plays · 1264 likes · relevance 5/5 · **[frame-by-frame breakdown](../breakdowns/Dfo5LINtWGH.md)**
 
 Entirely black and white plus one green. HUD grid lines and corner ticks, tracked monospace labels, a dot-matrix dollar sign, a house dropping a coin into the O of "Income.", film-strip document cards, outlined giant numerals (01, 03), list rows with black-and-white photos, branching lines, a dot-matrix globe, a wireframe house with an AI chip and a big green "no" sign. The source of v2's mono labels.
 
@@ -112,7 +112,7 @@ Entirely black and white plus one green. HUD grid lines and corner ticks, tracke
 
 ### LandAtlas, OS for land investors
 
-[DeblAWmI7qf](https://www.instagram.com/reel/DeblAWmI7qf/) · 2026-10-13 · 16:9 · 63.8 s · 26466 plays · 932 likes · relevance 5/5
+[DeblAWmI7qf](https://www.instagram.com/reel/DeblAWmI7qf/) · 2026-10-13 · 16:9 · 63.8 s · 26466 plays · 932 likes · relevance 5/5 · **[frame-by-frame breakdown](../breakdowns/DeblAWmI7qf.md)**
 
 The closest match in the library to Penny's look. Black with a teal-aqua aurora rising from the bottom, dark dashboards floating in it, short statements, words in teal label boxes, a map with pins, a "+" glyph that stands in for the AI, and a stacked three-verb close.
 
@@ -137,7 +137,7 @@ The closest match in the library to Penny's look. Black with a teal-aqua aurora 
 
 ### Pluto fundraising platform (21K plays)
 
-[DetjTlwtBCj](https://www.instagram.com/reel/DetjTlwtBCj/) · 2026-10-20 · 16:9 · 162.1 s · 21133 plays · 1050 likes · relevance 5/5
+[DetjTlwtBCj](https://www.instagram.com/reel/DetjTlwtBCj/) · 2026-10-20 · 16:9 · 162.1 s · 21133 plays · 1050 likes · relevance 5/5 · **[frame-by-frame breakdown](../breakdowns/DetjTlwtBCj.md)**
 
 The brand name as the story: "For 76 years" Pluto was a planet, "one vote changed that", "but Pluto never cared". Grey planetary textures, archival photos and founder tweets, a tool roller list, the planet replacing the U in PLUTO, investor cards with green ribbons and a capital-flow pyramid of faces. Made to stop the scroll in 5 seconds.
 
@@ -185,7 +185,7 @@ Framed with a Hook · Problem · Use Case · CTA tab bar and a playhead. Warm be
 
 ### Vainu, "Reintroducing" (Nordic company data)
 
-[Del5jxutfmh](https://www.instagram.com/reel/Del5jxutfmh/) · 2026-10-17 · 16:9 · 63.8 s · 9377 plays · 407 likes · relevance 5/5
+[Del5jxutfmh](https://www.instagram.com/reel/Del5jxutfmh/) · 2026-10-17 · 16:9 · 63.8 s · 9377 plays · 407 likes · relevance 5/5 · **[frame-by-frame breakdown](../breakdowns/Del5jxutfmh.md)**
 
 A data product made physical. Photo tiles of Nordic cities swarm into a sphere; dot-matrix maps and terrains carry every number; giant stats sit on black dot-matrix blocks; green signal pins rise out of a dot landscape for buying signals. White and quiet, with one green.
 
@@ -238,7 +238,7 @@ Full explainer inside a frame with the Intro · Problem · Use Case · Call to A
 
 ### CraftedStays, direct booking for rentals
 
-[Df4QCEPN8fU](https://www.instagram.com/reel/Df4QCEPN8fU/) · 2026-11-18 · 16:9 · 51.5 s · 6042 plays · 322 likes · relevance 5/5
+[Df4QCEPN8fU](https://www.instagram.com/reel/Df4QCEPN8fU/) · 2026-11-18 · 16:9 · 51.5 s · 6042 plays · 322 likes · relevance 5/5 · **[frame-by-frame breakdown](../breakdowns/Df4QCEPN8fU.md)**
 
 Cinematic cabin landscapes in desktop mockups, cut through with a pink-violet fluted-glass streak effect. Booking pill clicks with emoji reactions, a PMS connection line, listing cards, an AI report, a booking-status scroller, and a geometric pattern built from the logo.
 
@@ -265,7 +265,7 @@ Cinematic cabin landscapes in desktop mockups, cut through with a pink-violet fl
 
 ### ClickUp Artifacts
 
-[DejQ3hpNW-S](https://www.instagram.com/reel/DejQ3hpNW-S/) · 2026-10-16 · 16:9 · 33.1 s · 4714 plays · 265 likes · relevance 5/5
+[DejQ3hpNW-S](https://www.instagram.com/reel/DejQ3hpNW-S/) · 2026-10-16 · 16:9 · 33.1 s · 4714 plays · 265 likes · relevance 5/5 · **[frame-by-frame breakdown](../breakdowns/DejQ3hpNW-S.md)**
 
 White with ClickUp's glossy gradient flower icon, a prompt being typed, a model picker click, a cloud of prompt chips with highlighted words, output types shown one by one (laptop grid, audio waveform, tulip video, charts), and the ClickUp chevron used as a giant mask with words inside it (Chat, Doc, Task).
 
@@ -289,7 +289,7 @@ White with ClickUp's glossy gradient flower icon, a prompt being typed, a model 
 
 ### Nexus multi-model AI (addx), premium launch
 
-[DdydsyEoaB7](https://www.instagram.com/reel/DdydsyEoaB7/) · 2026-09-27 · 16:9 · 50.7 s · 4625 plays · 264 likes · relevance 5/5
+[DdydsyEoaB7](https://www.instagram.com/reel/DdydsyEoaB7/) · 2026-09-27 · 16:9 · 50.7 s · 4625 plays · 264 likes · relevance 5/5 · **[frame-by-frame breakdown](../breakdowns/DdydsyEoaB7.md)**
 
 Opens on a white HUD grid with black boxes ("Not all AI think the same"), then goes cinematic: dark navy with chrome 3D waves, model logos on glass tiles, cascades of response cards, a green-glow "aggregated response", and stock photos of real work under a dot-matrix overlay with a mode toolbar.
 
@@ -315,7 +315,7 @@ Opens on a white HUD grid with black boxes ("Not all AI think the same"), then g
 
 ### Concierge by Kiln, terracotta and serif (the "Anthropic-style" look)
 
-[DgM_PRGocHp](https://www.instagram.com/reel/DgM_PRGocHp/) · 2026-11-26 · 16:9 · 105.9 s · 3834 plays · 106 likes · relevance 5/5
+[DgM_PRGocHp](https://www.instagram.com/reel/DgM_PRGocHp/) · 2026-11-26 · 16:9 · 105.9 s · 3834 plays · 106 likes · relevance 5/5 · **[frame-by-frame breakdown](../breakdowns/DgM_PRGocHp.md)**
 
 Warm off-white floor, terracotta full-bleed cards, and a light book serif for every line, with no VO. Words scatter into dots ("friction"), letters fall into place ("naturally"), and the product is shown as a single chat bar that grows result cards (meeting rooms, a salmon bowl, a massage room, a member profile, a meetup RSVP). Ends on a terracotta circle wipe and a serif wordmark. Slow, calm, with very few hard cuts.
 
@@ -363,7 +363,7 @@ Storyboard over final. Real mechanic and fleet photography annotated with UI ("A
 
 ### ElevenLabs Agents, pricing launch (9:16)
 
-[DdWltN1NQ55](https://www.instagram.com/reel/DdWltN1NQ55/) · 2026-09-16 · 9:16 · 28.1 s · 2300 plays · 104 likes · relevance 5/5
+[DdWltN1NQ55](https://www.instagram.com/reel/DdWltN1NQ55/) · 2026-09-16 · 9:16 · 28.1 s · 2300 plays · 104 likes · relevance 5/5 · **[frame-by-frame breakdown](../breakdowns/DdWltN1NQ55.md)**
 
 A price-led launch. Dot-matrix currency symbols on black with a green-teal-yellow aurora, a 3D stack of the voice components with the $0.08/min price, a flip to clean white with clay trays, and a globe of linked points.
 

@@ -85,21 +85,22 @@ def metrics_summary(m: dict) -> dict:
 
 def load():
     notes = yaml.safe_load((ROOT / "notes.yaml").read_text()) or {}
-    reels = []
+    # A fresh clone has no cache/: keep the committed entries for any reel whose scrape export is gone.
+    prev = {}
+    if (ROOT / "catalog.json").exists():
+        prev = {r["code"]: r for r in json.loads((ROOT / "catalog.json").read_text()).get("reels", [])}
+    reels, seen = [], set()
     for raw in sorted((CACHE / "raw").glob("*.json")):
         for x in json.loads(raw.read_text()):
             code = x["shortCode"]
+            seen.add(code)
             mp = CACHE / "metrics" / f"{code}.json"
-            m = metrics_summary(json.loads(mp.read_text())) if mp.exists() else {}
-            note = notes.get(code, {})
-            if m and "voiceover" in note:  # a listened-to correction beats the detector (e.g. song vocals heard as VO)
-                m["voiceover"] = note["voiceover"]
-                if not note["voiceover"]:
-                    m.update(hook=None, vo_wpm=None, vo_words=None)
+            m = metrics_summary(json.loads(mp.read_text())) if mp.exists() else prev.get(code, {}).get("metrics", {})
             mus = x.get("musicInfo") or {}
             reels.append({
                 "code": code,
-                "url": f"https://www.instagram.com/reel/{code}/",
+                "platform": x.get("platform", "instagram"),
+                "url": f"https://www.instagram.com/reel/{code}/" if x.get("platform", "instagram") == "instagram" else x.get("url"),
                 "creator": x.get("ownerUsername") or raw.stem,
                 "date": (x.get("timestamp") or "")[:10],
                 "aspect": aspect(x.get("originalWidth") or m.get("width", 16), x.get("originalHeight") or m.get("height", 9)),
@@ -110,8 +111,18 @@ def load():
                 "mentions": x.get("mentions") or [],
                 "caption": clean_caption(x.get("caption")),
                 "metrics": m,
-                "notes": note,
             })
+    reels += [dict(r) for c, r in prev.items() if c not in seen]
+    for r in reels:
+        note = notes.get(r["code"], {})
+        m = r["metrics"]
+        if m and "voiceover" in note:  # a listened-to correction beats the detector (e.g. song vocals heard as VO)
+            m["voiceover"] = note["voiceover"]
+            if not note["voiceover"]:
+                m.update(hook=None, vo_wpm=None, vo_words=None)
+        r["notes"] = note
+        bd = ROOT / "breakdowns" / f"{r['code']}.md"
+        r["breakdown"] = f"breakdowns/{r['code']}.md" if bd.exists() else None
     return reels
 
 
@@ -127,7 +138,8 @@ def section(r: dict) -> str:
     n, m = r["notes"], r["metrics"]
     out = [f"### {n.get('title', r['code'])}", ""]
     out.append(f"[{r['code']}]({r['url']}) · {r['date']} · {r['aspect']} · {fmt(m.get('duration_s'), ' s')} · "
-               f"{fmt(r['plays'])} plays · {fmt(r['likes'])} likes · relevance {n.get('relevance', '–')}/5")
+               f"{fmt(r['plays'])} plays · {fmt(r['likes'])} likes · relevance {n.get('relevance', '–')}/5"
+               + (f" · **[frame-by-frame breakdown](../{r['breakdown']})**" if r.get("breakdown") else ""))
     out.append("")
     if n.get("summary"):
         out += [n["summary"], ""]
@@ -199,17 +211,18 @@ def main():
     (ROOT / "reels").mkdir(exist_ok=True)
     for creator in catalog["creators"]:
         rs = [r for r in catalog["reels"] if r["creator"] == creator]
-        md = [f"# @{creator}", "", f"{len(rs)} reels, most useful first. Links open the original on Instagram.", ""]
+        md = [f"# @{creator}", "", f"{len(rs)} reels, most useful first. Links open the original post.", ""]
         md += [section(r) for r in rs]
         (ROOT / "reels" / f"{creator}.md").write_text("\n".join(md))
 
     rows = ["# Index", "", "Every reel in the library, most useful first. `rel` is relevance to SaaS launch videos (5 = study this).", "",
-            "| rel | reel | creator | what | category | s | change every | BPM | VO | plays |", "|---|---|---|---|---|---|---|---|---|---|"]
+            "| rel | reel | creator | what | category | s | change every | BPM | VO | plays | breakdown |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in catalog["reels"]:
         n, m = r["notes"], r["metrics"]
+        bd = f"[shots]({r['breakdown']})" if r.get("breakdown") else ""
         rows.append(f"| {n.get('relevance', '–')} | [{r['code']}]({r['url']}) | {r['creator']} | {n.get('title', '')} | {n.get('category', '')} | "
                     f"{fmt(m.get('duration_s'), '', 0)} | {fmt(m.get('avg_change_s'), ' s', 1)} | {fmt(m.get('tempo_bpm'), '', 0)} | "
-                    f"{'yes' if m.get('voiceover') else 'no'} | {fmt(r['plays'])} |")
+                    f"{'yes' if m.get('voiceover') else 'no'} | {fmt(r['plays'])} | {bd} |")
     (ROOT / "INDEX.md").write_text("\n".join(rows) + "\n")
     missing = [r["code"] for r in reels if not r["notes"]]
     print(f"{len(reels)} reels, {len(core)} SaaS launch/explainers, {len(missing)} without notes{': ' + ' '.join(missing) if missing else ''}")

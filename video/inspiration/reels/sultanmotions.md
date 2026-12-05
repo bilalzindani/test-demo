@@ -1,6 +1,6 @@
 # @sultanmotions
 
-37 reels, most useful first. Links open the original on Instagram.
+37 reels, most useful first. Links open the original post.
 
 ### HowDo, structure breakdown (952K plays)
 
@@ -31,7 +31,7 @@ The whole 40 s explainer played inside a frame with a tab bar (Intro · Problem 
 
 ### HowDo AI guide, motion case study (sultanmotions' most played)
 
-[DbpqhPXvkSs](https://www.instagram.com/reel/DbpqhPXvkSs/) · 2026-08-05 · 16:9 · 45.5 s · 31798 plays · 1481 likes · relevance 5/5
+[DbpqhPXvkSs](https://www.instagram.com/reel/DbpqhPXvkSs/) · 2026-08-05 · 16:9 · 45.5 s · 31798 plays · 1481 likes · relevance 5/5 · **[frame-by-frame breakdown](../breakdowns/DbpqhPXvkSs.md)**
 
 White floor with a lavender fog bank along the bottom. Lines are typed word by word with small icon sprinkles popping around them ("Every day, there's something exciting to figure out"); an orbit of photos and UI cards rings "but find the solution"; the logo ring hands off to a golden-hour lake landscape that becomes the wallpaper of a monitor and a prompt bar ("I want pizza"); real hands hold a phone running the recipe guide; a QR on a kraft box is scanned; then "Learn it. / Make it Do|" and the logo over clouds. Audio is not in the download.
 
@@ -75,7 +75,7 @@ The HowDo video with the music muted so only the sound effects play, shown above
 
 ### Booqra booking app, pastel gradient with italic serif accents
 
-[DfSCMz-vbau](https://www.instagram.com/reel/DfSCMz-vbau/) · 2026-11-03 · 16:9 · 47.0 s · 12801 plays · 456 likes · relevance 5/5
+[DfSCMz-vbau](https://www.instagram.com/reel/DfSCMz-vbau/) · 2026-11-03 · 16:9 · 47.0 s · 12801 plays · 456 likes · relevance 5/5 · **[frame-by-frame breakdown](../breakdowns/DfSCMz-vbau.md)**
 
 Very close to Penny's own grammar. A soft peach / pink / butter-yellow gradient floor; white sans lines with one small italic serif word each ("Tired *of* the mess?", "Bookings *confirmed*", "Calendar *synced*", "Join *the* Waitlist"); notification pings and calendar dates in floating circles for the chaos; a wordmark whose "oo" animates; the letters of "Schedule" bouncing into place; then dark-mode UI on iPhones and an iPad held in real hands, an AI assistant ("How can I help you?"), an occupancy stat counting 62% → 87%, and the URL as the last frame.
 
@@ -102,7 +102,7 @@ Very close to Penny's own grammar. A soft peach / pink / butter-yellow gradient 
 
 ### Storlox commerce platform launch (pastel glass + painted hills)
 
-[DdZBYYrvG9o](https://www.instagram.com/reel/DdZBYYrvG9o/) · 2026-09-17 · 16:9 · 38.9 s · 9432 plays · 286 likes · relevance 5/5
+[DdZBYYrvG9o](https://www.instagram.com/reel/DdZBYYrvG9o/) · 2026-09-17 · 16:9 · 38.9 s · 9432 plays · 286 likes · relevance 5/5 · **[frame-by-frame breakdown](../breakdowns/DdZBYYrvG9o.md)**
 
 The cleanest example of the Problem → Intro → Features → CTA formula. Pastel peach/lilac glass floor; type made of flying slashes and brackets that assemble into a word ("< Business >"); a giant gradient "Ideas" crop; a prompt bar over a cherry-blossom sky; floating avatar/UI chips around "Complicated."; then a dreamy painted hills landscape as the hero backdrop for the logo, the monitor and big white words (Business launch, Manage, Grow). Features are store UI cards floating over the hills, each named by one quiet line ("real-time analytics", "Ai Power tools", "Heavy lifting"). Ends on a dot-matrix globe and the logo.
 
