@@ -169,6 +169,11 @@ Nearly every launch reel follows it. Each step is one or more beats in the spec,
   contact sheets for overlaps.
 - **Check the accent colour against the floor it sits on.** A blue gradient word on a blue sky disappears. The payoff
   uses a light accent for this reason.
+- **Punch in gently where the frame is full.** A line on the left and a card on the right fill the width, so a
+  hard punch-in (HUD's 1.12×) pushes the line out of frame. The planner punches those scenes at 1.05× at most, from
+  the middle; centred scenes keep the look's punch.
+- **A floor in the spec belongs to a look.** `"floor": "light"` written for aurora means nothing on keynote's
+  all-dark stage. The planner keeps a spec's floor only when the look has that kind of floor.
 - **Start each scene with something on screen.** Every scene shows something on its cut frame. An empty floor for
   0.3 s reads as a dropped frame.
 

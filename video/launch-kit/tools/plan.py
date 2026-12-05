@@ -55,6 +55,7 @@ GAIN = {
 }
 PRODUCT = {"list", "rows", "transform", "match", "progress", "button"}
 PUNCHABLE = PRODUCT | {"dashboard", "chat", "statement", "payoff"}
+SIDE_BY_SIDE = {"list", "rows", "progress"}  # a line in a left column beside a card
 
 
 # ───────────────────────────── grid ─────────────────────────────
@@ -431,7 +432,11 @@ def looks(beats: list[dict], spec: dict, look: dict) -> None:
             f = prev if prev not in ("own", "black") else sch["walk"]
         else:
             f = sch[role]
-        b["floor"] = sb.get("floor", f)
+        # a floor the spec names is kept when the look has that kind of floor (a "light" written for aurora means
+        # nothing on keynote's all-dark stage, so the look's own floor stands)
+        own = sb.get("floor")
+        has = set(sch.values()) | {"own"} if scheme != "blocks" else {"black", "own", *(f"c{j}" for j in range(n_blocks))}
+        b["floor"] = own if own and own in has else f
         prev = b["floor"]
         # accent words: the spec's, else the last word of a statement / problem / payoff, the name in the reveal
         ws = b["words"]
@@ -751,7 +756,12 @@ def punch_ins(beats: list[dict], duration: float, cues: list[dict], scale: float
         x = 960 + (-90 if k % 2 else 90)
         # on a UI with its line at the top, push in from the line so it stays in frame
         y = 240 if b["scene"] in ("dashboard", "chat", "transform") else 540
-        punches.append({"at": r3(at), "until": r3(z), "s": scale, "x": x, "y": y})
+        s = scale
+        if b["scene"] in SIDE_BY_SIDE:
+            # the line on the left and the card on the right fill the width: a hard punch pushes one of them out of
+            # frame, so push in gently, from the middle
+            s, x = min(scale, 1.05), 960
+        punches.append({"at": r3(at), "until": r3(z), "s": s, "x": x, "y": y})
     return punches
 
 

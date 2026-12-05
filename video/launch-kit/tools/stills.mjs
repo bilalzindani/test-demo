@@ -32,6 +32,7 @@ if ("sheet" in flags && files.length) {
   const rows = Math.ceil(files.length / cols);
   const layout = files.map((_, i) => `${(i % cols) === 0 ? "0" : Array.from({ length: i % cols }, (_, k) => "w0").join("+")}_${Math.floor(i / cols) === 0 ? "0" : Array.from({ length: Math.floor(i / cols) }, () => "h0").join("+")}`).join("|");
   const sheet = path.resolve(root, outDir, "stills.jpg");
-  execFileSync("ffmpeg", ["-v", "error", "-y", ...inputs, "-filter_complex", `xstack=inputs=${files.length}:layout=${layout}:fill=black`, "-frames:v", "1", sheet]);
+  if (files.length === 1) fs.copyFileSync(files[0], sheet); // xstack needs two inputs or more
+  else execFileSync("ffmpeg", ["-v", "error", "-y", ...inputs, "-filter_complex", `xstack=inputs=${files.length}:layout=${layout}:fill=black`, "-frames:v", "1", sheet]);
   console.log(sheet, `(${cols}×${rows})`);
 }
