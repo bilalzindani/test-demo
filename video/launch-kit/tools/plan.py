@@ -808,7 +808,7 @@ def main():
         "fps": FPS,
         "bpm": BPM,
         "palette": palette,
-        "look": {k: v for k, v in look.items() if k not in ("about", "best_for", "sfx")},
+        "look": {k: v for k, v in look.items() if k not in ("about", "best_for", "sfx", "fit", "reels", "remix")},
         "audio": f"projects/{slug}/mix.wav",
         "beats": [{k: v for k, v in b.items() if not k.startswith("_")} for b in beats],
         "punches": punch_ins(beats, duration, cues, float(look.get("punch", 1.08))) if look.get("punch", 1.08) > 1 else [],

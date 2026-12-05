@@ -6,9 +6,12 @@ Everything the kit knows, in one place. It comes from three sources:
   See [`../inspiration/PLAYBOOK.md`](../inspiration/PLAYBOOK.md) and [`../inspiration/breakdowns/`](../inspiration/breakdowns/).
 - **Penny.** Three cuts of one explainer, and what each cut fixed. See [`../penny-explainer/README.md`](../penny-explainer/README.md).
 - **This kit.** What turned out to matter when the rules became code.
+- **Two style catalogues**, read for ideas (credited at the end of this file): one of whole film styles, one of
+  single shot and transition techniques.
 
 The planner (`tools/plan.py`) applies the timing and sound rules on its own. The rest is for whoever writes the
-spec: the script, the scene choice, the content of each scene and the palette.
+spec: the script, the scene choice, the content of each scene and the palette. The director (`tools/director.py`)
+chooses the style.
 
 ## The targets
 
@@ -175,3 +178,53 @@ Study two or three breakdowns close to the product before writing. Run `python3 
 study <code>` to print one breakdown with its sheets. For each one, note the hook, the device for the turn, how the
 features are shown and how it closes. Take moves, not shots: a counter in a label as the hook, a light/dark flip per
 list item, a stack of problem cards collapsing into the answer.
+
+## Variety: never the same film twice
+
+The two studios in the library don't have one house look. Across a channel the same arc is told in dark glass,
+pastel sky, black-and-white grids, cream serif pages, colour chapters, terminal type and paper textures. A kit that
+gives every product the Penny look makes every film feel like a remake. So the arc and the timing rules stay, and
+everything you see and hear around them changes from film to film:
+
+- **Run the director for every new film** (`python3 tools/director.py <slug> --write`). It picks one of seven looks,
+  never the last film's look, and prefers looks that suit the product and haven't been used. Then it changes one or
+  two things inside the look (the accent, the cut, the score, the entrance or the mark) to values that still fit it, so
+  even a repeated look differs.
+- **A look is a whole system, not a colour.** The picture, the type, how words arrive, what a cut does, the mark, the
+  cards, the music and the sound effects change together. A swiss film with Penny's music and blur entrances is still a
+  Penny film.
+- **Fit before novelty, novelty before habit.** A security agent suits `hud` or `keynote`. A kids' language app suits
+  `block`. A research tool suits `editorial`. Within the looks that fit, take the one used least lately. When nothing
+  fits clearly, take the fresh one.
+- **Study different reels every time.** The director names three reels whose style tags suit the look and that the
+  last three films did not use, and one wildcard from another kind of film (a UI showcase or a brand promo). Borrow one
+  move from the wildcard: a counter that climbs, a verb ladder, a tab bar, a photo insert.
+- **Write the copy for the look.** `swiss` and `hud` want short, hard lines and numbers. `editorial` can take a longer,
+  calmer sentence. `block` wants single big words. `riso` can be a little playful.
+- **Check the accent on every floor of the look.** Each look has its own floors (paper, ink fields, colour blocks),
+  and an accent that reads on one can vanish on the next. Read the stills before the draft:
+  `python3 tools/kit.py <slug> stills 3 9.5 14 20 …`.
+
+| Look | Feels | Suits |
+|---|---|---|
+| `aurora` | Warm, premium, friendly light | consumer AI, assistants, finance, wellbeing |
+| `keynote` | A product keynote on a dark stage | developer tools, infrastructure, B2B, productivity |
+| `swiss` | Precise, editorial grid, one signal colour | design tools, analytics, agencies |
+| `riso` | Printed, tactile, indie | creator tools, community, consumer apps |
+| `hud` | Technical, watchful, live | security, AI agents, monitoring, data |
+| `block` | Loud, joyful, chapter by chapter | consumer, social, education, marketplaces |
+| `editorial` | Calm, literate, trustworthy | writing, research, health, finance, professional services |
+
+## Credits for the styles
+
+The looks and the new motion were designed for this kit and written in our own words and code, with ideas from:
+
+- **Lemo-Opuscar** by Lemomo (LemoLab) ([github.com/lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)), a
+  catalogue of whole film styles for coding agents. From it we took the idea that a style is a complete package, from
+  picture to sound, and the families behind several looks: its dark keynote, risograph, Swiss motion, hologram HUD,
+  halftone and Bauhaus-shapes styles. Its style documents are licensed CC BY-NC 4.0; no text or code from them is
+  copied here.
+- **video-shotcraft** by Vincentwei1021 ([github.com/Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft),
+  Apache-2.0), a catalogue of shot techniques. Its transition and typography categories shaped the cuts (bottom push,
+  wipes, page turns, print textures, glitch) and the entrances and accents (typewriter, type entrances, marker
+  underline). The kit's versions are our own implementations.

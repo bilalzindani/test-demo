@@ -16,11 +16,23 @@ Read first, once per session:
 - `video/launch-kit/README.md`: the commands and the spec format, with every scene's data fields
 - `video/launch-kit/projects/notara/spec.json`: a complete example spec
 
-## 1. Study two or three reels from the library
+## 1. Pick the style, then study the reels it names
 
-`video/inspiration/INDEX.md` lists the reels, and `video/inspiration/breakdowns/<code>.md` has shot-by-shot
-breakdowns of the best ones. Pick the two or three closest to the product: same kind of user, same kind of job,
-same mood. Read their breakdowns, and from each, note:
+Never make the same film twice. Write a first `projects/<slug>/spec.json` with the slug, product, tagline and the
+description in `_doc`, then run the director:
+
+```bash
+cd video/launch-kit
+python3 tools/director.py <slug> --write    # look + one or two remixes, recorded in projects/history.json
+```
+
+It picks one of seven looks (aurora, keynote, swiss, riso, hud, block, editorial; see README.md), never the last
+film's look, preferring looks that suit the product and haven't been used lately. It also changes one or two things
+inside the look, and names three library reels plus one wildcard to study. Only override it when the user asks for a
+look or the brand truly needs one (`--look <name>`); say which look you chose and why.
+
+`video/inspiration/INDEX.md` lists all the reels, and `video/inspiration/breakdowns/<code>.md` has shot-by-shot
+breakdowns of the best ones. Read the breakdowns of the reels the director named, and from each, note:
 
 - the hook
 - the turn device
@@ -28,7 +40,7 @@ same mood. Read their breakdowns, and from each, note:
 - the close
 
 When the cached video is present, `python3 video/inspiration/tools/library.py study <code>` also prints its contact
-sheet paths. Read them to see the frames. Take moves, not shots.
+sheet paths. Read them to see the frames. Take moves, not shots, and borrow one move from the wildcard.
 
 ## 2. Write the spec
 
@@ -44,7 +56,10 @@ description in `_doc`.
   `chat`) one or two `same` beats so the voice keeps talking over them.
 - **Content.** Write specific, believable UI content: names, amounts, dates and counts that fit the product. Never
   write placeholder text. If the product is fictional, don't use real company names as brands in the UI.
-- **Palette.** Choose a preset from `tools/palettes.json` that suits the brand, or a custom object.
+- **Palette.** Choose a preset from `tools/palettes.json` that suits the brand, or a custom object. The look turns it
+  into its own colours (spot inks for riso, one signal colour for swiss and editorial, colour blocks for block).
+- **Write for the look.** `swiss` and `hud` want short, hard lines and numbers; `editorial` can take a calmer
+  sentence; `block` wants single big words; `riso` can be playful. Keep the `style` the director wrote.
 - **Voice.** Use `voice.voice_id` from `creative_list_voices`, or `DPS4z11jMpcp4W9xaQVY` ("May", a clear sales voice,
   used for every film so far). Use `voice.tone` `[confident]`, and `tone: "[warmly]"` on the reveal beat.
 
@@ -56,6 +71,9 @@ python3 tools/kit.py <slug> estimate      # prints every scene's window, the flo
 ```
 
 If it runs past ~58 s, cut words. If a scene holds a long time with no voice, add a `same` beat or cut its content.
+Then look at the style before paying for a voice: `python3 tools/kit.py <slug> stills 3 9 13 18 24 30 36 44 50` renders
+those moments from the estimate into `render/<slug>/stills/stills.jpg` in a few seconds. Read it and check that every
+accent word reads on its floor.
 
 ## 3. Generate the voice: one take, once
 
@@ -103,9 +121,10 @@ detection under-counts motion inside one UI, so weigh it with the sheets.
 python3 tools/kit.py <slug> render        # render/<slug>/<slug>.mp4, 1080p
 ```
 
-- **Send the MP4** to the user with `SendUserFile`. Write a few lines next to it: the script, the palette, the scene
-  list and the measurements.
-- **Commit** `projects/<slug>/spec.json` and `projects/<slug>/vo/take.mp3`, so the film can be rebuilt. Don't commit
+- **Send the MP4** to the user with `SendUserFile`. Write a few lines next to it: the look and why, the script, the
+  palette, the scene list and the measurements.
+- **Commit** `projects/<slug>/spec.json`, `projects/<slug>/vo/take.mp3` and `projects/history.json`, so the film can be
+  rebuilt and the next one won't repeat its style. Don't commit
   `render/`, `public/projects/` or `projects/<slug>/build/`. They are generated, and the repository is public.
 - **Mention fixes to the kit.** If you changed a scene template or the planner during review, say so. Those fixes help
   every later video.

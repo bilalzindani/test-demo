@@ -261,6 +261,88 @@ def clock_tick(f):
     return np.sin(2 * np.pi * f * t) * perc(t, 0.0006, 0.012) + 0.3 * bp(noise(0.08, int(f)), 2000, 8000) * perc(t, 0.0003, 0.003)
 
 
+def mallet(f, d=0.5):
+    """A marimba-like bar: the fundamental, the bright fourth partial dying fast, a felt strike."""
+    t = tt(max(d, 0.25) + 0.6)
+    y = np.sin(2 * np.pi * f * t) * np.exp(-t / 0.32)
+    y += 0.32 * np.sin(2 * np.pi * 3.93 * f * t) * np.exp(-t / 0.06)
+    if 9.1 * f < 20000:
+        y += 0.1 * np.sin(2 * np.pi * 9.1 * f * t) * np.exp(-t / 0.015)
+    y += 0.25 * bp(noise(len(t) / SR, int(f)), 1500, 6000) * np.exp(-t / 0.003)
+    return fade_tail(y * np.minimum(t / 0.001, 1), 0.05)
+
+
+def epiano(f, d=0.6):
+    """An electric piano: one FM operator pair whose index falls after the hammer, a short tine, a slow tremolo."""
+    t = tt(d + 0.5)
+    I = 1.8 * np.exp(-t / 0.25) + 0.25
+    y = np.sin(2 * np.pi * f * t + I * np.sin(2 * np.pi * f * t))
+    if 14 * f < 20000:
+        y += 0.18 * np.sin(2 * np.pi * f * 14.0 * t) * np.exp(-t / 0.012)
+    env = np.minimum(t / 0.002, 1) * np.exp(-t / 1.1)
+    env *= np.where(t > d, np.exp(-(t - d) / 0.09), 1)
+    return fade_tail(lp(y * env * (1 + 0.12 * np.sin(2 * np.pi * 4.5 * t)), 5000), 0.04)
+
+
+def felt(f, d=0.8):
+    """A felt piano: slightly stretched partials, the upper ones dying first, a soft hammer thump, dark."""
+    t = tt(d + 0.8)
+    y = np.zeros_like(t)
+    for k in range(1, 8):
+        fk = k * f * np.sqrt(1 + 0.0004 * k * k)
+        if fk > 12000:
+            break
+        y += k ** -1.6 * np.exp(-t * (1.2 + 0.9 * k)) * np.sin(2 * np.pi * fk * t + 0.2 * k)
+    env = np.minimum(t / 0.006, 1) * np.where(t > d, np.exp(-(t - d) / 0.18), 1)
+    y = y * env + 0.15 * lp(noise(len(t) / SR, int(f) + 1), 900) * np.exp(-t / 0.01)
+    return fade_tail(lp(y, 3800), 0.05)
+
+
+def saw_pluck(f, d=0.2, cutoff=1.0):
+    """Two detuned saws through a fast-closing filter (each harmonic decays faster the higher it is)."""
+    t = tt(d + 0.25)
+    y = np.zeros_like(t)
+    for det in (-0.006, 0.006):
+        for k in range(1, 30):
+            fk = k * f * (1 + det)
+            if fk > 16000:
+                break
+            y += (1 / k) * np.exp(-t * (3 + 5 * k / (8 * cutoff))) * np.sin(2 * np.pi * fk * t + k * (1 + det))
+    env = np.minimum(t / 0.002, 1) * np.where(t > d, np.exp(-(t - d) / 0.05), 1)
+    return fade_tail(y * env * 0.5)
+
+
+def kick_soft():
+    t = tt(0.4)
+    f = 52 + 70 * np.exp(-t / 0.03)
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.16) * np.minimum(t / 0.002, 1)
+    return lp(np.tanh(1.1 * y), 3000)
+
+
+def rim(seed=8):
+    t = tt(0.12)
+    return (0.6 * np.sin(2 * np.pi * 1650 * t) * np.exp(-t / 0.012) + 0.5 * np.sin(2 * np.pi * 520 * t) * np.exp(-t / 0.02)
+            + 0.4 * bp(noise(0.12, seed), 2000, 8000) * np.exp(-t / 0.004))
+
+
+def tom(f=150):
+    t = tt(0.5)
+    fr = f * (1 + 0.6 * np.exp(-t / 0.04))
+    body = np.tanh(1.2 * np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.exp(-t / 0.2) * np.minimum(t / 0.001, 1))
+    return body + 0.2 * bp(noise(0.5, int(f)), 300, 3000) * np.exp(-t / 0.01)
+
+
+def crackle(d, seed=9):
+    """Vinyl: a little hiss and sparse dust clicks."""
+    r = np.random.default_rng(seed)
+    n = N(d)
+    y = 0.02 * lp(hp(noise(d, seed), 1200), 6000)
+    imp = np.zeros(n)
+    idx = r.integers(0, n, int(d * 9))
+    imp[idx] = r.uniform(0.2, 1.0, len(idx)) * r.choice([-1, 1], len(idx))
+    return y + bp(imp, 1500, 9000)
+
+
 # ───────────────────────────── SFX library ─────────────────────────────
 # Each returns mono or stereo; the dispatcher peak-normalises, then applies the event's gain.
 
@@ -586,6 +668,52 @@ def sfx_twinkle(e, seed):
         out[j: j + len(b)] += b[: len(out) - j]
     return out
 
+
+
+# ── flavours: short synthesized effects a look can put in place of the library samples (looks.json "sfx") ──
+
+def sfx_glass(e, seed):
+    """A fingertip on glass: three inharmonic partials and a tiny click."""
+    k, t = k_(e), tt(0.6)
+    y = sum(g * np.sin(2 * np.pi * f * k * t) * np.exp(-t / dc) for f, g, dc in ((2093, 1.0, 0.22), (3270, 0.5, 0.12), (5150, 0.3, 0.05)))
+    y = y + 0.2 * hp(noise(0.6, seed), 6000) * np.exp(-t / 0.002)
+    return y * np.minimum(t / 0.0005, 1)
+
+
+def sfx_clack(e, seed):
+    """A dry wooden clack, like a type bar or a ruler on a desk."""
+    k, t = k_(e), tt(0.15)
+    return (bp(noise(0.15, seed), 700, 3500) * np.exp(-t / 0.006) + 0.6 * np.sin(2 * np.pi * 620 * k * t) * np.exp(-t / 0.018)
+            + 0.3 * np.sin(2 * np.pi * 1730 * k * t) * np.exp(-t / 0.008))
+
+
+def sfx_stamp(e, seed):
+    """A rubber stamp: a low body, a slap and a breath of paper."""
+    t = tt(0.5)
+    f = 70 + 90 * np.exp(-t / 0.02)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.09)
+    slap = bp(noise(0.5, seed), 400, 4000) * np.exp(-t / 0.018)
+    paper = bp(noise(0.5, seed + 1), 2500, 9000) * np.exp(-t / 0.05) * 0.3
+    return np.tanh(1.6 * (body + 0.9 * slap + paper))
+
+
+def sfx_blip(e, seed):
+    """A square-wave interface blip."""
+    t = tt(0.09)
+    return lp(np.sign(np.sin(2 * np.pi * 1760 * k_(e) * t)), 6000) * np.exp(-t / 0.03) * np.minimum(t / 0.001, 1) * 0.5
+
+
+def sfx_lock(e, seed):
+    """Target locked: two rising blips, the second ringing."""
+    out = np.zeros(N(0.5))
+    for i, (f, g) in enumerate(((1318.5, 0.8), (1975.5, 1.0))):
+        t = tt(0.4)
+        f = f * k_(e)
+        y = (0.6 * lp(np.sign(np.sin(2 * np.pi * f * t)), 7000) + 0.6 * np.sin(2 * np.pi * f * t)) * np.exp(-t / (0.05 if i == 0 else 0.18))
+        y = y * np.minimum(t / 0.001, 1) * g
+        j = N(i * 0.07)
+        out[j: j + len(y)] += y[: len(out) - j]
+    return out
 
 
 def make_ir(rt60=2.0, length=2.8, seed=31, predelay=0.02):

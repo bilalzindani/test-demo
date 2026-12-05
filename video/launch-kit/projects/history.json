@@ -1,0 +1,6 @@
+{
+  "_doc": "Films made with the kit and the style each got (tools/director.py reads it to avoid repeats).",
+  "films": [
+    {"slug": "penny-kit", "date": "2026-12-04", "look": "aurora", "overrides": {}, "defaults": {"accent": "serif", "cut": "blur", "score": "bright", "enter": "blur", "mark": "orb"}, "reels": ["DfZiBU0o2Cp", "DdZBYYrvG9o", "DfSCMz-vbau"]}
+  ]
+}

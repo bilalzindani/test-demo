@@ -7,7 +7,8 @@ motion.
 Claude does the writing. The kit does the timing, picture, sound and checks.
 
 1. **Spec.** From the description, Claude writes `projects/<slug>/spec.json`: the script split into beats, a scene for
-   each beat, and believable UI content.
+   each beat, and believable UI content. The director (`tools/director.py`) picks the film's style: one of seven
+   looks, varied so that no two films in a row look or sound the same, and the library reels to study for it.
 2. **Voice.** The script goes to ElevenLabs as one take, saved as `projects/<slug>/vo/take.mp3`.
 3. **The kit:**
    - finds every word in the take
@@ -26,6 +27,7 @@ What the rules are and why is in [`LEARNINGS.md`](LEARNINGS.md).
 Run these from this folder:
 
 ```bash
+python3 tools/director.py <slug>       # pick the style and the reels to study (--write to keep it, --look to force one)
 python3 tools/kit.py <slug> script     # the ElevenLabs prompt (also saved to projects/<slug>/vo/script.txt)
 python3 tools/kit.py <slug> estimate   # no voice yet: plan from guessed timings (renders silent)
 python3 tools/kit.py <slug> align      # word times in the take
@@ -35,6 +37,8 @@ python3 tools/kit.py <slug> draft      # half-size render + contact sheets → r
 python3 tools/kit.py <slug> measure    # pacing, sync and loudness against the library
 python3 tools/kit.py <slug> render     # final 1080p → render/<slug>/<slug>.mp4
 python3 tools/kit.py <slug> all        # align → plan → audio → draft
+python3 tools/kit.py <slug> stills 3 9.5 14   # a contact sheet of those moments in seconds → render/<slug>/stills/
+python3 tools/kit.py <slug> plan --style riso # try another look without touching the spec
 npm run dev                            # Remotion Studio on the last planned project
 ```
 
@@ -56,6 +60,7 @@ Requirements:
   "cta": "Try Notara free",            // the button
   "url": "notara.app",                 // optional
   "palette": "ocean",                  // ember | ocean | grape | forest | citrus, or {"base": "ocean", "a1": "#…", …}
+  "style": { "look": "riso", "cut": "push" },  // a look from tools/looks.json, or a look and overrides; aurora if absent
   "voice": { "voice_id": "…", "model_id": "eleven_v4", "tone": "[confident]" },
   "beats": [
     { "id": "problem", "scene": "problem", "line": "Back-to-back calls. Notes everywhere. Follow-ups forgotten.",
@@ -75,11 +80,33 @@ Every beat has these fields:
 | `line` | yes | The words as spoken and as shown |
 | `style` | no | For `statement` |
 | `data` | no | The scene's content |
-| `accent` | no | Words (or indices) set in the accent serif |
+| `accent` | no | Words (or indices) set in the look's accent treatment |
 | `dim` | no | Words shown dimmed |
 | `floor` | no | `dark`, `light`, `black` or `own`, to override the default |
 | `tone` | no | An ElevenLabs tag spoken before the line, such as `[warmly]` |
 | `at` | no | `{ "moment": "word" }` to pin a named moment to a word, or `{ "moment": 1.2 }` for seconds after the cut |
+
+### Looks
+
+A look is a whole style: the floors, how the brand palette is turned into colours, the ground under each scene, the
+typefaces, how words arrive, how the accent word is set, what a cut does, the product's mark, the UI cards, grain and
+glow, the music score and the sound-effect flavour. They are in `tools/looks.json`; any field can be overridden in the
+spec's `style`.
+
+| Look | Picture | Type and motion | Sound |
+|---|---|---|---|
+| `aurora` | Dark floor under a low aurora, pastel daylight floors, liquid orb mark, glass cards | Geist, words blur up, italic serif accent with a moving gradient | `bright`: plucks, four on the floor, bells |
+| `keynote` | Near-black stage, hairline grid, one cool light, raised cards, app-tile mark | Inter Tight, words lit as spoken, accent glows; cuts expand out of a card | `night`: mallets, sub pulse, half-time; glass ticks |
+| `swiss` | Flat paper and black, one signal colour, column guides, running head, flat disc mark | Flush-left Inter Tight rising out of a clip; knife wipes in the signal colour | `motorik`: driving straight beat, mallet ostinato; dry clacks, paper |
+| `riso` | Warm paper, two spot inks, halftone blooms, paper slips with a key line and offset ink | Bricolage Grotesque stamped in, two-plate accent settling into register; stamp cuts | `lofi`: electric piano, swung dusty kit, vinyl; stamps |
+| `hud` | Dark field in one cold hue, dot grid, scanlines, timecode, bracket frames, reticle mark | JetBrains Mono typed on the voice, accent scrambles and locks; glitch cuts | `synth`: saw arpeggio, sixteenth hats; blips and lock beeps |
+| `block` | A saturated colour per scene, big shapes sliding, flat cards, disc mark | Heavy Inter Tight popping in, accent in an ink box; each cut pushes the next colour up | `pop`: I–V–vi–IV, octave bass, claps; bubbly pops |
+| `editorial` | Cream paper, hairline rules, running head and folio, dark paper slips, ring mark | Instrument Serif, italic accent with a marker underline; page-slide cuts | `keys`: felt piano, brushes; paper foley |
+
+Overridable values: `enter` blur · light · mask · slam · type · pop; `accent` serif · signal · box · underline ·
+double · scramble; `cut` blur · expand · wipe · stamp · glitch · push · slide; `mark` orb · tile · disc · stamp ·
+reticle · ring; `card` glass · raised · flat · key · bracket · paper; `score` bright · night · motorik · lofi · synth ·
+pop · keys (the scores are in `tools/audio.py`). A look's `remix` lists the alternatives the director may choose.
 
 ### Scenes and their data
 
@@ -164,12 +191,19 @@ Every beat has these fields:
 | `render/<slug>/` | Generated, not committed: draft, final, contact sheets, `measure.json` |
 | `tools/align.py` | Whisper word times, matched to the script, with phrase edges from the waveform |
 | `tools/plan.py` | The planner: the timing rules, floors, accents, moments and cues, music sections, punch-ins, the cut voice |
-| `tools/audio.py` | The music arrangement, the sound effects and the mix |
-| `tools/dsp.py` | Synth instruments, filters, reverb, loudness, the limiter and the sample player |
+| `projects/history.json` | The films so far and the style each got, so the director does not repeat itself |
+| `tools/director.py` | Picks the look, one or two remixes and the reels to study for a film |
+| `tools/looks.json` | The seven looks |
+| `tools/audio.py` | The music scores, the sound effects (with the look's swaps) and the mix |
+| `tools/dsp.py` | Synth instruments (pluck, bell, pad, mallet, electric and felt piano, saw), drums, short synthesized effects, filters, reverb, loudness, the limiter and the sample player |
+| `tools/stills.mjs` | Renders chosen frames straight from the timeline, and a contact sheet of them |
 | `tools/measure.py` | Metrics against `../inspiration/catalog.json` |
 | `tools/kit.py` | The command line |
 | `tools/palettes.json` | Palette presets |
-| `src/Launch.tsx` | The film: the floors, the scene windows with hard or soft arrivals, the punch-ins, the grain |
+| `src/Launch.tsx` | The film: the floors, the scene windows with the look's cut, the punch-ins, the grain |
+| `src/lib/look.ts`, `src/lib/brand.tsx` | The look in context, floor colours, and the CSS variables words and cards read |
+| `src/components/Atmos.tsx` | The grounds (aurora, stage, paper, print, HUD, blocks, editorial), grain, vignette and scanlines |
+| `src/components/Words.tsx`, `Mark.tsx` | Word-timed type with every entrance and accent treatment; the product mark in every look |
 | `src/scenes/` | The scene templates: `Type.tsx` (problem, statement, contrast, triple, payoff), `Brand.tsx` (reveal, cta), `Product.tsx`, `Insight.tsx` |
 | `assets/sfx/` | CC0 sound effects and their sources (`CREDITS.md`, `sources.json`) |
 
