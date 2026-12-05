@@ -1,0 +1,368 @@
+{
+ "_doc": "Library sound effects used by the v2 mix. All CC0. tools/fetch_sfx.py downloads them into assets/sfx/<key>.wav.",
+ "samples": {
+  "whoosh_passby": {
+   "source": "freesound",
+   "id": 877978,
+   "title": "Whoosh Fast Pass-By",
+   "author": "Qvantor",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/877978/"
+  },
+  "whoosh_transition": {
+   "source": "freesound",
+   "id": 632763,
+   "title": "Transition Swoosh",
+   "author": "adh.dreaming",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/632763/"
+  },
+  "whoosh_woosh": {
+   "source": "freesound",
+   "id": 683096,
+   "title": "Woosh",
+   "author": "florianreichelt",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/683096/"
+  },
+  "whoosh_light": {
+   "source": "freesound",
+   "id": 701104,
+   "title": "Whoosh stereo light (transition)",
+   "author": "xkeril",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/701104/"
+  },
+  "swipe_throw": {
+   "source": "freesound",
+   "id": 515625,
+   "title": "Throw/Swipe",
+   "author": "mrickey13",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/515625/"
+  },
+  "swipe_fast": {
+   "source": "freesound",
+   "id": 412595,
+   "title": "Fast swipe.wav",
+   "author": "ParadoxTheSock",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/412595/"
+  },
+  "riser_short": {
+   "source": "freesound",
+   "id": 685256,
+   "title": "Riser sound effect short.wav",
+   "author": "syntheffects",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/685256/"
+  },
+  "riser_subtle": {
+   "source": "freesound",
+   "id": 859482,
+   "title": "Cinematic Riser #3 subtle",
+   "author": "BeaconStudio",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/859482/"
+  },
+  "impact_design": {
+   "source": "freesound",
+   "id": 812711,
+   "title": "Sound Design Elements Impact SFX",
+   "author": "AudioPapkin",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/812711/"
+  },
+  "boom_cinematic": {
+   "source": "freesound",
+   "id": 255111,
+   "title": "Cinematic_Boom_Rhapsodize.wav",
+   "author": "rhapsodize",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/255111/"
+  },
+  "sub_drop": {
+   "source": "freesound",
+   "id": 879281,
+   "title": "Sub Drop",
+   "author": "Qvantor",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/879281/"
+  },
+  "sparkle_gem": {
+   "source": "freesound",
+   "id": 878614,
+   "title": "Gem Sparkle",
+   "author": "Qvantor",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/878614/"
+  },
+  "sparkle_item": {
+   "source": "freesound",
+   "id": 545238,
+   "title": "Item Sparkle",
+   "author": "Mr._Fritz_",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/545238/"
+  },
+  "chime_triple_ping": {
+   "source": "freesound",
+   "id": 842513,
+   "title": "Triple_Ping_Notification_Sound_Mobile",
+   "author": "PiesHelpfulOven",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/842513/"
+  },
+  "chime_notification": {
+   "source": "freesound",
+   "id": 380482,
+   "title": "Chime Notification",
+   "author": "Jofae",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/380482/"
+  },
+  "chime_toast": {
+   "source": "freesound",
+   "id": 878254,
+   "title": "UI Toast Notification",
+   "author": "Qvantor",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/878254/"
+  },
+  "bell_thin": {
+   "source": "freesound",
+   "id": 333696,
+   "title": "Thin bell ding 1",
+   "author": "Khrinx",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/333696/"
+  },
+  "notif_message4": {
+   "source": "freesound",
+   "id": 740423,
+   "title": "Message Notification 4",
+   "author": "AnthonyRox",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/740423/"
+  },
+  "notif_message_pop": {
+   "source": "freesound",
+   "id": 879790,
+   "title": "Message Pop",
+   "author": "Qvantor",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/879790/"
+  },
+  "notif_sound3": {
+   "source": "freesound",
+   "id": 750609,
+   "title": "Notification Sound 3",
+   "author": "deadrobotmusic",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/750609/"
+  },
+  "notif_1_2": {
+   "source": "freesound",
+   "id": 554555,
+   "title": "Notification 1_2.wav",
+   "author": "Wax_vibe",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/554555/"
+  },
+  "notif_task_pop": {
+   "source": "freesound",
+   "id": 878606,
+   "title": "Task Complete Pop",
+   "author": "Qvantor",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/878606/"
+  },
+  "pop_ui_bubble": {
+   "source": "freesound",
+   "id": 878245,
+   "title": "UI Bubble Pop",
+   "author": "Qvantor",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/878245/"
+  },
+  "pop_best_bubble": {
+   "source": "freesound",
+   "id": 669918,
+   "title": "The Best Bubble Pop Sound For Games",
+   "author": "el_boss",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/669918/"
+  },
+  "bloop_popup_open": {
+   "source": "freesound",
+   "id": 878253,
+   "title": "UI Pop-up Open",
+   "author": "Qvantor",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/878253/"
+  },
+  "celesta_descending": {
+   "source": "freesound",
+   "id": 879801,
+   "title": "Celesta Chime Descending",
+   "author": "Qvantor",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/879801/"
+  },
+  "message_sent": {
+   "source": "freesound",
+   "id": 879792,
+   "title": "Message Sent Swoosh",
+   "author": "Qvantor",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/879792/"
+  },
+  "scanner_beep": {
+   "source": "freesound",
+   "id": 144418,
+   "title": "Store Scanner Beep",
+   "author": "zerolagtime",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/144418/"
+  },
+  "pencil_scribble": {
+   "source": "freesound",
+   "id": 761665,
+   "title": "Pencil Scribble (9)",
+   "author": "JellyDaisies",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/761665/"
+  },
+  "swoosh_soft_c": {
+   "source": "freesound",
+   "id": 352975,
+   "title": "Swoosh test C",
+   "author": "cabled_mess",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/352975/"
+  },
+  "keyboard_typing": {
+   "source": "freesound",
+   "id": 250390,
+   "title": "Keyboard Typing Tapping.wav",
+   "author": "Psykophobia",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/250390/"
+  },
+  "power_down": {
+   "source": "freesound",
+   "id": 492651,
+   "title": "power down.mp3",
+   "author": "Rvgerxini",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/492651/"
+  },
+  "reverse_swell": {
+   "source": "freesound",
+   "id": 503813,
+   "title": "reverse fx 12.wav",
+   "author": "reathance",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/503813/"
+  },
+  "magic_spell_whoosh": {
+   "source": "freesound",
+   "id": 876167,
+   "title": "Soft Magic Spell Cast Whoosh",
+   "author": "Assetsmith",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/876167/"
+  },
+  "magic_whoosh": {
+   "source": "freesound",
+   "id": 715784,
+   "title": "Magic Whoosh",
+   "author": "DustyWind",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/715784/"
+  },
+  "paper_slide_photo": {
+   "source": "freesound",
+   "id": 470189,
+   "title": "55_Coger_Foto.wav (Sliding Paper)",
+   "author": "Atrius1",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/470189/"
+  },
+  "paper_on_paper": {
+   "source": "freesound",
+   "id": 648387,
+   "title": "SlidePaperOnPaper.mp3",
+   "author": "Korczu",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/648387/"
+  },
+  "kenney_glass_006": {
+   "source": "kenney",
+   "pack": "interface-sounds",
+   "file": "Audio/glass_006.ogg",
+   "title": "Interface Sounds \u00b7 glass_006",
+   "author": "Kenney (kenney.nl)",
+   "license": "CC0-1.0",
+   "page": "https://kenney.nl/assets/interface-sounds"
+  },
+  "kenney_tick_002": {
+   "source": "kenney",
+   "pack": "interface-sounds",
+   "file": "Audio/tick_002.ogg",
+   "title": "Interface Sounds \u00b7 tick_002",
+   "author": "Kenney (kenney.nl)",
+   "license": "CC0-1.0",
+   "page": "https://kenney.nl/assets/interface-sounds"
+  },
+  "kenney_impact_soft": {
+   "source": "kenney",
+   "pack": "impact-sounds",
+   "file": "Audio/impactSoft_heavy_002.ogg",
+   "title": "Impact Sounds \u00b7 impactSoft_heavy_002",
+   "author": "Kenney (kenney.nl)",
+   "license": "CC0-1.0",
+   "page": "https://kenney.nl/assets/impact-sounds"
+  },
+  "remotion_mouse_click": {
+   "source": "remotion",
+   "file": "mouse-click.wav",
+   "title": "Mouse Click Sound.mp3 by Pixeliota (freesound.org/s/678248)",
+   "author": "Pixeliota",
+   "license": "CC0-1.0",
+   "page": "https://www.remotion.dev/docs/sfx"
+  },
+  "remotion_switch": {
+   "source": "remotion",
+   "file": "switch.wav",
+   "title": "UI Audio - Switch 35 by Kenney",
+   "author": "Kenney",
+   "license": "CC0-1.0",
+   "page": "https://www.remotion.dev/docs/sfx"
+  },
+  "remotion_whip": {
+   "source": "remotion",
+   "file": "whip.wav",
+   "title": "SWSH_Badminton Racquet_Recording_01 by JW_Audio (freesound.org/s/838766)",
+   "author": "JW_Audio",
+   "license": "CC0-1.0",
+   "page": "https://www.remotion.dev/docs/sfx"
+  },
+  "remotion_whoosh": {
+   "source": "remotion",
+   "file": "whoosh.wav",
+   "title": "Woosh by 1bob (freesound.org/s/831936)",
+   "author": "1bob",
+   "license": "CC0-1.0",
+   "page": "https://www.remotion.dev/docs/sfx"
+  },
+  "remotion_shutter": {
+   "source": "remotion",
+   "file": "shutter-modern.wav",
+   "title": "DSLR Shutter fast 006.wav by ristooooo1 (freesound.org/s/539136)",
+   "author": "ristooooo1",
+   "license": "CC0-1.0",
+   "page": "https://www.remotion.dev/docs/sfx"
+  }
+ }
+}

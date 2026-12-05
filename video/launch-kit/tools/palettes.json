@@ -1,0 +1,38 @@
+{
+  "_doc": "Palette presets. A spec picks one by name (\"palette\": \"ocean\") or gives its own object; a spec object with a \"base\" key starts from that preset and overrides the keys it names. a1/a2/a3: the accent gradient (warm to hot) · good/goodDeep: success · bad: errors in the problem scene · ink/card/text: the dark floor, cards and text on it · inkText: text on light floors · floor/floorDeep: the light (pastel) floor · tint: the glow colour · deep: shadows on light floors · inkAccent: accent gradient for text on light floors · extra: spare highlight colours.",
+  "ember": {
+    "a1": "#FF7A45", "a2": "#FFB547", "a3": "#E8506E",
+    "good": "#5FE3CC", "goodDeep": "#2BB59B", "bad": "#FF5A5F",
+    "ink": "#0B0A0F", "card": "#1C1A22", "text": "#F6F1EA", "inkText": "#17141C",
+    "floor": "#F4E7DB", "floorDeep": "#EBD9CA", "tint": "#FFE2C4", "deep": "#3A1F2E",
+    "inkAccent": ["#C2410C", "#E8506E", "#9A3412"], "extra": ["#B9A7FF"]
+  },
+  "ocean": {
+    "a1": "#3B82F6", "a2": "#22D3EE", "a3": "#8B5CF6",
+    "good": "#34D399", "goodDeep": "#059669", "bad": "#FB7185",
+    "ink": "#070A12", "card": "#141A26", "text": "#EEF3FB", "inkText": "#0F172A",
+    "floor": "#E3ECF8", "floorDeep": "#D2E0F2", "tint": "#BFE3FF", "deep": "#14234A",
+    "inkAccent": ["#1D4ED8", "#0891B2", "#6D28D9"], "extra": ["#F9A8D4"]
+  },
+  "grape": {
+    "a1": "#8B5CF6", "a2": "#EC4899", "a3": "#6366F1",
+    "good": "#4ADE80", "goodDeep": "#16A34A", "bad": "#F87171",
+    "ink": "#0A0812", "card": "#1A1626", "text": "#F4F0FB", "inkText": "#1B1029",
+    "floor": "#EEE6F8", "floorDeep": "#E2D5F2", "tint": "#E9D5FF", "deep": "#2E1A4A",
+    "inkAccent": ["#6D28D9", "#BE185D", "#4338CA"], "extra": ["#FDE68A"]
+  },
+  "forest": {
+    "a1": "#10B981", "a2": "#A3E635", "a3": "#0EA5E9",
+    "good": "#5EEAD4", "goodDeep": "#0D9488", "bad": "#FB7185",
+    "ink": "#060B09", "card": "#131C18", "text": "#EEF6F1", "inkText": "#0F1F17",
+    "floor": "#E4F1E8", "floorDeep": "#D3E8DA", "tint": "#C8F7DC", "deep": "#123326",
+    "inkAccent": ["#047857", "#4D7C0F", "#0369A1"], "extra": ["#FCD34D"]
+  },
+  "citrus": {
+    "a1": "#F59E0B", "a2": "#FDE047", "a3": "#F97316",
+    "good": "#4ADE80", "goodDeep": "#15803D", "bad": "#EF4444",
+    "ink": "#0C0A06", "card": "#1E1A12", "text": "#FBF6EA", "inkText": "#1C1608",
+    "floor": "#F8F0DA", "floorDeep": "#EFE3C3", "tint": "#FFF1B8", "deep": "#3D2E0A",
+    "inkAccent": ["#B45309", "#A16207", "#C2410C"], "extra": ["#93C5FD"]
+  }
+}

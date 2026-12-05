@@ -1,0 +1,8 @@
+node_modules
+out/
+.remotion/
+__pycache__/
+projects/*/build/
+!src/lib/
+render/
+public/projects/

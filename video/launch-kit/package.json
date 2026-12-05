@@ -1,0 +1,23 @@
+{
+  "name": "launch-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Launch kit: SaaS launch videos from a product description (Remotion)",
+  "scripts": {
+    "dev": "remotion studio",
+    "kit": "python3 tools/kit.py",
+    "render": "remotion render Launch"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "lucide-react": "^1.87.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "_doc": "Test project: a made-up product, to run the whole kit from a description. Description given: 'Notara is an AI meeting assistant. It joins your calls, writes the notes, assigns the action items and sends the recap, so teams stop losing follow-ups.'",
+  "slug": "notara",
+  "product": "Notara",
+  "wordmark": "notara",
+  "tagline": "Your meetings, handled.",
+  "cta": "Try Notara free",
+  "url": "notara.app",
+  "palette": "ocean",
+  "voice": {
+    "voice_id": "DPS4z11jMpcp4W9xaQVY",
+    "model_id": "eleven_v4",
+    "tone": "[confident]"
+  },
+  "beats": [
+    {
+      "id": "problem",
+      "scene": "problem",
+      "line": "Back-to-back calls. Notes everywhere. Follow-ups forgotten.",
+      "accent": [
+        "forgotten."
+      ],
+      "data": {
+        "frags": [
+          {
+            "kind": "event",
+            "title": "Weekly sync",
+            "sub": "10:00 – 10:30"
+          },
+          {
+            "kind": "message",
+            "title": "Did anyone take notes?",
+            "who": "Priya"
+          },
+          {
+            "kind": "alert",
+            "title": "3 action items overdue"
+          },
+          {
+            "kind": "mail",
+            "title": "Re: Re: recap?",
+            "sub": "No reply · 4 days"
+          },
+          {
+            "kind": "event",
+            "title": "Client call",
+            "sub": "10:30 – 11:15"
+          },
+          {
+            "kind": "note",
+            "title": "TODO: send the deck??"
+          },
+          {
+            "kind": "file",
+            "title": "notes_final_v3.docx"
+          },
+          {
+            "kind": "pill",
+            "title": "Next meeting in 2 min"
+          },
+          {
+            "kind": "message",
+            "title": "What did we agree on?",
+            "who": "Sam"
+          }
+        ]
+      }
+    },
+    {
+      "id": "until",
+      "scene": "statement",
+      "style": "until",
+      "line": "Until now."
+    },
+    {
+      "id": "pickup",
+      "scene": "statement",
+      "style": "riser",
+      "line": "Meetings, minus the busywork.",
+      "accent": [
+        "busywork."
+      ]
+    },
+    {
+      "id": "reveal",
+      "scene": "reveal",
+      "line": "Hi, I'm Notara, your AI meeting assistant.",
+      "tone": "[warmly]"
+    },
+    {
+      "id": "connect",
+      "scene": "list",
+      "line": "Connect your calendar once, and Notara joins every call.",
+      "accent": [
+        "every"
+      ],
+      "data": {
+        "title": "Connected",
+        "icon": "calendar-check",
+        "items": [
+          {
+            "label": "Calendar",
+            "sub": "All meetings",
+            "icon": "calendar",
+            "trail": "toggle"
+          },
+          {
+            "label": "Video calls",
+            "sub": "Auto-join",
+            "icon": "video",
+            "trail": "toggle"
+          },
+          {
+            "label": "Team chat",
+            "sub": "Recaps to #team",
+            "icon": "messages-square",
+            "trail": "toggle"
+          },
+          {
+            "label": "CRM",
+            "sub": "Notes to deals",
+            "icon": "users",
+            "trail": "toggle"
+          }
+        ],
+        "done": "Ready for 38 meetings"
+      },
+      "tone": "[confident]"
+    },
+    {
+      "id": "notes",
+      "scene": "transform",
+      "line": "It listens, then writes clean notes for you.",
+      "accent": [
+        "clean"
+      ],
+      "data": {
+        "sources": [
+          {
+            "kind": "chat",
+            "label": "Meeting chat"
+          },
+          {
+            "kind": "audio",
+            "label": "Product sync · 42 min"
+          }
+        ],
+        "title": "Product sync · Notes",
+        "fields": [
+          {
+            "k": "Decision",
+            "v": "Launch moves to March 12"
+          },
+          {
+            "k": "Owner",
+            "v": "Maya"
+          },
+          {
+            "k": "Risk",
+            "v": "Pricing page not final"
+          },
+          {
+            "k": "Next",
+            "v": "Review on Thursday"
+          }
+        ]
+      }
+    },
+    {
+      "id": "owners",
+      "scene": "rows",
+      "line": "Every action item gets an owner and a date.",
+      "accent": [
+        "owner"
+      ],
+      "data": {
+        "items": [
+          {
+            "label": "Send revised proposal",
+            "amount": "Fri",
+            "chip": "Maya",
+            "icon": "send"
+          },
+          {
+            "label": "Update pricing page",
+            "amount": "Tue",
+            "chip": "Leo",
+            "icon": "file-text"
+          },
+          {
+            "label": "Book design review",
+            "amount": "Thu",
+            "chip": "Priya",
+            "icon": "calendar"
+          },
+          {
+            "label": "Share launch brief",
+            "amount": "Mon",
+            "chip": "Sam",
+            "icon": "list-checks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "scene": "button",
+      "line": "And one click sends the recap.",
+      "accent": [
+        "recap."
+      ],
+      "data": {
+        "label": "Send recap",
+        "icon": "send"
+      }
+    },
+    {
+      "id": "breakdown",
+      "scene": "statement",
+      "style": "breakdown",
+      "line": "Then it gets even better.",
+      "accent": [
+        "better."
+      ]
+    },
+    {
+      "id": "insights",
+      "scene": "dashboard",
+      "line": "See where your team's time really goes,",
+      "data": {
+        "app": "notara",
+        "nav": [
+          "Meetings",
+          "Action items",
+          "Insights",
+          "Settings"
+        ],
+        "heading": "Insights",
+        "period": "This week",
+        "kpis": [
+          {
+            "label": "Meetings",
+            "value": "38",
+            "delta": "+4 vs last week"
+          },
+          {
+            "label": "Hours saved",
+            "value": "12.5",
+            "delta": "+31%"
+          },
+          {
+            "label": "Items done",
+            "value": "92%",
+            "delta": "on time"
+          }
+        ],
+        "chart": {
+          "title": "Meeting hours by day",
+          "bars": [
+            0.55,
+            0.8,
+            0.62,
+            0.9,
+            0.4,
+            0.7,
+            0.5,
+            0.85
+          ]
+        },
+        "toast": {
+          "title": "Recap sent",
+          "sub": "Product sync · 9 people",
+          "icon": "send"
+        },
+        "proof": {
+          "label": "Follow-up time",
+          "from": "2 days",
+          "to": "5 min"
+        }
+      }
+    },
+    {
+      "id": "insights2",
+      "scene": "same",
+      "line": "which meetings move work forward,",
+      "accent": [
+        "forward,"
+      ]
+    },
+    {
+      "id": "insights3",
+      "scene": "same",
+      "line": "and how fast follow-ups go out."
+    },
+    {
+      "id": "ask",
+      "scene": "chat",
+      "line": "Ask it anything about any meeting.",
+      "accent": [
+        "anything"
+      ],
+      "data": {
+        "question": "What did we decide about the launch?",
+        "answer": {
+          "title": "Launch moves to March 12",
+          "bars": [
+            {
+              "label": "Product sync",
+              "v": 0.9
+            },
+            {
+              "label": "Design review",
+              "v": 0.55
+            },
+            {
+              "label": "Weekly sync",
+              "v": 0.35
+            }
+          ],
+          "note": "Decided in Product sync · Tuesday"
+        },
+        "time": "2 seconds"
+      }
+    },
+    {
+      "id": "ask2",
+      "scene": "same",
+      "line": "It answers in seconds, with the source."
+    },
+    {
+      "id": "contrast",
+      "scene": "contrast",
+      "line": "Stop taking notes. Start leading the room."
+    },
+    {
+      "id": "triple",
+      "scene": "triple",
+      "line": "Record. Recap. Remind.",
+      "data": {
+        "icons": [
+          "mic",
+          "notebook-pen",
+          "bell-ring"
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "payoff",
+      "line": "Get your focus back.",
+      "accent": [
+        "focus"
+      ]
+    },
+    {
+      "id": "cta",
+      "scene": "cta",
+      "line": "Notara. Try it free today."
+    }
+  ]
+}

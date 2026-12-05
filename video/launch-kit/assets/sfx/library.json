@@ -1,0 +1,242 @@
+{
+ "_doc": "v2 sound design: which library recording (assets/sfx/<sample>.wav) plays on each events.json cue, and how it is aligned. Gains, pans and pitches come from events.json. `trim` is an extra dB offset for a recording that is hotter than its cue's gain expects.",
+ "kinds": {
+  "notif": {
+   "sample": "notif_message4",
+   "align": "onset"
+  },
+  "thud": {
+   "sample": "kenney_impact_soft",
+   "align": "onset"
+  },
+  "whoosh": {
+   "sample": "whoosh_passby",
+   "align": "peak",
+   "lead": 0.12
+  },
+  "whooshSoft": {
+   "sample": "whoosh_light",
+   "align": "peak",
+   "lead": 0.18
+  },
+  "swish": {
+   "sample": "swipe_throw",
+   "align": "peak",
+   "lead": 0.06
+  },
+  "sparkle": {
+   "sample": "sparkle_gem",
+   "align": "onset",
+   "max": 1.8
+  },
+  "riser": {
+   "sample": "riser_short",
+   "align": "end"
+  },
+  "impact": {
+   "sample": "impact_design",
+   "align": "onset",
+   "layer": "sub_drop",
+   "layer_gain": -8
+  },
+  "boom": {
+   "sample": "boom_cinematic",
+   "align": "onset",
+   "max": 4.4,
+   "layer": "sub_drop",
+   "layer_gain": -6
+  },
+  "bloop": {
+   "sample": "bloop_popup_open",
+   "align": "onset",
+   "pitch": true
+  },
+  "pop": {
+   "sample": "pop_ui_bubble",
+   "align": "onset",
+   "pitch": true
+  },
+  "click": {
+   "sample": "remotion_mouse_click",
+   "align": "onset",
+   "trim": -5
+  },
+  "tick": {
+   "sample": "remotion_switch",
+   "align": "onset",
+   "pitch": true
+  },
+  "chime": {
+   "sample": "chime_triple_ping",
+   "align": "onset"
+  },
+  "ding": {
+   "sample": "bell_thin",
+   "align": "onset",
+   "pitch": true,
+   "max": 1.6
+  },
+  "shutter": {
+   "sample": "remotion_shutter",
+   "align": "onset"
+  },
+  "paper": {
+   "sample": "paper_slide_photo",
+   "align": "onset"
+  },
+  "scan": {
+   "sample": "scanner_beep",
+   "align": "onset"
+  },
+  "shimmerWhoosh": {
+   "sample": "magic_spell_whoosh",
+   "align": "peak",
+   "lead": 0.1
+  },
+  "zip": {
+   "sample": "remotion_whoosh",
+   "align": "onset",
+   "pitch": true
+  },
+  "tickRoll": {
+   "sample": "kenney_tick_002",
+   "align": "roll"
+  },
+  "scratch": {
+   "sample": "pencil_scribble",
+   "align": "onset"
+  },
+  "drawUp": {
+   "sample": "swoosh_soft_c",
+   "align": "peak",
+   "lead": 0.35
+  },
+  "typing": {
+   "sample": "keyboard_typing",
+   "align": "segment",
+   "from": 1.4
+  },
+  "send": {
+   "sample": "message_sent",
+   "align": "onset"
+  },
+  "deflate": {
+   "sample": "power_down",
+   "align": "onset",
+   "max": 1.1
+  },
+  "lift": {
+   "sample": "reverse_swell",
+   "align": "end"
+  },
+  "twinkle": {
+   "sample": "celesta_descending",
+   "align": "onset"
+  }
+ },
+ "events": {
+  "notif2": {
+   "sample": "notif_message_pop"
+  },
+  "notif3": {
+   "sample": "notif_sound3"
+  },
+  "notif4": {
+   "sample": "notif_1_2",
+   "max": 0.6
+  },
+  "notif5": {
+   "sample": "notif_task_pop"
+  },
+  "notif6": {
+   "sample": "notif_message_pop"
+  },
+  "notif7": {
+   "sample": "notif_sound3"
+  },
+  "orbZoom": {
+   "sample": "whoosh_woosh"
+  },
+  "calendarOut": {
+   "sample": "whoosh_woosh"
+  },
+  "dashOut": {
+   "sample": "whoosh_transition",
+   "lead": 0.04
+  },
+  "whipToReceipts": {
+   "sample": "remotion_whip",
+   "align": "peak",
+   "lead": 0.03
+  },
+  "receipt2": {
+   "sample": "paper_on_paper"
+  },
+  "restIn": {
+   "sample": "swipe_fast"
+  },
+  "plFocus": {
+   "sample": "swipe_fast"
+  },
+  "restBurst": {
+   "sample": "magic_spell_whoosh"
+  },
+  "lightLines": {
+   "sample": "magic_whoosh"
+  },
+  "chip0": {
+   "sample": "kenney_glass_006"
+  },
+  "chip1": {
+   "sample": "kenney_glass_006"
+  },
+  "chip2": {
+   "sample": "kenney_glass_006"
+  },
+  "chip3": {
+   "sample": "kenney_glass_006"
+  },
+  "chip4": {
+   "sample": "kenney_glass_006"
+  },
+  "chip5": {
+   "sample": "kenney_glass_006"
+  },
+  "chip6": {
+   "sample": "kenney_glass_006"
+  },
+  "bar0": {
+   "sample": "kenney_glass_006"
+  },
+  "bar1": {
+   "sample": "kenney_glass_006"
+  },
+  "bar2": {
+   "sample": "kenney_glass_006"
+  },
+  "bar3": {
+   "sample": "kenney_glass_006"
+  },
+  "reconciledDone": {
+   "sample": "chime_notification"
+  },
+  "morningToast": {
+   "sample": "chime_toast"
+  },
+  "riser2": {
+   "sample": "riser_subtle"
+  },
+  "answerPop": {
+   "sample": "pop_best_bubble"
+  },
+  "thinking": {
+   "sample": "sparkle_item"
+  },
+  "hoursSparkle": {
+   "sample": "sparkle_item"
+  },
+  "moon": {
+   "sample": "bloop_popup_open"
+  }
+ }
+}

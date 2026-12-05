@@ -1,0 +1,120 @@
+{
+  "_doc": "Penny, rebuilt by the kit from the original voice take (penny-explainer/assets/vo/takeB.mp3, linked as vo/take.mp3). A check that the planner, the scenes and the soundtrack reproduce a hand-made film from a spec alone.",
+  "slug": "penny-kit",
+  "product": "Penny",
+  "wordmark": "penny",
+  "tagline": "Bookkeeping that does itself.",
+  "cta": "Try Penny free",
+  "url": "penny.ai",
+  "palette": "ember",
+  "voice": { "voice_id": "DPS4z11jMpcp4W9xaQVY", "model_id": "eleven_v4", "tone": "[confident]" },
+  "beats": [
+    {
+      "id": "problem",
+      "scene": "problem",
+      "line": "Bookkeeping is a mess.",
+      "data": {
+        "frags": [
+          { "kind": "bank", "title": "Card ending 4417", "sub": "-$84.20 · uncategorized" },
+          { "kind": "mail", "title": "Invoice #1042 overdue", "sub": "From Northwind Supply" },
+          { "kind": "file", "title": "receipts_march.zip" },
+          { "kind": "alert", "title": "17 transactions to review" },
+          { "kind": "message", "title": "Where's the Q1 P&L?", "who": "Your accountant" },
+          { "kind": "note", "title": "Find the Uber receipt" },
+          { "kind": "pill", "title": "Month end in 2 days" }
+        ]
+      }
+    },
+    { "id": "pickup", "scene": "statement", "style": "riser", "line": "We just made it effortless.", "accent": ["effortless."] },
+    { "id": "reveal", "scene": "reveal", "line": "Hi, I'm Penny, your AI bookkeeper.", "tone": "[warmly]" },
+    { "id": "show", "scene": "statement", "line": "Let me show you how it works.", "floor": "light", "accent": ["works."] },
+    {
+      "id": "connect",
+      "scene": "list",
+      "line": "Connect your bank and cards,",
+      "data": {
+        "title": "Accounts",
+        "icon": "landmark",
+        "items": [
+          { "label": "Business checking", "sub": "•••• 2291", "icon": "landmark", "trail": "toggle" },
+          { "label": "Company card", "sub": "•••• 4417", "icon": "credit-card", "trail": "toggle" },
+          { "label": "Savings", "sub": "•••• 8830", "icon": "piggy-bank", "trail": "toggle" },
+          { "label": "Payments", "sub": "Stripe payouts", "icon": "wallet", "trail": "toggle" }
+        ],
+        "done": "4 accounts synced"
+      }
+    },
+    {
+      "id": "snap",
+      "scene": "transform",
+      "line": "snap your receipts,",
+      "data": {
+        "sources": [{ "kind": "receipt", "label": "Blue Bottle" }, { "kind": "photo", "label": "IMG_2041" }, { "kind": "receipt", "label": "Office Depot" }],
+        "title": "Receipt · Office Depot",
+        "fields": [{ "k": "Amount", "v": "$126.40" }, { "k": "Date", "v": "Mar 14" }, { "k": "Category", "v": "Office supplies" }]
+      }
+    },
+    { "id": "rest", "scene": "button", "line": "and I'll handle the rest.", "data": { "label": "Let Penny handle it", "icon": "sparkles" } },
+    {
+      "id": "categorized",
+      "scene": "rows",
+      "line": "Every transaction, categorized.",
+      "accent": ["categorized."],
+      "data": {
+        "items": [
+          { "label": "Figma", "amount": "-$45.00", "chip": "Software", "icon": "pen-tool" },
+          { "label": "WeWork", "amount": "-$650.00", "chip": "Rent", "icon": "building-2" },
+          { "label": "Delta Air Lines", "amount": "-$412.80", "chip": "Travel", "icon": "plane" },
+          { "label": "Stripe payout", "amount": "+$3,210.00", "chip": "Revenue", "icon": "arrow-down-left" }
+        ]
+      }
+    },
+    {
+      "id": "matched",
+      "scene": "match",
+      "line": "Every receipt, matched.",
+      "accent": ["matched."],
+      "data": {
+        "left": "Transactions", "right": "Receipts", "badge": "Matched",
+        "pairs": [{ "a": "Blue Bottle", "b": "receipt_0314.jpg", "value": "$6.50" }, { "a": "Office Depot", "b": "IMG_2041.png", "value": "$126.40" }, { "a": "Uber", "b": "uber_mar.pdf", "value": "$23.10" }]
+      }
+    },
+    {
+      "id": "reconciled",
+      "scene": "progress",
+      "line": "Reconciled in real time, not at month end.",
+      "accent": ["real", "time,"],
+      "dim": ["not", "at", "month", "end."],
+      "data": { "label": "Reconciled", "value": "100%", "caption": "Month end", "strike": true, "done": "Books closed" }
+    },
+    { "id": "breakdown", "scene": "statement", "style": "breakdown", "line": "Then you get the full picture.", "accent": ["picture."] },
+    {
+      "id": "dashboard",
+      "scene": "dashboard",
+      "line": "Live P&L, cash flow and runway, ready every morning.",
+      "data": {
+        "app": "penny",
+        "nav": ["Overview", "Transactions", "Reports", "Settings"],
+        "heading": "Overview",
+        "period": "March",
+        "kpis": [{ "label": "Revenue", "value": "$48,210", "delta": "+12%" }, { "label": "Net profit", "value": "$9,860", "delta": "+8%" }, { "label": "Runway", "value": "14 mo", "delta": "+2 mo" }],
+        "chart": { "title": "Cash flow", "bars": [0.42, 0.5, 0.46, 0.62, 0.58, 0.74, 0.7, 0.9] },
+        "toast": { "title": "Your morning report is ready", "sub": "7:00 AM", "icon": "sun" }
+      }
+    },
+    {
+      "id": "ask",
+      "scene": "chat",
+      "line": "Need an answer? Just ask.",
+      "data": {
+        "question": "How much did we spend on software in Q1?",
+        "answer": { "title": "Software · Q1", "value": "$2,340", "bars": [{ "label": "Figma", "v": 0.8 }, { "label": "Notion", "v": 0.5 }, { "label": "Slack", "v": 0.4 }], "note": "Down 6% from Q4" },
+        "time": "3 seconds"
+      }
+    },
+    { "id": "ask2", "scene": "same", "line": "I'll pull the numbers in seconds." },
+    { "id": "contrast", "scene": "contrast", "line": "Stop closing your books in weeks. Start closing in hours." },
+    { "id": "payoff", "scene": "payoff", "line": "Get your evenings back.", "accent": ["evenings"] },
+    { "id": "cta", "scene": "cta", "line": "Try Penny free today." }
+  ]
+}
