@@ -4,7 +4,7 @@
 Reads  projects/<slug>/spec.json          the beats (scene, line, content), brand, palette
        projects/<slug>/build/align.json   word times in the take (tools/align.py)
 Writes projects/<slug>/build/timeline.json  everything the picture and the soundtrack need
-       src/data/current.json                the same, as the studio's default props
+       src/data/current.json                the same, as the studio's default props (not with --style)
        public/projects/<slug>/vo.wav        the take, cut into phrases and re-placed on the grid
 
 The rules are the ones that made the Penny explainer work and that the library's best reels share
@@ -822,7 +822,8 @@ def main():
         del tl["url"]
     (proj / "build").mkdir(exist_ok=True)
     (proj / "build" / "timeline.json").write_text(json.dumps(tl, indent=1))
-    (ROOT / "src/data/current.json").write_text(json.dumps(tl))
+    if "--style" not in sys.argv:  # a look being tried leaves the studio on the project's own style
+        (ROOT / "src/data/current.json").write_text(json.dumps(tl))
     vo = ROOT / "public/projects" / slug / "vo.wav"
     if align["source"]:
         cut_vo(proj / align["source"], p["clips"], duration, vo)
