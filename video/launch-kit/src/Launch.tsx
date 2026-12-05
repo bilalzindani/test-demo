@@ -16,6 +16,7 @@ loadFonts();
  */
 
 const XF = 0.35; // soft crossfade length
+const OWN_CAMERA = new Set(["reveal", "triple", "cta"]);
 
 type Win = { b: Beat; follow: Beat[]; from: number; to: number; softIn: boolean; softOut: boolean };
 
@@ -62,6 +63,8 @@ export const Launch: React.FC<Timeline> = (tl) => {
             const outP = w.softOut ? tw(t, [w.to, w.to + XF], [0, 1], ease.in) : 0;
             const o = inP * (1 - outP);
             const blur = (1 - inP) * 14 + outP * 10;
+            // a slow push through every hold, so no frame is ever still (scenes with their own camera opt out)
+            const push = OWN_CAMERA.has(w.b.scene) ? 1 : 1 + 0.035 * Math.min(1, Math.max(0, (t - w.from) / Math.max(1, w.to - w.from)));
             return (
               <AbsoluteFill
                 key={i}
@@ -69,7 +72,7 @@ export const Launch: React.FC<Timeline> = (tl) => {
                   ...floorVars(w.b.floor, tl),
                   opacity: o,
                   filter: blur > 0.05 ? `blur(${blur}px)` : undefined,
-                  transform: outP > 0 ? `scale(${1 + 0.03 * outP})` : undefined,
+                  transform: `scale(${push * (1 + 0.03 * outP)})`,
                 }}
               >
                 <Scene b={w.b} t={t} tl={tl} follow={w.follow} />

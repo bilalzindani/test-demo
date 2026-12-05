@@ -72,10 +72,16 @@ Nearly every launch reel follows it. Each step is one or more beats in the spec,
 
 ## Showing it
 
-- **Floors.** Use dark for the problem, the turn and the promise. After the reveal, use a light pastel floor for the
-  features, with ink words and dark UI cards. Go back to dark from the breakdown to the close, then end on the dusk
-  sky and the black CTA. Each change of floor is a hard cut on a bar. The planner does this unless a beat sets
-  `"floor"`.
+- **Floors.** These are the defaults, following Penny v3. Its floor flips did more for its pace than anything else:
+  they account for most of its motion score. Each change of floor is a hard cut on a beat.
+  - Dark for the problem, the turn and the promise.
+  - The cream reveal.
+  - A light pastel floor for the walkthrough, with ink words and dark UI cards. Its last step is dark.
+  - Dark for the breakdown.
+  - Light for the dashboard and the chat.
+  - Dark for the contrast, the triple's three floors, the dusk payoff and the black CTA.
+
+  A beat's `"floor"` overrides the default.
 - **Content.** Make the UI believable and specific: real-looking names, amounts, dates, owners and counts. Never use
   "Lorem". A fragment like "notes_final_v3.docx" does more than "Document".
 - **Palette.** Pick one accent family (`tools/palettes.json`: ember, ocean, grape, forest, citrus) or a custom
@@ -90,7 +96,8 @@ Nearly every launch reel follows it. Each step is one or more beats in the spec,
   - The first word comes at 0.4 s.
   - Each phrase follows a gap: 0.45 s after `.`, `?` or `!`, 0.2 s after a comma, 0.35 s otherwise. The gap is snapped
     up to an eighth, + 0.05 s.
-  - A scene cuts in 0.3 s before its first word, so every cut sits on an eighth note.
+  - A scene cuts in on the beat (the kick) 0.2–0.65 s before its first word. Where that would clip the last word
+    of the scene before, it cuts on the eighth note 0.3 s before.
 - **Drops on bar lines:**
   - The reveal: its first word comes 0.08 s after the drop.
   - The dashboard: 0.1 s after the drop.
@@ -106,8 +113,10 @@ Nearly every launch reel follows it. Each step is one or more beats in the spec,
   - `chat`: about 4 s.
 
   Give a long animation a `same` beat, so the voice keeps going over it.
-- **Punch-ins.** Holds of 5 s or more, and longer holds while the film is under its change target, get a 1.08×
-  punch-in on a beat.
+- **Punch-ins.** Every hold of 3 s or more gets a 1.08× punch-in, landing on its strongest sound: a click, chime,
+  pop or ding, or a beat if there is none. On UI scenes the punch pushes in from the top line, so it stays in frame.
+- **A slow push.** Every scene drifts 3.5% closer across its window, so no frame is ever still. The reveal, the
+  triple and the CTA move their own camera.
 
 ## Sound: what the soundtrack does
 

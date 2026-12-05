@@ -12,7 +12,8 @@ The rules are the ones that made the Penny explainer work and that the library's
   · 120 BPM. Bar lines at 0.5 + 2k s, beats every 0.5 s, eighth notes every 0.25 s.
   · Phrases are cut from the take at the silences around them and re-placed: the first word at 0.4 s,
     then each phrase after a gap (0.45 s after . ? !, 0.2 s after a comma, else 0.35 s), snapped up to
-    the eighth-note grid, + 0.05 s. A scene arrives 0.3 s before its first word, so cuts sit on eighths.
+    the eighth-note grid, + 0.05 s. A scene cuts in on the beat 0.2–0.65 s before its first word (on the
+    eighth 0.3 s before, where the beat would clip the previous line), so cuts land on the kick.
   · Drops land on bar lines: the reveal (first word + 0.08), the dashboard after the breakdown
     (+ 0.1), the end card (logo on the bar, voice + 0.5).
   · "Until now." gets a bar of its own: a hard cut to black on a bar line, the voice 0.55 s later,
@@ -21,7 +22,8 @@ The rules are the ones that made the Penny explainer work and that the library's
     muffled under sentence 1. Triple: three words on three beats after a bar line.
   · A scene stays up long enough for its animation (min_len) even when its line is short.
   · Every moment a scene animates on is named (ev), and the sound effects are cued on the same names.
-  · Long holds get a punch-in on a beat so the picture changes every ~3.5 s (15–18 changes a minute).
+  · Holds of 3 s or more get a punch-in on their strongest sound (or a beat), so the picture changes
+    every ~3 s and the change is heard too.
 
     python3 tools/plan.py <slug>
 """
@@ -219,9 +221,16 @@ def plan(spec: dict, align: dict) -> dict:
             cin = B
             mk["cta"] = B
         else:
+            prev_end = P.end
             start = (use + 0.3) if use is not None else P.next_start(floor_t)
             placed = P.place_seq(parts, start)
-            cin = placed[0]["start"] - 0.3
+            if use is not None:
+                cin = use
+            else:
+                # cut on the beat (the kick) 0.2–0.65 s before the voice; on the eighth if that would clip a word
+                cin = math.floor((start - 0.2) / BEAT + 1e-6) * BEAT
+                if cin < prev_end + 0.02:
+                    cin = start - 0.3
         if scene != "same":
             win_in, win_min = cin, min_len(sb)
         words = [w for p in placed for w in p["words"]]
@@ -247,9 +256,16 @@ def plan(spec: dict, align: dict) -> dict:
 # ───────────────────────────── looks: floors and accents ─────────────────────────────
 
 def looks(beats: list[dict], spec: dict) -> None:
+    """Default floors follow Penny v3, whose floor flips (hard cuts on a beat) did more for its pace than
+    anything else: dark for the problem and the promise, light for the walkthrough with its last step dark,
+    dark for the breakdown, light for the insights, dark for the close, then the dusk and the black end card."""
     seen_reveal, seen_breakdown = False, False
     prev = "dark"
-    for b in beats:
+    feats = [i for i, b in enumerate(beats) if b["scene"] in PRODUCT]
+    bd = next((i for i, b in enumerate(beats) if b["scene"] == "statement" and b["data"].get("style") == "breakdown"), len(beats))
+    before = [i for i in feats if i < bd]
+    last_dark = before[-1] if len(before) >= 3 else None
+    for i, b in enumerate(beats):
         sb, s, style = b["_spec"], b["scene"], b["data"].get("style")
         if s == "reveal":
             seen_reveal = True
@@ -262,7 +278,11 @@ def looks(beats: list[dict], spec: dict) -> None:
         elif s == "statement" and style == "until":
             f = "black"
         elif s in PRODUCT and seen_reveal and not seen_breakdown:
+            f = "dark" if i == last_dark else "light"
+        elif s in ("dashboard", "chat") or (s in PRODUCT and seen_breakdown):
             f = "light"
+        elif s == "statement" and not style and seen_reveal:
+            f = prev if prev in ("dark", "light") else "light"
         else:
             f = "dark"
         b["floor"] = sb.get("floor", f)
@@ -564,33 +584,28 @@ def music(beats: list[dict], mk: dict, duration: float) -> dict:
     }
 
 
-def punch_ins(beats: list[dict], duration: float, target: int = 16) -> list[dict]:
-    wins = [b for b in beats if b["scene"] != "same"]
-    changes = len(wins) + sum(2 for b in wins if b["scene"] == "triple") + sum(1 for b in wins if b["scene"] in ("reveal", "contrast"))
-    cands = []
-    for b in wins:
+STRONG = {"click", "chime", "ding", "pop", "impact", "thud", "bloop", "shutter", "send", "boom", "zip"}
+
+
+def punch_ins(beats: list[dict], duration: float, cues: list[dict]) -> list[dict]:
+    """A 1.08× reframe inside every hold of 3 s or more, landing on the strongest nearby sound (a click,
+    a chime, a pop) so the change is heard as well as seen; on a beat when there is none."""
+    punches = []
+    for k, b in enumerate(x for x in beats if x["scene"] != "same"):
         a, z = b["in"], b["out"]
         if b["scene"] not in PUNCHABLE or z - a < 3.0:
             continue
         if b["scene"] == "statement" and b["data"].get("style") in ("until", "riser"):
             continue
-        # a beat (0.5 s grid) near the middle, at least 1.4 s in and 1.0 s before the end
-        mid = snap_up(max(a + 1.4, (a + z) / 2 - 0.25), BEAT)
-        if mid > z - 1.0:
-            continue
-        cands.append((z - a, b, mid))
-    cands.sort(key=lambda c: -c[0])
-    punches = []
-    for k, (length, b, at) in enumerate(cands):
-        # a hold of 5 s or more always gets one; shorter ones only while the film is under its target
-        if length < 5.0 and changes >= target * duration / 60:
+        mid = (a + z) / 2
+        hits = [c["t"] for c in cues if c["sfx"] in STRONG and a + 0.8 <= c["t"] <= z - 0.9]
+        at = min(hits, key=lambda t: abs(t - mid)) if hits else snap_up(max(a + 1.4, mid - 0.25), BEAT)
+        if at > z - 0.8:
             continue
         x = 960 + (-90 if k % 2 else 90)
         # on a UI with its line at the top, push in from the line so it stays in frame
         y = 240 if b["scene"] in ("dashboard", "chat", "transform") else 540
-        punches.append({"at": r3(at), "until": r3(b["out"]), "s": 1.08, "x": x, "y": y})
-        changes += 1
-    punches.sort(key=lambda p: p["at"])
+        punches.append({"at": r3(at), "until": r3(z), "s": 1.08, "x": x, "y": y})
     return punches
 
 
@@ -642,7 +657,7 @@ def main():
         "palette": palette_of(spec),
         "audio": f"projects/{slug}/mix.wav",
         "beats": [{k: v for k, v in b.items() if not k.startswith("_")} for b in beats],
-        "punches": punch_ins(beats, duration),
+        "punches": punch_ins(beats, duration, cues),
         "music": music(beats, p["markers"], duration),
         "cues": cues,
         "vo": {"take": align["source"], "clips": [{k: r3(v) for k, v in c.items()} for c in p["clips"]]},
