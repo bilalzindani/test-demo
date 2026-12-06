@@ -10,7 +10,7 @@ A cover is what the profile grid and the share sheet show, so it is chosen like 
   score        sharpness (no motion blur, no transition), contrast, a face (OpenCV's frontal-face detector),
                words on screen (a face counts only where the installed OpenCV has its
                cascade detector; without it the score is sharpness, contrast and words); frames in a flash, a whip, a black or a dissolve are skipped
-  the grid     Instagram shows a 9:16 reel as a 3:4 crop on the profile grid (the middle of the frame), so each
+  the grid     Instagram shows a reel as a 3:4 crop on the profile grid (the middle of the frame), so each
                candidate is drawn with that crop marked: the subject and the words have to sit inside it
 
 Writes render/<slug>/covers.jpg (the best candidates, scored and labelled, the grid crop marked) and
@@ -130,12 +130,18 @@ def main():
         x = 8 + (i % cols) * (tw + 8)
         y = 46 + (i // cols) * (th + cap + 8)
         sheet.paste(Image.fromarray(fr).resize((tw, th)), (x, y))
-        if H > W:  # the grid's 3:4 crop of a vertical reel
+        # the profile grid shows the middle 3:4 of the reel: top and bottom go on a 9:16, the sides on a 4:5 or wider
+        if th / tw > 4 / 3:
             ch = int(tw * 4 / 3)
-            y0 = y + (th - ch) // 2
-            for k in range(0, tw, 12):
-                d.line([x + k, y0, x + min(k + 6, tw), y0], fill=(255, 210, 63), width=2)
-                d.line([x + k, y0 + ch, x + min(k + 6, tw), y0 + ch], fill=(255, 210, 63), width=2)
+            segs = [((x, y + (th - ch) // 2), (x + tw, y + (th - ch) // 2)), ((x, y + (th + ch) // 2), (x + tw, y + (th + ch) // 2))]
+        else:
+            cw = int(th * 3 / 4)
+            segs = [((x + (tw - cw) // 2, y), (x + (tw - cw) // 2, y + th)), ((x + (tw + cw) // 2, y), (x + (tw + cw) // 2, y + th))]
+        for (x0, y0), (x1, y1) in segs:
+            L = max(x1 - x0, y1 - y0)
+            for k in range(0, L, 12):
+                a_, b_ = k / L, min(k + 6, L) / L
+                d.line([x0 + (x1 - x0) * a_, y0 + (y1 - y0) * a_, x0 + (x1 - x0) * b_, y0 + (y1 - y0) * b_], fill=(255, 210, 63), width=2)
         d.text((x + 2, y + th + 4), f"#{i + 1} · {t:.2f} s · score {sc:.2f}", font=f2, fill=(235, 235, 235))
         d.text((x + 2, y + th + 24), (f"“{words}” · " if words else "") + f"faces {why['faces']} · sharp {why['sharp']}",
                font=f2, fill=(170, 170, 180))

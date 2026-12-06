@@ -55,7 +55,7 @@
  "essay": {
   "_from": "@_campstudios: the visual essays (the algorithm as food, the bet, the Swiss village). A voiceover at ~200 wpm, a new picture on every phrase, hands and props on a desk, small centred captions, jump zooms on the talking head.",
   "lead": "voice",
-  "score": "pulse",
+  "score": "drill",
   "pace": {
    "low": 2,
    "mid": 1,
@@ -160,7 +160,7 @@
  "archive": {
   "_from": "@versionzeromedia: the business stories (Lisa Su, Arnault, the traitorous eight). A narrator over archive, news and interview footage, one or two words on screen in an italic serif with the key word in red, heavy film grain over full colour with firm blacks (the measured look: saturation 0.37, crushed blacks in 79%; the eye reads 'old film' from the grain, not from washed-out colour), slow pushes.",
   "lead": "voice",
-  "score": "pulse",
+  "score": "drill",
   "pace": {
    "low": 2,
    "mid": 2,
@@ -206,7 +206,7 @@
  "founder": {
   "_from": "@founded: founder money stories. Full-bleed moody cinematic B-roll alternating with archive clips letterboxed on black, solid red date cards, a brand mark top-left on every frame, small captions mixing an italic serif and bold caps.",
   "lead": "voice",
-  "score": "pulse",
+  "score": "drill",
   "pace": {
    "low": 2,
    "mid": 1,

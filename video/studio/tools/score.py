@@ -10,7 +10,9 @@ a build with a riser and a snare roll, one silent beat (the stop) and the drop o
 Kinds (one per edit style, see styles.json):
 
     phonk    cowbell riff, distorted 808, half-time trap drums with hat rolls       (kinetic, 140 BPM)
-    pulse    felt piano chords, soft kick and rim, a sub pulse; documentary bed     (essay, archive, 104 BPM)
+    drill    dark lofi-drill under a voiceover: filtered minor piano, vinyl crackle, sliding 808s, half-time
+             snare, 16th hats with triplet rolls                                     (essay, archive, founder, 144 BPM)
+    pulse    felt piano chords, soft kick and rim, a sub pulse; a gentler documentary bed  (104 BPM)
     bounce   major-key plucks and bells, claps on 2 and 4, a bouncing bass          (joy, 118 BPM)
     epic     string pads, toms, a braam on the drop, impacts on the downbeats       (cinematic, 90 BPM)
 
@@ -34,8 +36,9 @@ from dsp import mtof, noise, pad_note, pluck, reverse_cymbal, rim, shaker, snare
 NOTES = {"C": 0, "C#": 1, "D": 2, "D#": 3, "E": 4, "F": 5, "F#": 6, "G": 7, "G#": 8, "A": 9, "A#": 10, "B": 11}
 DEFAULTS = {
     "phonk": {"bpm": 140, "bars": [4, 4, 8, 2], "key": "C#", "minor": True},
+    "drill": {"bpm": 144, "bars": [4, 4, 12, 2], "key": "F#", "minor": True},
     "pulse": {"bpm": 104, "bars": [4, 4, 8, 2], "key": "D", "minor": True},
-    "bounce": {"bpm": 118, "bars": [4, 4, 8, 2], "key": "F", "minor": False},
+    "bounce": {"bpm": 122, "bars": [4, 4, 8, 2], "key": "F", "minor": False},
     "epic": {"bpm": 90, "bars": [4, 4, 6, 2], "key": "D", "minor": True},
 }
 MINOR_PROG = [0, 8, 3, 10]   # i – VI – III – VII
@@ -149,6 +152,49 @@ def build(kind: str, bpm: float, bars: list[int], key: str, minor: bool, seed: i
                 bus.add(sub808(mtof(root + c - 12 + 12), 2 * beat, glide_from=mtof(root + c + 12)), t0, -4)
                 bus.add(sub808(mtof(root + chord(b) - 12 + 12 + (7 if b % 2 else 0)), 1.5 * beat), t0 + 2.5 * beat, -6)
 
+        elif kind == "drill":
+            # the bed the library's voice-led reels run on (listen.py: drill / lofi / phonk, dark or tense, 118-162 BPM),
+            # kept out of the voice's range: the piano is low-passed, the drums carry the energy
+            g = {"intro": -8, "build": -7, "drop": -6, "outro": -9}[sec]
+            dark = [0, 1, 8, 7] if b % 4 < 2 else [0, 1, 5, 3]  # a minor line with the flat second, drill's colour
+            for k, iv in enumerate((0, 3, 7)):
+                y = lp(felt(mtof(root + 24 + c + iv), bar * 0.95), 1400)
+                bus.add(y, t0 + k * 0.02, g - 3, pan=-0.25 + 0.25 * k, send=0.4)
+            for k, iv in enumerate(dark):  # a quarter-note bell figure, soft
+                tk = t0 + k * beat
+                if last_of_build and tk >= stop_t:
+                    break
+                bus.add(lp(fm_bell(mtof(root + 48 + iv), beat * 1.5, index=0.9), 3200), tk, g - 13, pan=0.3, send=0.5)
+            bus.add(crackle(bar, seed + b) * 2.2, t0, -16 if sec != "drop" else -20)
+            if sec in ("build", "drop"):
+                # drill hats: 16ths with a triplet roll on beat 4 every other bar
+                for k in range(16):
+                    tk = t0 + k * beat / 4
+                    if last_of_build and tk >= stop_t:
+                        break
+                    if sec == "build" and k % 2:
+                        continue
+                    if b % 2 == 1 and k >= 12:
+                        continue
+                    bus.add(hat(seed=b * 16 + k), tk, (-15 if k % 4 == 0 else -19) + (2 if sec == "drop" else 0), pan=0.2)
+                if b % 2 == 1 and not last_of_build:
+                    for k in range(6):
+                        bus.add(hat(seed=70 + k), t0 + 3 * beat + k * beat / 6, -19 + k * 0.8, pan=0.2)
+            if sec == "drop":
+                # half-time: the snare on beat 3, kicks off the grid, the 808 sliding between roots
+                bus.add(snare(seed=b), t0 + 2 * beat, -8, send=0.15)
+                bus.add(clap(), t0 + 2 * beat, -12, send=0.2)
+                for kb in ((0.0, -4), (1.5, -7), (2.75, -8) if b % 2 else (3.25, -8)):
+                    bus.add(kick(), t0 + kb[0] * beat, kb[1])
+                nxt = chord(b + 1)
+                bus.add(sub808(mtof(root + c), 1.5 * beat, glide_from=mtof(root + c + 12)), t0, -5)
+                bus.add(sub808(mtof(root + nxt), 1.25 * beat, glide_from=mtof(root + c)), t0 + 2.75 * beat, -7)
+            if last_of_build:
+                for k in range(8):
+                    tk = t0 + 2 * beat + k * beat / 8 - beat
+                    if tk < stop_t:
+                        bus.add(snare(seed=30 + k), tk, -24 + 1.5 * k)
+
         elif kind == "pulse":
             g = {"intro": -9, "build": -7, "drop": -6, "outro": -10}[sec]
             notes = [root + 24 + c + iv for iv in ((0, 3, 7, 10) if minor else (0, 4, 7, 11))]
@@ -186,8 +232,17 @@ def build(kind: str, bpm: float, bars: list[int], key: str, minor: bool, seed: i
                     break
                 deg = scale[iv % 7] + 12 * (iv // 7)
                 bus.add(pluck(mtof(root + 36 + c + deg), beat / 2.2, bright=1.4), tk, g - 2, pan=0.3 * (1 if k % 2 else -1), send=0.25)
-            for k, iv in enumerate(chord_iv):
-                bus.add(pad_note(mtof(root + 24 + c + iv), bar, 0.05, 0.4, seed=b + k), t0, -22, send=0.15)
+            # offbeat piano stabs (house-style, the happiest thing a beat can do) instead of a held pad
+            for k in range(4):
+                tk = t0 + k * beat + beat / 2
+                if last_of_build and tk >= stop_t:
+                    break
+                for iv in chord_iv:
+                    bus.add(epiano(mtof(root + 36 + c + iv), beat / 2.5), tk, g - 8, pan=-0.15, send=0.15)
+            if sec in ("drop", "outro"):  # a glockenspiel an octave over the plucks
+                for k, iv in enumerate(mel[::2]):
+                    deg = scale[iv % 7] + 12 * (iv // 7)
+                    bus.add(fm_bell(mtof(root + 48 + c + deg), beat * 0.9, ratio=3.5, index=0.8), t0 + k * beat, g - 9, pan=0.35, send=0.3)
             if sec in ("build", "drop"):
                 for k in range(4):
                     tk = t0 + k * beat

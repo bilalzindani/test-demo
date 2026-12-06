@@ -28,11 +28,13 @@ The most played reel in the library. A 91 s essay arguing AI is the start of a n
 
 <sub>Measured: a cut every 0.88 s (p10 0.25 s, p90 1.71 s), 1.7 whips and 0.1 flashes per 10 s, saturation 0.32, contrast 0.85 · 118 BPM, 1.23 hits/s, 30% of changes on a hit (chance 24%), drop at 47.0 s, -14.4 LUFS (range 4.3 LU), VO 187 wpm</sub>
 
+<sub>Heard (tools/listen.py): [['lofi', 0.6], ['phonk', 0.14], ['drill', 0.09]], [['energetic', 0.36], ['dark', 0.35], ['calm', 0.15]], key E major; 17.55 sound effects per 10 s: record scratch ×108, kick drum ×19, bass note ×17, glitch ×9, pop ×4, punch ×1</sub>
+
 <sub>Opening line: “The 23rd is will be the start of a new Renaissance.”</sub>
 
 ### "Did you pass the test?", the circle test (1.7M plays)
 
-[DdHn0ELznRB](https://www.instagram.com/reel/DdHn0ELznRB/) · 2026-09-10 · 4:3 · 46 s · 1.7M plays · 140K likes · relevance 5/5
+[DdHn0ELznRB](https://www.instagram.com/reel/DdHn0ELznRB/) · 2026-09-10 · 4:3 · 46 s · 1.7M plays · 140K likes · relevance 5/5 · **[shot-by-shot breakdown](../breakdowns/DdHn0ELznRB.md)**
 
 A 46 s interactive essay on the Torrance creativity test. A sticky note with a circle, a clock, the speaker, felt-tip doodles on paper, a pen drawing a graph that falls, "STOP Asking Yourself" on a yellow note, sprinters, a cloud, paper cutout hands, a matchbox, the circle turned into a monster.
 
@@ -53,6 +55,8 @@ A 46 s interactive essay on the Torrance creativity test. A sticky note with a c
 - Hands on a table, shot top-down, as the cheapest way to illustrate any idea
 
 <sub>Measured: a cut every 0.89 s (p10 0.10 s, p90 1.74 s), 2.2 whips and 0.2 flashes per 10 s, saturation 0.43, contrast 0.79 · 118 BPM, 1.28 hits/s, 26% of changes on a hit (chance 26%), drop at 6.5 s with a cut on it, -14.2 LUFS (range 4.0 LU), VO 226 wpm</sub>
+
+<sub>Heard (tools/listen.py): [['lofi', 0.5], ['drill', 0.24], ['phonk', 0.23]], [['dark', 0.68], ['tense', 0.13], ['energetic', 0.1]], key D major; 19.8 sound effects per 10 s: bass note ×36, glitch ×17, record scratch ×17, kick drum ×16, tape stop ×2, snare ×2</sub>
 
 <sub>Opening line: “Quick question, if you were in a circle and told to draw something, what would you draw?”</sub>
 

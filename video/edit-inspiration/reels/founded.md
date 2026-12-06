@@ -28,6 +28,8 @@ Medians of the studied reels (28): 78 s long, a cut every 0.93 s, 4.7 whips per 
 
 <sub>Measured: a cut every 1.05 s (p10 0.38 s, p90 1.59 s), 4.0 whips and 0.1 flashes per 10 s, saturation 0.30, contrast 0.98, crushed blacks, teal and orange · 144 BPM, 1.31 hits/s, 31% of changes on a hit (chance 26%), drop at 3.7 s with a cut on it, -14.1 LUFS (range 1.4 LU), VO 168 wpm</sub>
 
+<sub>Heard (tools/listen.py): [['drill', 0.51], ['ambient', 0.25], ['lofi', 0.14]], [['tense', 0.43], ['dark', 0.3], ['dreamy', 0.13]], key A major; 19.37 sound effects per 10 s: record scratch ×68, bass note ×54, glitch ×19, kick drum ×5, tick ×4, pop ×3</sub>
+
 <sub>Opening line: “NVIDIA's CEO is her distant cousin.”</sub>
 
 ### One birthday photo, $100B in companies (394K)

@@ -6,7 +6,7 @@ Medians of the studied reels (17): 35 s long, a cut every 1.44 s, 2.9 whips per 
 
 ### "Who is Lohit" → "This is Lohit", the one-year recap (his most played)
 
-[DdBsE5cu0Gu](https://www.instagram.com/reel/DdBsE5cu0Gu/) · 2026-09-08 · 4:3 · 61 s · 156K plays · 11K likes · relevance 5/5
+[DdBsE5cu0Gu](https://www.instagram.com/reel/DdBsE5cu0Gu/) · 2026-09-08 · 4:3 · 61 s · 156K plays · 11K likes · relevance 5/5 · **[shot-by-shot breakdown](../breakdowns/DdBsE5cu0Gu.md)**
 
 A 61 s recap of a year, cut to a song (Tame Impala). It opens with stacked achievements (20+ job offers, 100+ inbound clients) as fast black-and-white collage cards with a magenta pop, then breathes into graded outdoor talking-head and b-roll of the same person, and ends on a podcast clip and a black "Lohit presents" card.
 
@@ -26,6 +26,8 @@ A 61 s recap of a year, cut to a song (Tame Impala). It opens with stacked achie
 - Two halves with two looks (graphic, then cinematic), divided by one black beat
 
 <sub>Measured: a cut every 1.44 s (p10 0.16 s, p90 2.85 s), 3.6 whips and 0.5 flashes per 10 s, saturation 0.21, contrast 0.96, crushed blacks, teal and orange · 162 BPM, 1.02 hits/s, 22% of changes on a hit (chance 20%), drop at 44.4 s with a cut on it, -14.3 LUFS (range 4.4 LU), VO 145 wpm</sub>
+
+<sub>Heard (tools/listen.py): [['drill', 0.43], ['phonk', 0.18], ['edm', 0.12]], [['tense', 0.31], ['dark', 0.3], ['playful', 0.17]], key C minor; 16.67 sound effects per 10 s: glitch ×27, kick drum ×19, bass note ×18, snare ×12, record scratch ×9, tick ×6</sub>
 
 <sub>Opening line: “This is low-hippin'.”</sub>
 

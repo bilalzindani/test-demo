@@ -46,10 +46,10 @@ under `style_overrides`):
 | style | from | lead | cut | moves | grade | words | sound | frame |
 |---|---|---|---|---|---|---|---|---|
 | **kinetic** | @lohitvisuals | music | 2 / 1 / ½ beat by energy | punch-in on the beat, whip on downbeats, black beat before the drop, flash + shake + ramp on it, glitch at a new section | `mono-accent` B&W with one red | slammed caps, one word per beat | phonk; whoosh, swipe, impact, sub drop, reverse swell, riser | 9:16 |
-| **essay** | @_campstudios | voice | on every phrase | jump zoom on the talking head, soft whip at a new section | `warm-natural` | captions, 1–3 words, lower case | dark lofi bed 8 dB under the voice; soft swoosh, pop on inserts | 4:3 |
+| **essay** | @_campstudios | voice | on every phrase | jump zoom on the talking head, soft whip at a new section | `warm-natural` | captions, 1–3 words, lower case | drill bed 8 dB under the voice; soft swoosh, pop on inserts | 4:3 |
 | **joy** | @daizyywho | music | 2 / 1 / 1 beat | bounce on every beat, zoom on the drop, sparkles on the drop's downbeats | `pop` | stickers in colour pills | bounce; pops, bloops, sparkle | 9:16 |
-| **archive** | @versionzeromedia | voice | on every phrase | slow pushes, black between chapters | `archive-film`: heavy grain, full colour, firm blacks | key words only, italic serif, the number in red | dark bed 8 dB under; boom on the black | 4:5 |
-| **founder** | @founded | voice | on every phrase | pushes, red chapter cards, archive framed on black, a wordmark on every frame | `teal-amber` | key words, italic serif | 12 dB under; soft impact on each card | 9:16 |
+| **archive** | @versionzeromedia | voice | on every phrase | slow pushes, black between chapters | `archive-film`: heavy grain, full colour, firm blacks | key words only, italic serif, the number in red | drill bed 8 dB under; boom on the black | 4:5 |
+| **founder** | @founded | voice | on every phrase | pushes, red chapter cards, archive framed on black, a wordmark on every frame | `teal-amber` | key words, italic serif | drill bed 12 dB under; soft impact on each card | 9:16 |
 | **cinematic** | @lohitvisuals' mood pieces | music | 4 / 2 / 1 beat | drift, letterbox, ramps into slow motion, dips to black, flash on the drop | `teal-orange` | a small serif title | epic; boom, sub drop, reverse swell | 9:16 |
 
 The numbers each style is held to (the library's medians and middle halves) are in
@@ -129,8 +129,12 @@ The numbers each style is held to (the library's medians and middle halves) are 
 - **Encoding.** H.264, CRF 18, capped at 18 Mbit/s (grain is noise to an encoder; uncapped it doubles the file),
   AAC 320k. Drafts are half size, CRF 24.
 - **Music without a song.** `tools/score.py` writes a royalty-free bed with an intro, a build, a stop and a drop
-  (phonk 140 · pulse 104 · bounce 118 · epic 90 BPM) and its grid. A song: `studio.py music <slug> song.mp3 --from S`
-  reads its beats, bars, sections, drop and stops (`tools/music.py`).
+  (phonk 140 · drill 144 · pulse 104 · bounce 122 · epic 90 BPM) and its grid. The voice-led styles default to drill:
+  the library's voice-led reels run on dark lofi, drill or phonk beats at 118–162 BPM (PLAYBOOK.md → Sound).
+  listen.py hears the drill bed as half-time lofi / hip hop, sad and nostalgic, and the bounce bed as trap / phonk,
+  tense and energetic: usable, but not yet the bright joy a daizy-style reel wants. A real song is still better.
+  A song: `studio.py music <slug> song.mp3 --from S` reads its beats, bars, sections, drop and stops
+  (`tools/music.py`).
 
 ## Checking a render
 

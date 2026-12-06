@@ -16,8 +16,9 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
   (0.37) and crushed blacks in 79%. The old-film feel comes from the grain. `studio.py measure` caught it:
   saturation 0.16 against 0.32–0.40.
 - **Words on screen need size and contrast.** An italic serif at 6% of the frame height disappeared at phone size;
-  8.5% reads. A red key word vanished over a pink screen. Put the key-word lines on shots with a dark or blue
-  background, or move the word.
+  8.5% reads. A red key word vanished over a pink screen, and another over a face and a white shirt once the frame
+  was a cover thumbnail. Put the key-word lines on shots with a dark, plain or blue area where the word sits, and
+  judge the cover at thumbnail size.
 - **Grain costs bitrate.** The encoder spends bits on noise. The first final was 208 MB for 33 s; capping the rate at
   18 Mbit/s made it 73 MB with no visible loss.
 

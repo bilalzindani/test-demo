@@ -1670,7 +1670,126 @@
    }
   }
  },
- "ours": {},
+ "ours": {
+  "studio_steel-demo": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 30.0,
+   "duration_s": 32.57,
+   "hard_cuts": 51,
+   "avg_shot_s": 0.63,
+   "median_shot_s": 0.43,
+   "shot_p10_s": 0.2,
+   "shot_p90_s": 1.27,
+   "rapid_share": 0.615,
+   "first_half_shot_s": 0.43,
+   "second_half_shot_s": 0.43,
+   "visual_changes_per_10s": 19.34,
+   "avg_change_s": 0.51,
+   "motion_mean": 11.977,
+   "hold_share": 0.077,
+   "dark_share": 0.331,
+   "light_share": 0.071,
+   "flashes_per_10s": 1.23,
+   "dips_to_black": 2,
+   "whips_per_10s": 2.76,
+   "ramps": 5,
+   "letterbox_share": 0.027,
+   "saturation": 0.062,
+   "contrast": 0.843,
+   "warmth": 0.021,
+   "teal_orange": false,
+   "crushed_blacks": true,
+   "palette_dominant": [
+    "#9D9B9A",
+    "#000000",
+    "#131212",
+    "#7A6C68",
+    "#060606"
+   ],
+   "palette_accents": [
+    "#6A2A1F",
+    "#8A4435",
+    "#B32822",
+    "#A86C4A"
+   ],
+   "tempo_bpm": 92.3,
+   "onsets_per_s": 3.96,
+   "hits_per_s": 1.17,
+   "changes_on_hit": 0.302,
+   "chance_on_hit": 0.233,
+   "drop_at": 13.86,
+   "cut_on_drop": false,
+   "audio_in_download": true,
+   "lufs": -14.2,
+   "true_peak_dbfs": -1.3,
+   "lra": 4.7,
+   "voiceover": false,
+   "speech_share": 0.0,
+   "vo_words": 0,
+   "vo_wpm": null,
+   "hook": null
+  },
+  "studio_steel-story": {
+   "width": 1080,
+   "height": 1350,
+   "fps": 30.0,
+   "duration_s": 23.6,
+   "hard_cuts": 17,
+   "avg_shot_s": 1.31,
+   "median_shot_s": 1.05,
+   "shot_p10_s": 0.46,
+   "shot_p90_s": 2.32,
+   "rapid_share": 0.167,
+   "first_half_shot_s": 1.22,
+   "second_half_shot_s": 0.87,
+   "visual_changes_per_10s": 9.75,
+   "avg_change_s": 0.98,
+   "motion_mean": 6.84,
+   "hold_share": 0.132,
+   "dark_share": 0.169,
+   "light_share": 0.085,
+   "flashes_per_10s": 0.0,
+   "dips_to_black": 1,
+   "whips_per_10s": 0.85,
+   "ramps": 0,
+   "letterbox_share": 0.0,
+   "saturation": 0.288,
+   "contrast": 0.774,
+   "warmth": 0.074,
+   "teal_orange": false,
+   "crushed_blacks": true,
+   "palette_dominant": [
+    "#000000",
+    "#CEBDA0",
+    "#242927",
+    "#90705A",
+    "#9F9C85"
+   ],
+   "palette_accents": [
+    "#B09951",
+    "#4D443E",
+    "#88553A",
+    "#80403A"
+   ],
+   "tempo_bpm": 103.4,
+   "onsets_per_s": 5.25,
+   "hits_per_s": 0.89,
+   "changes_on_hit": 0.217,
+   "chance_on_hit": 0.178,
+   "drop_at": 9.66,
+   "cut_on_drop": false,
+   "audio_in_download": true,
+   "lufs": -14.0,
+   "true_peak_dbfs": -1.6,
+   "lra": 1.2,
+   "voiceover": true,
+   "speech_share": 0.892,
+   "vo_words": 68,
+   "vo_wpm": 193.9,
+   "hook": "In 2012, a small teen in Amsterdam made a science fiction film, Robots, a ruined city, a love story, every effect was…"
+  }
+ },
  "reels": [
   {
    "code": "DbDyLzSRqMI",
@@ -1747,7 +1866,46 @@
     "vo_wpm": 186.7,
     "hook": "The 23rd is will be the start of a new Renaissance."
    },
-   "sound": null,
+   "sound": {
+    "genre": [
+     [
+      "lofi",
+      0.6
+     ],
+     [
+      "phonk",
+      0.14
+     ],
+     [
+      "drill",
+      0.09
+     ]
+    ],
+    "mood": [
+     [
+      "energetic",
+      0.36
+     ],
+     [
+      "dark",
+      0.35
+     ],
+     [
+      "calm",
+      0.15
+     ]
+    ],
+    "key": "E major",
+    "sfx_per_10s": 17.55,
+    "sfx_kinds": {
+     "record scratch": 108,
+     "kick drum": 19,
+     "bass note": 17,
+     "glitch": 9,
+     "pop": 4,
+     "punch": 1
+    }
+   },
    "notes": {
     "title": "\"History is repeating itself\", the new Renaissance essay (10M plays)",
     "category": "video-essay",
@@ -1843,7 +2001,46 @@
     "vo_wpm": 181.8,
     "hook": "When she took over AMD, it was worth about $2 billion, and last month, it crossed a trillion."
    },
-   "sound": null,
+   "sound": {
+    "genre": [
+     [
+      "lofi",
+      0.27
+     ],
+     [
+      "jazz",
+      0.25
+     ],
+     [
+      "phonk",
+      0.23
+     ]
+    ],
+    "mood": [
+     [
+      "dark",
+      0.55
+     ],
+     [
+      "sad",
+      0.26
+     ],
+     [
+      "energetic",
+      0.14
+     ]
+    ],
+    "key": "C minor",
+    "sfx_per_10s": 17.46,
+    "sfx_kinds": {
+     "glitch": 36,
+     "record scratch": 33,
+     "bass note": 27,
+     "snare": 18,
+     "kick drum": 10,
+     "pop": 2
+    }
+   },
    "notes": {
     "title": "Lisa Su took AMD from $2B to $1T (9.8M plays)",
     "category": "mini-doc",
@@ -2031,7 +2228,46 @@
     "vo_wpm": 226.0,
     "hook": "Quick question, if you were in a circle and told to draw something, what would you draw?"
    },
-   "sound": null,
+   "sound": {
+    "genre": [
+     [
+      "lofi",
+      0.5
+     ],
+     [
+      "drill",
+      0.24
+     ],
+     [
+      "phonk",
+      0.23
+     ]
+    ],
+    "mood": [
+     [
+      "dark",
+      0.68
+     ],
+     [
+      "tense",
+      0.13
+     ],
+     [
+      "energetic",
+      0.1
+     ]
+    ],
+    "key": "D major",
+    "sfx_per_10s": 19.8,
+    "sfx_kinds": {
+     "bass note": 36,
+     "glitch": 17,
+     "record scratch": 17,
+     "kick drum": 16,
+     "tape stop": 2,
+     "snare": 2
+    }
+   },
    "notes": {
     "title": "\"Did you pass the test?\", the circle test (1.7M plays)",
     "category": "video-essay",
@@ -2051,7 +2287,7 @@
     ],
     "hook_note": "The same edit was posted the same day as DdHA-AkRkVw and got 38× fewer plays there (44K vs 1.7M). The only difference is the caption's first word and capitalisation."
    },
-   "breakdown": null
+   "breakdown": "breakdowns/DdHn0ELznRB.md"
   },
   {
    "code": "DfhzVs8q9NH",
@@ -2401,7 +2637,46 @@
     "vo_wpm": 167.6,
     "hook": "NVIDIA's CEO is her distant cousin."
    },
-   "sound": null,
+   "sound": {
+    "genre": [
+     [
+      "drill",
+      0.51
+     ],
+     [
+      "ambient",
+      0.25
+     ],
+     [
+      "lofi",
+      0.14
+     ]
+    ],
+    "mood": [
+     [
+      "tense",
+      0.43
+     ],
+     [
+      "dark",
+      0.3
+     ],
+     [
+      "dreamy",
+      0.13
+     ]
+    ],
+    "key": "A major",
+    "sfx_per_10s": 19.37,
+    "sfx_kinds": {
+     "record scratch": 68,
+     "bass note": 54,
+     "glitch": 19,
+     "kick drum": 5,
+     "tick": 4,
+     "pop": 3
+    }
+   },
    "notes": {
     "title": "Lisa Su, AMD to $1T - \"her rival is her cousin\" (450K)",
     "category": "founder-story",
@@ -2497,7 +2772,46 @@
     "vo_wpm": 162.1,
     "hook": "this is Daisy."
    },
-   "sound": null,
+   "sound": {
+    "genre": [
+     [
+      "lofi",
+      0.53
+     ],
+     [
+      "drill",
+      0.45
+     ],
+     [
+      "edm",
+      0.01
+     ]
+    ],
+    "mood": [
+     [
+      "dreamy",
+      0.43
+     ],
+     [
+      "energetic",
+      0.28
+     ],
+     [
+      "tense",
+      0.15
+     ]
+    ],
+    "key": "C# minor",
+    "sfx_per_10s": 17.66,
+    "sfx_kinds": {
+     "record scratch": 17,
+     "bass note": 13,
+     "glitch": 12,
+     "pop": 9,
+     "kick drum": 3,
+     "tick": 2
+    }
+   },
    "notes": {
     "title": "\"This is Daisy. She's not famous.\" - the introduction reel (395K)",
     "category": "creator-story",
@@ -2518,7 +2832,7 @@
      "Clips framed small on white make a montage feel like a scrapbook"
     ]
    },
-   "breakdown": null
+   "breakdown": "breakdowns/DdtZNG9PXkP.md"
   },
   {
    "code": "De9ykdsOC_X",
@@ -2862,7 +3176,46 @@
     "vo_wpm": 145.4,
     "hook": "This is low-hippin'."
    },
-   "sound": null,
+   "sound": {
+    "genre": [
+     [
+      "drill",
+      0.43
+     ],
+     [
+      "phonk",
+      0.18
+     ],
+     [
+      "edm",
+      0.12
+     ]
+    ],
+    "mood": [
+     [
+      "tense",
+      0.31
+     ],
+     [
+      "dark",
+      0.3
+     ],
+     [
+      "playful",
+      0.17
+     ]
+    ],
+    "key": "C minor",
+    "sfx_per_10s": 16.67,
+    "sfx_kinds": {
+     "glitch": 27,
+     "kick drum": 19,
+     "bass note": 18,
+     "snare": 12,
+     "record scratch": 9,
+     "tick": 6
+    }
+   },
    "notes": {
     "title": "\"Who is Lohit\" → \"This is Lohit\", the one-year recap (his most played)",
     "category": "creator-story",
@@ -2882,7 +3235,7 @@
      "Two halves with two looks (graphic, then cinematic), divided by one black beat"
     ]
    },
-   "breakdown": null
+   "breakdown": "breakdowns/DdBsE5cu0Gu.md"
   },
   {
    "code": "Dc_0o-nIKYF",
@@ -6661,7 +7014,7 @@
      "archive"
     ],
     "summary": "A 79 s history. \"Look at your oldest childhood photos\", a film box, a cassette with \"that's cute\", an executive, film canisters, BBC news, a Kodak camera.",
-    "hook_note": "Six posts of this story (Dec6qPrN1C3 4.5K, Dejc64CxyUM 502, DegnZBTqc0g 174, DehaV1ER2jt 128, DeebnhJKWNG 120). The \"look at your oldest childhood photos\" hook beats starting at \"They were an absolute powerhouse\"."
+    "hook_note": "Five posts of this story (Dec6qPrN1C3 4.5K, Dejc64CxyUM 502, DegnZBTqc0g 174, DehaV1ER2jt 128, DeebnhJKWNG 120). The \"look at your oldest childhood photos\" hook beats starting at \"They were an absolute powerhouse\"."
    },
    "breakdown": null
   },

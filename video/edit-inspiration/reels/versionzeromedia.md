@@ -28,6 +28,8 @@ The account's most played. A 75 s profile. "$2 billion" in red over a circuit bo
 
 <sub>Measured: a cut every 1.01 s (p10 0.50 s, p90 1.77 s), 3.1 whips and 0.4 flashes per 10 s, saturation 0.38, contrast 0.90, crushed blacks · 136 BPM, 1.11 hits/s, 24% of changes on a hit (chance 22%), drop at 26.7 s, -14.2 LUFS (range 2.5 LU), VO 182 wpm</sub>
 
+<sub>Heard (tools/listen.py): [['lofi', 0.27], ['jazz', 0.25], ['phonk', 0.23]], [['dark', 0.55], ['sad', 0.26], ['energetic', 0.14]], key C minor; 17.46 sound effects per 10 s: glitch ×36, record scratch ×33, bass note ×27, snare ×18, kick drum ×10, pop ×2</sub>
+
 <sub>Opening line: “When she took over AMD, it was worth about $2 billion, and last month, it crossed a trillion.”</sub>
 
 ### Bernard Arnault bought Dior for one franc (2.2M)
@@ -275,7 +277,7 @@ A 79 s history. "Look at your oldest childhood photos", a film box, a cassette w
 |---|---|
 | Category | mini-doc |
 | Studio style | archive |
-| Hooks | Six posts of this story (Dec6qPrN1C3 4.5K, Dejc64CxyUM 502, DegnZBTqc0g 174, DehaV1ER2jt 128, DeebnhJKWNG 120). The "look at your oldest childhood photos" hook beats starting at "They were an absolute powerhouse". |
+| Hooks | Five posts of this story (Dec6qPrN1C3 4.5K, Dejc64CxyUM 502, DegnZBTqc0g 174, DehaV1ER2jt 128, DeebnhJKWNG 120). The "look at your oldest childhood photos" hook beats starting at "They were an absolute powerhouse". |
 
 <sub>Measured: a cut every 0.96 s (p10 0.24 s, p90 1.76 s), 2.5 whips and 0.5 flashes per 10 s, saturation 0.39, contrast 0.92, crushed blacks · 108 BPM, 1.02 hits/s, 28% of changes on a hit (chance 20%), drop at 41.6 s with a cut on it, -14.2 LUFS (range 2.6 LU), VO 176 wpm</sub>
 

@@ -11,7 +11,7 @@
   "file": "footage/voice.wav"
  },
  "music": {
-  "generate": "pulse",
+  "generate": "drill",
   "seed": 1
  },
  "captions": true,

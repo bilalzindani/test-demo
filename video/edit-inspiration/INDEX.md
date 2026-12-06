@@ -7,16 +7,16 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 5 | [DbDyLzSRqMI](https://www.instagram.com/reel/DbDyLzSRqMI/) | _campstudios | "History is repeating itself", the new Renaissance essay (10M plays) | essay, archive | 91 | 0.88 s | 118 | 187 | 10.3M |  |
 | 5 | [DeiAwS6pZPo](https://www.instagram.com/reel/DeiAwS6pZPo/) | versionzeromedia | Lisa Su took AMD from $2B to $1T (9.8M plays) | archive | 75 | 1.01 s | 136 | 182 | 9.8M |  |
 | 5 | [Dekk0RdK0Dq](https://www.instagram.com/reel/Dekk0RdK0Dq/) | versionzeromedia | Bernard Arnault bought Dior for one franc (2.2M) | archive | 61 | 0.91 s | 99 | 165 | 2.2M |  |
-| 5 | [DdHn0ELznRB](https://www.instagram.com/reel/DdHn0ELznRB/) | _campstudios | "Did you pass the test?", the circle test (1.7M plays) | essay | 46 | 0.89 s | 118 | 226 | 1.7M |  |
+| 5 | [DdHn0ELznRB](https://www.instagram.com/reel/DdHn0ELznRB/) | _campstudios | "Did you pass the test?", the circle test (1.7M plays) | essay | 46 | 0.89 s | 118 | 226 | 1.7M | [shots](breakdowns/DdHn0ELznRB.md) |
 | 5 | [DfhzVs8q9NH](https://www.instagram.com/reel/DfhzVs8q9NH/) | versionzeromedia | The traitorous eight - a boss so bad his team founded the chip industry (1.5M) | archive | 74 | 0.81 s | 103 | 179 | 1.5M |  |
 | 5 | [DgGimxlsfU8](https://www.instagram.com/reel/DgGimxlsfU8/) | versionzeromedia | Rick Rubin and taste (1.2M) | archive, essay | 89 | 0.79 s | 129 | 187 | 1.2M |  |
 | 5 | [DgbJBIDNXJu](https://www.instagram.com/reel/DgbJBIDNXJu/) | versionzeromedia | Virgil Abloh's 3% rule (893K) | archive | 115 | 0.86 s | 99 | 185 | 893K |  |
 | 5 | [DgSLJJNO95L](https://www.instagram.com/reel/DgSLJJNO95L/) | founded | Lisa Su, AMD to $1T - "her rival is her cousin" (450K) | founder, archive | 84 | 1.05 s | 144 | 168 | 450K |  |
-| 5 | [DdtZNG9PXkP](https://www.instagram.com/reel/DdtZNG9PXkP/) | daizyywho | "This is Daisy. She's not famous." - the introduction reel (395K) | joy, essay | 34 | 2.43 s | 112 | 162 | 395K |  |
+| 5 | [DdtZNG9PXkP](https://www.instagram.com/reel/DdtZNG9PXkP/) | daizyywho | "This is Daisy. She's not famous." - the introduction reel (395K) | joy, essay | 34 | 2.43 s | 112 | 162 | 395K | [shots](breakdowns/DdtZNG9PXkP.md) |
 | 5 | [De9ykdsOC_X](https://www.instagram.com/reel/De9ykdsOC_X/) | founded | One birthday photo, $100B in companies (394K) | founder, archive | 87 | 1.12 s | 123 | 193 | 394K |  |
 | 5 | [DfFZ1E8ufOG](https://www.instagram.com/reel/DfFZ1E8ufOG/) | founded | Three teenagers, a $1B AI startup (223K) | founder | 71 | 0.92 s | 172 | 181 | 223K |  |
 | 5 | [DezQyS-OF2I](https://www.instagram.com/reel/DezQyS-OF2I/) | founded | The FBI raided him; a year later $2B (158K) | founder, archive | 91 | 0.94 s | 129 | 175 | 158K |  |
-| 5 | [DdBsE5cu0Gu](https://www.instagram.com/reel/DdBsE5cu0Gu/) | lohitvisuals | "Who is Lohit" → "This is Lohit", the one-year recap (his most played) | kinetic, cinematic | 61 | 1.44 s | 162 | 145 | 156K |  |
+| 5 | [DdBsE5cu0Gu](https://www.instagram.com/reel/DdBsE5cu0Gu/) | lohitvisuals | "Who is Lohit" → "This is Lohit", the one-year recap (his most played) | kinetic, cinematic | 61 | 1.44 s | 162 | 145 | 156K | [shots](breakdowns/DdBsE5cu0Gu.md) |
 | 5 | [Dc_0o-nIKYF](https://www.instagram.com/reel/Dc_0o-nIKYF/) | _campstudios | "A bet" - the Wabi case study that made the boss shave his head | essay | 73 | 1.16 s | 123 | 204 | 142K |  |
 | 5 | [Dgd6-DiIQZg](https://www.instagram.com/reel/Dgd6-DiIQZg/) | founded | Kellogg's paid him $600M to stop (141K) | founder | 83 | 0.78 s | 123 | 187 | 141K |  |
 | 5 | [DeeUr6PvlBS](https://www.instagram.com/reel/DeeUr6PvlBS/) | daizyywho | Shoes sponsorship, "Let's see where they take her" (88K) | joy | 25 | 4.25 s | 112 | 146 | 88K |  |

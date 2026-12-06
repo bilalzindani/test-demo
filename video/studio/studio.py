@@ -25,7 +25,7 @@ The chain, and the command for each step (projects/<slug>/ holds everything a pr
   6  posting    post <slug> [--draft]                cover candidates with the profile grid's crop marked; then post.md
                 all <slug>                           footage → plan → draft → render → measure → listen → post
 
-Music without a song: score <kind> <out.wav> generates a royalty-free bed (phonk, pulse, bounce, epic) with an
+Music without a song: score <kind> <out.wav> generates a royalty-free bed (phonk, drill, pulse, bounce, epic) with an
 intro, a build, a stop and a drop; edit.json {"music": {"generate": "<kind>"}} does it inside a project.
 """
 from __future__ import annotations
@@ -222,7 +222,7 @@ def main():
         p.add_argument("--draft", action="store_true")
         p.set_defaults(fn=fn)
     p = sub.add_parser("score")
-    p.add_argument("kind", choices=["phonk", "pulse", "bounce", "epic"])
+    p.add_argument("kind", choices=["phonk", "drill", "pulse", "bounce", "epic"])
     p.add_argument("out")
     p.add_argument("--bpm", type=float)
     p.add_argument("--seed", type=int, default=1)

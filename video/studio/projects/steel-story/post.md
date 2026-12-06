@@ -1,60 +1,39 @@
 # steel-story: posting
 
-`python3 studio.py post steel-story` picks cover candidates (render/steel-story/covers.jpg, cover_1..3.jpg). Choose one, then
-fill this in.
-
 ## Before it goes up
 
-- [ ] `studio.py measure steel-story`: every flag in render/steel-story/measure.md is a choice, not an accident
-- [ ] `studio.py listen steel-story`: no sound cue buried, the voice clear over the music, nothing clipping
-- [ ] watched once on a phone, with sound and without it (most people start with the sound off: the words on
-      screen must carry the hook alone)
-- [ ] the first frame works as a still: no black, no blur, no half a transition
-- [ ] credits: footage, music and any archive sources named in the caption or the end card
+- [x] `studio.py measure steel-story` flags these:
+  - slower cutting than the library's archive reels (1.31 s a shot vs 0.81–1.06): a choice, because the lines are
+    short and each needs its picture to land
+  - less saturation and contrast: the source film is graded teal and soft, and the archive grade keeps it
+  - a flatter loudness range (1.2 LU): a 24 s piece with no quiet part
+- [x] `studio.py listen steel-story`: the voice sits 8.1 dB over the music; one boom at 18.5 s
+- [ ] replace the scratch voice with a recorded one
+- [x] credits: on the end card; the caption's last line
 
 ## Cover
 
-Instagram shows a vertical reel as a 3:4 crop of its middle on the profile grid: the dashed box on covers.jpg.
-The words and the face have to be inside it.
-
-- Cover: render/steel-story/cover_?.jpg, at ___ s · words on it: ___
+`post` ranks the "free software" frame first (sharp, with words), but at thumbnail size the red "free" disappears
+against his face and shirt. The cover is candidate #3 instead: "2012" in red over the blue, smoky city
+(render/steel-story/cover_3.jpg, 0.5 s). It reads at any size and is the hook's own frame. The title card (21.9 s)
+is the alternative for a profile grid of films.
 
 ## Caption
 
-Formulas from the library (they all work on the first line, which is all that shows before "more"):
-
-| formula | example from the library |
-|---|---|
-| the question back to the viewer | "so, did you pass the test?" (1.7M) |
-| the story in one line, then the long version | "Kodak invented the digital camera and it still lost to it. Steven Sasson built the first one in 1975…" |
-| a comment trigger for a DM or a longer cut | "comment "salad" for the full breakdown" |
-| the person in third person | "This is Daisy." |
-| a message from someone | "9 months ago, I quit my job with one goal. a message from @…" (60K; four other captions of the same edit 133–8K) |
-
-1. First line:
-2. Body (2–4 short lines; the story's numbers and names):
-3. Credit line:
-4. Hashtags (3–5, specific to the subject, not #reels #viral):
+1. First line: **A studio made a sci-fi film and gave every frame away.**
+2. Body:
+   - Tears of Steel (2012) was made by the Blender Foundation with free software.
+   - The film, the raw footage and the effects files are all free to use, remix and even sell. The only condition
+     is credit.
+   - This edit is cut from it.
+3. Credit line: Footage: Tears of Steel, Blender Foundation, mango.blender.org (CC-BY 3.0)
+4. Hashtags: #videoediting #blender #opensource #shortfilm #editingpractice
 
 ## Hook variants to re-post
 
-The same edit with a different first line or caption is a fair test: the library's channels do it, and the plays
-of one edit swing by 5× to 400× (edit-inspiration/HOOKS.md). The swing also comes from timing and luck:
-"Look at your oldest childhood photos" got 4.5K once and 120 another time. So a test needs two or three
-posts per hook before it says anything.
-
-| version | opening line (spoken or on screen) | caption first line | cover | posted | plays after 48 h |
+| version | opening line | caption first line | cover | posted | plays after 48 h |
 |---|---|---|---|---|---|
-| A | | | | | |
-| B | | | | | |
-| C | | | | | |
+| A | "In 2012, a small team in Amsterdam made a science fiction film." | A studio made a sci-fi film and gave every frame away. | cover_3 (2012) | | |
+| B | "Look at this shot. You're allowed to use it." | Free footage that you can even sell. | the title card | | |
 
-To make a hook variant: change the first `text` cue or the first `say` line in edit.json (or swap the first shot),
-then `studio.py render steel-story` again and rename the file.
-
-## Formats
-
-The story channels post the same edit in the frame it was cut for, not always 9:16: @_campstudios posts 4:3,
-@versionzeromedia 4:5, 16:9 and 1:1. A 4:3 or 4:5 reel shows bars in the reels feed but reads as "a film", and fills
-more of the profile grid. Re-render in another format by changing `"format"` in edit.json; check the crops with
-`studio.py reframe steel-story`.
+To make B: put the line in vo.txt, regenerate the voice, change the first `say` in edit.json, and render.

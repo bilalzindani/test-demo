@@ -10,8 +10,8 @@
   "file": "footage/voice.wav"
  },
  "music": {
-  "generate": "pulse",
-  "seed": 3
+  "generate": "drill",
+  "seed": 1
  },
  "captions": false,
  "watermark": "YOUR MARK",

@@ -6,7 +6,7 @@ Medians of the studied reels (24): 12 s long, a cut every 3.05 s, 1.3 whips per 
 
 ### "This is Daisy. She's not famous." - the introduction reel (395K)
 
-[DdtZNG9PXkP](https://www.instagram.com/reel/DdtZNG9PXkP/) · 2026-09-25 · 9:16 · 34 s · 395K plays · 13K likes · relevance 5/5
+[DdtZNG9PXkP](https://www.instagram.com/reel/DdtZNG9PXkP/) · 2026-09-25 · 9:16 · 34 s · 395K plays · 13K likes · relevance 5/5 · **[shot-by-shot breakdown](../breakdowns/DdtZNG9PXkP.md)**
 
 Her breakout. A 34 s self-introduction in the third person, written to be honest ("she has 90 followers … she has no idea what she's doing"). Her name in handwriting on a red board, small framed clips on white (a mini-gallery of her life), a lined notebook page that writes "she's been a creat…", a film strip of her photos, a sky with a paper plane, a green cartoon blob shrugging, a three-way split of her in different rooms, and a big rag-doll hug at the end.
 
@@ -27,6 +27,8 @@ Her breakout. A 34 s self-introduction in the third person, written to be honest
 - Clips framed small on white make a montage feel like a scrapbook
 
 <sub>Measured: a cut every 2.43 s (p10 1.00 s, p90 5.15 s), 3.5 whips and 0.0 flashes per 10 s, saturation 0.22, contrast 0.78 · 112 BPM, 1.12 hits/s, 46% of changes on a hit (chance 22%), drop at 23.7 s with a cut on it, -14.1 LUFS (range 5.6 LU), VO 162 wpm</sub>
+
+<sub>Heard (tools/listen.py): [['lofi', 0.53], ['drill', 0.45], ['edm', 0.01]], [['dreamy', 0.43], ['energetic', 0.28], ['tense', 0.15]], key C# minor; 17.66 sound effects per 10 s: record scratch ×17, bass note ×13, glitch ×12, pop ×9, kick drum ×3, tick ×2</sub>
 
 <sub>Opening line: “this is Daisy.”</sub>
 

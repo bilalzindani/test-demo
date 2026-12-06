@@ -148,13 +148,14 @@ Measured with tools/listen.py on six of the most played reels:
     intro has 16
   - the essays have 0–5
 - **In voice-led reels the cut follows the voice, not an effect.**
-  - with the voice's leak removed, only 4–27% of picture changes have a non-voice sound within 0.1 s
+  - with the voice's leak removed, only 1–28% of picture changes have a non-voice sound within 0.1 s (founded's
+    Lisa Su: 1 of 101)
   - over the whole library, 18–29% of changes land on a sound hit, about what chance gives (19–26%)
   - effects mark the big moments only: a whoosh on a whip, an impact and a sub on the drop, a pop under each
     sticker (daizy), a soft hit on a red card (founded)
 - **A tool limit.** Under a fast voiceover the separation leaks: consonants come through as clicks that CLAP calls
-  "record scratch" or "glitch". listen.py leaves out any hit the voice drowns by 8 dB or more (28–149 per reel
-  above). Even so, "record scratch" stays the most common label on the lofi reels, which may be the beat's vinyl
+  "record scratch" or "glitch". listen.py leaves out any hit the voice is more than 4 dB louder than (36–159 per
+  reel above). The 4 dB line comes from a control test: our own render with one known boom under the voice. Even so, "record scratch" stays the most common label on the lofi reels, which may be the beat's vinyl
   crackle, so read those labels as "a click".
 - **lohit's sound-design pieces** ("Use headphones") give every shot its own ambience bed and at least one foley
   sound on top of the music. That is the next level after whooshes.

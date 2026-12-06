@@ -1,57 +1,52 @@
 # steel-story: brief
 
-Style **archive** · format **4:5** · `python3 studio.py refs archive` lists the library reels to study first.
+Style **archive** · format **4:5** · a worked example of the whole chain, cut from footage anyone may use.
 
 ## The idea in one line
 
-> Who + what happens + why anyone would care. If it does not fit in one line, it is two videos.
+> A film studio made a sci-fi movie and then gave every frame of it away, so here is an edit of it, made with its
+> own footage.
 
 ## Who it is for, and what they get
 
-- **Viewer:** (one person, specific: "a freelance editor with 2K followers", not "creators")
-- **They leave with:** a laugh / a feeling / one thing they did not know / a reason to follow
-- **Why now:** (a trend, a date, a question people are asking)
+- **Viewer:** an editor or a creator who needs footage to practise on and does not know that open movies exist.
+- **They leave with:** one thing they did not know (the footage is free and they may even sell what they make
+  with it), and the place to get it.
+- **Why now:** every editing course says "practise", but practice footage costs money or permission.
 
-## Hooks: write three, pick one, keep the others to re-post
+## Hooks: three kinds
 
-The first second decides the rest. The library's story channels re-post one edit with a new first line or caption,
-and the same picture swings 5× to 400× in plays (edit-inspiration/HOOKS.md). Write three different kinds:
+| | kind | line | why |
+|---|---|---|---|
+| A | a number and a turn | "In 2012, a small team in Amsterdam made a science fiction film." | the year and the place make it a story; it sounds like a versionzero opening (Lisa Su, Arnault) |
+| B | a "look at" | "Look at this shot. You're allowed to use it." | points at the screen; the Kodak "look at your oldest photos" form |
+| C | a contradiction | "This sci-fi film cost millions, and it's free." | a number that should not be true; but we do not know the budget, so it would need checking before use |
 
-| kind | what it does | from the library |
-|---|---|---|
-| a task | asks the viewer to do something in the first second | "Quick question: if you were in a circle and told to draw something, what would you draw?" (1.7M) |
-| a "look at" | points at something the viewer owns | "Look at your oldest childhood photos." (4.5K vs 128 for the version that opens on the company) |
-| a number that should not be true | a price, a time, a ratio | "Bought Dior for one franc" · "$12 million a month, on purpose" |
-| a person + a turn | someone, then the twist, in one breath | "This guy intentionally let the Russian mob steal from his own company" |
-| this is X | third person self-introduction with a small honest number | "This is Daisy. She's not famous. She has 90 followers." (395K) |
-| a message from | someone else's voice opens it | "a message from @…" captioned version 60K vs 133 to 8K for four other captions of the same edit |
-
-1. **A:**
-2. **B:**
-3. **C:**
-
-Opening frame for the hook (what is on screen in the first 0.5 s, before a word is understood):
+Chosen: **A**, because every fact in it is checkable. B is the re-post variant. C is not used until the budget is
+confirmed.
 
 ## The shape
 
-Pick the structure of the style (README.md → "Styles"), then fill it in:
-
 | part | seconds | what happens | the feeling |
 |---|---|---|---|
-| hook | 0–2 | | |
-| set-up | | | |
-| turn / build | | | |
-| payoff / drop | | | |
-| ending | | | the last line or frame: a loop back to the start, a question, or the audience ("here's to the 2030s") |
+| hook | 0–2.7 | the year and the team, over the ruined city | "this is a story" |
+| set-up | 2.7–7.2 | what the film is: robots, a ruined city, a love story | the world, fast |
+| turn | 7.2–11.2 | every effect made with free software; "Then they did what no studio does" | a question opens |
+| payoff | 11.2–20.2 | they gave it all away, the film, the footage, every file; anyone can cut it, remix it, sell it; one condition | surprise, then permission |
+| ending | 20.2–23.6 | "So I just did." over the title and the credit | the edit is the proof; it loops into the idea |
 
-Length: the library's median for archive (README.md → "Numbers") is the starting point, not a rule.
+The library's archive reels run 57–88 s. This one is 24 s on purpose: one idea, no chapters.
 
 ## References
 
-From `studio.py refs archive`: the 2–3 reels this one borrows from, and exactly what it takes from each.
-
-- [ ] reel · what we take (a transition, a hook form, a grade, a sound move)
+- [x] DeiAwS6pZPo (@versionzeromedia, Lisa Su, 9.8M): a number in the first line, red serif on the key word, archive
+  under a narrator
+- [x] Dekk0RdK0Dq (@versionzeromedia, Arnault, 2.2M): short declarative sentences, a turn ("Then…")
+- [x] DgSLJJNO95L (@founded): end on the subject's own line, quiet
 
 ## Constraints
 
-Where and when it can be filmed, who is in it, what music can be licensed (or `"music": {"generate": …}`), the deadline.
+- **Footage:** *Tears of Steel* (Blender Foundation, mango.blender.org), CC-BY 3.0. The credit goes on the end card
+  and in the caption.
+- **Voice:** a scratch voice (Piper) to time the cut. Record a real one before posting.
+- **Music:** generated (`"generate"`), so nothing to license.

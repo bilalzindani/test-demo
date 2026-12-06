@@ -75,7 +75,7 @@ The same edit was posted the same day as DdHA-AkRkVw and got 38× fewer plays th
 | 128 | [DehaV1ER2jt](https://www.instagram.com/reel/DehaV1ER2jt/) | 2026-10-15 | They were an absolute powerhouse that printed money every time you wanted to capture a memory. | Steven Sasson built the first digital camera in 1975, at 24. His bosses called it cute and… |
 | 120 | [DeebnhJKWNG](https://www.instagram.com/reel/DeebnhJKWNG/) | 2026-10-14 | Look at your oldest childhood photos. | Kodak invented the digital camera and it still lost to it. Steven Sasson built the first o… |
 
-Six posts of this story (Dec6qPrN1C3 4.5K, Dejc64CxyUM 502, DegnZBTqc0g 174, DehaV1ER2jt 128, DeebnhJKWNG 120). The "look at your oldest childhood photos" hook beats starting at "They were an absolute powerhouse".
+Five posts of this story (Dec6qPrN1C3 4.5K, Dejc64CxyUM 502, DegnZBTqc0g 174, DehaV1ER2jt 128, DeebnhJKWNG 120). The "look at your oldest childhood photos" hook beats starting at "They were an absolute powerhouse".
 
 ## Dwayne Johnson and $7 (39K)
 
