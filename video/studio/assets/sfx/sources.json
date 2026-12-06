@@ -1,0 +1,3 @@
+{
+ "_doc": "Library sound effects used by the v2 mix. All CC0. tools/fetch_sfx.py downloads them into assets/sfx/<key>.wav."
+}

@@ -1,0 +1,418 @@
+{
+ "slug": "steel-demo",
+ "title": "Steel demo",
+ "format": "9:16",
+ "fps": 30,
+ "style": "kinetic",
+ "clips": {
+  "steel": "../../cache/stock/tears_of_steel_1080p.mov"
+ },
+ "music": {
+  "generate": "phonk",
+  "seed": 3
+ },
+ "length": 32.6,
+ "shots": [
+  {
+   "clip": "steel",
+   "shot": 14,
+   "beats": 2,
+   "x": 0.5,
+   "frame": "fit"
+  },
+  {
+   "clip": "steel",
+   "shot": 22,
+   "beats": 2,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 17,
+   "beats": 2,
+   "x": 0.58
+  },
+  {
+   "clip": "steel",
+   "shot": 20,
+   "beats": 2,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 24,
+   "beats": 2,
+   "x": 0.2
+  },
+  {
+   "clip": "steel",
+   "shot": 21,
+   "beats": 2,
+   "x": 0.78
+  },
+  {
+   "clip": "steel",
+   "shot": 26,
+   "beats": 2,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 29,
+   "beats": 2,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 57,
+   "beats": 1,
+   "x": 0.55
+  },
+  {
+   "clip": "steel",
+   "shot": 59,
+   "beats": 1,
+   "x": 0.4
+  },
+  {
+   "clip": "steel",
+   "shot": 62,
+   "beats": 1,
+   "x": 0.4
+  },
+  {
+   "clip": "steel",
+   "shot": 63,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 64,
+   "beats": 1,
+   "x": 0.52
+  },
+  {
+   "clip": "steel",
+   "shot": 69,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 70,
+   "beats": 1,
+   "x": 0.55
+  },
+  {
+   "clip": "steel",
+   "shot": 73,
+   "beats": 1,
+   "x": 0.25
+  },
+  {
+   "clip": "steel",
+   "shot": 75,
+   "beats": 1,
+   "x": 0.4
+  },
+  {
+   "clip": "steel",
+   "shot": 77,
+   "beats": 1,
+   "x": 0.45
+  },
+  {
+   "clip": "steel",
+   "shot": 78,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 79,
+   "beats": 1,
+   "x": 0.55
+  },
+  {
+   "clip": "steel",
+   "shot": 80,
+   "beats": 1,
+   "x": 0.55
+  },
+  {
+   "clip": "steel",
+   "shot": 49,
+   "beats": 1,
+   "x": 0.3
+  },
+  {
+   "clip": "steel",
+   "shot": 76,
+   "beats": 1,
+   "x": 0.45
+  },
+  {
+   "clip": "steel",
+   "shot": 108,
+   "beats": 2,
+   "x": 0.72
+  },
+  {
+   "clip": "steel",
+   "shot": 102,
+   "beats": 0.5,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 101,
+   "beats": 0.5,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 103,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 110,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 111,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 104,
+   "beats": 0.5,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 105,
+   "beats": 0.5,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 106,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 116,
+   "beats": 2,
+   "x": 0.5,
+   "speed": "ramp"
+  },
+  {
+   "clip": "steel",
+   "shot": 96,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 98,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 47,
+   "beats": 0.5,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 95,
+   "beats": 0.5,
+   "x": 0.4
+  },
+  {
+   "clip": "steel",
+   "shot": 50,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 53,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 45,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 39,
+   "beats": 2,
+   "x": 0.5,
+   "speed": "ramp"
+  },
+  {
+   "clip": "steel",
+   "shot": 36,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 35,
+   "beats": 0.5,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 38,
+   "beats": 0.5,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 34,
+   "beats": 1,
+   "x": 0.6
+  },
+  {
+   "clip": "steel",
+   "shot": 46,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 99,
+   "beats": 2,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 92,
+   "beats": 1,
+   "x": 0.72
+  },
+  {
+   "clip": "steel",
+   "shot": 91,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 119,
+   "beats": 0.5,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 112,
+   "beats": 0.5,
+   "x": 0.6
+  },
+  {
+   "clip": "steel",
+   "shot": 120,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 87,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 94,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 97,
+   "beats": 2,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 82,
+   "beats": 2,
+   "x": 0.6
+  },
+  {
+   "clip": "steel",
+   "shot": 90,
+   "beats": 2,
+   "x": 0.65
+  },
+  {
+   "clip": "steel",
+   "shot": 85,
+   "beats": 2,
+   "x": 0.3
+  },
+  {
+   "kind": "black",
+   "beats": 6
+  }
+ ],
+ "text": [
+  {
+   "at": "beat:2",
+   "beats": 3,
+   "words": "THE CITY FELL"
+  },
+  {
+   "at": "beat:20",
+   "beats": 6,
+   "words": "THEY ERASED EVERYTHING",
+   "accent": [
+    "EVERYTHING"
+   ]
+  },
+  {
+   "at": "drop",
+   "beats": 2,
+   "words": "FIGHT BACK",
+   "accent": [
+    "BACK"
+   ]
+  },
+  {
+   "at": "shot:59",
+   "beats": 6,
+   "words": "TEARS OF STEEL",
+   "kind": "title",
+   "per": "all",
+   "y": 0.47
+  },
+  {
+   "at": "shot:59",
+   "beats": 6,
+   "words": "Footage: Blender Foundation \u00b7 mango.blender.org \u00b7 CC-BY",
+   "kind": "label",
+   "per": "all",
+   "y": 0.62
+  }
+ ],
+ "sfx": [
+  {
+   "at": "shot:59",
+   "key": "boom_cinematic",
+   "why": "the title lands"
+  }
+ ]
+}

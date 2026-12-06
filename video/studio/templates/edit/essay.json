@@ -1,0 +1,40 @@
+{
+ "_how": "Voice-led: record voice.wav from script.md, then each shot starts on the first word of its `say` phrase. Captions come from the voiceover, three words at a time. Jump zooms on the talking head. Fill in after the shoot: run `studio.py footage <slug>`, look at build/footage/*.jpg and name each shot by {\"clip\": name, \"shot\": id} or {\"clip\": name, \"in\": seconds}. Fields: see video/studio/README.md.",
+ "fps": 30,
+ "style": "essay",
+ "clips": {
+  "talk": "footage/talk.mp4",
+  "desk": "footage/desk.mp4",
+  "prop": "footage/prop.mp4"
+ },
+ "voice": {
+  "file": "footage/voice.wav"
+ },
+ "music": {
+  "generate": "pulse",
+  "seed": 1
+ },
+ "captions": true,
+ "accent_words": [],
+ "shots": [
+  {
+   "clip": "talk",
+   "say": "first words of the hook",
+   "_shot": "S1"
+  },
+  {
+   "clip": "desk",
+   "say": "first words of line two"
+  },
+  {
+   "clip": "prop",
+   "say": "first words of line three"
+  },
+  {
+   "clip": "talk",
+   "say": "first words of the payoff"
+  }
+ ],
+ "text": [],
+ "sfx": []
+}

@@ -1,0 +1,46 @@
+{
+ "_how": "Voice-led founder story: moody full-bleed B-roll alternating with archive clips framed small on black (frame: fit), solid red date cards between chapters, a brand mark on every frame. Fill in after the shoot: run `studio.py footage <slug>`, look at build/footage/*.jpg and name each shot by {\"clip\": name, \"shot\": id} or {\"clip\": name, \"in\": seconds}. Fields: see video/studio/README.md.",
+ "fps": 30,
+ "style": "founder",
+ "clips": {
+  "broll": "footage/broll.mp4",
+  "archive1": "footage/archive1.mp4"
+ },
+ "voice": {
+  "file": "footage/voice.wav"
+ },
+ "music": {
+  "generate": "pulse",
+  "seed": 3
+ },
+ "captions": false,
+ "watermark": "YOUR MARK",
+ "shots": [
+  {
+   "clip": "broll",
+   "say": "first words of the hook",
+   "_shot": "S1"
+  },
+  {
+   "clip": "archive1",
+   "say": "first words of line two",
+   "frame": "fit"
+  },
+  {
+   "kind": "card",
+   "say": "the year line",
+   "text": "2004",
+   "text_kind": "title"
+  }
+ ],
+ "text": [
+  {
+   "at": "say:a billion",
+   "words": "$1B",
+   "accent": [
+    "$1B"
+   ]
+  }
+ ],
+ "sfx": []
+}

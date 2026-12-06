@@ -1,0 +1,44 @@
+{
+ "_how": "Voice-led over archive, news and interview footage. Only the key words go on screen (text cues at \"say:<phrase>\", shown while it is said): one or two words in an italic serif, the key word in red. A grainy, muted film grade, slow pushes, a dip to black between chapters. Fill in after the shoot: run `studio.py footage <slug>`, look at build/footage/*.jpg and name each shot by {\"clip\": name, \"shot\": id} or {\"clip\": name, \"in\": seconds}. Fields: see video/studio/README.md.",
+ "fps": 30,
+ "style": "archive",
+ "clips": {
+  "archive1": "footage/archive1.mp4",
+  "interview": "footage/interview.mp4"
+ },
+ "voice": {
+  "file": "footage/voice.wav"
+ },
+ "music": {
+  "generate": "pulse",
+  "seed": 2
+ },
+ "captions": false,
+ "shots": [
+  {
+   "clip": "archive1",
+   "say": "first words of the hook",
+   "_shot": "S1"
+  },
+  {
+   "clip": "interview",
+   "say": "first words of line two",
+   "frame": "fit"
+  }
+ ],
+ "text": [
+  {
+   "at": "say:1998",
+   "words": "1998",
+   "kind": "label"
+  },
+  {
+   "at": "say:two billion",
+   "words": "$2 billion",
+   "accent": [
+    "$2"
+   ]
+  }
+ ],
+ "sfx": []
+}

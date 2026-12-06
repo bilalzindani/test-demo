@@ -1,0 +1,174 @@
+{
+ "_doc": "A voice-led test of the studio: the true story of the footage itself, in the archive style (@versionzeromedia), 4:5. The voice is a scratch voice (python3 -m piper, see README.md) - it is not committed; regenerate it from vo.txt.",
+ "slug": "steel-story",
+ "title": "Steel story",
+ "format": "4:5",
+ "fps": 30,
+ "style": "archive",
+ "clips": {
+  "steel": "../../cache/stock/tears_of_steel_1080p.mov"
+ },
+ "voice": {
+  "file": "footage/voice.wav",
+  "script": "In 2012, a small team in Amsterdam made a science fiction film. Robots. A ruined city. A love story. Every effect was made with free software. Then they did what no studio does. They gave it all away. The film. The raw footage. Every single file. Anyone can cut it, remix it, even sell it. They ask for one line. Credit the Blender Foundation. So I just did."
+ },
+ "music": {
+  "generate": "pulse",
+  "seed": 2
+ },
+ "captions": false,
+ "tail": 2.6,
+ "shots": [
+  {
+   "clip": "steel",
+   "shot": 14,
+   "say": "In 2012",
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 5,
+   "say": "a small team in Amsterdam",
+   "x": 0.42
+  },
+  {
+   "clip": "steel",
+   "shot": 97,
+   "say": "made a science fiction film",
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 50,
+   "say": "Robots",
+   "x": 0.4
+  },
+  {
+   "clip": "steel",
+   "shot": 60,
+   "say": "A ruined city",
+   "x": 0.36
+  },
+  {
+   "clip": "steel",
+   "shot": 65,
+   "say": "A love story",
+   "x": 0.38
+  },
+  {
+   "clip": "steel",
+   "shot": 9,
+   "say": "Every effect",
+   "x": 0.45
+  },
+  {
+   "clip": "steel",
+   "shot": 11,
+   "say": "made with free software",
+   "x": 0.4
+  },
+  {
+   "clip": "steel",
+   "shot": 64,
+   "say": "Then they did",
+   "x": 0.55
+  },
+  {
+   "clip": "steel",
+   "shot": 39,
+   "say": "They gave it all away",
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 13,
+   "say": "The film",
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 45,
+   "say": "The raw footage",
+   "x": 0.45
+  },
+  {
+   "clip": "steel",
+   "shot": 47,
+   "say": "Every single file",
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 103,
+   "say": "Anyone can cut it",
+   "x": 0.42
+  },
+  {
+   "clip": "steel",
+   "shot": 102,
+   "say": "remix it",
+   "x": 0.32
+  },
+  {
+   "clip": "steel",
+   "shot": 116,
+   "say": "even sell it",
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 62,
+   "say": "They ask for one line",
+   "x": 0.45
+  },
+  {
+   "clip": "steel",
+   "shot": 122,
+   "say": "Credit the Blender Foundation",
+   "x": 0.42
+  },
+  {
+   "kind": "black",
+   "say": "So I just did"
+  }
+ ],
+ "text": [
+  {
+   "at": "say:In 2012",
+   "words": "2012",
+   "accent": [
+    "2012"
+   ]
+  },
+  {
+   "at": "say:free software",
+   "words": "free software",
+   "accent": [
+    "free"
+   ]
+  },
+  {
+   "at": "say:one line",
+   "words": "one line",
+   "accent": [
+    "one"
+   ]
+  },
+  {
+   "at": "say:So I just did",
+   "words": "Tears of Steel",
+   "kind": "title",
+   "dur": 3.4,
+   "y": 0.46,
+   "size": 0.075
+  },
+  {
+   "at": "say:So I just did",
+   "words": "Footage: Blender Foundation · mango.blender.org · CC-BY",
+   "kind": "label",
+   "dur": 3.4,
+   "y": 0.6
+  }
+ ],
+ "sfx": []
+}

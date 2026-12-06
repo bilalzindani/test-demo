@@ -1,0 +1,1673 @@
+# Hand-written notes, one per reel, keyed by Instagram shortCode. Written after watching each reel (frame strips,
+# contact sheets, the measured numbers, the transcript) - the numbers say how fast, the notes say what and why.
+# Fields:
+#   title, category (creator-story | video-essay | mini-doc | founder-story | kinetic-edit | client-edit | podcast-clip |
+#     cinematic-broll | brand-collab | fashion | lifestyle | bts | bts-vlog | comedy | sound-design | agency-ad | motion-design),
+#   relevance (1-5 for video editing; motion design and single held shots score low),
+#   styles [the studio styles it teaches: kinetic, essay, joy, archive, founder, cinematic],
+#   summary, structure, look (grade and colour), type, transitions, sound, steal [moves worth reusing],
+#   repost_of (the same edit posted again - see HOOKS.md), hook_note (what the versions tell us about hooks),
+#   metrics_ok (false = the measured numbers describe a frame around the video, or there is no edit to measure),
+#   voiceover (set only to override the detector, e.g. false when song vocals were transcribed as a VO)
+
+# ───────────────────────────── @lohitvisuals ─────────────────────────────
+# A young Indian editor's account: a "10 days" self-intro series, client edits for creators, and After Effects
+# practice. The account to study for the kinetic style: black and white with one red, word-by-word type that
+# slams on the beat, cutouts and collage, and a talking head that keeps getting interrupted by graphics.
+
+DdBsE5cu0Gu:
+  title: '"Who is Lohit" → "This is Lohit", the one-year recap (his most played)'
+  category: creator-story
+  relevance: 5
+  styles: [kinetic, cinematic]
+  summary: A 61 s recap of a year, cut to a song (Tame Impala). It opens with stacked achievements (20+ job offers, 100+ inbound clients) as fast black-and-white collage cards with a magenta pop, then breathes into graded outdoor talking-head and b-roll of the same person, and ends on a podcast clip and a black "Lohit presents" card.
+  structure: Stat collage hook (0–5 s) → a black beat → warm outdoor b-roll under VO → a guest appearance on a podcast as the proof → black end card
+  look: Grey-scale collage with one hot magenta card; then natural green and warm outdoor grade
+  type: Small serif and condensed sans captions, low on frame; the collage cards carry the big words
+  transitions: Hard cuts on the music, a dip to black between the two halves
+  sound: A licensed song carries it; the VO sits on top in the second half
+  steal:
+    - Open on proof (numbers as collage cards), then tell the story
+    - Two halves with two looks (graphic, then cinematic), divided by one black beat
+
+Dd6Wj-gsUud:
+  title: '"I never won a watch", a story told in red kinetic type'
+  category: creator-story
+  relevance: 5
+  styles: [kinetic]
+  summary: 'The whole first half is typography: a WATCH title in chrome, red and white words that repeat, stack and slam across black ("one watch", "couldn''t fit", "I told my mind", "never", "postponed"), cut word by word to the VO. Then it cuts to him on a blue-grey seamless backdrop telling the payoff, with the watch as a cutaway.'
+  structure: Type-only hook → type-only story beats → studio talking head + product cutaway → payoff
+  look: Black, white and one red; the talking-head half is a cool blue-grey studio
+  type: Heavy condensed sans in red and white, repeated in rows (a word becomes a wall), sizes jump per word
+  transitions: Hard cuts on each word; type fills and clears the frame on the beat
+  sound: VO first person, kinetic type hits on each syllable, light whooshes
+  steal:
+    - Tell the setup with nothing but words on black, then show the face for the payoff
+    - Repeat a key word in rows to fill the frame ("ONE WATCH ONE WATCH ONE WATCH")
+
+DPbRwYWjmX9:
+  title: Day 5/10, "Steal like an artist" (collage explainer)
+  category: kinetic-edit
+  relevance: 4
+  styles: [kinetic]
+  summary: A 20 s VO explainer built from Pinterest-style collage. Grey paper background, cutout photos and torn magazine pieces slide in, "GO HUNT FOR INSPIRATION" in red stacked caps, then a blue-tinted cutout of him meditating on a ball between red stripes, and a big blue "steal like an artist" end card.
+  structure: Question ("when you can't think of ideas") → instruction → method (save, mix) → reframe ("that's not copying, that's how creativity") → title card
+  look: Warm grey paper, red stripes, a cobalt blue end card; cutouts in duotone blue
+  type: Small grey sentence-case lines for the VO; big red condensed caps for the command words
+  transitions: Collage pieces slide and stack on the beat; hard cut to the end card
+  sound: Fast VO (171 wpm) over a beat; paper and swipe sounds on each cutout
+  steal:
+    - Duotone cutout of the speaker composited into a graphic set
+    - The day-N series card at the end ("day-5 / steal like an artist") as a brand device
+
+DPT2R3DFas7:
+  title: Day 2/10, "Who is Lohit?"
+  category: creator-story
+  relevance: 4
+  styles: [kinetic]
+  summary: Red, white and cream graphic intro. "who is lohit" over red, a halftone cutout of his face, a red-lit silhouette with "DAY-1" and "but sometimes ideas take their own time", a red circle sun, then "simple visuals with a little more meaning … stick with you" and a "day-2 the start" card.
+  structure: Question hook → who I am (cutouts) → yesterday's failure (DAY-1 silhouette) → what I do → series card
+  look: Saturated red and cream, black silhouettes, halftone print textures
+  type: Light sans in mixed sizes, one word bigger per line; italic accents
+  transitions: Shapes wipe the frame (a circle, a radial pulse); text builds word by word
+  sound: VO (139 wpm) over a soft beat
+  steal:
+    - A silhouette against a single red light for the vulnerable line
+    - A radial ripple as a transition between thoughts
+
+DQt5Tt8Ei_V:
+  title: FightClub 04 promo, black and white with red
+  category: kinetic-edit
+  relevance: 5
+  styles: [kinetic]
+  summary: A 28 s self-promo for his editing cohort. He talks to camera in a varsity jacket in black and white; red frames, a red circle reveal around his face, a glitching "FIGHT CLUB" logo on red, rooftop b-roll with a tripod, and a red "24/7" stamp. Cuts every 0.8 s at 172 BPM.
+  structure: Self-intro → proof → manifesto lines → "24/7" stamp → invite
+  look: Pure black and white; red only for graphic elements (frames, circle, logo, numbers)
+  type: Small white lowercase for captions, bold red for the one stamped word
+  transitions: Red graphic wipes, a circle iris, punch-ins on the talking head, flash frames
+  sound: Fast VO (187 wpm) over a hard beat; impacts on the logo
+  steal:
+    - The red iris (a circle cut-out of the next shot) around the speaker's face
+    - Talking head in black and white, every graphic in one red
+
+DU0ZxkVjxHS:
+  title: Recreation of a motion edit (globe, "Across Europe")
+  category: motion-design
+  relevance: 1
+  styles: []
+  summary: After Effects practice, a 3D globe in clouds with "Lohit visuals presents" type. Motion design, not editing.
+  metrics_ok: false
+
+DUqHgApjw0G:
+  title: Recreation of a SaaS animation (light UI)
+  category: motion-design
+  relevance: 1
+  styles: []
+  summary: After Effects practice in a pale UI style ("Turn books into audio, any language, instantly"). Motion design, not editing.
+  metrics_ok: false
+
+DUvNmNYD2_k:
+  title: Recreation of a SaaS animation (lilac "Quick notes")
+  category: motion-design
+  relevance: 1
+  styles: []
+  summary: After Effects practice with a pink-lilac gradient and a notes UI. Motion design, not editing.
+  metrics_ok: false
+
+DSAFzJtjkZC:
+  title: '"Some nights glow differently", golden-light night city'
+  category: cinematic-broll
+  relevance: 4
+  styles: [cinematic]
+  summary: A 35 s mood piece, no VO. Silhouettes against a sodium-orange city at night, a rooftop figure, one black-and-white portrait with a big "KING" title, then darker and darker silhouettes to black.
+  structure: Mood open → portrait title → slow fade into darkness
+  look: Golden night (orange highlights, crushed blacks), one black-and-white insert
+  type: One huge title word, otherwise tiny centred lines
+  transitions: Hard cuts on the beat, a long fade to black at the end
+  sound: Song only
+  steal:
+    - Shoot silhouettes against city lights at blue hour; the grade does the rest (golden-night look)
+
+DOQqbKsjxLy:
+  title: Behind the scenes at a creator house ("3BHK")
+  category: bts-vlog
+  relevance: 3
+  styles: [essay]
+  summary: A talking-head intro in a home studio, then handheld BTS of setting up lights and a laptop, with italic serif words over the frame ("lights blinded us", "our journey begins", "behind every frame was chaos", "but together").
+  look: Natural indoor light, warm
+  type: White italic serif mixed with bold sans, one or two words, low centre
+  sound: VO (127 wpm) and room sound
+  steal:
+    - Italic serif keywords for a warm documentary voice
+
+DUik1WTDerZ:
+  title: Edit for a creator (Daniel Dalen), motivational
+  category: client-edit
+  relevance: 5
+  styles: [kinetic, essay]
+  summary: A 39 s client edit of a YouTuber's motivational monologue. Talking-head clips from different videos, each with a different grade (red-lit room, black and white, cyan night), big words over the face ("INSANE AMOUNT", "CONFUSION", "I OWN", "HOLY SH*T", "AM"), a fisheye crowd shot, and "trust the grind" on black.
+  structure: Pain → confusion → turn ("I own it") → euphoria (crowd, fisheye) → line on black
+  look: Mixed sources unified by heavy contrast; one colour per scene
+  type: Huge condensed caps, often half behind the subject (depth-masked), and small white serif captions
+  transitions: Hard cuts on words, punch-ins, a fisheye whip
+  sound: VO only from the source clips plus an underscore; hits on the big words
+  steal:
+    - Big word behind the speaker's head (text under a person mask)
+    - End on one quiet line on black after the loudest moment
+
+DQjljCbgPxq:
+  title: Edit for a creator (Mithil), red and grey cutouts
+  category: client-edit
+  relevance: 4
+  styles: [kinetic]
+  summary: A 15 s intro for another editor. Grey studio talking head, framed into a white square on red, a round crop, a "fightclub." logo card, a red-gelled shot, "nitin" in a red circle, and a red line "you don't get in until you're obsessed".
+  look: Desaturated grey with red graphic fields
+  type: Small lowercase red and grey, one word bigger
+  transitions: Frame-in-frame scale (the shot shrinks into a card), circle masks
+  sound: VO at 278 wpm (the same lines repeated); music bed
+  steal:
+    - Shrink the talking head into a card on a red field, then grow back
+
+DPRCyt2Dk48:
+  title: Day 1/10, a podcast clip (Raj Shamani) edited
+  category: podcast-clip
+  relevance: 4
+  styles: [essay]
+  summary: A 2 min podcast clip about how people become successful, cut with captions low on frame, b-roll inserts (a night street, a red pill "psychology" card, "MOVERS" kinetic type on white), and back to the two-shot.
+  structure: Question → answer in segments, each illustrated by one insert → back to the guest
+  look: The podcast's warm studio; inserts are cool night shots or white graphic cards
+  type: Bold yellow-white captions with one coloured word; a "MOVERS" vertical type card
+  sound: Podcast audio; music under the inserts only
+  steal:
+    - Long podcast clips stay watchable with one illustrative insert per idea
+
+DP1H_LajSBo:
+  title: Day 10/10, "End of a chapter" (life montage)
+  category: kinetic-edit
+  relevance: 4
+  styles: [kinetic, joy]
+  summary: The fastest edit in the account, a cut every 0.36 s. Friends, a night bike ride with light streaks, a concert, UNO cards, food, laughing faces, then a black-and-white close-up, all in 22 s.
+  structure: Montage at maximum pace → slow last shot
+  look: Mixed phone footage, punchy contrast, night shots with motion blur
+  transitions: Hard cuts on every half beat, motion-blur whips
+  sound: Song only, cuts on the hats
+  steal:
+    - A 0.3–0.4 s montage of a whole period of life, ending on one held shot
+
+DPv8daJFKvB:
+  title: Day 8/10, brand promo motion (supplement)
+  category: motion-design
+  relevance: 2
+  styles: []
+  summary: A short motion promo ("Everything starts with a question … a feeling that something's missing … you can wait for someone else to fix it") with a 3D brain, a calendar, blue diagonal wipes and a "GOOD VIBES" product shot.
+  type: Blue rounded sans, one bold word per line
+  transitions: Diagonal colour wipes
+  metrics_ok: false
+
+DO8cLijkS_W:
+  title: Apple UI animation recreation
+  category: motion-design
+  relevance: 1
+  styles: []
+  summary: macOS UI animation practice. Not editing.
+  metrics_ok: false
+
+DOn_GO0EcxE:
+  title: '"Watching without headphones should be illegal", sound design timeline'
+  category: sound-design
+  relevance: 5
+  styles: [cinematic]
+  summary: 'A travel montage (Faroe-style cliffs, waterfalls, a Canon lens, a road) shown above his Premiere timeline, with a "use headphones" card first. The timeline shows the point - dozens of stacked green audio clips: a sound for every shot (wind, water, footsteps, whooshes, the lens click).'
+  structure: Headphones card → montage with the timeline visible below
+  look: Natural travel grade, teal and green
+  sound: Dense sound design - ambience per shot, foley, whooshes between shots, risers into the drops
+  steal:
+    - Every shot gets its own ambience bed and at least one foley sound, not only the music
+    - '"Use headphones" as a hook for a sound-design piece'
+  metrics_ok: false
+
+DPWaH-ejge-:
+  title: Day 3/10, "Discipline" (gym, football pitch graphic, office)
+  category: kinetic-edit
+  relevance: 3
+  styles: [kinetic]
+  summary: A cyan-lit boxing gym with words over it ("discipline isn't … things"), a top-down football pitch graphic with "Goals / Results / a bridge", a cutout of him on blue with "keeps motivation", an office over-the-shoulder with "I worked to one", and a blue "day-3 discipline" card.
+  look: Teal gym, saturated green pitch, cobalt blue end card
+  type: Light sans words that land one per beat
+  transitions: Hard cuts between graphic and live action
+  sound: VO (156 wpm)
+  steal:
+    - Turn an abstract sentence into a literal graphic (a pitch with goals and a bridge)
+
+DONWv9QDExB:
+  title: '"Editing is a way of seeing", a day-in-the-life montage'
+  category: cinematic-broll
+  relevance: 3
+  styles: [cinematic]
+  summary: No VO. He gets up, walks through the house, a macro of an eye, hands on a keyboard, the editing timeline, an hourglass. Moody warm interiors.
+  transitions: Match cuts on motion (door, hands), macro inserts
+  sound: Song and foley (keys, footsteps)
+  steal:
+    - Macro inserts (eye, fingers, hourglass) between wide shots to pace a quiet montage
+
+DPYzDO0j2zR:
+  title: Day 4/10, documentary-style edit (Indian job market)
+  category: mini-doc
+  relevance: 4
+  styles: [archive]
+  summary: An 84 s news documentary. Election results footage, news anchors, a phone with a headline, screenshots of articles, a ministers' panel, then blue cards "DON'T CHASE DEGREES", "PORTFOLIO > MARKSHEET", "The world belongs to those who are skilled, not just schooled".
+  structure: News cold open → the problem in numbers and headlines → the twist → lesson cards
+  look: Broadcast footage as is, article screenshots on white, a cobalt blue card for the lessons
+  type: News lower thirds kept, lesson cards in bold white on blue
+  sound: VO (109 wpm), news audio stingers
+  steal:
+    - Headline screenshots as evidence cuts between archive clips
+
+DOTQ6-ICIxa:
+  title: '"Stories meet psychology through the cut", editing explainer'
+  category: creator-story
+  relevance: 4
+  styles: [essay]
+  summary: A talking head in a lavender tee, walking and gesturing in a home office, with gold serif keywords at chest height ("What makes a STORY unforgettable?", "EDITING isn't just a TOOL", "PSYCHOLOGY in every frame", "A single CUT can change EVERYTHING").
+  look: Warm natural light, soft
+  type: Gold serif caps for the keyword, white small sans for the rest, set beside the speaker
+  transitions: Jump cuts on the sentence, a cut to a second speaker for one line
+  sound: VO (145 wpm) with a light bed
+  steal:
+    - One gold serif keyword per sentence, set at chest height beside the speaker
+
+DPd5Vo4FQJZ:
+  title: Day 6/10, motion explainer for a client (Unblast)
+  category: motion-design
+  relevance: 2
+  styles: []
+  summary: A short motion piece ("Struggling to turn views … but does it convert?") with money graphics, a phone with an Instagram profile, and red question marks on black. Loops twice.
+  metrics_ok: false
+
+DOtBjmlEVrW:
+  title: Day 01 of After Effects
+  category: motion-design
+  relevance: 1
+  styles: []
+  summary: A clock, "productive" icons and an "achieve your goals" road animation. Practice.
+  metrics_ok: false
+
+DOa78kEEQ5h:
+  title: '"End of Beginning", black-and-white short film'
+  category: cinematic-broll
+  relevance: 4
+  styles: [cinematic]
+  summary: A 58 s silent short with a 2.35 letterbox. Black-and-white office scenes (a man at a desk, head in hands), then colour exteriors of friends meeting outside, a close-up of an eye, a phone, back to black and white.
+  look: Letterboxed, black and white for the past, warm colour for the present
+  transitions: Hard cuts, a cut from black and white to colour on the turn
+  sound: Score only
+  steal:
+    - Switch from black and white to colour at the turn of the story
+
+DPL5C_5kWid:
+  title: '"Minimal edit", personal brand ident'
+  category: motion-design
+  relevance: 2
+  styles: []
+  summary: A brand ident for "lohit visuals" - blackletter "visuals" on cobalt, a camera cutout, a poster collage, "crafting stories / with edits / vision legacy". Typographic motion, cut on the beat.
+  metrics_ok: false
+
+DPysM6TjElM:
+  title: Day 9/10, random animations (3D blocks, personal brand)
+  category: motion-design
+  relevance: 1
+  styles: []
+  summary: Three short AE studies (glowing cubes, a "PERSONAL BRAND" title, "My road to 10k using AI").
+  metrics_ok: false
+
+DPg5YL5jvP0:
+  title: Day 7/10, "here's the secret nobody tells" (masked man, red eye)
+  category: kinetic-edit
+  relevance: 3
+  styles: [kinetic]
+  summary: Black frame with red type ("here's the SECRET", "nobody tells"), question marks, a graphic eye bleeding red, a plague-masked man in a suit with red dots around him. Loops twice in 14 s.
+  look: Black with red only
+  type: Red heavy sans with a glow; outline question marks
+  sound: Music and hits
+  steal:
+    - A red-on-black teaser loop as a hook card before a series
+
+DOvkDU9ESNH:
+  title: Day 2 of After Effects (graphs, lower thirds)
+  category: motion-design
+  relevance: 1
+  styles: []
+  summary: Graph bars, lower thirds and a "like, comment and share" animation. Practice.
+  metrics_ok: false
+
+DPB71hVicGd:
+  title: Apple UI animation 2 (pov tutorial)
+  category: motion-design
+  relevance: 1
+  styles: []
+  summary: 'A "pov: you cook a little too hard" post mock-up and a pill UI animation. Practice.'
+  metrics_ok: false
+
+# ───────────────────────────── @_campstudios ─────────────────────────────
+# A creator studio's account: fast narrated essays (190–225 wpm) about culture, the internet and their own
+# projects. The account to study for the essay style: a picture for every phrase, small centred captions,
+# objects on a table photographed top-down, and the same edit re-posted with different hooks.
+
+DbDyLzSRqMI:
+  title: '"History is repeating itself", the new Renaissance essay (10M plays)'
+  category: video-essay
+  relevance: 5
+  styles: [essay, archive]
+  summary: The most played reel in the library. A 91 s essay arguing AI is the start of a new Renaissance, told at 187 wpm with a new picture every 0.9 s - a rocket launch, a news interview, a humanoid robot, Renaissance paintings, a skull, Dante, an old Windows desktop with "are changing" in a dialog box, the speaker at a desk, a laughing man, the Creation of Adam, a camera, a train window.
+  structure: Claim ("we are at the start of a new Renaissance") → evidence montage (now) → history montage (then) → the parallel → us (creators with cameras) → "here's to the 2030s"
+  look: Every source keeps its own colour; the speaker's shots are warm and soft; archive is left as is
+  type: Small white sans captions, two to four words, centred low; one word sometimes set large beside the picture
+  transitions: Hard cuts on the phrase; the paintings get slow push-ins
+  sound: VO wall to wall over a soft piano-and-pad bed (117 BPM); small whooshes on some cuts
+  steal:
+    - A literal picture for every phrase - when the VO says "a time", show a painting of that time
+    - Mix archive, art history and your own footage without matching their colour; the voice holds it together
+    - End on the audience ("here's to the 2030s") not on yourself
+
+DdHn0ELznRB:
+  title: '"Did you pass the test?", the circle test (1.7M plays)'
+  category: video-essay
+  relevance: 5
+  styles: [essay]
+  summary: A 46 s interactive essay on the Torrance creativity test. A sticky note with a circle, a clock, the speaker, felt-tip doodles on paper, a pen drawing a graph that falls, "STOP Asking Yourself" on a yellow note, sprinters, a cloud, paper cutout hands, a matchbox, the circle turned into a monster.
+  structure: Question to the viewer ("what would you draw?") → the test → what it says about you → the twist (creativity falls with age, a graph) → instruction → "did you pass?"
+  look: Warm wood table, top-down hands, natural light, one saturated sticky-note yellow
+  type: Small white captions, two words, centred
+  transitions: Hard cuts on the phrase; hand-drawn elements animated by stop motion
+  sound: VO at 226 wpm, soft bed, paper and pen foley
+  steal:
+    - Ask the viewer to do something in the first second (draw, guess, count)
+    - Hands on a table, shot top-down, as the cheapest way to illustrate any idea
+  hook_note: The same edit was posted the same day as DdHA-AkRkVw and got 38× fewer plays there (44K vs 1.7M). The only difference is the caption's first word and capitalisation.
+
+DdHA-AkRkVw:
+  title: '"Did you pass the test?", the circle test (re-post, 44K plays)'
+  category: video-essay
+  relevance: 3
+  styles: [essay]
+  repost_of: DdHn0ELznRB
+  summary: The same edit as DdHn0ELznRB, posted the same day. 44K plays against 1.7M - evidence that reach on one post is mostly luck and that re-posting a good edit is a real strategy.
+
+Dc_0o-nIKYF:
+  title: '"A bet" - the Wabi case study that made the boss shave his head'
+  category: video-essay
+  relevance: 5
+  styles: [essay]
+  summary: A 73 s case study told as a story. "a bet." in white serif italic on black, a phone, a man with arms out on a hill ("who speaks"), the speaker holding a phone to camera, a cork board with notes, a felt-pen storyboard, an old iMac, a mouse, a phone screen with the account growing, a world map, the boss's head being shaved.
+  structure: The bet (hook) → who the client is → what we tried → the turn (a month left) → the strategy → results → the payoff (shaved head) → CTA ("comment 'bet'")
+  look: Cool morning desk light, teal and cream, one warm wood tone
+  type: Serif italic for the title word, small sans captions for the VO
+  transitions: Hard cuts on the phrase, screen recordings framed on a desk
+  sound: VO at 204 wpm, light bed
+  steal:
+    - Tell a client case study as a bet with a visible stake
+    - A comment keyword CTA ("comment 'bet'") to send the full case study by DM
+
+DbLu_pAoUi3:
+  title: '"9 months ago I quit my job" - a message from the past (60K)'
+  category: creator-story
+  relevance: 5
+  styles: [essay, founder]
+  summary: A 57 s story built on a selfie video he recorded the day he quit, nine months earlier. The old vlog plays with captions, a figure on a beach with "I CAN DO THIS", a hand holding an old camera, "SO I DID" over a mountain shot, a white grid of thumbnails of what he made since, "and we have a PROJECT" handwritten in yellow, and the speaker today.
+  structure: Old selfie (the promise) → the doubt → the leap ("so I did") → proof (the grid of work) → today
+  look: The old footage is soft and warm; today is crisp
+  type: White caps for the promise words, yellow handwriting for the payoff
+  transitions: Hard cuts; the work grid scales in on white
+  sound: The old vlog's own audio is the VO; a bed under it
+  steal:
+    - Use your own old footage as the hook - a promise to yourself, then show you kept it
+    - A white grid of everything made since as the proof shot
+  hook_note: Five versions of this edit exist (DbTgWhZAW6O, DbVZQmGgWZ6, DbL2jtUoecZ, DbL2yFmIurq). This one, captioned as "a message from" a collaborator, has 60K; the others 133–8K.
+
+DbTgWhZAW6O:
+  title: '"I quit my job to make videos", letterboxed version (8K)'
+  category: creator-story
+  relevance: 3
+  styles: [essay]
+  repost_of: DbLu_pAoUi3
+  summary: A re-cut of the quit-my-job story inside a letterboxed frame with childhood photos (a baby with "MAKE VIDEOS", a boy by a lake), polaroids on white and a "team" collage. More personal, more archive - and fewer plays than the vlog-first version.
+
+DbVZQmGgWZ6:
+  title: '"I quit my job…" (re-post, 1.5K)'
+  category: creator-story
+  relevance: 2
+  styles: [essay]
+  repost_of: DbLu_pAoUi3
+  summary: The quit-job edit again with a three-word caption.
+
+DbL2jtUoecZ:
+  title: '"9 months ago, I quite my job…" (re-post, 138)'
+  category: creator-story
+  relevance: 1
+  styles: [essay]
+  repost_of: DbLu_pAoUi3
+  summary: Same edit, same day as DbLu_pAoUi3, with a typo in the caption. 138 plays.
+
+DbL2yFmIurq:
+  title: '"9 months ago, I quit my job with one goal." (re-post, 133)'
+  category: creator-story
+  relevance: 1
+  styles: [essay]
+  repost_of: DbLu_pAoUi3
+  summary: Same edit, starting one sentence later in the VO. 133 plays.
+
+DcEsQDjo1yp:
+  title: Swiss Creator Village, "12 days to build a film festival" (26K)
+  category: video-essay
+  relevance: 5
+  styles: [essay, archive]
+  summary: A 54 s case study of a pop-up creator village. "12 days to" over a window onto the Alps, crowds, creators posing, a hiker with arms out, the moon over black ("across the world"), a black-and-white man shouting, a collage of press cut-outs ("BIGGEST"), a hall of people at desks, a hand-drawn bridge map, clouds, an alpine valley, people on a bus.
+  structure: Hook with a deadline → what happened → why (the brief) → how (the plan, drawn) → the week → results (92M impressions)
+  look: Alpine greens and blues, film-like softness, black-and-white for the "ads" line
+  type: Small white captions centred; one big serif word ("Why?") on paper in the other cuts
+  transitions: Hard cuts every 0.8 s; paper collage and hand-drawn maps animate in
+  sound: VO at 209 wpm, a pulsing bed at 161 BPM
+  steal:
+    - Open on a deadline ("12 days to…") and pay it off ("12 days later, we did this")
+  hook_note: Five hooks for the same story. "12 days to build a film festival" 26K; "This is Leukerbad, a remote town…" 22K and 19.6K; "50 people jumping into a freezing lake" 2.5K; starting at "On September 7th" 3.4K.
+
+DcJ66p8vTGa:
+  title: Swiss Creator Village, "This is Leukerbad" hook (22K)
+  category: video-essay
+  relevance: 3
+  styles: [essay]
+  repost_of: DcEsQDjo1yp
+  summary: Same story, opening on the place ("a remote town … home to hot springs, cows").
+
+DcANVZpAe1l:
+  title: Swiss Creator Village, "a remote town" hook with a "Why?" card (19.6K)
+  category: video-essay
+  relevance: 3
+  styles: [essay]
+  repost_of: DcEsQDjo1yp
+  summary: The place-first hook, with "2024" in giant black-and-white numbers and a serif "Why?" on paper.
+
+DcAXMKygJBH:
+  title: Swiss Creator Village, mid-story start (3.4K)
+  category: video-essay
+  relevance: 2
+  styles: [essay]
+  repost_of: DcEsQDjo1yp
+  summary: Starts at "On September 7th, we flew 85 creators…" with no hook line - the weakest version.
+
+DcCMTQ3POzA:
+  title: Swiss Creator Village, "50 people jumping into a freezing lake" (2.5K)
+  category: video-essay
+  relevance: 2
+  styles: [essay]
+  repost_of: DcEsQDjo1yp
+  summary: Opens on the most visual moment instead of the stakes; fewer plays than the deadline hook.
+
+DcuBpulP86S:
+  title: '"What food is your algorithm?" - the algorithm explained with food (11K)'
+  category: video-essay
+  relevance: 5
+  styles: [essay]
+  summary: A 66 s explainer that turns the algorithm into a microwave. A phone on white ("HOW WE CONSUME"), the speaker in a bright studio with a red shelf, a microwave, food dropping onto a green cutting mat shot top-down, "PIZZAS", a pizza box, the speaker eating, a chalkboard Venn diagram, a phone with "8 million views" and a red arrow, a stock explosion.
+  structure: Then (you chose your meal) → now (the microwave decides) → what it feeds you → what that means for creators → the line → CTA
+  look: Bright white studio with red and green props; top-down table shots
+  type: Big white caps label the food ("PIZZAS", "FRIES"), small captions for the VO
+  transitions: Hard cuts; a stock explosion as a punchline
+  sound: VO at 180 wpm, bed, foley for the microwave and food
+  steal:
+    - Explain an abstract system with one physical metaphor you can film (a microwave)
+    - A stock-footage explosion as a comedic punctuation
+  hook_note: Seven versions. "In 2016, TikTok changed how we consume media" 11K; the same with a "comment 'salad'" caption 2.9K; "Everyone says the algorithm is bad, but why?" 2.4K and 2.3K; "Your videos get no views" 159.
+
+Dcl6k4PowZs:
+  title: Algorithm with food, "comment 'salad'" caption (2.9K)
+  category: video-essay
+  relevance: 2
+  styles: [essay]
+  repost_of: DcuBpulP86S
+  summary: The same edit with a comment-for-DM caption.
+
+Dci6zV9KWkE:
+  title: Algorithm with food, re-cut (2.6K)
+  category: video-essay
+  relevance: 2
+  styles: [essay]
+  repost_of: DcuBpulP86S
+  summary: A slightly different cut of the same VO.
+
+DchZB4QgkzZ:
+  title: Algorithm with food, "The Algorithm?" beat (2.5K)
+  category: video-essay
+  relevance: 2
+  styles: [essay]
+  repost_of: DcuBpulP86S
+  summary: Adds a beat on "the algorithm?" after the first line.
+
+DchZjSwAIGu:
+  title: Algorithm with food, "Everyone says the algorithm is bad" hook (2.4K)
+  category: video-essay
+  relevance: 3
+  styles: [essay]
+  repost_of: DcuBpulP86S
+  summary: A question hook and a new opening scene (a skateboarder, a radio dial, a "?" on a box) before the microwave.
+
+Dci65EioX4c:
+  title: Algorithm with food, question hook (2.3K)
+  category: video-essay
+  relevance: 2
+  styles: [essay]
+  repost_of: DcuBpulP86S
+  summary: The question hook again.
+
+DchaIb6ggNU:
+  title: Algorithm with food, "Your videos get no views" hook (159)
+  category: video-essay
+  relevance: 2
+  styles: [essay]
+  repost_of: DcuBpulP86S
+  summary: A blame-the-viewer hook. 159 plays, the worst of the seven.
+
+DcePTsaoi-i:
+  title: The rise and fall of infomercials (2.3K)
+  category: video-essay
+  relevance: 4
+  styles: [essay, archive]
+  summary: A 57 s mini-history. The speaker with a microphone in a cosy room ("Infomercial" in serif quotes), a 1985 TV schedule drawn on white board with coloured stripes, coins on wood ("spent"), the speaker laughing, a woman hitting an old TV, ShamWow and Flex Tape clips ("PHIL SWIFT"), back to the speaker ("make cool").
+  structure: The first infomercial → why it worked (a schedule drawing) → the golden age (archive clips) → where they went → today's version (creators)
+  look: Warm room, the archive left in its TV colours
+  type: Serif in quotes for the title word, small captions for the rest
+  transitions: Hard cuts on the phrase
+  sound: VO at 204 wpm, archive audio stings ("ShamWow!")
+  steal:
+    - Let the archive speak one line in its own voice between the narration
+
+DcmB5mEIwPn:
+  title: Infomercials, "Do you still remember your favourite one?" (2.3K)
+  category: video-essay
+  relevance: 2
+  styles: [essay]
+  repost_of: DcePTsaoi-i
+  summary: Same story with the archive's "I would hate it!" line first.
+
+DcmCbSToE_F:
+  title: Infomercials, re-post (2.0K)
+  category: video-essay
+  relevance: 2
+  styles: [essay]
+  repost_of: DcePTsaoi-i
+  summary: Same edit, same caption family.
+
+# ───────────────────────────── @daizyywho ─────────────────────────────
+# A fashion and lifestyle creator who edits like a motion designer: she cuts herself out and drops herself into
+# skies, on floating islands and next to giant products, narrates herself in the third person ("This is Daisy…"),
+# and grades everything saturated and warm. The account to study for the joy style: bright colour, stickers,
+# cutouts, cartoon characters, a playful narrator, and short loops for outfits.
+
+DdtZNG9PXkP:
+  title: '"This is Daisy. She''s not famous." - the introduction reel (395K)'
+  category: creator-story
+  relevance: 5
+  styles: [joy, essay]
+  summary: Her breakout. A 34 s self-introduction in the third person, written to be honest ("she has 90 followers … she has no idea what she's doing"). Her name in handwriting on a red board, small framed clips on white (a mini-gallery of her life), a lined notebook page that writes "she's been a creat…", a film strip of her photos, a sky with a paper plane, a green cartoon blob shrugging, a three-way split of her in different rooms, and a big rag-doll hug at the end.
+  structure: Name → the honest numbers → what she does → why she kept going → "we'll never know" → a warm button
+  look: Saturated and warm, red and green set colours, lots of white space around small framed clips
+  type: Small grey sentence-case lines with one coloured word; handwriting for her name and the notebook
+  transitions: Frame-in-frame (clips inside white), paper and notebook pages, split screens
+  sound: VO in the third person (162 wpm), light acoustic bed, pops on stickers
+  steal:
+    - Narrate yourself in the third person - it turns a self-intro into a story
+    - Say the small honest number ("90 followers") in the hook
+    - Clips framed small on white make a montage feel like a scrapbook
+
+DeeUr6PvlBS:
+  title: Shoes sponsorship, "Let's see where they take her" (88K)
+  category: brand-collab
+  relevance: 5
+  styles: [joy]
+  summary: A 25 s ad for butter-yellow football shoes. Her room set, "Her new shoes" with a giant cutout shoe held overhead, a top-down of the shoes on a red floor, a cutout of her on a floating island in the sky ("coffee", "what's next?"), her on a tightrope of power lines with cartoon cats, "football" in big yellow over giant shoes kicking a ball in the sky, a brand end card.
+  structure: The obsession of the day → follow the product through a day (coffee, work, football) → end card
+  look: Clear blue sky composites, butter yellow product, white end card
+  type: Big bold rounded sans for the key word in the product colour; small white line for the narration
+  transitions: Cutout composites swap backgrounds on the cut; the product scales huge
+  sound: Third-person VO (146 wpm), upbeat bed, pops and whooshes
+  steal:
+    - Make the product giant and put the person in the sky with it
+    - Colour the key word in the product's colour
+
+DftxaeXPRk9:
+  title: Noise earbuds, "Based on a true story" (56K)
+  category: brand-collab
+  relevance: 5
+  styles: [joy]
+  summary: A 38 s ad for open-ear earbuds styled like a magazine. "why, you ask?" over a doodled CD, a black-and-white cutout on a grid with "METALLIC EARPIECES" in heavy type, a real portrait on a blue flower background, a phone-chat collage of stickers ("Dashing!", "Classy!", "sickkk", "that is so cool!"), the earbuds in black and white with chartreuse spikes and "WORK", a top-down on grass, the product box.
+  structure: A happy day → rewind ("let's rewind") → discovery of the product → reactions (stickers) → features → why she believes in it
+  look: Black-and-white magazine pages broken by chartreuse and blue
+  type: Heavy grotesk caps cut into the frame edges, sticker pills, handwriting
+  transitions: Rewind effect, page flips, sticker pops
+  sound: VO (136 wpm), bright bed, pop and sparkle SFX on every sticker
+  steal:
+    - A "rewind" from the happy ending to the start of the day
+    - Reaction stickers as social proof, popped on the beat
+
+Dc-8-odPbPW:
+  title: Janmashtami, dancing during bhajans (33K)
+  category: lifestyle
+  relevance: 2
+  styles: [joy]
+  summary: One 13 s held shot of her in a peach saree against marigold-orange lights, dancing to a devotional song, with a small caption. No edit to speak of; the colour and the moment carry it.
+  metrics_ok: false
+
+Dd3vhTBvAeF:
+  title: '"From 90 to 1000", the thank-you sequel (29K)'
+  category: creator-story
+  relevance: 4
+  styles: [joy, essay]
+  summary: The sequel to the introduction. Small framed clips on white, a cartoon cat ("she"), a top-down of her on a bed with her phone, a sticker "too seen" over a circle, then sunset field shots ("sometimes", "knowing your full"), a pirouette, "and be Seen" over her hiding behind a book in green.
+  structure: The win → the fear that came with it → the reframe → being seen
+  look: White scrapbook frames, then a golden sunset
+  type: Small sans with one coloured word; a big green "Seen"
+  sound: Third-person VO (171 wpm)
+  steal:
+    - A follow-up reel that answers the first one (90 → 1000) keeps the story running
+
+Dd1MYKSvflB:
+  title: Dancing cartoon dogs in the mountains (26K)
+  category: lifestyle
+  relevance: 3
+  styles: [joy]
+  summary: Letterboxed 13 s clips of her in a café, on a hill, in a room, with a licensed animated dancing-dog character composited beside her in each.
+  look: Letterbox bars, warm
+  steal:
+    - A recurring animated companion composited into real scenes
+
+DgXYZ6XA_2T:
+  title: '"What the F*CK is 100% Polyester?" - suzani jacket (25K)'
+  category: fashion
+  relevance: 4
+  styles: [joy]
+  summary: An 11 s fashion edit. Text builds word by word over her against a blue sky ("What the F*CK is 100% Polyester?"), then flags, a floating island, a detail of the embroidery, a paper plane, a pinwheel, hands reaching, the jacket's back.
+  look: Saturated sky blue, grass green, the jacket's orange
+  type: White bold rounded sans building word by word at the top
+  transitions: Hard cuts on the beat (a cut every 1.2 s), composited props flying in
+  steal:
+    - Build a provocative question word by word in the first 2 seconds
+
+DdVrnp8vEkj:
+  title: '"Kolkata, but make it a memory" (24K)'
+  category: fashion
+  relevance: 4
+  styles: [joy, cinematic]
+  summary: An 11 s city-fashion montage. Her in red against a sea-green wall with a newspaper, a yellow taxi motion-blurred past, old doors, a shop of bottles, hands with silver rings, a tram. A cut every second at 172 BPM.
+  look: Saturated red against teal and old yellow walls
+  transitions: Hard cuts and speed-blurred whips past traffic
+  steal:
+    - Dress in one bold colour against the city's complementary colour (red on teal)
+
+DcyIr8YvEnT:
+  title: Everyday Desi ep. 3, red kurti in the rain (18K)
+  category: fashion
+  relevance: 4
+  styles: [joy]
+  summary: A 17 s fashion edit on rainy streets in a red kurti. Hand-written Hindi lyrics appear beside her ("pagal", "panchhi", "Bai Bai", "manmoracha") on the beat; closeups of silver rings and a tan bag; blue shutters and green walls.
+  look: Red against blue and green; warm skin
+  type: White handwriting of the song's lyric, placed around the subject
+  transitions: Hard cuts on the lyric
+  steal:
+    - Write the song's lyric by hand around the subject, one word per beat
+
+DemKDTCvwDR:
+  title: '"1 jorts, 4 outfits" (16K)'
+  category: fashion
+  relevance: 4
+  styles: [joy]
+  summary: 8 s. A sky background, "1 JORTS, 4 OUTFITS" in red block letters, a big red 3D arrow key; she stands on the key and the outfit changes on each press. Loops cleanly.
+  type: Red heavy block caps with a white outline
+  transitions: Outfit swaps on the beat (jump cut on the same pose)
+  steal:
+    - The outfit-swap loop - same spot, same pose, new outfit on every beat - ends where it starts so it replays
+
+De4H3IAvc-z:
+  title: Fit checks with the dancing character (13K)
+  category: fashion
+  relevance: 3
+  styles: [joy]
+  summary: Four 2.5 s scenes, each a different outfit and location (a lawn, a sideboard, a red board, a blue wall), each with a coloured cartoon character dancing beside her.
+  steal:
+    - One outfit per location per bar, a character in each to tie them together
+
+DdjHoAFPPPX:
+  title: Mood and fit rotation, Monday to Sunday (12K)
+  category: fashion
+  relevance: 4
+  styles: [joy]
+  summary: 6 s, a day per beat. "Monday" in red, "Tuesday" in yellow, "Wednesday" in blue… each day's word in a different bright colour over a different outfit and mood.
+  type: Heavy rounded display caps, a new colour per day
+  steal:
+    - A list format (days, steps, outfits) cut one item per beat with a colour per item
+
+DdEHjFpvTDs:
+  title: Matching pyjamas haul (12K)
+  category: fashion
+  relevance: 3
+  styles: [joy]
+  summary: A 26 s haul. A small framed talking head on white with lime keywords ("KIDS", "MATCHING PJS", "HAUL TIME!"), then a pink-striped split screen per set with a product card (brand, pros, cons, stars).
+  type: Lime and white bold captions; a product card graphic
+  steal:
+    - A rating card (pros, cons, stars) per product in a haul
+
+DeACNnyPPG2:
+  title: '"What am I without my urge to take pictures" - photo dump (11K)'
+  category: lifestyle
+  relevance: 2
+  styles: [joy]
+  summary: 6 s of small photos on white, one per beat (a green bag, a yellow taxi, a bicycle, a rickshaw).
+  steal:
+    - Photos framed small on white, one per beat, as a gallery reel
+
+DfmXgZtP5_y:
+  title: '"That is how the world works" - a kids-show parody (10K)'
+  category: comedy
+  relevance: 3
+  styles: [joy]
+  summary: A sing-along parody shot in her room, framed small on white, with bright cartoon words bouncing in ("THE WORLD WORKS", "I DID AND IT", "WORKS") and a sock puppet.
+  type: Bouncy multicolour cartoon type
+  steal:
+    - Kinetic cartoon words that bounce on each sung word
+
+DcgKaCyPMoY:
+  title: Everyday Desi ep. 2, corset kurti (10K)
+  category: fashion
+  relevance: 3
+  styles: [joy]
+  summary: 16 s, a cut every second. Blue printed kurti, walking out of a house, a bangle close-up, a handwritten "sundar" note, a café, sunlit trees.
+  type: White handwriting words
+  steal:
+    - Detail cutaways (bangles, bag) every third shot in a fit video
+
+DeO1iMjPOJ8:
+  title: '"Plot twist: the goal was never the point" (10K)'
+  category: lifestyle
+  relevance: 2
+  styles: [joy]
+  summary: One 6 s shot of her walking in a garden with a long caption over the top, cut to a well-known song. A meme format.
+  metrics_ok: false
+
+DdLQM8PPyLy:
+  title: Shirt O'Clock ep. 1, 80s trend (9.7K)
+  category: fashion
+  relevance: 5
+  styles: [joy, kinetic]
+  summary: The most graphic of her fashion edits. 12 s, a cut every 0.8 s. A huge eye in a star cutout on red, a black-and-white zebra frame, her framed inside red and yellow shapes (a heart, a polaroid, a frame within a frame), rings in close-up, a red shirt.
+  look: Red, yellow and black, saturated 80s print colours
+  transitions: Shape masks (star, heart, rectangle) reveal the next shot; frame within frame
+  steal:
+    - Reveal each shot through a bold shape mask in the accent colour
+
+DeB9Az_vZW2:
+  title: A love letter to my mother (9.4K)
+  category: creator-story
+  relevance: 4
+  styles: [cinematic]
+  summary: 31 s, slow. Her in her late mother's yellow saree, outdoors against teal sky and a block-print sheet, veil blowing in the wind, hands holding an old photograph of her mother. Small yellow subtitles of a song in Bengali.
+  look: Warm yellow and turmeric against a teal sky, soft and hazy
+  transitions: Slow dissolves and long holds
+  sound: A song; no SFX
+  steal:
+    - Wind through fabric and a held photograph carry grief without words
+
+DgPnBvtPef3:
+  title: Coffeeza, "Daisy's lifelong dream is to own a cafe" (9K)
+  category: brand-collab
+  relevance: 5
+  styles: [joy]
+  summary: A 42 s ad. "Daisy's DREAM" in the framed-on-white opener, a tiny cutout of her on a doormat with a hand-drawn café sign, her standing in front of a giant coffee machine, "EVERY CAFE NEEDS GREAT COFFEE" in chunky type, her on a floating island, "AND STARTS HER DAY", a hand serving a tray of capsules to tiny her, an espresso Mai Tai, the machine, her sipping, a gold star.
+  structure: The dream → the reality (a café at heart) → the product makes it real → each drink → "her little café is open for business"
+  look: Warm coffee browns and a bright sky; product shots on black
+  type: Chunky rounded display caps, handwriting for drink names
+  transitions: Scale jumps (tiny her next to a giant machine), composites
+  sound: Third-person VO (161 wpm), café ambience, pours and clinks
+  steal:
+    - Scale play - make the person tiny next to the product
+    - Give the product a story role (her café), not a feature list
+
+DghppoDMvel:
+  title: Terrace into a creative studio, green screen BTS (8.4K)
+  category: bts
+  relevance: 4
+  styles: [joy]
+  summary: 9 s. "Turning my terrace into a CREATIVE STUDIO" - she stands on the terrace, then the same pose on a floating island in the sky ("Love me?"), sitting on a green box that becomes a giant football, on the power lines with cats.
+  steal:
+    - Show the plain setup for one beat, then the composite - the reveal is the hook
+
+Dc0rjrEvmpD:
+  title: '"Hi, I am Daizy" - a sticker self-intro (7.7K)'
+  category: creator-story
+  relevance: 3
+  styles: [joy]
+  summary: 6 s. She is cut out with a white sticker border on grey crumpled paper, surrounded by doodled notes about herself ("loves creating cool content", "lifting weights").
+  steal:
+    - A sticker-border cutout of yourself with hand-drawn annotations as a bio
+
+DgFaEyqP1nF:
+  title: Brother's blazer, black-and-white green-screen clones (7.2K)
+  category: fashion
+  relevance: 4
+  styles: [joy, kinetic]
+  summary: 15 s in black and white on white. Several copies of her in the same blazer appear at different scales and positions (rotoscoped clones), walking in and out of frame, one crouching.
+  look: Black and white on pure white
+  steal:
+    - Clone yourself at different scales on a white void - a cheap, striking fashion move
+
+Dcs5D39v7mV:
+  title: Silver hand stack (5K)
+  category: fashion
+  relevance: 2
+  styles: [joy]
+  summary: 7 s top-down of hands adding silver bangles on a stone floor, a caption over the top, a folk song.
+
+DcTODBsPTIW:
+  title: Gingham bedsheets (4.9K)
+  category: fashion
+  relevance: 3
+  styles: [joy]
+  summary: 7 s. "Gingham Bedsheets" in red serif, then each colourway named in its colour ("Pink & White", "Grey & White", "Yellow & White") as a hand changes the pillow.
+  type: Retro serif in the product's own colour
+  steal:
+    - Name each variant in its own colour as it appears
+
+DciihZCvklv:
+  title: '"Maybe everything happens at the right time" (3.8K)'
+  category: lifestyle
+  relevance: 1
+  styles: []
+  summary: One 6 s shot in a doorway with a long caption.
+  metrics_ok: false
+
+Dd3I2hHva-D:
+  title: BTS vs the final shot (3.1K)
+  category: bts
+  relevance: 4
+  styles: [joy]
+  summary: 11 s. "the setup" - a phone on a tripod, a paper lamp, a red board, a bed - then "the shot" letterboxed on black, a top-down portrait that looks like a set.
+  steal:
+    - Setup → shot as a format; it teaches and shows off at once
+
+DdyI4GlvtRB:
+  title: '"The art of being on your own" (3.1K)'
+  category: lifestyle
+  relevance: 1
+  styles: []
+  summary: One 10 s shot in a café with a caption and a qawwali song.
+  metrics_ok: false
+
+DfoXaGPPcz7:
+  title: How I shoot vs the result (2.9K)
+  category: bts
+  relevance: 3
+  styles: [joy]
+  summary: 9 s. A phone rig on a balcony ("How I shoot"), then the result - her sitting on a giant football in the sky.
+  steal:
+    - The same before/after format as Dd3I2hHva-D, for a composite
+
+DdzHkyNvg94:
+  title: Art day with a painter (2.8K)
+  category: lifestyle
+  relevance: 1
+  styles: []
+  summary: One 8 s mirror shot in a colourful room with a caption.
+  metrics_ok: false
+
+Ddy5WZYSJpC:
+  title: First mountain trip in peak May (2.7K)
+  category: lifestyle
+  relevance: 1
+  styles: []
+  summary: One 6 s mirror shot with a big yellow caption joke.
+  metrics_ok: false
+
+DeKP2mQvGbm:
+  title: '"From hiding my waves to letting them take up space" (1.7K)'
+  category: lifestyle
+  relevance: 1
+  styles: []
+  summary: One 15 s shot on a block-print sheet with a caption.
+  metrics_ok: false
+
+DghHADbPvih:
+  title: Stills from recent videos, green screen (1.7K)
+  category: bts
+  relevance: 3
+  styles: [joy]
+  summary: 7 s on cobalt blue - small framed stills of her composites (floating island, sky, shoes, earpieces) cut on the beat. A portfolio reel.
+  steal:
+    - A portfolio of stills framed small on one strong colour, one per beat
+
+De1-Kykvmr4:
+  title: '"Yuh" - café fit (1.5K)'
+  category: lifestyle
+  relevance: 1
+  styles: []
+  summary: One 7 s shot in a café with a caption.
+  metrics_ok: false
+
+DeHGONYPLQB:
+  title: '"She is in me, and I am in her" (1.3K)'
+  category: lifestyle
+  relevance: 2
+  styles: [cinematic]
+  summary: An 11 s slow handheld portrait in yellow with a small caption; the companion to the mother reel.
+  metrics_ok: false
+
+Dd1lgt3vAAe:
+  title: '"My let''s grab coffee outfit" (1.1K)'
+  category: fashion
+  relevance: 1
+  styles: [joy]
+  summary: One 6 s mirror shot with big red outline caps.
+  metrics_ok: false
+
+Dd9laVoSVhc:
+  title: Fashion show at home with new earrings (430)
+  category: fashion
+  relevance: 2
+  styles: [cinematic]
+  summary: 17 s, soft high-key close-ups of earrings and her face in white light, a cut every 1.3 s.
+
+Dd_-ZEzTWdL:
+  title: '"Always, in every lifetime" (412)'
+  category: lifestyle
+  relevance: 1
+  styles: []
+  summary: One letterboxed 6 s shot with a caption.
+  metrics_ok: false
+
+DeY4heTvEgW:
+  title: Outfit check, gallery (360)
+  category: fashion
+  relevance: 2
+  styles: [joy]
+  summary: 6 s in a white gallery with "Outfit Check" in a script and serif title.
+
+# ───────────────────────────── @versionzeromedia ─────────────────────────────
+# A content agency's own account: 50–115 s business mini-documentaries (founders, companies, experiments) told in a
+# fast VO (165–225 wpm) over archive - interviews, news, film clips, article screenshots. The account to study for
+# the archive style and for story scripts: a contrarian one-line hook with a number, "In <year>, …", a turn, a
+# lesson. Frames are 4:5, 1:1 or 16:9 (not 9:16); small white captions, one red word, the logo in a corner.
+
+DeiAwS6pZPo:
+  title: Lisa Su took AMD from $2B to $1T (9.8M plays)
+  category: mini-doc
+  relevance: 5
+  styles: [archive]
+  summary: The account's most played. A 75 s profile. "$2 billion" in red over a circuit board, "Lisa Su" in white serif over her portrait, a stock ticker (2.05 / 0.42 / 17), server chips in gold, the AMD campus, her interviews, news footage (Jim Cramer), the OpenAI deal, a headline about the trillion mark, a last close-up.
+  structure: The number hook ("worth about $2 billion … last month it crossed a trillion") → In October 2014… → the problem → her bet (server chips) → proof (deals, headlines) → today
+  look: Archive in its own colour, a slight contrast lift; 4:5 frame
+  type: Small white sans captions centred, one keyword in red; names in white serif
+  transitions: Hard cuts on the phrase (about one per second); push-ins on stills
+  sound: VO (182 wpm), a pulsing bed (136 BPM), a riser into the turn, whooshes on the headline cuts
+  steal:
+    - Start with the two numbers (then and now) in one sentence
+    - Put a red keyword on the number, white on the rest
+    - Headline screenshots as proof at the climax
+
+Dekk0RdK0Dq:
+  title: Bernard Arnault bought Dior for one franc (2.2M)
+  category: mini-doc
+  relevance: 5
+  styles: [archive]
+  summary: A 61 s profile told as a predator story ("the richest man in fashion doesn't know how to sketch a dress"). Interviews, black-and-white archive of French fashion, a runway, a magazine page ("Social Life — The Terminator Phase") with a highlighted line, LVMH, Bloomberg footage.
+  structure: The paradox hook → In 1984… → the move → the nickname (magazine page) → the empire → today
+  type: White serif names, small white captions, a red keyword
+  transitions: Hard cuts; a magazine page scrolled with a highlighted line
+  sound: VO (165 wpm), dark bed (99 BPM)
+  steal:
+    - A paradox hook ("doesn't know how to sketch a dress" + "$400 billion")
+    - A scanned magazine page with one highlighted line as evidence
+
+DfhzVs8q9NH:
+  title: The traitorous eight - a boss so bad his team founded the chip industry (1.5M)
+  category: mini-doc
+  relevance: 5
+  styles: [archive]
+  summary: A 74 s history of Shockley Semiconductor. A macro of a chip on a fingertip, a red-tinted factory, California, black-and-white photos of the eight engineers, an archive campus, server racks, "Fairchild" headlines.
+  structure: The absurd claim → who he was → what he did wrong → the day they quit → what they built → "every major chip company exists because…"
+  look: Black-and-white archive tinted in places with red
+  sound: VO (179 wpm), bed (103 BPM)
+  steal:
+    - Tint a black-and-white archive photo red for the villain beat
+
+DgGimxlsfU8:
+  title: Rick Rubin and taste (1.2M)
+  category: mini-doc
+  relevance: 5
+  styles: [archive, essay]
+  summary: An 89 s piece that opens on Rubin's own words ("Do you know how to work a soundboard? No.") and cuts through his records - Beastie Boys, Johnny Cash in black and white, Jay-Z - to "taste is what sets you apart". Ends on the agency's message.
+  structure: The interview line as the hook → his credits → how he works (listens) → the lesson (taste) → what we do
+  type: White italic serif captions
+  sound: Interview audio as the hook, VO after (187 wpm), bed (129 BPM)
+  steal:
+    - Let the subject say the hook in their own voice from an interview
+    - Close on the lesson for your audience (the agency's pitch, unsaid)
+
+DgbJBIDNXJu:
+  title: Virgil Abloh's 3% rule (893K)
+  category: mini-doc
+  relevance: 5
+  styles: [archive]
+  summary: A 115 s profile. A flannel shirt with "logo" and "23", architectural drawings, his parents, "But in 2009", phone footage, a Harvard lecture, sketches, a sneaker, "edited", a fashion figure, a street.
+  structure: The trick (Ralph Lauren shirts resold at $550) → his background (civil engineering) → the method (3%) → the lecture → the empire
+  type: White italic serif keywords, a red number
+  sound: VO (185 wpm), bed (99 BPM)
+  steal:
+    - Name the method ("three percent") so viewers can repeat it
+
+DggRpDHsX5q:
+  title: Ashton Kutcher, the "celebrity tourist" who turned $435M into $7B (301K)
+  category: mini-doc
+  relevance: 4
+  styles: [archive]
+  summary: A 102 s profile. Film clips of him, "Ashton Kutcher" in serif, a whiteboard, A-Grade Investments logo, a big "50", article text scrolling, Nasdaq bell, Sound Ventures.
+  steal:
+    - Scroll an article's body text behind the VO for "the numbers"
+
+DfpiReJKFLO:
+  title: Nvidia's CEO, a honey-pot story (85K)
+  category: mini-doc
+  relevance: 3
+  styles: [archive]
+  summary: A 90 s news story. The Pentagon from above, a white card "Well", a networked map, Jensen Huang at events, news screenshots, a lab, Elon Musk, a black end card with text.
+
+DfAKySUqtvj:
+  title: PayPal let the Russian mob steal $12M a month (36K)
+  category: mini-doc
+  relevance: 4
+  styles: [archive]
+  summary: An 82 s story about Max Levchin's fraud team. "$12 million" in red, a young Levchin, news footage, red-lit hackers, green code screens, a hooded hacker, the IGOR system, Peter Thiel.
+  sound: VO (192 wpm)
+  note: The same script appears on @founded as DgV3lXcxOXE.
+
+DfH6JYPqNjk:
+  title: Alexandr Wang and Scale AI (35K)
+  category: mini-doc
+  relevance: 4
+  styles: [archive]
+  summary: A 75 s profile. A school photo, MIT, "desperately" over the big-tech CEOs, a data-network graphic, self-driving footage, a Fortune headline with a red underline, a Scale logo.
+
+DeeRTB4qbQl:
+  title: Concorde, the ego project (29K)
+  category: mini-doc
+  relevance: 4
+  styles: [archive]
+  summary: A 58 s history. Black-and-white engineers at drawing boards, the plane on a runway in teal skies, a ticket, a crowd at Paris, a film clip of an angry man ("toxic relationship"), the Concorde at sunset, a black end card.
+  look: Archive colour film, teal and amber
+  steal:
+    - A film-clip reaction (an angry character) to punctuate a line
+
+Df48Ejpy9MB:
+  title: Before GTA - Rockstar's story (25K)
+  category: mini-doc
+  relevance: 3
+  styles: [archive]
+  summary: A 125 s history. The GTA logo, old computers, Lemmings, Dundee, news anchors, Army footage, a green-screen doctor, a Forbes headline, a black end card.
+
+DfPuglkK-d0:
+  title: Palmer Luckey, fired by Facebook (16K)
+  category: mini-doc
+  relevance: 3
+  styles: [archive]
+  summary: A 50 s profile; the Oculus sale, the firing, Anduril.
+  hook_note: Re-posted as DgQ3aHdNnkT (274 plays).
+
+DgQ3aHdNnkT:
+  title: Palmer Luckey (re-post, 274)
+  category: mini-doc
+  relevance: 1
+  styles: [archive]
+  repost_of: DfPuglkK-d0
+  summary: The same edit posted again.
+
+DgLsl-oOTR_:
+  title: '"We wanted flying cars" - Founders Fund (15K)'
+  category: mini-doc
+  relevance: 4
+  styles: [archive]
+  summary: A 93 s piece. An old TV with Peter Thiel, the manifesto line, Thiel at events, Elon Musk, drones, Palmer Luckey, a rocket at sunset, "flying car" over a launch, a DoorDash scooter.
+  steal:
+    - Quote the manifesto line as the hook, then show what it led to
+
+DgQF2fKy-B3:
+  title: Oracle's first customer was the CIA (12K)
+  category: mini-doc
+  relevance: 3
+  styles: [archive]
+  summary: An 86 s profile of Larry Ellison; interviews on stage, a TikTok logo card.
+
+DefZhSEKITq:
+  title: Melanie Perkins and Canva, rejected by 100 investors (11K)
+  category: mini-doc
+  relevance: 3
+  styles: [archive]
+  summary: A 67 s profile in a desaturated look (a phone with the yearbook app, her on stage, Silicon Valley, kitesurfers, a Canva screenshot), "100 investors turned down" on white.
+
+DenMPltKW_i:
+  title: Joshua Bell in the subway, $32.17 (11K)
+  category: mini-doc
+  relevance: 4
+  styles: [archive, essay]
+  summary: A 55 s story about presence. A black-and-white still, the Washington DC station, a $3.5M violin, a concert hall, a black square tunnel graphic ("control").
+  structure: The lesson as a hook ("most hyper-talented people die broke") → the experiment → the numbers → the lesson again
+  steal:
+    - Open on the lesson, then tell the experiment that proves it
+
+De0C5G9qS2s:
+  title: Charlie Munger's recipe for a miserable life (10K)
+  category: mini-doc
+  relevance: 3
+  styles: [archive]
+  summary: A 50 s piece. Munger interviews, Buffett, film clips (a man in a suit, Michael Scott), "century" in red.
+  steal:
+    - Comedy film clips as reaction shots between interview lines
+
+DfzxZz8KGSI:
+  title: Loudcloud to a16z (9.8K)
+  category: mini-doc
+  relevance: 3
+  styles: [archive]
+  summary: A 53 s history. A construction site, "19" in red serif, a stock ticker, "HP to acquire Opsware" headline, Ben Horowitz on stage.
+
+DefP9VGh8de:
+  title: Wells Fargo's eight-products fraud (7.8K)
+  category: mini-doc
+  relevance: 3
+  styles: [archive]
+  summary: A 61 s story about a target that created a fraud machine.
+  hook_note: Re-posted as DejTrdYRsI- (1.6K).
+
+DejTrdYRsI-:
+  title: Wells Fargo (re-post, 1.6K)
+  category: mini-doc
+  relevance: 1
+  styles: [archive]
+  repost_of: DefP9VGh8de
+  summary: Same edit.
+
+DfNFitJqwYZ:
+  title: A24, the tiny studio taking over Hollywood (7.5K)
+  category: mini-doc
+  relevance: 3
+  styles: [archive]
+  summary: A 64 s story. Midsommar's flower crown, "boring" in white over a film still, "2012" in red serif on cream, Times Square billboards, film stills.
+
+DfYMAxSq_DF:
+  title: Vice, raised like a startup and burned like one (7.2K)
+  category: mini-doc
+  relevance: 3
+  styles: [archive]
+  summary: A 53 s rise-and-fall story.
+
+De-WTjcqM9B:
+  title: People would rather shock themselves than think (6.1K)
+  category: mini-doc
+  relevance: 4
+  styles: [archive, essay]
+  summary: A 41 s science story told at 215 wpm - an experiment, a number, a lesson about attention.
+
+DeRx701uQhG:
+  title: Agency ad - "compounding exists with awareness" (6.1K)
+  category: agency-ad
+  relevance: 4
+  styles: [essay]
+  summary: The agency's own pitch, in the same edit language as the stories. Eyes in close-up ("awareness"), a man in a supermarket, a small talking head on white, the ocean from above, a silhouette on purple, a clock with "three".
+  steal:
+    - Sell the service in the same style as the content, so the ad doesn't feel like an ad
+
+DesT_6MqNeo:
+  title: Sony's PlayStation began as a Nintendo accessory (5.7K)
+  category: mini-doc
+  relevance: 3
+  styles: [archive]
+  summary: A 68 s history. Mario, executives in interviews, old consoles, GTA.
+
+Dec6qPrN1C3:
+  title: Kodak invented the digital camera and lost to it (4.5K)
+  category: mini-doc
+  relevance: 4
+  styles: [archive]
+  summary: A 79 s history. "Look at your oldest childhood photos", a film box, a cassette with "that's cute", an executive, film canisters, BBC news, a Kodak camera.
+  hook_note: Five posts of this story (Dec6qPrN1C3 4.5K, Dejc64CxyUM 502, DegnZBTqc0g 174, DehaV1ER2jt 128, DeebnhJKWNG 120). The "look at your oldest childhood photos" hook beats starting at "They were an absolute powerhouse".
+
+Dejc64CxyUM:
+  title: Kodak, "absolute powerhouse" start (502)
+  category: mini-doc
+  relevance: 1
+  styles: [archive]
+  repost_of: Dec6qPrN1C3
+  summary: Starts one sentence later.
+
+DegnZBTqc0g:
+  title: Kodak (re-post, 174)
+  category: mini-doc
+  relevance: 1
+  styles: [archive]
+  repost_of: Dec6qPrN1C3
+  summary: Same edit.
+
+DehaV1ER2jt:
+  title: Kodak, Sasson-first caption (128)
+  category: mini-doc
+  relevance: 1
+  styles: [archive]
+  repost_of: Dec6qPrN1C3
+  summary: Same edit with a different caption.
+
+DeebnhJKWNG:
+  title: Kodak (re-post, 120)
+  category: mini-doc
+  relevance: 1
+  styles: [archive]
+  repost_of: Dec6qPrN1C3
+  summary: Same edit.
+
+Dejy1Xyxfpp:
+  title: Yahoo said no to Google twice (1.5K)
+  category: mini-doc
+  relevance: 3
+  styles: [archive]
+  summary: A 67 s story with a profane hook ("these guys said no twice and f***ed up their entire company").
+
+DfUZZVJKrIJ:
+  title: The gym experiment - the idea worth ten cents (1.5K)
+  category: mini-doc
+  relevance: 3
+  styles: [archive, essay]
+  summary: A 50 s science story (Katie Milkman's 54 interventions).
+  hook_note: An earlier cut, Degv3ojKiVN (139), opened with "Scientists tested 54 ways… only one actually f***ing worked" and had slower cuts (2.9 s).
+
+Degv3ojKiVN:
+  title: The gym experiment, earlier cut (139)
+  category: mini-doc
+  relevance: 2
+  styles: [archive]
+  repost_of: DfUZZVJKrIJ
+  summary: Slower (a cut every 2.9 s), with long article-text cards and a dark tunnel graphic. Ten times fewer plays than the faster re-cut.
+
+DeZb5Mjq3-A:
+  title: Coca-Cola's bottle is shaped like the wrong plant (270)
+  category: mini-doc
+  relevance: 2
+  styles: [archive]
+  summary: A 50 s design story.
+  hook_note: Three cuts (DeZb5Mjq3-A 270, DegwQbgq0jC 251, DeW0nzwxbtc 188). None found an audience.
+
+DegwQbgq0jC:
+  title: Coca-Cola bottle (re-cut, 251)
+  category: mini-doc
+  relevance: 1
+  styles: [archive]
+  repost_of: DeZb5Mjq3-A
+  summary: Opens on "you could recognise it even if it was shattered".
+
+DeW0nzwxbtc:
+  title: Coca-Cola bottle (re-post, 188)
+  category: mini-doc
+  relevance: 1
+  styles: [archive]
+  repost_of: DeZb5Mjq3-A
+  summary: Same edit.
+
+DeelUMQqMDL:
+  title: '"It''s OK. We''ll be fine." - BlackBerry (179)'
+  category: mini-doc
+  relevance: 2
+  styles: [archive]
+  summary: A 61 s story; office footage, a BlackBerry, Balsillie, a stock chart.
+
+DeiU0xjMyFz:
+  title: Lululemon, $11B with almost no advertising (150)
+  category: mini-doc
+  relevance: 2
+  styles: [archive]
+  summary: A 39 s story at 225 wpm.
+  hook_note: Re-posted as DfBJi82N25a (147).
+
+DfBJi82N25a:
+  title: Lululemon (re-post, 147)
+  category: mini-doc
+  relevance: 1
+  styles: [archive]
+  repost_of: DeiU0xjMyFz
+  summary: Same edit.
+
+# ───────────────────────────── @founded ─────────────────────────────
+# Founder-story reels (60–90 s) in one strict vertical template: a "FOUNDED" wordmark top-left on every frame, a
+# magazine-style paper collage of the founder as the second shot, 16:9 interviews and news set inside black, full-bleed
+# moody stock (teal and amber, grain) for the story, solid red cards with a tiny italic serif date, white cards with a
+# company logo, and film clips as reactions. Every script runs: achievement + contrast → "Meet <name>" → born in /
+# grew up → the low point → the bet → the number today. The account to study for the founder style.
+# Several scripts also appear on @versionzeromedia (PayPal, Lisa Su, Ashton Kutcher, GTA).
+
+DgSLJJNO95L:
+  title: Lisa Su, AMD to $1T - "her rival is her cousin" (450K)
+  category: founder-story
+  relevance: 5
+  styles: [founder, archive]
+  summary: 84 s. A letterboxed interview with "THIS WEEK", a paper collage cover of her with AMD clippings, a black-and-white childhood photo, her on stage on lilac, "SHE WALKED INTO HER FIRST", lab footage, "BUILDING A CHIP FROM SCRATCH" in a red-lit lab, Intel chips, Anthropic, a big serif "tomorrow" over her in a white chair, Jensen Huang ("HER"), "trillion".
+  structure: The twist hook (Nvidia's CEO is her cousin) + the record → Meet Lisa Su, born in Tainan → childhood → MIT and the lab → AMD near bankrupt → the bet → the deals → the record
+  look: Each source keeps its colour; vertical full-bleed photos, 16:9 clips centred in black
+  type: Tiny white caps (bold) with italic serif words mixed in, centred; one giant serif word cut by the frame edges for the climax
+  transitions: Hard cuts every second; push-ins on stills
+  sound: VO (168 wpm), cinematic pulse bed (144 BPM), risers into the turns
+  steal:
+    - The paper-collage cover of the subject as shot two - it says "this is a profile" at a glance
+    - One giant serif word bleeding off the frame at the climax
+    - A wordmark top-left on every frame for a series brand
+
+De9ykdsOC_X:
+  title: One birthday photo, $100B in companies (394K)
+  category: founder-story
+  relevance: 5
+  styles: [founder, archive]
+  summary: 87 s. It keeps coming back to one photo - a birthday party of teenagers - and reveals what each kid built (Scale, Cognition, Founders Fund). A Forbes page on red, a dark-green card with a screen, a white card with the Scale logo, a headline about Meta's $14B.
+  structure: The photo + the number → who is in it → what the birthday boy predicted → each company → back to the photo
+  steal:
+    - Return to one image as the spine of the story (start, middle, end)
+
+DfFZ1E8ufOG:
+  title: Three teenagers, a $1B AI startup (223K)
+  category: founder-story
+  relevance: 5
+  styles: [founder]
+  summary: 71 s, a cut every 0.9 s. A collage cover ("aaru" with clippings), "DROPPED OUT", "A PERFECT MIRROR", a cracked smiley mug, a Wolf of Wall Street clip ("instead of hiring"), "thousands of AI", a giant serif "the" over the founder, client logos, Chanel on white, Zuckerberg, "youngest", "A24" on black, a phone with the app.
+  steal:
+    - A grid of client logos on black as one proof shot
+    - Hollywood film clips (Wolf of Wall Street) as a wink on the money lines
+
+DezQyS-OF2I:
+  title: The FBI raided him; a year later $2B (158K)
+  category: founder-story
+  relevance: 5
+  styles: [founder, archive]
+  summary: 91 s on Polymarket. A sunset from a plane window ("A year"), the founder in a blue sweater, the NYSE, a clock and a laptop, a news chyron "PREDICTION", a rainy New York street, a congressional hearing, a Polymarket chart, "A WEEK" on black, interviews.
+  structure: The raid + the $2B → Meet Shayne Coplan → the idea at 14 → the pandemic → the raid → the comeback → the record
+  steal:
+    - Start on the most dramatic fact (a raid), then the number that reverses it
+
+Dgd6-DiIQZg:
+  title: Kellogg's paid him $600M to stop (141K)
+  category: founder-story
+  relevance: 5
+  styles: [founder]
+  summary: 83 s on RXBAR. A hand holding the bar's ingredient label, cash, a classroom, a Wolf of Wall Street phone call, a chocolate pour, three silhouettes on rails ("IN THE AISLE"), him on white holding the bar, the David, a manila envelope, interviews, a dark card "had given up on".
+  look: Warm amber and teal; a silhouette against a sunset; a man's head in profile against a moon with a red brain
+  steal:
+    - Make the product the first shot (the ingredient list is the brand)
+
+De7ZRKxuzM2:
+  title: Ronnie Fieg and Kith, from the stockroom (119K)
+  category: founder-story
+  relevance: 4
+  styles: [founder]
+  summary: 71 s. Kith on a billboard, white cards with one word ("AT", "BY"), cash, David Z in a shoe store, a 90s hip-hop group, Central Park "IN 2007", a sneaker on black, a woman at a window ("Next morning"), the skyline "IN 2011", the shop floor, sneakers, interviews.
+  type: Single words in caps on white or black cards between the pictures
+  steal:
+    - One-word cards ("AT", "BY") as punctuation between shots
+
+DgIDehruFDI:
+  title: Asia's youngest billionaire bought a white paint company (117K)
+  category: founder-story
+  relevance: 4
+  styles: [founder]
+  summary: 68 s. Moody teal car interiors, a trading chart, karst mountains, aerial plants, a red "2019" card, the company's factory, a map of China with red dots, cash.
+  steal:
+    - A dark map with red location dots for where the story happens
+
+Df2Q9O_ujIL:
+  title: Alex Karp and Palantir (109K)
+  category: founder-story
+  relevance: 4
+  styles: [founder, archive]
+  summary: 70 s. Bin Laden, Karp with a crystal ball, a campus, a sunset, a laptop, many red cards with tiny white serif words, a server room, an article screenshot, "Today, $1.8 billion" on red, Karp on stage.
+  steal:
+    - Solid red cards with one small serif line as chapter breaks (the account's signature)
+
+DgSLDcQO5Gj:
+  title: A kid from Uzbekistan, a $5.4B AI company in 16 months (108K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 82 s profile; the first unicorn of Kazakhstan.
+
+DgV3rk8Ra_f:
+  title: Daniela Amodei, from English literature to $15.5B (62K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 63 s profile of the Anthropic co-founder.
+
+Dfu_THjRctJ:
+  title: Rent-a-Human - AI agents hire people (55K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 73 s profile.
+
+DfNbCZRuFKj:
+  title: A Pakistani maths olympian, acquired by SpaceX (54K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 78 s, a cut every 0.75 s and 7.9 whips per 10 s - the busiest edit of the account.
+
+DepYKZuurAx:
+  title: From an orphanage to Ray-Ban (51K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 79 s profile of Leonardo Del Vecchio.
+
+DgIFCeUOJgw:
+  title: He beat cancer, then built a $200M açaí brand (50K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 87 s profile of Oakberry's founder.
+
+DgNh0KDRH-_:
+  title: Druski - Netflix, Amazon and Hulu said no (45K)
+  category: founder-story
+  relevance: 4
+  styles: [founder]
+  summary: 75 s. Cash being counted, him writing, "WE STARTED POSTING", phone-recorded skits, auditions, "SPENT MILLIONS", a stadium, "DRUSKI DIDN'T".
+  steal:
+    - The subject's own phone videos as the proof of the grind
+
+DgIHk7UuohJ:
+  title: Strangers on Discord, a $1.5B AI company (44K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 70 s profile of Nous Research.
+  hook_note: Re-cut a week later as Dgk1GoqN1iJ (5.6K) opening on "None of them had met".
+
+Dgk1GoqN1iJ:
+  title: Strangers on Discord, re-cut (5.6K)
+  category: founder-story
+  relevance: 2
+  styles: [founder]
+  repost_of: DgIHk7UuohJ
+  summary: A slower re-cut (1.3 s shots) with a white Claude logo card and an eye close-up.
+
+DgDYQRCOOq0:
+  title: A 17-year-old sold his app to Yahoo for $30M (42K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 79 s profile of Nick D'Aloisio.
+
+Dfceb2buXfk:
+  title: Dwayne Johnson and $7 (39K)
+  category: founder-story
+  relevance: 4
+  styles: [founder]
+  summary: 81 s. White and black word cards ("COMPANY", "HE"), wrestling footage, The Scorpion King, red carpets.
+  hook_note: Retold a day later as DffYox8OKFF (2.6K) starting on "cut from football with just $7".
+
+DffYox8OKFF:
+  title: Dwayne Johnson, re-told (2.6K)
+  category: founder-story
+  relevance: 2
+  styles: [founder]
+  repost_of: Dfceb2buXfk
+  summary: Same story, a collage of photos in a circle on white as the cover, red cards.
+
+DfKxQTAOs8e:
+  title: John Morgan and the largest injury law firm (38K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 74 s profile.
+
+DeZI9jQOES3:
+  title: Scooter Braun bet on a 12-year-old (35K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 82 s profile.
+
+DfU_-8zuHDk:
+  title: Strive Masiyiwa fought his government for a mobile network (31K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 63 s profile.
+
+DgGWaDZRkwD:
+  title: Grandmother's soap to a $1.6B Unilever sale (28K)
+  category: founder-story
+  relevance: 4
+  styles: [founder]
+  summary: 78 s. Red cards ("In 2017", "and a"), the founder, raw African black soap in a hand, a SheaMoisture bottle, a store shelf, "his grandmother" on red.
+  steal:
+    - A macro of the raw ingredient in a hand to make the origin physical
+
+DgIHE21u9dl:
+  title: Bridgit Mendler, Disney star to a $2B space company (27K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 74 s profile.
+
+DgAmbyQOyE_:
+  title: Nando's from a £20,000 chicken shop (25K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 80 s profile.
+
+DfXMTVzupX9:
+  title: Monster Energy from a bankrupt juice company (24K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 83 s profile, a cut every 0.72 s.
+
+DeUaNiLupka:
+  title: Jeff Skoll, pumping gas to eBay to Hollywood (23K)
+  category: founder-story
+  relevance: 2
+  styles: [founder]
+  summary: 91 s profile.
+
+Dej-tM0umVC:
+  title: From $4.15 an hour to running Home Depot (22K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 80 s profile of Ann-Marie Campbell.
+
+DeZIK-3OrJa:
+  title: A refugee with $2.50 to $5B (19K)
+  category: founder-story
+  relevance: 2
+  styles: [founder]
+  summary: 85 s profile; the caption and the VO tell different founders' stories (a posting mix-up).
+
+DeZIjmWuz3a:
+  title: Sold for $550M, then took on SpaceX (19K)
+  category: founder-story
+  relevance: 2
+  styles: [founder]
+  summary: 88 s profile.
+
+Dgk1A90NqqW:
+  title: Ashton Kutcher turned $30M into $250M (16K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 71 s, a different script on the same person as @versionzeromedia's DggRpDHsX5q.
+
+DfXMlaJOu_i:
+  title: Three coders in an Airbnb, $2B in five months (14K)
+  category: founder-story
+  relevance: 3
+  styles: [founder]
+  summary: 58 s profile of Cognition.
+
+DgV3o7RR1pa:
+  title: Thai Lee bought a failing business for under $1M (12K)
+  category: founder-story
+  relevance: 2
+  styles: [founder]
+  summary: 74 s profile.
+
+DdlrNh2uEMp:
+  title: Vinod Khosla started with a failed soy milk company (8.7K)
+  category: founder-story
+  relevance: 2
+  styles: [founder]
+  summary: 72 s profile, the oldest post in the set.
+
+DgV3WfNRNLd:
+  title: GTA VI and the Houser brothers (2.2K)
+  category: founder-story
+  relevance: 2
+  styles: [founder]
+  summary: 70 s; the same subject as @versionzeromedia's Df48Ejpy9MB.
+
+Dgd6PlSiF-o:
+  title: A poker player bought his boyhood football club (1.4K)
+  category: founder-story
+  relevance: 2
+  styles: [founder]
+  summary: 80 s profile of Tony Bloom.
+
+Dgfqaw1R8RT:
+  title: FUBU from $40 of fabric (450)
+  category: founder-story
+  relevance: 2
+  styles: [founder]
+  summary: 75 s profile of Daymond John.
+
+DgV3lXcxOXE:
+  title: PayPal let the Russian mob steal $12M a month (269)
+  category: founder-story
+  relevance: 2
+  styles: [founder]
+  repost_of: DfAKySUqtvj
+  summary: The @versionzeromedia script, re-cut in the founded template (white document cards, a PayPal sign, a Newsweek page). 269 plays here against 36K there.
+
+DgICrPAO8QZ:
+  title: Krissy Cela fled Albania at five (160)
+  category: founder-story
+  relevance: 2
+  styles: [founder]
+  summary: 65 s profile.
+
+
+Dd0aMfrzLwP:
+  title: When nothing works, this does (Dua Lipa, Training Season)
+  category: lifestyle
+  relevance: 2
+  styles: [joy]
+  summary: Not watched - the video link had expired before it could be downloaded, so there are no frames or numbers. Caption and song only.
+  metrics_ok: false

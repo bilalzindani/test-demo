@@ -1,0 +1,177 @@
+# Playbook: what the library teaches about editing
+
+Distilled from 173 reels of five channels, each watched frame by frame and measured (INDEX.md, reels/*.md,
+HOOKS.md). The numbers are medians of the reels that teach each style (relevance 3+, originals only, clean footage;
+catalog.json → benchmarks). Each rule names the reel it came from, so it can be checked by watching.
+
+| channel | what it is best at | frame | length | a cut every | VO |
+|---|---|---|---|---|---|
+| [@lohitvisuals](reels/lohitvisuals.md) | kinetic type, B&W with one red, sound design, mood pieces | 9:16, 16:9 | 37 s | 1.7 s | 152 wpm, some |
+| [@_campstudios](reels/_campstudios.md) | visual essays: a picture for every phrase | **4:3** | 57 s | 1.05 s | 204 wpm |
+| [@daizyywho](reels/daizyywho.md) | joyful lifestyle and brand edits, stickers, colour | 9:16 | 12 s | 3.05 s | 150 wpm, some |
+| [@versionzeromedia](reels/versionzeromedia.md) | business stories over archive, the best scripts | **4:5**, 16:9, 1:1 | 67 s | 0.90 s | 179 wpm |
+| [@founded](reels/founded.md) | founder money stories, moody B-roll, red cards | 9:16 | 78 s | 0.93 s | 183 wpm |
+
+## 1. The hook is a sentence and a frame
+
+- **The first second carries the whole video.** The story channels post the same edit more than once with a new
+  first line or caption: 14 such groups are in HOOKS.md. The same picture swung **×38** (the circle test: 1.7M vs
+  45K, posted the same day; only the caption's first word differed), **×72** (the algorithm as food: 11K for "In 2016,
+  TikTok changed how we consume media" vs 159 for "Your videos get no views") and **×449** (the quit-job edit: 60K
+  when captioned as "a message from" a collaborator, 133–8K for four other captions).
+- **Hooks that won:**
+  - a task for the viewer: "Quick question: if you were in a circle and told to draw something…" (DdHn0ELznRB)
+  - a "look at" something they own: "Look at your oldest childhood photos" beat "They were an absolute
+    powerhouse…", 4.5K vs 502 (Kodak)
+  - a contradiction with a number: Arnault bought Dior "for one franc" (Dekk0RdK0Dq); "doesn't know how to sketch a
+    dress" + "$400 billion"
+  - a person and a turn in one breath: "This guy intentionally let the Russian mob steal $12 million a month from
+    his own company" (36K)
+  - the third-person intro with a small honest number: "This is Daisy. She's not famous." (DdtZNG9PXkP, 395K)
+- **Hooks that lost:**
+  - opening on the company instead of the viewer
+  - opening on a complaint ("Your videos get no views")
+  - a generic question ("Everyone says the algorithm is bad, but why?")
+- **Luck is real.** The same Kodak hook got 4.5K, 174 and 120 on three posts. One post says little, so a hook test
+  needs two or three posts per version (studio templates/post.md).
+- **The frame hooks before the words do:**
+  - a face looking into the lens
+  - a giant word
+  - something moving toward the camera
+  - the proof first (lohit's one-year recap opens on the numbers as collage cards)
+  - never a logo, never black
+
+## 2. Structure by style
+
+| style | shape | from |
+|---|---|---|
+| kinetic | hook line slammed word by word → build (1 beat per shot) → **black beat** → drop (½ beat, ramps, flash) → one quiet line on black | lohit Day-N, "This is Lohit" |
+| essay | the question → a picture for every phrase → the turn at a third → the answer → the audience ("here's to the 2030s") | camp, Renaissance and circle test |
+| joy | one moment, 8–15 s: set-up beat → the reveal on the drop → a loop back to the first frame | daizy fit checks, the shoes |
+| archive | two numbers (then and now) → the person → the obstacle → the move that won → headline screenshots as proof → the lesson | versionzero Lisa Su, Arnault, the traitorous eight |
+| founder | the most dramatic fact → the number that reverses it → the grind (their own phone videos) → the payoff → the wink (a film clip) | founded FBI raid, birthday photo |
+| cinematic | establishing wide → slow drifts → ramp into slow motion on the hit → dip to black → small title | lohit mood pieces |
+
+The turn lands about a third of the way in, in all the voice-led reels: "But there was a problem." / "Until…" /
+"Then the FBI showed up."
+
+## 3. Pace
+
+| style | length | a cut every (median shot) | shots under 0.5 s | first half → second half | whips / 10 s | flashes / 10 s |
+|---|---|---|---|---|---|---|
+| kinetic | 24 s | 1.28 s (0.60) | 40% | 0.68 → 0.93 s | 3.3 | 0.15 |
+| essay | 53 s | 1.06 s (0.81) | 21% | 0.83 → 0.80 s | 2.3 | 0.18 |
+| joy | 12 s | 2.78 s (2.38) | 0% | 2.58 → 1.40 s | 1.9 | 0 |
+| archive | 72 s | 0.93 s (0.69) | 26% | 0.69 → 0.74 s | 2.9 | 0.46 |
+| founder | 78 s | 0.94 s (0.81) | 19% | 0.75 → 0.83 s | 4.6 | 0.11 |
+| cinematic | 45 s | 1.71 s (1.61) | 26% | 2.09 → 1.83 s | 2.5 | 0 |
+
+- **Voice-led reels hold a steady pace.** A new picture every 0.7–1.1 s from the first second to the last, because
+  every phrase gets its own picture. They do not speed up.
+- **Music-led reels change pace by section.**
+  - kinetic opens on fast hook shots, breathes, then goes to half-beat cuts on the drop
+  - joy is the one style that gets faster in its second half (2.6 → 1.4 s)
+- **"Whips"** here means fast motion at a cut (whip pans, swipes, zooms through), not only whip pans. They are
+  common in every style; founded uses the most (4.6 per 10 s), mostly as fast pushes between B-roll shots.
+
+## 4. Look
+
+| style | grade (studio look) | saturation | contrast | crushed blacks | letterbox | type |
+|---|---|---|---|---|---|---|
+| kinetic | B&W with one red (`mono-accent`) | 0.26 | 0.90 | 75% | rare | Anton caps, one word per beat |
+| essay | warm natural (`warm-natural`) | 0.33 | 0.85 | 39% | – | small bold sans, lower case, centred |
+| joy | bright pop (`pop`) | 0.31 | 0.77 | 29% | – | chunky stickers in colour pills |
+| archive | film grain over full colour, firm blacks (`archive-film`) | 0.37 | 0.85 | 79% | – | italic serif, key word in red |
+| founder | teal shadows, amber highs (`teal-amber`) | 0.35 | 0.98 | 83% | some (archive framed on black) | italic serif + bold caps, wordmark top-left |
+| cinematic | teal-orange or golden night | 0.39 | 0.77 | 83% | some | small serif title, wide tracking |
+
+- **One accent colour, used for one thing:**
+  - lohit's red marks the word that matters
+  - versionzero puts red on the number
+  - founded uses solid red cards for chapter breaks
+  - daizy colours the key word in the product's colour
+- **Mixed sources are fine; mixed type is not.** camp cuts archive, paintings and his own footage without
+  matching their colour, and the voice holds it together. Every channel keeps one type system for the whole video.
+- **Words on screen are few.**
+  - kinetic: 3–8 words in a whole edit
+  - archive and founder: one or two words, only the number or the name
+  - essay: captions of 1–3 words, the only style that subtitles everything
+
+## 5. Frame format
+
+Not everything is 9:16:
+
+| channel | frame |
+|---|---|
+| @_campstudios | 4:3 landscape (23 of 24 reels) |
+| @versionzeromedia | 4:5 (14), 16:9 (14) and 1:1 (7) |
+| @lohitvisuals | 16:9 for 10 of 29 reels, mostly the cinematic pieces and podcasts |
+| @daizyywho, @founded | 9:16 |
+
+A non-vertical frame in the reels feed reads as "a film, not a post", and it is easier to fill with archive and
+screen recordings. The studio renders any of 9:16, 4:5, 1:1, 4:3 and 16:9 from the same edit (`"format"`).
+
+## 6. Sound
+
+Measured with tools/listen.py on six of the most played reels:
+- the stems separated
+- the voice's level set against the music's while it speaks
+- the music's genre and mood labelled by CLAP
+- the voice's leak into the music stems removed
+
+| reel | music (BPM, what CLAP hears) | stops | voice over music while it speaks | music between phrases vs under them |
+|---|---|---|---|---|
+| camp, Renaissance (10M) DbDyLzSRqMI | 152, lofi, energetic / dark | 0 | **4.5 dB** | +2.2 dB |
+| versionzero, Lisa Su (9.8M) DeiAwS6pZPo | 144, lofi / jazz / phonk, dark | 5 | **3.8 dB** | +1.1 dB |
+| camp, circle test (1.7M) DdHn0ELznRB | 118, lofi / drill, dark | 4 | 7.7 dB | −0.1 dB |
+| founded, Lisa Su (450K) DgSLJJNO95L | 148, drill / ambient, tense | 0 | 13.5 dB | +0.2 dB |
+| daizy, "This is Daisy" (395K) DdtZNG9PXkP | 56 (111), lofi / drill, dreamy | 16 | 19.7 dB | +4.2 dB |
+| lohit, "This is Lohit" (156K) DdBsE5cu0Gu | 162, drill / phonk, tense | 14 | 15.8 dB | +9.5 dB |
+
+- **Loud the whole way.**
+  - every channel masters to about −14 LUFS
+  - the loudness range is small: daizy 1.9 LU, founded 2.3, versionzero 3.0, camp 4.3, lohit 5.2 (medians)
+  - a reel that gets quiet for its intro loses people, because the quiet part sounds like silence on a phone speaker
+- **The two most played reels keep the music hot.**
+  - the Renaissance essay and Lisa Su sit the music only 4–5 dB under the voice
+  - the music hardly ducks between phrases: 1–2 dB
+  - the bed is energy, not background
+  - the quieter beds (13–20 dB under) belong to the slower, more personal reels
+  - the studio's defaults follow this: essay and archive −8 dB, founder −12, the music-led styles −14 (styles.json
+    `music_under_voice_db`), with a 3 dB duck. The render prints the measured gap: "voice 8.1 dB over the music
+    while it speaks". These gaps come from separated stems; the voice leaks a little into the music stems, so read
+    them as the low end.
+- **The bed is dark even when the story is not.** Drill, lofi and phonk at 118–162 BPM, in minor keys or heard as
+  dark or tense, under every voice-led reel. Even daizy's self-introduction runs on a dreamy lofi-drill beat.
+- **Stops are a music-led device.**
+  - lohit's "This is Lohit" has 14 stops in 60 s (the music cuts out for 0.2–0.9 s, then a hit) and daizy's
+    intro has 16
+  - the essays have 0–5
+- **In voice-led reels the cut follows the voice, not an effect.**
+  - with the voice's leak removed, only 4–27% of picture changes have a non-voice sound within 0.1 s
+  - over the whole library, 18–29% of changes land on a sound hit, about what chance gives (19–26%)
+  - effects mark the big moments only: a whoosh on a whip, an impact and a sub on the drop, a pop under each
+    sticker (daizy), a soft hit on a red card (founded)
+- **A tool limit.** Under a fast voiceover the separation leaks: consonants come through as clicks that CLAP calls
+  "record scratch" or "glitch". listen.py leaves out any hit the voice drowns by 8 dB or more (28–149 per reel
+  above). Even so, "record scratch" stays the most common label on the lofi reels, which may be the beat's vinyl
+  crackle, so read those labels as "a click".
+- **lohit's sound-design pieces** ("Use headphones") give every shot its own ambience bed and at least one foley
+  sound on top of the music. That is the next level after whooshes.
+
+## 7. Posting
+
+- **Re-post the same edit with a new hook** instead of making a new edit. The story channels do it every week.
+- **Captions.** The first line is the hook or the question back to the viewer ("so, did you pass the test?").
+  Then the story in 2–4 lines with its numbers, then a comment keyword for a DM ("comment 'salad' for the full
+  breakdown").
+- **A follow-up reel** that answers an earlier one keeps a story running (daizy: 90 followers → 1,000).
+- **Brand collaborations** are cut in the channel's own style, so the ad does not look like an ad:
+  - daizy's shoes sponsorship (88K) makes the product giant and puts her in the sky with it
+  - versionzero sells its agency in the same essay style as its content
+
+## Where to go next
+
+- `python3 ../studio/studio.py refs <style>`: the reels to study for a style, with what to steal from each
+- `breakdowns/<code>.md`: shot-by-shot reads of the best reels
+- `python3 tools/library.py study <code>`: the frame-by-frame sheets of any reel (needs the cached video)

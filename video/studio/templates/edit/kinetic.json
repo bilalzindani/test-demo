@@ -1,0 +1,69 @@
+{
+ "_how": "Music-led: every cut sits on the beat grid. Shots last `beats` beats (or the style's pace for the music's energy: 2 / 1 / ½). A black beat before the drop, a flash and a speed ramp on it. Words slam one per beat. Fill in after the shoot: run `studio.py footage <slug>`, look at build/footage/*.jpg and name each shot by {\"clip\": name, \"shot\": id} or {\"clip\": name, \"in\": seconds}. Fields: see video/studio/README.md.",
+ "fps": 30,
+ "style": "kinetic",
+ "clips": {
+  "a": "footage/a.mp4",
+  "b": "footage/b.mp4"
+ },
+ "music": {
+  "generate": "phonk",
+  "seed": 1
+ },
+ "shots": [
+  {
+   "clip": "a",
+   "beats": 2,
+   "_shot": "S1 the hook image: the one frame that makes them stop"
+  },
+  {
+   "clip": "b",
+   "beats": 2
+  },
+  {
+   "clip": "a",
+   "beats": 1
+  },
+  {
+   "clip": "b",
+   "beats": 1
+  },
+  {
+   "clip": "a",
+   "beats": 0.5
+  },
+  {
+   "clip": "b",
+   "beats": 0.5,
+   "speed": "ramp",
+   "_shot": "the drop: the fastest motion you filmed, at 60 fps"
+  },
+  {
+   "clip": "a",
+   "beats": 2
+  },
+  {
+   "kind": "black",
+   "beats": 4
+  }
+ ],
+ "text": [
+  {
+   "at": "beat:2",
+   "words": "THE HOOK LINE",
+   "beats": 6,
+   "accent": [
+    "HOOK"
+   ]
+  },
+  {
+   "at": "drop",
+   "words": "THE PAYOFF",
+   "beats": 4,
+   "accent": [
+    "PAYOFF"
+   ]
+  }
+ ],
+ "sfx": []
+}

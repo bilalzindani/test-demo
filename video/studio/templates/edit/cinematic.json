@@ -1,0 +1,42 @@
+{
+ "_how": "Music-led mood piece: letterbox, teal-orange (or golden-night) grade, long holds that drift, speed ramps into slow motion on the hits, dips to black, a small title. Film the hits at 60 or 120 fps. Fill in after the shoot: run `studio.py footage <slug>`, look at build/footage/*.jpg and name each shot by {\"clip\": name, \"shot\": id} or {\"clip\": name, \"in\": seconds}. Fields: see video/studio/README.md.",
+ "fps": 30,
+ "style": "cinematic",
+ "clips": {
+  "a": "footage/a.mp4",
+  "b": "footage/b.mp4"
+ },
+ "music": {
+  "generate": "epic",
+  "seed": 1
+ },
+ "shots": [
+  {
+   "clip": "a",
+   "beats": 4,
+   "_shot": "S1 the establishing wide"
+  },
+  {
+   "clip": "b",
+   "beats": 4
+  },
+  {
+   "clip": "a",
+   "beats": 2,
+   "speed": "ramp"
+  },
+  {
+   "clip": "b",
+   "beats": 2
+  }
+ ],
+ "text": [
+  {
+   "at": "beat:4",
+   "words": "A small title",
+   "kind": "title",
+   "beats": 6
+  }
+ ],
+ "sfx": []
+}

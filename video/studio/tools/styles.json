@@ -1,0 +1,302 @@
+{
+ "_doc": "Edit styles. Each one is what a channel in ../edit-inspiration does, turned into rules the planner and renderer follow. Any field can be overridden in edit.json under \"style_overrides\". Pace is beats per shot by the music's energy (low / mid / high); voice-led styles cut on the phrases of the voiceover instead. See README.md for every field.",
+ "kinetic": {
+  "_from": "@lohitvisuals: the Day-N edits, FightClub, 'This is Lohit'. Black and white with one red, word-by-word slams, a cut on every beat at the peak, flashes and punch-ins on hits.",
+  "lead": "music",
+  "score": "phonk",
+  "pace": {
+   "low": 2,
+   "mid": 1,
+   "high": 0.5
+  },
+  "grade": "mono-accent",
+  "accent": "#E3242B",
+  "grain": 0.05,
+  "vignette": 0.3,
+  "letterbox": 0,
+  "zoom": "punch",
+  "shake_on_drop": true,
+  "ramp_on_drop": true,
+  "cuts": {
+   "default": "cut",
+   "downbeat": "whip",
+   "drop": "flash",
+   "section": "glitch",
+   "stop": "black"
+  },
+  "text": {
+   "kind": "slam",
+   "font": "anton",
+   "case": "upper",
+   "size": 0.15,
+   "color": "#FFFFFF",
+   "y": 0.5
+  },
+  "captions": {
+   "kind": "slam",
+   "max_words": 1
+  },
+  "sfx": {
+   "whip": "whoosh_passby",
+   "flash": "impact",
+   "glitch": "glitch",
+   "zoom": "whoosh_transition",
+   "black": "reverse_swell",
+   "drop": [
+    "impact_design",
+    "sub_drop"
+   ],
+   "build": "riser_short",
+   "slam": "swipe_fast",
+   "stop": "silence"
+  },
+  "music_under_voice_db": -14
+ },
+ "essay": {
+  "_from": "@_campstudios: the visual essays (the algorithm as food, the bet, the Swiss village). A voiceover at ~200 wpm, a new picture on every phrase, hands and props on a desk, small centred captions, jump zooms on the talking head.",
+  "lead": "voice",
+  "score": "pulse",
+  "pace": {
+   "low": 2,
+   "mid": 1,
+   "high": 1
+  },
+  "grade": "warm-natural",
+  "accent": "#FFD23F",
+  "grain": 0.02,
+  "vignette": 0.12,
+  "letterbox": 0,
+  "zoom": "jump",
+  "shake_on_drop": false,
+  "ramp_on_drop": false,
+  "cuts": {
+   "default": "cut",
+   "downbeat": "cut",
+   "drop": "cut",
+   "section": "whip",
+   "stop": "cut"
+  },
+  "text": {
+   "kind": "caption",
+   "font": "inter-tight",
+   "weight": 700,
+   "case": "lower",
+   "size": 0.045,
+   "color": "#FFFFFF",
+   "y": 0.5
+  },
+  "captions": {
+   "kind": "caption",
+   "max_words": 3,
+   "max_chars": 16
+  },
+  "music_under_voice_db": -8,
+  "sfx": {
+   "whip": "swoosh_soft_c",
+   "insert": "pop_ui_bubble",
+   "drop": [
+    "kenney_impact_soft"
+   ],
+   "build": "riser_subtle",
+   "paper": "paper_slide_photo"
+  }
+ },
+ "joy": {
+  "_from": "@daizyywho: the fit checks, the café, the shoes. Saturated colour-blocked frames, a cut on every beat, chunky colourful words that pop, sparkles and stickers, a bounce on the beat.",
+  "lead": "music",
+  "score": "bounce",
+  "pace": {
+   "low": 2,
+   "mid": 1,
+   "high": 1
+  },
+  "grade": "pop",
+  "accent": "#FF3B6B",
+  "palette": [
+   "#FF3B6B",
+   "#FFD23F",
+   "#2EC4F1",
+   "#7CE577",
+   "#FFFFFF"
+  ],
+  "grain": 0.0,
+  "vignette": 0.0,
+  "letterbox": 0,
+  "zoom": "bounce",
+  "shake_on_drop": false,
+  "ramp_on_drop": false,
+  "sparkles": true,
+  "cuts": {
+   "default": "cut",
+   "downbeat": "cut",
+   "drop": "zoom",
+   "section": "zoom",
+   "stop": "cut"
+  },
+  "text": {
+   "kind": "sticker",
+   "font": "bricolage",
+   "weight": 800,
+   "case": "as-is",
+   "size": 0.075,
+   "y": 0.22
+  },
+  "captions": {
+   "kind": "sticker",
+   "max_words": 2
+  },
+  "sfx": {
+   "zoom": "whoosh_light",
+   "sticker": "pop_best_bubble",
+   "sparkle": "sparkle_gem",
+   "drop": [
+    "bloop_popup_open"
+   ],
+   "build": "riser_short",
+   "shutter": "remotion_shutter"
+  },
+  "music_under_voice_db": -14
+ },
+ "archive": {
+  "_from": "@versionzeromedia: the business stories (Lisa Su, Arnault, the traitorous eight). A narrator over archive, news and interview footage, one or two words on screen in an italic serif with the key word in red, heavy film grain over full colour with firm blacks (the measured look: saturation 0.37, crushed blacks in 79%; the eye reads 'old film' from the grain, not from washed-out colour), slow pushes.",
+  "lead": "voice",
+  "score": "pulse",
+  "pace": {
+   "low": 2,
+   "mid": 2,
+   "high": 1
+  },
+  "grade": "archive-film",
+  "accent": "#E03C31",
+  "grain": 0.09,
+  "vignette": 0.35,
+  "letterbox": 0,
+  "zoom": "push",
+  "shake_on_drop": false,
+  "ramp_on_drop": false,
+  "cuts": {
+   "default": "cut",
+   "downbeat": "cut",
+   "drop": "cut",
+   "section": "black",
+   "stop": "black"
+  },
+  "text": {
+   "kind": "serif",
+   "font": "instrument-serif-italic",
+   "case": "as-is",
+   "size": 0.085,
+   "color": "#FFFFFF",
+   "y": 0.5
+  },
+  "captions": {
+   "kind": "serif",
+   "max_words": 2
+  },
+  "music_under_voice_db": -8,
+  "sfx": {
+   "black": "boom_cinematic",
+   "drop": [
+    "boom_cinematic"
+   ],
+   "build": "riser_subtle",
+   "paper": "paper_slide_photo"
+  }
+ },
+ "founder": {
+  "_from": "@founded: founder money stories. Full-bleed moody cinematic B-roll alternating with archive clips letterboxed on black, solid red date cards, a brand mark top-left on every frame, small captions mixing an italic serif and bold caps.",
+  "lead": "voice",
+  "score": "pulse",
+  "pace": {
+   "low": 2,
+   "mid": 1,
+   "high": 1
+  },
+  "grade": "teal-amber",
+  "accent": "#E8202A",
+  "grain": 0.04,
+  "vignette": 0.3,
+  "letterbox": 0,
+  "zoom": "push",
+  "shake_on_drop": false,
+  "ramp_on_drop": false,
+  "watermark": true,
+  "cuts": {
+   "default": "cut",
+   "downbeat": "cut",
+   "drop": "cut",
+   "section": "card",
+   "stop": "card"
+  },
+  "text": {
+   "kind": "serif",
+   "font": "instrument-serif-italic",
+   "case": "as-is",
+   "size": 0.07,
+   "color": "#FFFFFF",
+   "y": 0.5
+  },
+  "captions": {
+   "kind": "serif",
+   "max_words": 2
+  },
+  "music_under_voice_db": -12,
+  "sfx": {
+   "card": "kenney_impact_soft",
+   "drop": [
+    "boom_cinematic"
+   ],
+   "build": "riser_subtle",
+   "paper": "paper_slide_photo"
+  }
+ },
+ "cinematic": {
+  "_from": "@lohitvisuals' mood pieces ('some nights glow differently', 'editing is a way of seeing', the travel edit with its sound timeline). Letterbox, a teal-orange or golden grade, speed ramps into slow motion on the hits, dips to black, a small title, layered sound design.",
+  "lead": "music",
+  "score": "epic",
+  "pace": {
+   "low": 4,
+   "mid": 2,
+   "high": 1
+  },
+  "grade": "teal-orange",
+  "accent": "#FFB347",
+  "grain": 0.035,
+  "vignette": 0.35,
+  "letterbox": 0.12,
+  "zoom": "drift",
+  "shake_on_drop": true,
+  "ramp_on_drop": true,
+  "cuts": {
+   "default": "cut",
+   "downbeat": "cut",
+   "drop": "flash",
+   "section": "black",
+   "stop": "black"
+  },
+  "text": {
+   "kind": "title",
+   "font": "instrument-serif",
+   "case": "as-is",
+   "size": 0.055,
+   "color": "#F4EDE1",
+   "y": 0.5
+  },
+  "captions": {
+   "kind": "serif",
+   "max_words": 3
+  },
+  "sfx": {
+   "whip": "whoosh_passby",
+   "flash": "impact",
+   "black": "reverse_swell",
+   "drop": [
+    "boom_cinematic",
+    "sub_drop"
+   ],
+   "build": "riser_subtle",
+   "ramp": "magic_whoosh"
+  },
+  "music_under_voice_db": -14
+ }
+}

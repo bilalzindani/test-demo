@@ -1,0 +1,36 @@
+{
+ "_how": "Music-led and short (the library's median is 12 s): a cut on every beat, a bounce on the beat, chunky stickers that pop, sparkles on the downbeats of the drop. Fill in after the shoot: run `studio.py footage <slug>`, look at build/footage/*.jpg and name each shot by {\"clip\": name, \"shot\": id} or {\"clip\": name, \"in\": seconds}. Fields: see video/studio/README.md.",
+ "fps": 30,
+ "style": "joy",
+ "clips": {
+  "a": "footage/a.mp4",
+  "b": "footage/b.mp4"
+ },
+ "music": {
+  "generate": "bounce",
+  "seed": 1
+ },
+ "shots": [
+  {
+   "clip": "a",
+   "beats": 2,
+   "text": "POV:",
+   "_shot": "S1 you, mid-moment, looking at the lens"
+  },
+  {
+   "clip": "b",
+   "beats": 1
+  },
+  {
+   "clip": "a",
+   "beats": 1
+  },
+  {
+   "clip": "b",
+   "beats": 2,
+   "text": "Slay!"
+  }
+ ],
+ "text": [],
+ "sfx": []
+}
