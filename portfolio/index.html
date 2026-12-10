@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilal Zindani portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an AI automation engineer, printed like a two-ink risograph zine in ultramarine and fluorescent pink on paper with pixel lettering. A pixel dot writes giant words around a retro computer showing a dithered 1-bit portrait, followed by a workflow-style career timeline that draws itself, case-study windows, a cartridge shelf of tools, a process staircase and a handheld contact device you plug in. Also called a personal site, developer portfolio or CV website.">
+<meta name="description" content="Bilal Zindani, AI automation engineer. Voice agents, n8n workflows and AI operating systems for small businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Geist:wght@400;500;600&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a designer-minded engineer's portfolio, loud but hand-finished, like a two-ink zine
+   IDEA   a risograph-printed pixel zine; every section is an object from an automation engineer's desk
+   PICTURE a pixel dot writes giant dithered words around a retro computer showing a 1-bit portrait, on a pixel hill
+   COLOUR paper #F3F0E8, ultramarine #2B2BE0, fluorescent pink #FF4FA0, ink #0E0E2C; sections alternate paper and blue
+   TYPE   Pixelify Sans for headings, Doto dot-matrix for the name and figures, Geist for reading
+   LAYOUT laptop: name bar, then word|computer|word poster over the hill; phone: word, computer on the hill, stacked sections */
+:root{color-scheme:light;--paper:#F3F0E8;--paper2:#E2DDD0;--blue:#2B2BE0;--blue2:#1C1CA6;--pink:#FF4FA0;--ink:#0E0E2C;--screen:#0E0E2C}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:"Pixelify Sans",ui-monospace,monospace;font-weight:700;margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:22px;line-height:1.15}
+p{margin:0}
+.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.blue{background:var(--blue);color:var(--paper)}
+.paper{background:var(--paper);color:var(--ink)}
+.dots{background-color:var(--paper);background-image:radial-gradient(rgba(14,14,44,.2) 1.3px,transparent 1.7px);background-size:22px 22px}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.head p{max-width:52ch;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;font:600 16px/1 "Pixelify Sans",monospace;text-decoration:none;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;box-shadow:4px 4px 0 currentColor;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 currentColor}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 currentColor}
+.btn.pk{background:var(--pink);color:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btn.pk:hover{box-shadow:6px 6px 0 var(--ink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* hero */
+.hero{--g:var(--paper);--t:var(--ink);--f:var(--blue);--h:var(--blue);--ht:var(--paper);background:var(--g);color:var(--t)}
+.hero.inv{--g:var(--blue);--t:var(--paper);--f:var(--paper);--h:var(--paper);--ht:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 20px;padding:14px max(5vw,16px) 0}
+.nav{display:flex;flex-wrap:wrap;gap:0 18px;font:500 15px/1 "Pixelify Sans",monospace}
+.nav a{text-decoration:none;padding:14px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:currentColor}
+.name{display:flex;align-items:center;gap:14px}
+.name i{width:clamp(24px,5vw,72px);height:2px;background:currentColor}
+.name h1{font:900 clamp(22px,2.5vw,30px)/1 Doto,monospace;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.pill{justify-self:end;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:2px solid currentColor;border-radius:99px;font:500 14px/1 "Pixelify Sans",monospace;white-space:nowrap}
+.pill b{width:8px;height:8px;background:var(--pink)}
+.stage{position:relative;height:clamp(560px,calc(100svh - 64px),780px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stage .wd{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;display:flex;gap:8px;align-items:center;font:500 16px/1 "Pixelify Sans",monospace;white-space:nowrap;pointer-events:none}
+.tag::before{content:"";width:8px;height:8px;background:var(--pink)}
+.hud,.tag{transition:opacity .5s}
+.rig{position:absolute;left:50%;width:260px;transform:translateX(-50%);pointer-events:none}
+.rig-in{position:relative}
+.rig svg{display:block;width:100%;height:auto}
+.k{fill:var(--ink)}.c{fill:var(--paper)}.s{fill:var(--paper2)}.p{fill:var(--pink)}.b{fill:var(--blue)}.sc{fill:var(--screen)}
+.face,.scan{position:absolute;left:17.442%;top:9.783%;width:62.791%;height:43.478%}
+.face{image-rendering:pixelated}
+.scan{background:repeating-linear-gradient(transparent 0 2px,rgba(14,14,44,.38) 2px 3px)}
+.bub{position:absolute;left:64%;top:-28%;width:30%;aspect-ratio:1;display:grid;place-items:center;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);color:var(--blue)}
+.bub::before{content:"";position:absolute;left:14%;bottom:-11px;width:9px;height:9px;background:var(--paper);border:2px solid var(--ink);border-top:0}
+.bub::after{content:"";position:absolute;left:4%;bottom:-21px;width:6px;height:6px;background:var(--ink)}
+.bub svg{width:62%;height:62%}
+.hero.intro .rig-in,.hero.intro .hud,.hero.intro .tag{opacity:0}
+.hero.drop .rig-in{animation:drop .62s cubic-bezier(.3,1.35,.5,1) both}
+.hero .rig-in.hop{animation:hop .42s steps(6)}
+.hero .bub.pop{animation:pop .32s steps(4)}
+@keyframes drop{0%{transform:translateY(-130%);opacity:0}30%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes hop{0%,100%{transform:none}45%{transform:translateY(-14px)}}
+@keyframes pop{0%{transform:scale(.3)}100%{transform:none}}
+.hud{position:absolute;left:0;right:0;bottom:10px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ht);padding-inline:16px}
+.kw{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;margin:0;padding:0;list-style:none;font:500 17px/1.2 "Pixelify Sans",monospace}
+.kw li{display:flex;align-items:center;white-space:nowrap}
+.kw li+li::before{content:"";width:6px;height:6px;background:var(--pink);margin:0 14px}
+.ctl{display:flex;align-items:center}
+.ctl button{min-width:36px;height:44px;display:grid;place-items:center;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+.ctl .d i{width:10px;height:10px;border:2px solid currentColor}
+.ctl .d[aria-current=true] i{background:var(--pink);border-color:var(--pink)}
+.ctl .pp{font:500 14px/1 "Pixelify Sans",monospace;padding:0 12px;text-decoration:underline;text-underline-offset:4px}
+
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:center}
+.lead{font-size:19px;line-height:1.5;margin:24px 0 14px;max-width:56ch}
+.copy>p:not(.lead){max-width:58ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0;padding:22px 0;border-block:2px solid rgba(243,240,232,.35)}
+.stats b{display:block;font:900 clamp(30px,4vw,46px)/1 Doto,monospace;white-space:nowrap}
+.stats span{display:block;margin-top:8px;font-size:14px;line-height:1.35}
+.cta{display:flex;flex-wrap:wrap;gap:16px}
+.layers{margin:0;display:grid;gap:12px}
+.slab{margin-inline:calc(var(--i)*16px);display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:13px 16px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:0 7px 0 var(--blue2),0 7px 0 2px var(--ink)}
+.slab.rm{background:var(--pink)}
+.slab b{font:700 19px/1.1 "Pixelify Sans",monospace}
+.slab span{font-size:14.5px;line-height:1.4}
+.layers figcaption{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:14px}
+.layers figcaption span{display:inline-flex;align-items:center;gap:8px}
+.layers figcaption i{width:14px;height:14px;border:2px solid var(--ink);background:var(--paper)}
+.layers figcaption i.rm{background:var(--pink)}
+.svc{margin-top:clamp(52px,6vw,84px);padding-top:30px;border-top:2px solid rgba(243,240,232,.3)}
+.svc h3{margin-bottom:24px;font-size:28px}
+.svl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px}
+.svl b{display:block;margin:14px 0 6px;font:700 19px/1.15 "Pixelify Sans",monospace}
+.svl p{font-size:15px}
+.si{width:52px;height:52px;display:grid;place-items:center;background:var(--blue2);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.si svg{width:32px;height:32px}
+
+/* journey */
+.flow{position:relative;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--blue) transparent;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}
+.track{position:relative;height:560px;width:1720px}
+.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.w1{fill:none;stroke:var(--blue);stroke-width:3}
+.w2{fill:none;stroke:var(--pink);stroke-width:3;transform:translate(3px,3px)}
+.tok{fill:var(--pink);stroke:var(--ink);stroke-width:2}
+.node{position:absolute;left:var(--x);top:var(--y);width:56px;height:56px;scroll-snap-align:center}
+.ico{width:56px;height:56px;display:grid;place-items:center;background:var(--blue);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);position:relative}
+.ico svg{width:34px;height:34px}
+.ico::before,.ico::after{content:"";position:absolute;top:20px;width:10px;height:10px;background:var(--paper);border:2px solid var(--ink)}
+.ico::before{left:-7px}.ico::after{right:-7px}
+.card{position:absolute;left:0;width:290px}
+.up .card{bottom:72px}.dn .card{top:72px}
+.when{display:inline-flex;gap:8px;align-items:center;margin-bottom:10px;font:500 14px/1 "Pixelify Sans",monospace}
+.when b{background:var(--pink);color:var(--ink);padding:6px 10px;font-weight:600}
+.card h3{margin-bottom:8px}
+.card p{font-size:15.5px;line-height:1.5}
+.note{position:absolute;transform:translateX(-50%);font:500 14px/1 "Pixelify Sans",monospace;color:var(--blue);white-space:nowrap;background:var(--paper);padding:3px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px}
+.chip{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:500 15px/1 "Pixelify Sans",monospace;cursor:pointer;white-space:nowrap}
+.chip[aria-current=true]{background:var(--ink);color:var(--paper)}
+.chips .nx{margin-left:auto;display:flex;gap:8px}
+.chips .nx .chip{min-width:48px;padding:0 12px}
+
+/* work */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,40px)}
+.win{display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:2px solid var(--ink);background:var(--paper2);font:500 14px/1.2 "Pixelify Sans",monospace}
+.bar i{flex:none;width:11px;height:11px;border:2px solid var(--ink)}
+.bar i:first-child{background:var(--pink)}
+.bar b{margin-left:6px;font-weight:600}
+.bar span{margin-left:auto;text-align:right}
+.wb{display:grid;grid-template-columns:96px minmax(0,1fr);gap:22px;padding:24px 22px;flex:1}
+.pic{width:96px;height:96px;display:grid;place-items:center;background:var(--blue);border:2px solid var(--ink)}
+.pic svg{width:70px;height:70px}
+.wb h3{margin-bottom:10px}
+.wb p{font-size:15.5px}
+.mx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 16px;padding:12px 0;border-block:2px dashed rgba(14,14,44,.3);list-style:none}
+.mx b{display:block;font:900 clamp(17px,1.7vw,22px)/1 Doto,monospace;white-space:nowrap}
+.mx span{display:block;margin-top:5px;font-size:13px;line-height:1.3}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.tags li{padding:6px 8px;border:1.5px solid var(--ink);font:500 13px/1 "Pixelify Sans",monospace}
+.more{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin:clamp(52px,6vw,80px) 0 14px}
+.more h3{font-size:28px}
+.more p{font-size:15px}
+.scroll{overflow-x:auto}
+.list{width:100%;border-collapse:collapse}
+.list th{text-align:left;padding:10px 12px;border-bottom:2px solid var(--paper);font:500 14px/1.2 "Pixelify Sans",monospace}
+.list td{padding:14px 12px;border-bottom:1.5px solid rgba(243,240,232,.25);vertical-align:top;font-size:15px}
+.list td:first-child{width:48%}
+.list td b{display:block;font:600 18px/1.2 "Pixelify Sans",monospace}
+.list td span{display:block;margin-top:4px;font-size:14.5px;opacity:.92}
+.list td:nth-child(3){white-space:nowrap}
+
+/* stack */
+.carts{display:flex;align-items:flex-end;gap:10px;overflow-x:auto;padding:28px 2px 0;scrollbar-width:thin;scrollbar-color:var(--blue) transparent}
+.cart{flex:0 0 66px;height:var(--h);display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px 12px;background:var(--c);border:2px solid var(--ink);border-radius:7px 7px 2px 2px;box-shadow:inset -6px 0 0 rgba(14,14,44,.2);cursor:pointer;transition:transform .18s}
+.cart::before{content:"";flex:none;width:100%;height:14px;background:repeating-linear-gradient(var(--ink) 0 2px,transparent 2px 5px);opacity:.45}
+.cart .lab{flex:1;width:100%;display:flex;align-items:center;justify-content:center;padding:8px 0;background:var(--paper);border:2px solid var(--ink);color:var(--ink);writing-mode:vertical-rl;transform:rotate(180deg);font:600 16px/1 "Pixelify Sans",monospace;white-space:nowrap}
+.cart:hover,.cart[aria-pressed=true]{transform:translateY(-20px)}
+.plank{height:16px;background:var(--ink);box-shadow:0 10px 0 var(--paper2)}
+.cap{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:8px 40px;align-items:baseline;margin-top:44px;min-height:5.5em}
+.cap h3{font-size:clamp(28px,3vw,36px)}
+.cap p{font-size:17px;max-width:62ch}
+.cap small{display:block;margin-top:8px;font:500 14px/1.4 "Pixelify Sans",monospace;color:var(--blue)}
+
+/* process */
+.stairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;align-items:end;height:230px}
+.stair{height:calc(44px + var(--i)*40px);background:var(--paper);border:2px solid var(--ink);box-shadow:7px 7px 0 var(--blue2);position:relative}
+.stair.go::before{content:"";position:absolute;left:24px;bottom:100%;width:4px;height:52px;background:var(--ink)}
+.stair.go::after{content:"";position:absolute;left:28px;bottom:calc(100% + 26px);width:34px;height:24px;background:var(--pink);border:2px solid var(--ink)}
+.stair i{position:absolute;inset:8px;background:repeating-linear-gradient(90deg,rgba(14,14,44,.14) 0 2px,transparent 2px 8px)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;list-style:none;margin:26px 0 0;padding:0}
+.steps h3{margin-bottom:8px}
+.steps p{font-size:15.5px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:clamp(36px,6vw,96px);align-items:center}
+.contact .copy p{max-width:46ch;font-size:17px;margin-top:20px}
+.contact .copy .loc{font:500 15px/1.4 "Pixelify Sans",monospace;color:var(--blue)}
+.dev-wrap{position:relative;display:flex;flex-direction:column;align-items:center;padding:28px 36px 0}
+.device{position:relative;z-index:1;width:min(340px,100%);padding:20px 20px 24px;background:var(--blue);border:2px solid var(--ink);border-radius:30px;box-shadow:inset -10px -10px 0 var(--blue2),10px 10px 0 var(--ink);transition:transform .25s}
+.device:hover{transform:rotate(-2deg) translateY(-4px)}
+.scr{position:relative;min-height:236px;padding:16px;overflow:hidden;background:var(--screen);color:var(--paper);border:2px solid var(--ink);border-radius:14px}
+.scr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.28) 2px 3px);pointer-events:none}
+.st{display:flex;justify-content:space-between;gap:10px;font:500 13px/1 "Pixelify Sans",monospace}
+.st b{display:inline-flex;align-items:center;gap:6px;color:var(--pink);font-weight:500}
+.st b::before{content:"";width:7px;height:7px;background:var(--pink)}
+.nm{margin:14px 0 10px;font:900 25px/1 Doto,monospace;letter-spacing:.05em}
+.row{display:block;margin-top:8px;padding:9px 12px;border:1.5px solid rgba(243,240,232,.35);text-decoration:none}
+.row:hover{border-color:var(--pink);background:rgba(255,79,160,.16)}
+.row small{display:block;font:500 13px/1.2 "Pixelify Sans",monospace;color:#B9B9FF}
+.row span{display:block;font-size:15px;overflow-wrap:anywhere}
+.nosig{position:absolute;inset:16px;display:none;place-items:center;text-align:center;font:500 15px/1.5 "Pixelify Sans",monospace;color:rgba(243,240,232,.6)}
+.fx{position:absolute;inset:0;display:none}
+.fx .sp{position:absolute;width:7px;height:7px;background:var(--pink);display:none}
+.fx .sp:nth-child(even){background:var(--paper)}
+.fx .bars{position:absolute;inset:18% 6%;display:none;background:linear-gradient(transparent 0 22%,var(--pink) 22% 25%,transparent 25% 42%,var(--paper) 42% 45%,transparent 45% 60%,#8F8FFF 60% 63%,transparent 63% 78%,var(--pink) 78% 80%,transparent 80%)}
+.fx .logo{position:absolute;inset:0;display:none;place-items:center;align-content:center;gap:14px}
+.fx .logo b{font:900 26px/1 Doto,monospace;letter-spacing:.06em}
+.fx .logo span{position:relative;width:130px;height:10px;border:2px solid var(--paper)}
+.fx .logo i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--pink)}
+.off .card2,.booting .card2{visibility:hidden}
+.off .nosig{display:grid}
+.booting .fx{display:block}
+.b1 .fx .sp,.b2 .fx .bars{display:block}
+.b3 .fx .logo{display:grid}
+.b3 .fx .logo i{animation:load .8s steps(8) forwards}
+@keyframes load{to{width:100%}}
+.keys{display:flex;align-items:center;gap:10px;margin-top:18px}
+.key{width:44px;height:44px;display:grid;place-items:center;background:var(--ink);border-radius:10px;box-shadow:inset 0 -4px 0 #000}
+.key svg{width:22px;height:22px}
+.key:hover{background:#26265a}
+.grill{width:40px;height:24px;margin-left:6px;background:repeating-linear-gradient(var(--ink) 0 3px,transparent 3px 7px)}
+.knob{margin-left:auto;width:62px;height:62px;border-radius:50%;background:var(--ink);box-shadow:inset -6px -6px 0 #000,inset 4px 4px 0 #2B2B66}
+.plug{width:44px;height:28px;margin-top:-2px;background:var(--blue2);border:2px solid var(--ink);transition:transform .3s}
+.cable{width:16px;height:96px;background:var(--ink);transition:transform .3s}
+.off .plug,.off .cable{transform:translateY(34px)}
+.spk{position:absolute;width:9px;height:9px;background:var(--blue)}
+.spk.pk{background:var(--pink)}
+#plugbtn{margin-top:16px;border-radius:99px}
+
+/* footer */
+.foot{padding-block:44px}
+.fgrid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 40px;align-items:center}
+.fname{font:900 26px/1 Doto,monospace;letter-spacing:.05em;text-transform:uppercase}
+.fgrid nav{display:flex;flex-wrap:wrap;gap:4px 20px;font:500 15px/1 "Pixelify Sans",monospace}
+.fgrid nav a{padding:12px 0}
+.fine{grid-column:1/-1;font-size:14px;opacity:.85;padding-top:16px;border-top:2px solid rgba(243,240,232,.3)}
+
+@media (max-width:1100px){.cases{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1040px){.svl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.two,.head,.contact,.cap{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.stairs{height:180px;gap:10px}.stair{height:calc(26px + var(--i)*30px)}}
+@media (max-width:640px){
+  .top{grid-template-columns:minmax(0,1fr);justify-items:center;padding-top:16px}
+  .top .pill{display:none}
+  .nav{order:2;justify-content:center;gap:0 16px}
+  .stage{height:590px}
+  .bub{left:88%;top:0;width:34%}
+  .kw{font-size:15px}
+  .kw li+li::before{margin:0 10px}
+  .svl{grid-template-columns:minmax(0,1fr)}
+  .svl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 16px}
+  .svl b{margin-top:2px}
+  .svl p{grid-column:2}
+  .wb{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 18px}
+  .pic{width:72px;height:72px}.pic svg{width:52px;height:52px}
+  .slab{margin-inline:calc(var(--i)*6px);grid-template-columns:minmax(0,1fr)}
+  .dev-wrap{padding-inline:8px}
+  .chips .nx{margin-left:0}
+  .list thead{display:none}
+  .list tr{display:grid;padding:12px 0;border-bottom:1.5px solid rgba(243,240,232,.25)}
+  .list td{display:flex;gap:12px;border:0;padding:3px 0;width:auto!important}
+  .list td::before{content:attr(data-l);flex:none;width:4.5em;font:500 13px/1.6 "Pixelify Sans",monospace;opacity:.8}
+  .list td:first-child{display:block;padding-bottom:8px}
+  .list td:first-child::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <header class="top">
+    <nav class="nav" aria-label="Sections"><a href="#journey">Journey</a><a href="#work">Work</a><a href="#stack">Stack</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+    <div class="name"><i></i><h1>Bilal Zindani</h1><i></i></div>
+    <span class="pill"><b></b>Available for work</span>
+  </header>
+  <div class="stage" id="stage">
+    <p class="sr">Portfolio. Automator, voice agents, AIOS builder, 30+ systems shipped, graphic designer.</p>
+    <canvas class="wd" id="wd" aria-hidden="true"></canvas>
+    <p class="tag" id="tag" aria-hidden="true">installed by hand</p>
+    <div class="rig" id="rig" aria-hidden="true"><div class="rig-in" id="rigin">
+      <svg viewBox="-3 -3 86 92" shape-rendering="crispEdges">
+        <rect class="c" x="3" y="-3" width="74" height="60"/><rect class="c" x="27" y="54" width="26" height="8"/><rect class="c" x="-3" y="57" width="86" height="32"/>
+        <rect class="k" x="6" y="0" width="68" height="54"/><rect class="c" x="8" y="2" width="64" height="50"/>
+        <rect class="s" x="66" y="2" width="6" height="50"/><rect class="s" x="8" y="47" width="64" height="5"/>
+        <rect class="k" x="11" y="5" width="56" height="42"/><rect class="sc" x="12" y="6" width="54" height="40"/>
+        <rect class="p" x="60" y="49" width="4" height="2"/>
+        <rect class="k" x="14" y="49" width="2" height="1"/><rect class="k" x="18" y="49" width="2" height="1"/><rect class="k" x="22" y="49" width="2" height="1"/><rect class="k" x="26" y="49" width="2" height="1"/>
+        <rect class="k" x="30" y="54" width="20" height="6"/><rect class="s" x="32" y="54" width="16" height="5"/>
+        <rect class="k" x="0" y="60" width="80" height="26"/><rect class="c" x="2" y="62" width="76" height="22"/>
+        <rect class="s" x="2" y="80" width="76" height="4"/><rect class="s" x="72" y="62" width="6" height="22"/>
+        <rect class="k" x="42" y="68" width="24" height="3"/><rect class="s" x="42" y="71" width="24" height="1"/>
+        <rect class="k" x="8" y="67" width="8" height="8"/><rect class="p" x="10" y="69" width="4" height="4"/>
+        <rect class="b" x="22" y="68" width="14" height="2"/><rect class="b" x="22" y="72" width="10" height="2"/>
+      </svg>
+      <canvas class="face" id="face" width="112" height="82"></canvas>
+      <div class="scan"></div>
+      <div class="bub" id="bub"></div>
+    </div></div>
+    <div class="hud" id="hud">
+      <ul class="kw" id="kw"><li>AI automation</li><li>Voice agents</li><li>AIOS</li><li>Workflows</li></ul>
+      <div class="ctl"><span id="dots" class="ctl"></span><button class="pp" id="pp" type="button" aria-pressed="false">Pause</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band blue" id="about">
+  <div class="wrap">
+    <div class="two">
+      <div class="copy">
+        <h2>I install AI operating systems on top of the tools you already use.</h2>
+        <p class="lead">Senior AI automation engineer at NoshAI, where I’ve shipped 30+ real-world AI systems: customer support agents, voice agents and phone bots, lead-gen pipelines and back-office automation. Now I’m building Zindani.AI, the AIOS installer for small businesses.</p>
+        <p>It starts with a 5-day install sprint over video: daily working sessions where we build the first three layers together. Then I build the rest remotely. Your AIOS runs on your own systems around the clock, with no vendor lock-in and no monthly fees on top of what you already pay for. You don’t need to be technical, and you don’t need to watch me code.</p>
+        <div class="stats">
+          <div><b>50+</b><span>projects shipped in two years</span></div>
+          <div><b>30+</b><span>AI systems shipped at NoshAI</span></div>
+          <div><b>5+</b><span>industries served</span></div>
+        </div>
+        <div class="cta"><a class="btn pk" href="https://cal.com/bilal-zindani-c9f11q/30min">Book a free call</a><a class="btn" href="#work">See the work</a></div>
+      </div>
+      <figure class="layers" aria-label="The five layers of an AI operating system">
+        <div class="slab rm" style="--i:4"><b>Output</b><span>Real deliverables: reports, revenue, decisions.</span></div>
+        <div class="slab rm" style="--i:3"><b>Automation</b><span>Workflows that run on autopilot.</span></div>
+        <div class="slab" style="--i:2"><b>Intelligence</b><span>Pulls insights, drafts reports, surfaces opportunities, watches what matters.</span></div>
+        <div class="slab" style="--i:1"><b>Data</b><span>Gmail, Google Workspace, your CRM, Stripe or Payoneer, Notion: whatever is in your stack.</span></div>
+        <div class="slab" style="--i:0"><b>Context</b><span>Your history, SOPs, brand voice and client knowledge. What makes you, you.</span></div>
+        <figcaption><span><i></i>Built live with you in the 5-day sprint</span><span><i class="rm"></i>Built remotely after</span></figcaption>
+      </figure>
+    </div>
+    <div class="svc">
+      <h3>What I build</h3>
+      <ul class="svl">
+        <li><span class="si" data-ico="phone"></span><b>AI voice agents</b><p>Inbound and outbound agents that book appointments, qualify leads and convert prospects, 24/7.</p></li>
+        <li><span class="si" data-ico="bolt"></span><b>Workflow automation</b><p>End-to-end automations across n8n, Make and Zapier that connect your whole stack.</p></li>
+        <li><span class="si" data-ico="crm"></span><b>CRM and GHL builds</b><p>GoHighLevel sub-accounts, pipelines and integrations, so the sales machine runs itself.</p></li>
+        <li><span class="si" data-ico="plug"></span><b>Custom AI integrations</b><p>LLMs wired into your stack through APIs, webhooks and dashboards.</p></li>
+        <li><span class="si" data-ico="horn"></span><b>Content automation</b><p>Pipelines that curate, draft and schedule posts with your brand voice intact.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band dots" id="journey">
+  <div class="wrap">
+    <div class="head"><h2>The workflow so far</h2><p>From commerce student to graphic designer to the engineer wiring AI into small businesses. Scroll sideways, or jump with the dates.</p></div>
+    <div class="flow" id="flow" tabindex="0" aria-label="Career timeline, scrolls sideways">
+      <div class="track" id="track">
+        <svg class="wires" id="wires" aria-hidden="true"></svg>
+        <div class="node up" style="--x:40px;--y:236px"><div class="ico" data-ico="book"></div><div class="card"><p class="when"><b>Start</b>Trigger</p><h3>Commerce student</h3><p>Business and commerce at Shaheen Public School, then Sir Adamjee College.</p></div></div>
+        <div class="node dn" style="--x:370px;--y:272px"><div class="ico" data-ico="pencil"></div><div class="card"><p class="when"><b>Sep 2023</b>Design</p><h3>Self-employed graphic designer</h3><p>Almost two years of social media graphics for clients. The eye for layout and colour came along to the next job.</p></div></div>
+        <div class="node up" style="--x:700px;--y:236px"><div class="ico" data-ico="bolt"></div><div class="card"><p class="when"><b>May 2025</b>Agent</p><h3>AI agent developer at Nosh Solutions</h3><p>Joined NoshAI full-time to build chatbots, AI voice agents and n8n workflows for clients. Now senior AI automation engineer.</p></div></div>
+        <div class="node dn" style="--x:1030px;--y:272px"><div class="ico" data-ico="box"></div><div class="card"><p class="when"><b>2025–26</b>Ship</p><h3>30+ AI systems shipped</h3><p>Support agents, voice agents and phone bots, lead-gen pipelines and back-office automation for clients in 5+ industries.</p></div></div>
+        <div class="node up" style="--x:1360px;--y:236px"><div class="ico" data-ico="star"></div><div class="card"><p class="when"><b>Now</b>Output</p><h3>Building Zindani.AI</h3><p>The AIOS installer for small businesses worldwide. Based in Pakistan, deploying globally.</p></div></div>
+        <span class="note">+ layout, colour, type</span><span class="note">+ n8n, Vapi.ai, Voiceflow</span><span class="note">+ real clients, real calls</span><span class="note">+ your business next</span>
+      </div>
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip jc" type="button" aria-current="true">Start</button><button class="chip jc" type="button">Sep 2023</button><button class="chip jc" type="button">May 2025</button><button class="chip jc" type="button">2025–26</button><button class="chip jc" type="button">Now</button>
+      <span class="nx"><button class="chip" id="prev" type="button" aria-label="Previous step">&lt;</button><button class="chip" id="next" type="button" aria-label="Next step">&gt;</button></span>
+    </div>
+  </div>
+</section>
+
+<section class="band blue" id="work">
+  <div class="wrap">
+    <div class="head"><h2>Real systems, running live</h2><p>Sixteen custom builds across voice AI, automation, chatbots, web apps and content engines. Six of them up close, then the rest.</p></div>
+    <div class="cases">
+      <article class="win"><div class="bar"><i></i><i></i><b>Voice AI</b><span>Body Utopia</span></div><div class="wb"><div class="pic" data-ico="phone"></div><div><h3>24/7 AI receptionist for a wellness studio</h3><p>Picks up every call, understands what the caller wants, answers service and pricing questions, and books appointments straight into the studio calendar. Runs after hours and on weekends without a human touching it.</p><ul class="mx"><li><b>24/7</b><span>uptime</span></li><li><b>Real</b><span>call proof</span></li><li><b>0 hrs</b><span>human triage</span></li></ul><ul class="tags"><li>Vapi.ai</li><li>n8n</li><li>GoHighLevel</li></ul></div></div></article>
+      <article class="win"><div class="bar"><i></i><i></i><b>Automation</b><span>Property manager, Columbus OH</span></div><div class="wb"><div class="pic" data-ico="house"></div><div><h3>End-to-end property management OS</h3><p>Nine interlocking workflows run the whole leasing cycle: applicant intake, AI screening, Buildium and Asana sync, expiring-lease alerts, delinquency triggers and vacant-unit routing to Slack, plus a Chrome extension for the admin team.</p><ul class="mx"><li><b>9</b><span>workflows live</span></li><li><b>1</b><span>Chrome extension</span></li><li><b>Multi</b><span>platform sync</span></li></ul><ul class="tags"><li>n8n</li><li>Buildium</li><li>Asana</li><li>Slack</li><li>Chrome extension</li></ul></div></div></article>
+      <article class="win"><div class="bar"><i></i><i></i><b>Voice AI</b><span>Ruslan</span></div><div class="wb"><div class="pic" data-ico="mic"></div><div><h3>Personalized AI voice agent framework</h3><p>A reusable voice agent stack: per-client voice cloning, an appointment booking flow, a call-start handshake and post-call reporting with status write-back. One template, many deployments.</p><ul class="mx"><li><b>5</b><span>workflows</span></li><li><b>Cloned</b><span>voice</span></li><li><b>Reuse</b><span>one template</span></li></ul><ul class="tags"><li>Vapi.ai</li><li>n8n</li><li>OpenAI</li></ul></div></div></article>
+      <article class="win"><div class="bar"><i></i><i></i><b>Content</b><span>The Cheer Wire</span></div><div class="wb"><div class="pic" data-ico="horn"></div><div><h3>Reddit-to-social content engine</h3><p>Pulls trending Reddit stories, runs them through research and brand-voice drafting, and outputs scheduled posts. A web app on top lets the team approve or edit before anything publishes.</p><ul class="mx"><li><b>Auto</b><span>sourcing</span></li><li><b>Brand</b><span>voice matched</span></li><li><b>Web</b><span>approval UI</span></li></ul><ul class="tags"><li>Make.com</li><li>Claude</li><li>Reddit API</li><li>React</li></ul></div></div></article>
+      <article class="win"><div class="bar"><i></i><i></i><b>Web app</b><span>Calliope AI</span></div><div class="wb"><div class="pic" data-ico="window"></div><div><h3>AI post creation platform</h3><p>A full-stack web app for creators: guided AI post generation, saved drafts and a home dashboard. Built end to end, from the UI to the workflow engine and the post-generation logic.</p><ul class="mx"><li><b>Full</b><span>stack build</span></li><li><b>Guided</b><span>post flow</span></li><li><b>SaaS</b><span>shape</span></li></ul><ul class="tags"><li>React</li><li>n8n</li><li>OpenAI</li></ul></div></div></article>
+      <article class="win"><div class="bar"><i></i><i></i><b>Automation</b><span>Alex</span></div><div class="wb"><div class="pic" data-ico="lens"></div><div><h3>Competitor and trend research system</h3><p>An always-on research engine: watches competitor pages, tracks trending hashtags and reels, adds new competitors to a live database, and outputs a feed the team can build content from.</p><ul class="mx"><li><b>3</b><span>workflow chain</span></li><li><b>Live</b><span>trend feed</span></li><li><b>DB</b><span>competitor store</span></li></ul><ul class="tags"><li>n8n</li><li>Web scraping</li><li>Claude</li></ul></div></div></article>
+    </div>
+    <div class="more"><h3>Ten more builds</h3><p>Voice agents, chatbots, content engines and web apps.</p></div>
+    <div class="scroll"><table class="list">
+      <thead><tr><th>Build</th><th>Client</th><th>Type</th><th>Stack</th></tr></thead>
+      <tbody>
+        <tr><td><b>Concierge voice agent</b><span>Inbound concierge conversations: availability checks, service explanations and routing.</span></td><td data-l="Client">AI Concierge</td><td data-l="Type">Voice AI</td><td data-l="Stack">Vapi.ai, n8n</td></tr>
+        <tr><td><b>AI hiring screening system</b><span>A voice agent screens candidates against the job description, scores answers and hands HR a ranked shortlist.</span></td><td data-l="Client">Join Gavel</td><td data-l="Type">Voice AI</td><td data-l="Stack">Vapi.ai, n8n, Claude</td></tr>
+        <tr><td><b>Website chatbot with a Voiceflow backend</b><span>Product Q&amp;A, lead capture and hand-off to a human when the conversation gets too specific.</span></td><td data-l="Client">Chris</td><td data-l="Type">Chatbot</td><td data-l="Stack">Voiceflow, website widget</td></tr>
+        <tr><td><b>Paramedic exam coaching chatbot</b><span>Students ask questions, get walk-throughs and drill scenarios, with fallback to safe generic answers.</span></td><td data-l="Client">Paramedic Coach</td><td data-l="Type">Chatbot</td><td data-l="Stack">OpenAI, n8n, custom KB</td></tr>
+        <tr><td><b>Autonomous newsletter engine</b><span>Daily production: source curation, drafting, formatting and delivery. Editors review, the engine ships.</span></td><td data-l="Client">Newsletter Nosh</td><td data-l="Type">Content</td><td data-l="Stack">n8n, OpenAI, Email API</td></tr>
+        <tr><td><b>Multi-tenant blog generation engine</b><span>One engine, four brands: a voice profile per brand, a shared drafting workflow and per-brand publishing.</span></td><td data-l="Client">Four brands</td><td data-l="Type">Content</td><td data-l="Stack">n8n, Claude, CMS APIs</td></tr>
+        <tr><td><b>Rides booking and dispatch workflow</b><span>Intake, driver assignment, notification and status tracking in one workflow.</span></td><td data-l="Client">A1 Rides</td><td data-l="Type">Automation</td><td data-l="Stack">n8n, Twilio, Webhooks</td></tr>
+        <tr><td><b>Web app with a workflow backend</b><span>An internal tool: a UI for operators and a two-stage automation backend behind it.</span></td><td data-l="Client">Joseph W.B.S</td><td data-l="Type">Web app</td><td data-l="Stack">React, n8n</td></tr>
+        <tr><td><b>OxygenBar 360</b><span>Custom web build with an integrated automation backend.</span></td><td data-l="Client">OxygenBar 360</td><td data-l="Type">Web app</td><td data-l="Stack">React, n8n</td></tr>
+        <tr><td><b>Space Dental</b><span>A dental clinic’s web presence with automation-backed intake and booking.</span></td><td data-l="Client">Space Dental</td><td data-l="Type">Web app</td><td data-l="Stack">React, n8n</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band paper" id="stack">
+  <div class="wrap">
+    <div class="head"><h2>The stack on my shelf</h2><p>The tools I reach for most. Pick a cartridge to see what it does in a build.</p></div>
+    <div class="carts" id="carts">
+      <button class="cart" type="button" aria-pressed="true" style="--c:var(--blue);--h:226px" data-d="Where most of my workflows live: triggers, AI steps, webhooks and retries." data-u="Property management OS, voice agent framework, newsletter engine, research system"><span class="lab">n8n</span></button>
+      <button class="cart" type="button" aria-pressed="false" style="--c:var(--pink);--h:206px" data-d="Visual scenarios for multi-step content pipelines." data-u="Reddit-to-social content engine"><span class="lab">Make.com</span></button>
+      <button class="cart" type="button" aria-pressed="false" style="--c:var(--blue2);--h:232px" data-d="The voice layer for inbound and outbound phone agents that book, qualify, screen and report." data-u="AI receptionist, concierge agent, hiring screener"><span class="lab">Vapi.ai</span></button>
+      <button class="cart" type="button" aria-pressed="false" style="--c:var(--paper2);--h:214px" data-d="Conversation graphs for website chatbots and support agents." data-u="Website chatbot"><span class="lab">Voiceflow</span></button>
+      <button class="cart" type="button" aria-pressed="false" style="--c:var(--blue);--h:236px" data-d="Sub-accounts, pipelines and integrations, so a sales machine runs itself." data-u="AI receptionist, CRM builds"><span class="lab">GoHighLevel</span></button>
+      <button class="cart" type="button" aria-pressed="false" style="--c:var(--pink);--h:200px" data-d="Quick connections when a client’s stack already lives there." data-u="Client integrations"><span class="lab">Zapier</span></button>
+      <button class="cart" type="button" aria-pressed="false" style="--c:var(--paper2);--h:212px" data-d="LLM steps for drafting, classifying and extracting inside workflows." data-u="Voice agent framework, post creation platform, coaching chatbot"><span class="lab">OpenAI</span></button>
+      <button class="cart" type="button" aria-pressed="false" style="--c:var(--blue2);--h:204px" data-d="Research, scoring and brand-voice writing steps." data-u="Content engine, blog engine, research system, hiring screener"><span class="lab">Claude</span></button>
+      <button class="cart" type="button" aria-pressed="false" style="--c:var(--blue);--h:210px" data-d="Phone numbers, SMS and call routing under the agents and dispatch flows." data-u="Rides dispatch workflow"><span class="lab">Twilio</span></button>
+      <button class="cart" type="button" aria-pressed="false" style="--c:var(--pink);--h:222px" data-d="Postgres and auth when a system needs its own database." data-u="Custom builds"><span class="lab">Supabase</span></button>
+      <button class="cart" type="button" aria-pressed="false" style="--c:var(--paper2);--h:216px" data-d="Lightweight operational databases teams can edit themselves." data-u="Back-office automation"><span class="lab">Airtable</span></button>
+      <button class="cart" type="button" aria-pressed="false" style="--c:var(--blue2);--h:202px" data-d="Custom glue: scrapers, data cleanup and anything a node can’t do." data-u="Custom builds"><span class="lab">Python</span></button>
+      <button class="cart" type="button" aria-pressed="false" style="--c:var(--blue);--h:238px" data-d="How I build the custom pieces faster: web apps, extensions and scripts." data-u="Web apps, Chrome extension"><span class="lab">Claude Code</span></button>
+    </div>
+    <div class="plank"></div>
+    <div class="cap" aria-live="polite"><h3 id="capn">n8n</h3><div><p id="capd">Where most of my workflows live: triggers, AI steps, webhooks and retries.</p><small id="capu">In: Property management OS, voice agent framework, newsletter engine, research system</small></div></div>
+  </div>
+</section>
+
+<section class="band blue" id="process">
+  <div class="wrap">
+    <div class="head"><h2>A simple loop, run tightly</h2><p>No mystery. Five clean steps from first call to live system.</p></div>
+    <div class="stairs" aria-hidden="true"><div class="stair" style="--i:0"><i></i></div><div class="stair" style="--i:1"><i></i></div><div class="stair" style="--i:2"><i></i></div><div class="stair" style="--i:3"><i></i></div><div class="stair go" style="--i:4"><i></i></div></div>
+    <ol class="steps">
+      <li><h3>Consultation</h3><p>We jump on a call. I learn your business: what’s working, what’s slowing you down, where the time goes.</p></li>
+      <li><h3>Find the AI value</h3><p>I pinpoint where AI actually moves the needle, saving real hours or unlocking revenue.</p></li>
+      <li><h3>Build and test</h3><p>I build the system and ship it live for a 2-week test phase with real users and real data.</p></li>
+      <li><h3>Iterate</h3><p>We refine based on what’s actually happening, tweaking the system every few days during the test.</p></li>
+      <li><h3>Final deploy</h3><p>Once it runs clean, we lock it in. The system runs in production and quietly does its job.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band dots" id="contact">
+  <div class="wrap contact">
+    <div class="copy">
+      <h2>Let’s build something that runs itself.</h2>
+      <p>Free 30-minute consultation. No pitch, no pressure. Bring your business and I’ll bring the AI lens; you’ll leave with at least one good idea.</p>
+      <p class="loc">Based in Karachi, Pakistan. Working with businesses worldwide.</p>
+    </div>
+    <div class="dev-wrap" id="dev">
+      <i class="spk" style="left:4%;top:18%"></i><i class="spk pk" style="right:2%;top:30%"></i><i class="spk" style="left:0;top:62%"></i><i class="spk pk" style="right:6%;top:74%"></i><i class="spk" style="left:12%;top:4%"></i>
+      <div class="device">
+        <div class="scr" id="scr">
+          <div class="card2">
+            <div class="st"><b>Online</b><span>Contact card</span></div>
+            <p class="nm">BILAL ZINDANI</p>
+            <a class="row" href="mailto:bilalzindani1@gmail.com"><small>Email, tap to write</small><span>bilalzindani1@gmail.com</span></a>
+            <a class="row" href="https://cal.com/bilal-zindani-c9f11q/30min"><small>Book a free 30-min call</small><span>cal.com/bilal-zindani-c9f11q</span></a>
+            <a class="row" href="https://www.linkedin.com/in/bilal-zindani"><small>LinkedIn</small><span>linkedin.com/in/bilal-zindani</span></a>
+          </div>
+          <p class="nosig">No signal.<br>Plug the cable in.</p>
+          <div class="fx" aria-hidden="true">
+            <i class="sp" style="left:12%;top:20%"></i><i class="sp" style="left:30%;top:58%"></i><i class="sp" style="left:48%;top:28%"></i><i class="sp" style="left:66%;top:66%"></i><i class="sp" style="left:80%;top:22%"></i><i class="sp" style="left:22%;top:80%"></i><i class="sp" style="left:58%;top:84%"></i><i class="sp" style="left:88%;top:50%"></i>
+            <div class="bars"></div>
+            <div class="logo"><b>ZINDANI.AI</b><span><i></i></span></div>
+          </div>
+        </div>
+        <div class="keys">
+          <a class="key" href="mailto:bilalzindani1@gmail.com" aria-label="Email" data-ico="mail"></a>
+          <a class="key" href="https://cal.com/bilal-zindani-c9f11q/30min" aria-label="Book a call" data-ico="cal"></a>
+          <a class="key" href="https://www.linkedin.com/in/bilal-zindani" aria-label="LinkedIn" data-ico="in"></a>
+          <span class="grill"></span><span class="knob"></span>
+        </div>
+      </div>
+      <div class="plug"></div><div class="cable"></div>
+      <button class="btn" id="plugbtn" type="button" aria-pressed="false">Unplug cable</button>
+    </div>
+  </div>
+</section>
+
+<footer class="band blue foot">
+  <div class="wrap fgrid">
+    <p class="fname">Bilal Zindani</p>
+    <p>AI automation engineer in Karachi, Pakistan, deploying globally.</p>
+    <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/bilal-zindani">LinkedIn</a><a href="https://cal.com/bilal-zindani-c9f11q/30min">Cal.com</a><a href="mailto:bilalzindani1@gmail.com">Email</a></nav>
+    <p class="fine">© 2026 Bilal Zindani. Set in Pixelify Sans, Doto and Geist.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 5x7 pixel font, one 5-bit number per row */
+const FONT={A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],C:[14,17,16,16,16,17,14],D:[30,17,17,17,17,17,30],E:[31,16,16,30,16,16,31],F:[31,16,16,30,16,16,16],G:[14,17,16,23,17,17,15],H:[17,17,17,31,17,17,17],I:[31,4,4,4,4,4,31],L:[16,16,16,16,16,16,31],M:[17,27,21,21,17,17,17],N:[17,25,21,19,17,17,17],O:[14,17,17,17,17,17,14],P:[30,17,17,30,16,16,16],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],T:[31,4,4,4,4,4,4],U:[17,17,17,17,17,17,14],V:[17,17,17,17,17,10,4],Y:[17,17,10,4,4,4,4],3:[30,1,1,14,1,1,30],0:[14,19,21,21,21,25,14],'+':[0,4,4,31,4,4,0]};
+const WORDS=[
+ {l:[['PO','RT'],['FOL','IO']],say:'Portfolio',ico:'star',tag:'installed by hand',kw:['AI automation','Voice agents','AIOS','Workflows']},
+ {l:[['AU','TO'],['MAT','OR']],say:'Automator',ico:'bolt',tag:'runs while you sleep',kw:['n8n','Make.com','Zapier','Webhooks']},
+ {l:[['VO','ICE'],['AGE','NTS']],say:'Voice agents',ico:'phone',tag:'picks up every call',kw:['Vapi.ai','Twilio','Inbound','Outbound']},
+ {l:[['AI','OS'],['BUIL','DER']],say:'AIOS builder',ico:'layers',tag:'five layers deep',kw:['Context','Data','Intelligence','Automation','Output']},
+ {l:[['30','+'],['SYS','TEMS']],say:'30+ systems',ico:'box',tag:'shipped and counting',kw:['Support','Phone bots','Lead-gen','Back-office']},
+ {l:[['GRA','PHIC'],['DESI','GNER']],say:'Graphic designer',ico:'pencil',tag:'pixels before prompts',kw:['Social graphics','Layout','Colour','Type']}
+];
+const ICONS={
+ phone:['.##.........','####........','####........','.###........','..##........','..###.......','...###......','....###..##.','.....#######','......######','........###.','............'],
+ house:['.....##.....','....####....','...######...','..########..','.##########.','############','.##########.','.###....###.','.###.##.###.','.###.##.###.','.###....###.','.##########.'],
+ mic:['....####....','...######...','...######...','...######...','...######...','...######...','.#.######.#.','.#..####..#.','..#......#..','...######...','.....##.....','...######...'],
+ horn:['..........##','........####','......######','#...########','##.#########','##.#########','##.#########','#...########','......######','....#.##.###','....#...####','....##....##'],
+ window:['############','#.#.#......#','############','#..........#','#.####.....#','#..........#','#.######...#','#..........#','#.####.###.#','#..........#','#..........#','############'],
+ lens:['..####......','.#....#.....','#......#....','#......#....','#......#....','#......#....','.#....#.....','..#####.....','......###...','.......###..','........###.','.........##.'],
+ pencil:['.........##.','........####','.......#####','......####..','.....####...','....####....','...####.....','..####......','.####.......','.###........','.##.........','#...........'],
+ bolt:['.......###..','......###...','.....###....','....###.....','...########.','..########..','......###...','.....###....','....###.....','...###......','..##........','.#..........'],
+ book:['............','.####..####.','#....##....#','#.##.##.##.#','#....##....#','#.##.##.##.#','#....##....#','#.##.##.##.#','#....##....#','#....##....#','.####..####.','............'],
+ box:['...######...','..#......#..','.#........#.','############','#....##....#','#....##....#','#....##....#','#..........#','#..........#','#..........#','#..........#','############'],
+ star:['.....##.....','.....##.....','....####....','....####....','############','.##########.','...######...','...######...','..###..###..','..##....##..','.##......##.','............'],
+ layers:['.....##.....','...######...','.##########.','...######...','.#...##...#.','.###....###.','...######...','.#...##...#.','.###....###.','...######...','.....##.....','............'],
+ crm:['############','############','.##########.','..########..','...######...','....####....','....####....','....####....','....####....','....###.....','....##......','............'],
+ plug:['...#....#...','...#....#...','...#....#...','.##########.','.##########.','.##########.','..########..','...######...','....####....','.....##.....','.....##.....','.....##.....'],
+ mail:['............','............','############','##........##','#.#......#.#','#..#....#..#','#...#..#...#','#....##....#','#..........#','############','............','............'],
+ cal:['..#....#....','############','#..#....#..#','############','#..........#','#.##.##.##.#','#.##.##.##.#','#..........#','#.##.##.##.#','#.##.##.##.#','#..........#','############'],
+ in:['............','.##.........','.##.........','............','.##.##.###..','.##.###..##.','.##.##...##.','.##.##...##.','.##.##...##.','.##.##...##.','.##.##...##.','............']
+};
+const FACE='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFwAAAAAAAAAAAAAAAAO7h/gAAAAAAAAAAAAAD/XP3AAAAAAAAAAAAAAEtR63AAAAAAAAAAAAABBNBseAAAAAAAAAAAAANS4KAOAAAAAAAAAAAABEhwEAAAAAAAAAAAAAALgDgAAgAAAAAAAAAAABwAAAABAAAAAAAAAAAAMAAAAACAAAAAAAAAAADgAAAAAEAAAAAAAAAAAMAAAAAAMAAAAAAAAAABwAAAAAA+AAAAAAAAAAOAAAAAAAwAAAAAAAAABwAAAIAACgAAAAAAAAAHAAAHdAALgAAAAAAAAA4AABvtABLgAAAAAAAADAAC//6ABUAAAAAAAAAKQAv//0AAAAAAAAAAABgAL///4ABAAAAAAAAAGAA///+wAAAAAAAAAAAUAK////gAQAAAAAAAABCAv///6gAAAAAAAAAAAAF3///8AEAAAAAAAAAgAd////YAAAAAAAAAACAFf///3wAAAAAAAAAAIAf//8AfgEAAAAAAAAAgCv7/QAOAAAAAAAAAAAAPoB8AAAAAAAAAAAAAAB4ADYXoAAAAAAAAAAAAPQAWEigAAAAAAAAAAAAYKAAAhKAAAAAAAAAAAADaQCQIQYAAAAAAAAAAAoAGAUTmgAAAAAAAAAACISc1feZAAAAAAAAAABEVByqs9wAAAAAAAAAAElTvv/33gAAAAAAAAAQ7V0+f/fdAAAAAAAAADzn/z8/784AAAAAAAAADvf/f5/fzwAAAAAAAAAs+/5/yn+WAAAAAAAAAA77/P/z/9oAAAAAAAAAPnyi//f/lgAAAAAAAAAO/73/+/+OAAAAAAAAABx//d4d/54AAAAAAAAADz/7hAX+DgAAAAAAAAANP/8AAH8cAAAAAAAAAAYf9AAAOAwAAAAAAAAAB5/wC5A8CAAAAAAAAAAHD+AW0DAAAAAAAAAAAAOL4KtAMAAAAAAAAAAAA4XAKXogAAAAAAAAAAABgOC/7jAAAAAAAAAAAACBY2/6IAAAAAAAAAAAAABx/64gAAAAAAAAAAAAADNQFAAAAAAAAAAAAAAAUaAIAAAAAAAAAAAAAAAgQAQAgAAAAAAAAAAAAEAgAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAACwAAAAAAAAAAAAAAAAAeAAAAAAAAAAAAAAAAAC8AAAAAAAAAAAAAAAAAPiAAAAAAAAAAAAEAAABugAAAAAAAAAAAAQAAAb4IAAAAAAAAAAABwAABfgIAAAAAAAAAAAjQAAX8AIAAAAAAAAAAEOAAC/gAQAAAA=',FW=112,FH=82;
+
+/* pixel icons, printed twice like a slightly misregistered riso pass */
+const iconSvg=(m,shadow)=>{let a='';m.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]==='#')a+=`M${x} ${y}h1v1h-1z`});
+  return `<svg viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true">${shadow?`<path d="${a}" transform="translate(1 1)" fill="var(--pink)"/>`:''}<path d="${a}" fill="currentColor"/></svg>`};
+$$('[data-ico]').forEach(el=>{const m=ICONS[el.dataset.ico];if(m){el.style.color='var(--paper)';el.insertAdjacentHTML('afterbegin',iconSvg(m,!el.classList.contains('key')))}});
+
+/* dithered portrait on the monitor */
+const fcv=$('#face'),fx=fcv.getContext('2d'),bin=atob(FACE),img=fx.createImageData(FW,FH);
+for(let i=0;i<FW*FH;i++){const on=(bin.charCodeAt(i>>3)>>(7-(i&7)))&1,o=i*4;img.data[o]=on?243:14;img.data[o+1]=on?240:14;img.data[o+2]=on?232:44;img.data[o+3]=255}
+fx.putImageData(img,0,0);
+
+/* hero: a pixel dot writes the word, the computer drops in, the hill rises */
+const hero=$('#hero'),stage=$('#stage'),cv=$('#wd'),ctx=cv.getContext('2d'),rig=$('#rig'),rigin=$('#rigin'),bub=$('#bub'),tag=$('#tag'),kw=$('#kw'),dotsEl=$('#dots'),pp=$('#pp');
+const L={};let cur=0,nextIdx=0,units=[],phase='idle',t0=0,raf=0,playing=!RM,visible=true,idleAt=0;
+const hash=(i,j,s)=>{const v=Math.sin(i*127.1+j*311.7+s*74.7)*43758.5453;return v-Math.floor(v)};
+const ease=p=>1-Math.pow(1-Math.min(1,Math.max(0,p)),3);
+const colOf=n=>getComputedStyle(hero).getPropertyValue(n).trim();
+const readColors=()=>{L.fc=colOf('--f');L.hc=colOf('--h');L.pk=colOf('--pink')};
+dotsEl.innerHTML=WORDS.map(w=>`<button class="d" type="button" aria-label="Show ${w.say}"><i></i></button>`).join('');
+const dotBtns=$$('#dots .d');
+
+function layout(){
+  const W=stage.clientWidth,H=stage.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const wide=W>=640,reserve=wide?104:122;
+  const hillH=Math.round(Math.max(reserve+46,H*0.25)),peak=H-hillH;
+  const rw=Math.round(wide?Math.min(300,W*0.23):Math.min(196,W*0.48)),rh=rw*92/86;
+  Object.assign(L,{W,H,wide,cx:Math.round(W/2),reserve,hillH,peak,rw,rh});
+  rig.style.width=rw+'px';rig.style.bottom=(H-peak-3*rw/86)+'px';
+  const q=wide?10:8,cols=[],maxY=H-reserve-8,spread=W*(wide?0.32:0.45);
+  for(let x=L.cx-Math.ceil(L.cx/q)*q,i=0;x<W;x+=q,i++){
+    const xc=x+q/2,d=(xc-L.cx)/spread;
+    let y=peak+(1-Math.exp(-d*d))*hillH*0.6+(hash(i,7,3)-0.5)*q*1.6;
+    if(Math.abs(xc-L.cx)<rw/2+q)y=peak;
+    y=peak+Math.round((y-peak)/q)*q;while(y>maxY)y-=q;
+    cols.push([x,y,i]);
+  }
+  L.q=q;L.hill=cols;buildWord();
+}
+function buildWord(){
+  const {W,peak,wide,cx,rw,rh}=L,w=WORDS[cur],span=s=>s.length*6-1,G=rw+48;
+  let c;
+  if(wide)c=Math.min((cx-G/2-Math.max(24,W*0.04))/Math.max(...w.l.flat().map(span)),(peak-76)/16);
+  else c=Math.min((W-32)/Math.max(...w.l.map(p=>span(p.join('')))),(peak-rh-62)/16);
+  const k=c>=14?2:1;c=Math.max(4,Math.floor(c/k)*k);
+  const bh=16*c,top=wide?Math.round(peak-12-bh):Math.round(48+((peak-rh-62)-bh)/2),blocks=[];
+  w.l.forEach((p,li)=>{const y=top+li*9*c;
+    if(wide){blocks.push({s:p[0],x:Math.round(cx-G/2-span(p[0])*c),y});blocks.push({s:p[1],x:Math.round(cx+G/2),y})}
+    else{const s=p.join('');blocks.push({s,x:Math.round(cx-span(s)*c/2),y})}});
+  const u=c/k,seed=cur*13+7;let li=0,x0=1e9,x1=-1e9;units=[];
+  blocks.forEach(b=>[...b.s].forEach((ch,ci)=>{const g=FONT[ch];li++;if(!g)return;
+    const jx=(hash(li,1,seed)-.5)*c*3,jy=(hash(li,2,seed)-.5)*c*7;
+    g.forEach((row,r)=>{for(let cc=0;cc<5;cc++)if(row&(16>>cc))for(let sy=0;sy<k;sy++)for(let sx=0;sx<k;sx++){
+      const x=b.x+(ci*6+cc)*c+sx*u,y=b.y+r*c+sy*u,gx=Math.round(x/u),gy=Math.round(y/u);
+      const reg=hash(Math.floor(gx/(3*k)),Math.floor(gy/(3*k)),seed);
+      let p=reg<.58?0:reg<.72?1:reg<.83?2:reg<.91?3:4;if(hash(gx,gy,seed+1)<.05)p=4;
+      x0=Math.min(x0,x);x1=Math.max(x1,x+u);units.push({x,y,p,jx,jy,d:0});}})}));
+  Object.assign(L,{c,u,top,x0,x1,mid:top+8*c});
+  tag.style.left=blocks[0].x+'px';tag.style.top=(top-32)+'px';
+}
+function drawHill(off){
+  const {q,H}=L,s=q/2;ctx.fillStyle=L.hc;
+  for(const [x,y0,i] of L.hill){const y=y0+off;ctx.fillRect(x,y,q+0.5,H-y+1);ctx.fillRect(i%2?x+s:x,y-s,s,s);if(i%5===0)ctx.fillRect(x,y-q,s,s)}
+}
+function drawUnit(o,dx,dy){
+  const u=L.u,g=u>=8?1:0,x=o.x+dx,y=o.y+dy;
+  if(o.p===4){ctx.fillStyle=L.pk;ctx.fillRect(x,y,u-g,u-g);return}
+  ctx.fillStyle=L.fc;
+  if(o.p===0)ctx.fillRect(x,y,u-g,u-g);
+  else if(o.p===1){ctx.fillRect(x,y+u*.08,u-g,u*.32);ctx.fillRect(x,y+u*.56,u-g,u*.32)}
+  else if(o.p===2)ctx.fillRect(x+u*.2,y+u*.2,u*.56,u*.56);
+  else{const lw=Math.max(1,Math.round(u*.18));ctx.strokeStyle=L.fc;ctx.lineWidth=lw;ctx.strokeRect(x+lw/2,y+lw/2,u-g-lw,u-g-lw)}
+}
+function paint(now){
+  const e=now-t0;let hillOff=0,dot=null,k=0,show=()=>true;
+  if(phase==='dot'){hillOff=1;show=()=>false;if(e%520<340)dot=[L.cx,L.mid];if(e>760){phase='sweep';t0=now}}
+  else if(phase==='sweep'){hillOff=1;k=1;const x=L.x0-24+(L.x1-L.x0+48)*Math.min(1,e/1050);dot=[x,L.mid];show=o=>o.x<=x;if(e>1050){phase='settle';t0=now}}
+  else if(phase==='settle'){hillOff=1;k=1-ease(e/480);if(e>480){phase='drop';t0=now;hero.classList.remove('intro');hero.classList.add('drop')}}
+  else if(phase==='drop'){hillOff=1-ease(e/620);if(e>620){phase='idle';idleAt=now;hero.classList.remove('drop')}}
+  else if(phase==='out'){show=o=>e<o.d;if(e>290){cur=nextIdx;apply(false);phase='in';t0=now;units.forEach((o,j)=>o.d=hash(j,3,cur)*560);show=()=>false}}
+  else if(phase==='in'){show=o=>e>=o.d;if(e>620){phase='idle';idleAt=now}}
+  ctx.clearRect(0,0,L.W,L.H);
+  drawHill(hillOff*(L.H-L.peak+L.q*2));
+  for(const o of units)if(show(o))drawUnit(o,o.jx*k,o.jy*k);
+  if(dot){const s=Math.max(10,Math.round(L.u*2));ctx.fillStyle=L.pk;ctx.fillRect(Math.round(dot[0]-s/2),Math.round(dot[1]-s/2),s,s)}
+  return phase==='idle';
+}
+function loop(){if(raf)return;const f=now=>{raf=0;if(!paint(now))raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function restart(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
+function apply(first){
+  const w=WORDS[cur];hero.classList.toggle('inv',cur%2===1);readColors();buildWord();
+  tag.textContent=w.tag;kw.innerHTML=w.kw.map(x=>`<li>${x}</li>`).join('');
+  bub.innerHTML=iconSvg(ICONS[w.ico],true);
+  dotBtns.forEach((b,i)=>b.setAttribute('aria-current',String(i===cur)));
+  if(!first&&!RM){restart(rigin,'hop');restart(bub,'pop')}
+}
+function go(i){
+  if(phase!=='idle')return;const n=(i+WORDS.length)%WORDS.length;if(n===cur)return;
+  if(RM){cur=n;apply(false);paint(0);return}
+  nextIdx=n;phase='out';t0=performance.now();units.forEach((o,j)=>o.d=hash(j,5,cur)*260);loop();
+}
+dotBtns.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+pp.addEventListener('click',()=>{playing=!playing;pp.textContent=playing?'Pause':'Play';pp.setAttribute('aria-pressed',String(!playing))});
+if(RM){pp.textContent='Play';pp.setAttribute('aria-pressed','true')}
+stage.addEventListener('click',e=>{if(!e.target.closest('button,a'))go(cur+1)});
+setInterval(()=>{if(playing&&visible&&!document.hidden&&phase==='idle'&&performance.now()-idleAt>3300)go(cur+1)},400);
+const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting});io.observe(stage);
+readColors();layout();apply(true);
+if(RM){phase='idle';paint(0)}else{hero.classList.add('intro');phase='dot';t0=performance.now();loop()}
+const ro=new ResizeObserver(()=>{layout();if(phase==='idle')paint(0)});ro.observe(stage);
+
+/* journey: a workflow canvas whose wire draws itself as you scroll */
+const flow=$('#flow'),track=$('#track'),wires=$('#wires'),nodes=$$('#track .node'),notes=$$('#track .note'),chips=$$('#chips .jc');
+let active=0,wlen=0,wx0=0,wx1=1,drawP=RM?1:0,wp=[],tip=null;
+function wire(){
+  const tr=track.getBoundingClientRect();
+  const pts=nodes.map(n=>{const r=n.querySelector('.ico').getBoundingClientRect();return{l:r.left-tr.left,r:r.right-tr.left,y:r.top-tr.top+r.height/2}});
+  let d=`M${pts[0].r} ${pts[0].y}`;const mids=[];
+  for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],dx=(b.l-a.r)*.55;
+    d+=` C${a.r+dx} ${a.y} ${b.l-dx} ${b.y} ${b.l} ${b.y}`;if(i<pts.length-2)d+=` L${b.r} ${b.y}`;mids.push({x:(a.r+b.l)/2,y:(a.y+b.y)/2})}
+  wires.innerHTML=`<path class="w2" d="${d}"/><path class="w1" d="${d}"/><rect class="tok" x="-7" y="-7" width="14" height="14"/>`;
+  wp=$$('#wires path');tip=$('#wires .tok');wlen=wp[1].getTotalLength();wx0=pts[0].r;wx1=pts[pts.length-1].l;
+  notes.forEach((n,i)=>{const m=mids[i];if(m){n.style.left=m.x+'px';n.style.top=(m.y-(i%2?40:-22))+'px'}});
+  reveal();
+}
+function reveal(){
+  if(!wlen)return;
+  const right=flow.scrollLeft+flow.clientWidth-track.offsetLeft;
+  const f=Math.min(drawP,Math.max(0,Math.min(1,(right-wx0)/(wx1-wx0))));
+  wp.forEach(p=>{p.style.strokeDasharray=wlen;p.style.strokeDashoffset=wlen*(1-f)});
+  const pt=wp[1].getPointAtLength(wlen*f);tip.setAttribute('transform',`translate(${pt.x} ${pt.y})`);tip.style.display=f>=.999?'none':'';
+}
+const setChip=i=>{active=i;chips.forEach((c,j)=>c.setAttribute('aria-current',String(j===i)))};
+const nodeX=n=>track.offsetLeft+n.offsetLeft+28;
+function jump(i){i=Math.max(0,Math.min(nodes.length-1,i));flow.scrollTo({left:nodeX(nodes[i])-flow.clientWidth/2,behavior:RM?'auto':'smooth'});setChip(i)}
+flow.addEventListener('scroll',()=>{
+  reveal();
+  if(flow.scrollLeft<4)return setChip(0);
+  if(flow.scrollLeft+flow.clientWidth>=flow.scrollWidth-4)return setChip(nodes.length-1);
+  const c=flow.scrollLeft+flow.clientWidth/2;let best=0,bd=1e9;nodes.forEach((n,i)=>{const dd=Math.abs(nodeX(n)-c);if(dd<bd){bd=dd;best=i}});setChip(best);
+},{passive:true});
+chips.forEach((b,i)=>b.addEventListener('click',()=>jump(i)));
+$('#prev').addEventListener('click',()=>jump(active-1));$('#next').addEventListener('click',()=>jump(active+1));
+flow.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();jump(active+1)}if(e.key==='ArrowLeft'){e.preventDefault();jump(active-1)}});
+const rot=new ResizeObserver(wire);rot.observe(flow);
+if(!RM){const jio=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;jio.disconnect();const s=performance.now();
+  const step=now=>{drawP=ease((now-s)/1600);reveal();if(drawP<1)requestAnimationFrame(step)};requestAnimationFrame(step)},{threshold:.3});jio.observe(flow)}
+
+/* stack shelf */
+const carts=$$('#carts .cart'),capn=$('#capn'),capd=$('#capd'),capu=$('#capu');
+const pick=b=>{carts.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));capn.textContent=b.textContent.trim();capd.textContent=b.dataset.d;capu.textContent='In: '+b.dataset.u};
+carts.forEach(b=>{b.addEventListener('click',()=>pick(b));b.addEventListener('mouseenter',()=>pick(b));b.addEventListener('focus',()=>pick(b))});
+
+/* contact device: plug the cable in to boot the card */
+const dev=$('#dev'),plug=$('#plugbtn'),scr=$('#scr');let on=true,bt=[];
+function setPower(v){
+  on=v;bt.forEach(clearTimeout);bt=[];dev.classList.toggle('off',!on);scr.className='scr';
+  plug.textContent=on?'Unplug cable':'Plug in cable';plug.setAttribute('aria-pressed',String(!on));
+  if(on&&!RM)[['booting b1',120],['booting b2',420],['booting b3',760],['',1700]].forEach(([c,t])=>bt.push(setTimeout(()=>{scr.className='scr'+(c?' '+c:'')},t)));
+}
+plug.addEventListener('click',()=>setPower(!on));
+if(!RM){setPower(false);const dio=new IntersectionObserver(es=>{if(es[0].isIntersecting){dio.disconnect();bt.push(setTimeout(()=>{if(!on)setPower(true)},600))}},{threshold:.6});dio.observe(dev)}
+}
+</script>
+</body>
+</html>
