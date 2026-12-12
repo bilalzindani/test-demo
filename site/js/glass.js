@@ -13,6 +13,13 @@
 (function () {
   'use strict';
 
+  // Newsletter form: no backend here, so just acknowledge it.
+  var letter = document.querySelector('.letter');
+  if (letter) letter.addEventListener('submit', function (e) {
+    e.preventDefault();
+    letter.classList.add('is-sent');
+  });
+
   var hand = document.querySelector('.hand');
   if (!hand || !window.HandShape) return;
 
