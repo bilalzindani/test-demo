@@ -20,6 +20,7 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 5 | [Dc_0o-nIKYF](https://www.instagram.com/reel/Dc_0o-nIKYF/) | _campstudios | "A bet" - the Wabi case study that made the boss shave his head | essay | 73 | 1.16 s | 123 | 204 | 142K |  |
 | 5 | [Dgd6-DiIQZg](https://www.instagram.com/reel/Dgd6-DiIQZg/) | founded | Kellogg's paid him $600M to stop (141K) | founder | 83 | 0.78 s | 123 | 187 | 141K |  |
 | 5 | [DeeUr6PvlBS](https://www.instagram.com/reel/DeeUr6PvlBS/) | daizyywho | Shoes sponsorship, "Let's see where they take her" (88K) | joy | 25 | 4.25 s | 112 | 146 | 88K |  |
+| 5 | [Dg2RWyjoS0K](https://www.instagram.com/reel/Dg2RWyjoS0K/) | benkaluza.os | "Afterimage", 44 match cuts in 30 s: faces → eyes → wings → circles → a horse through art → planets → the pearl (84K) | matchcut | 34 | 34.46 s | 144 | 148 | 84K | [shots](breakdowns/Dg2RWyjoS0K.md) |
 | 5 | [DbLu_pAoUi3](https://www.instagram.com/reel/DbLu_pAoUi3/) | _campstudios | "9 months ago I quit my job" - a message from the past (60K) | essay, founder | 57 | 1.06 s | 118 | 198 | 60K |  |
 | 5 | [DftxaeXPRk9](https://www.instagram.com/reel/DftxaeXPRk9/) | daizyywho | Noise earbuds, "Based on a true story" (56K) | joy | 38 | 2.89 s | 112 | 136 | 56K |  |
 | 5 | [DcEsQDjo1yp](https://www.instagram.com/reel/DcEsQDjo1yp/) | _campstudios | Swiss Creator Village, "12 days to build a film festival" (26K) | essay, archive | 54 | 0.79 s | 162 | 209 | 26K |  |
@@ -177,4 +178,3 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 1 | [DbL2yFmIurq](https://www.instagram.com/reel/DbL2yFmIurq/) | _campstudios | ↻ "9 months ago, I quit my job with one goal." (re-post, 133) | essay | 51 | 0.96 s | 118 | 214 | 133 |  |
 | 1 | [DehaV1ER2jt](https://www.instagram.com/reel/DehaV1ER2jt/) | versionzeromedia | ↻ Kodak, Sasson-first caption (128) | archive | 74 | 1.04 s | 162 | 175 | 128 |  |
 | 1 | [DeebnhJKWNG](https://www.instagram.com/reel/DeebnhJKWNG/) | versionzeromedia | ↻ Kodak (re-post, 120) | archive | 79 | 0.96 s | 108 | 176 | 120 |  |
-| – | [Dg2RWyjoS0K](https://www.instagram.com/reel/Dg2RWyjoS0K/) | benkaluza.os |  |  | 34 | 34.46 s | 144 | 148 | 84K |  |

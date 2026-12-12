@@ -51,6 +51,7 @@ catalog.json → benchmarks). Each rule names the reel it came from, so it can b
 | archive | two numbers (then and now) → the person → the obstacle → the move that won → headline screenshots as proof → the lesson | versionzero Lisa Su, Arnault, the traitorous eight |
 | founder | the most dramatic fact → the number that reverses it → the grind (their own phone videos) → the payoff → the wink (a film clip) | founded FBI raid, birthday photo |
 | cinematic | establishing wide → slow drifts → ramp into slow motion on the hit → dip to black → small title | lohit mood pieces |
+| matchcut | one rhyme in chapters (faces → eyes → circles → a silhouette through art → planets), each chapter joined by a push through a feature → an ending that becomes the opening | benkaluza "Afterimage" ([breakdown](breakdowns/Dg2RWyjoS0K.md)) |
 
 The turn lands about a third of the way in, in all the voice-led reels: "But there was a problem." / "Until…" /
 "Then the FBI showed up."
@@ -71,6 +72,10 @@ The turn lands about a third of the way in, in all the voice-led reels: "But the
 - **Music-led reels change pace by section.**
   - kinetic opens on fast hook shots, breathes, then goes to half-beat cuts on the drop
   - joy is the one style that gets faster in its second half (2.6 → 1.4 s)
+- **Match cuts change pace by chapter, not by section.** In "Afterimage" the faces go by every 0.43 s and the
+  circles every 0.37 s, the horse through the paintings slows to 0.9 s, and each move between chapters takes a
+  beat or two. A split seam is held 4–8 frames so both halves read; a morph dissolve lasts 2–6. The studio's
+  `matchcut` style and `.claude/skills/match-cut/SKILL.md` make them from stills.
 - **"Whips"** here means fast motion at a cut (whip pans, swipes, zooms through), not only whip pans. They are
   common in every style; founded uses the most (4.6 per 10 s), mostly as fast pushes between B-roll shots.
 

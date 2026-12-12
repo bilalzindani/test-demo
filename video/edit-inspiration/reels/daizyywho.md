@@ -494,7 +494,7 @@ One 13 s held shot of her in a peach saree against marigold-orange lights, danci
 | Category | lifestyle |
 | Studio style | joy |
 
-<sub>Measured: a cut every 13.12 s (p10 13.12 s, p90 13.12 s), 6.1 whips and 0.0 flashes per 10 s, saturation 0.71, contrast 0.47 · 152 BPM, 0.61 hits/s, 25% of changes on a hit (chance 12%), drop at 1.6 s, -14.0 LUFS (range 6.1 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 13.12 s (p10 13.12 s, p90 13.12 s), 6.1 whips and 0.0 flashes per 10 s, saturation 0.71, contrast 0.47 · 152 BPM, 0.61 hits/s, 25% of changes on a hit (chance 12%), drop at 1.6 s, -14.0 LUFS (range 6.1 LU), no VO</sub>
 
 ### "What am I without my urge to take pictures" - photo dump (11K)
 
@@ -524,7 +524,7 @@ One 6 s shot of her walking in a garden with a long caption over the top, cut to
 | Category | lifestyle |
 | Studio style | joy |
 
-<sub>Measured: a cut every 6.38 s (p10 6.38 s, p90 6.38 s), 1.6 whips and 0.0 flashes per 10 s, saturation 0.42, contrast 0.64, teal and orange · 162 BPM, 0.79 hits/s, 0% of changes on a hit (chance 16%), drop at 3.2 s, -14.1 LUFS (range 0.7 LU), VO 159 wpm</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 6.38 s (p10 6.38 s, p90 6.38 s), 1.6 whips and 0.0 flashes per 10 s, saturation 0.42, contrast 0.64, teal and orange · 162 BPM, 0.79 hits/s, 0% of changes on a hit (chance 16%), drop at 3.2 s, -14.1 LUFS (range 0.7 LU), VO 159 wpm</sub>
 
 <sub>Opening line: “drank too much last night, got bills to pay, my head just feels in”</sub>
 
@@ -563,7 +563,7 @@ An 11 s slow handheld portrait in yellow with a small caption; the companion to 
 | Category | lifestyle |
 | Studio style | cinematic |
 
-<sub>Measured: a cut every 11.12 s (p10 11.12 s, p90 11.12 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.58, contrast 0.74 · 86 BPM, 0.99 hits/s, 0% of changes on a hit (chance 20%), drop at 3.9 s, -14.1 LUFS (range 2.1 LU), VO 133 wpm</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 11.12 s (p10 11.12 s, p90 11.12 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.58, contrast 0.74 · 86 BPM, 0.99 hits/s, 0% of changes on a hit (chance 20%), drop at 3.9 s, -14.1 LUFS (range 2.1 LU), VO 133 wpm</sub>
 
 <sub>Opening line: “I'm not going to stop the video I'm not going to stop the video I'm not going to stop the video”</sub>
 
@@ -603,7 +603,7 @@ One 6 s shot in a doorway with a long caption.
 |---|---|
 | Category | lifestyle |
 
-<sub>Measured: a cut every 5.80 s (p10 5.80 s, p90 5.80 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.28, contrast 0.74, crushed blacks, teal and orange · 92 BPM, 1.04 hits/s, 0% of changes on a hit (chance 21%), drop at 4.0 s, -14.2 LUFS (range 4.3 LU), VO 240 wpm</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 5.80 s (p10 5.80 s, p90 5.80 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.28, contrast 0.74, crushed blacks, teal and orange · 92 BPM, 1.04 hits/s, 0% of changes on a hit (chance 21%), drop at 4.0 s, -14.2 LUFS (range 4.3 LU), VO 240 wpm</sub>
 
 <sub>Opening line: “Spend a lot of time in my head, and it's not a bad place to be.”</sub>
 
@@ -617,7 +617,7 @@ One 10 s shot in a café with a caption and a qawwali song.
 |---|---|
 | Category | lifestyle |
 
-<sub>Measured: a cut every 9.59 s (p10 9.59 s, p90 9.59 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.33, contrast 0.74 · 152 BPM, 0.95 hits/s, 0% of changes on a hit (chance 19%), drop at 1.9 s, -14.1 LUFS (range 1.0 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 9.59 s (p10 9.59 s, p90 9.59 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.33, contrast 0.74 · 152 BPM, 0.95 hits/s, 0% of changes on a hit (chance 19%), drop at 1.9 s, -14.1 LUFS (range 1.0 LU), no VO</sub>
 
 ### Art day with a painter (2.8K)
 
@@ -629,7 +629,7 @@ One 8 s mirror shot in a colourful room with a caption.
 |---|---|
 | Category | lifestyle |
 
-<sub>Measured: a cut every 7.75 s (p10 7.75 s, p90 7.75 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.39, contrast 0.64 · 123 BPM, 0.65 hits/s, 0% of changes on a hit (chance 13%), drop at 4.5 s, -14.1 LUFS (range 1.0 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 7.75 s (p10 7.75 s, p90 7.75 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.39, contrast 0.64 · 123 BPM, 0.65 hits/s, 0% of changes on a hit (chance 13%), drop at 4.5 s, -14.1 LUFS (range 1.0 LU), no VO</sub>
 
 ### First mountain trip in peak May (2.7K)
 
@@ -641,7 +641,7 @@ One 6 s mirror shot with a big yellow caption joke.
 |---|---|
 | Category | lifestyle |
 
-<sub>Measured: a cut every 5.76 s (p10 5.76 s, p90 5.76 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.30, contrast 0.76, teal and orange · 81 BPM, 1.42 hits/s, 0% of changes on a hit (chance 28%), drop at 1.6 s, -14.6 LUFS (range 0.7 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 5.76 s (p10 5.76 s, p90 5.76 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.30, contrast 0.76, teal and orange · 81 BPM, 1.42 hits/s, 0% of changes on a hit (chance 28%), drop at 1.6 s, -14.6 LUFS (range 0.7 LU), no VO</sub>
 
 ### "From hiding my waves to letting them take up space" (1.7K)
 
@@ -653,7 +653,7 @@ One 15 s shot on a block-print sheet with a caption.
 |---|---|
 | Category | lifestyle |
 
-<sub>Measured: a cut every 14.74 s (p10 14.74 s, p90 14.74 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.35, contrast 0.76 · 152 BPM, 0.34 hits/s, 0% of changes on a hit (chance 7%), drop at 13.7 s, -14.0 LUFS (range 1.3 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 14.74 s (p10 14.74 s, p90 14.74 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.35, contrast 0.76 · 152 BPM, 0.34 hits/s, 0% of changes on a hit (chance 7%), drop at 13.7 s, -14.0 LUFS (range 1.3 LU), no VO</sub>
 
 ### "Yuh" - café fit (1.5K)
 
@@ -665,7 +665,7 @@ One 7 s shot in a café with a caption.
 |---|---|
 | Category | lifestyle |
 
-<sub>Measured: a cut every 6.82 s (p10 6.82 s, p90 6.82 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.31, contrast 0.69 · 144 BPM, 1.19 hits/s, 0% of changes on a hit (chance 24%), drop at 4.3 s, -14.1 LUFS (range 1.0 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 6.82 s (p10 6.82 s, p90 6.82 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.31, contrast 0.69 · 144 BPM, 1.19 hits/s, 0% of changes on a hit (chance 24%), drop at 4.3 s, -14.1 LUFS (range 1.0 LU), no VO</sub>
 
 ### "My let's grab coffee outfit" (1.1K)
 
@@ -678,7 +678,7 @@ One 6 s mirror shot with big red outline caps.
 | Category | fashion |
 | Studio style | joy |
 
-<sub>Measured: a cut every 6.13 s (p10 6.13 s, p90 6.13 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.44, contrast 0.67 · 99 BPM, 1.33 hits/s, 0% of changes on a hit (chance 27%), drop at 2.4 s, -14.1 LUFS (range 1.1 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 6.13 s (p10 6.13 s, p90 6.13 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.44, contrast 0.67 · 99 BPM, 1.33 hits/s, 0% of changes on a hit (chance 27%), drop at 2.4 s, -14.1 LUFS (range 1.1 LU), no VO</sub>
 
 ### "Always, in every lifetime" (412)
 
@@ -690,4 +690,4 @@ One letterboxed 6 s shot with a caption.
 |---|---|
 | Category | lifestyle |
 
-<sub>Measured: a cut every 6.15 s (p10 6.15 s, p90 6.15 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.06, contrast 0.85, crushed blacks · 92 BPM, 0.49 hits/s, 0% of changes on a hit (chance 10%), drop at 2.1 s, -14.1 LUFS (range 2.8 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 6.15 s (p10 6.15 s, p90 6.15 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.06, contrast 0.85, crushed blacks · 92 BPM, 0.49 hits/s, 0% of changes on a hit (chance 10%), drop at 2.1 s, -14.1 LUFS (range 2.8 LU), no VO</sub>

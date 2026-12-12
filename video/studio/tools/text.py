@@ -80,11 +80,12 @@ def render(words: str, kind: str, W: int, H: int, size: float, color: str, accen
         px = int(px * 0.92)
         f = font(font_name, px, weight)
         sp = f.getlength(" ")
-    # wrap (captions and titles may take two lines)
+    # wrap (captions and titles may take two lines); a title's letter spacing counts toward the width
+    track = int(px * 0.12) if kind == "title" else (int(px * 0.08) if kind == "label" else 0)
     lines, cur = [], []
     for t in toks:
         trial = " ".join(cur + [t])
-        if cur and f.getlength(trial) > max_w * W:
+        if cur and f.getlength(trial) + track * len(trial.replace(" ", "")) > max_w * W:
             lines.append(cur)
             cur = [t]
         else:
@@ -93,7 +94,6 @@ def render(words: str, kind: str, W: int, H: int, size: float, color: str, accen
     asc, desc = f.getmetrics()
     lh = int((asc + desc) * (0.92 if kind == "slam" else 1.08))
     pad = int(px * (0.55 if kind == "sticker" else 0.35))
-    track = int(px * 0.12) if kind == "title" else (int(px * 0.08) if kind == "label" else 0)
     line_w = [sum(f.getlength(t) + track * len(t) for t in ln) + sp * (len(ln) - 1) for ln in lines]
     w = int(max(line_w) + 2 * pad)
     h = int(lh * len(lines) + 2 * pad)

@@ -217,7 +217,10 @@ def section(r: dict) -> str:
                + f"{fmt(m.get('lufs'), ' LUFS')} (range {fmt(m.get('lra'), ' LU')}), "
                + (f"VO {fmt(m.get('vo_wpm'), ' wpm', 0)}" if m.get("voiceover") else "no VO")
                if m.get("audio_in_download") else "audio not in the download")
-        out.append(f"<sub>Measured: {pic} · {snd}</sub>")
+        if n.get("metrics_ok") is False:  # the numbers describe a frame around the video, not the edit
+            out.append(f"<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): {pic} · {snd}</sub>")
+        else:
+            out.append(f"<sub>Measured: {pic} · {snd}</sub>")
         s = r.get("sound")
         if s:
             out += ["", f"<sub>Heard (tools/listen.py): {s.get('genre')}, {s.get('mood')}, key {s.get('key')}; "

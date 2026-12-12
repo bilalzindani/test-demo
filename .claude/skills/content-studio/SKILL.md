@@ -28,6 +28,7 @@ Read first, once per session:
    | energy, hype, a recap, a trailer | `kinetic` | @lohitvisuals |
    | a happy moment, an outfit, a place, a product | `joy` | @daizyywho |
    | a mood, a city, a trip | `cinematic` | @lohitvisuals' mood pieces |
+   | one shape through many worlds, from stills or stock (eyes, circles, spirals, a silhouette) | `matchcut`: follow `.claude/skills/match-cut/SKILL.md` | @benkaluza.os |
 
 2. `python3 video/studio/studio.py new <slug> --style <style>` makes `projects/<slug>/` from the templates.
 3. Fill in `brief.md`:

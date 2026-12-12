@@ -380,14 +380,14 @@ def plan(slug: str) -> dict:
     # sound cues: the style's sound for each kind of cut, the drop, and any written in edit.json
     sfx = []
     smap = st.get("sfx", {})
-    min_gap = st.get("sfx_min_gap", 0.2)
+    min_gap = spec.get("sfx_min_gap", st.get("sfx_min_gap", 0.2))
     last_t = -9.0
     for tr in trans:
         key = tr.get("sfx", smap.get(tr["kind"]))
         if not key or tr["at"] - last_t < min_gap:
             continue
         sfx.append({"t": tr["at"], "key": key, "align": "peak" if "whoosh" in key or "swipe" in key or "whip" in key else "onset",
-                    "over": tr.get("over", smap.get("over", -4)), "why": f"{tr['kind']} into shot at {tr['at']:.2f}"})
+                    "over": tr.get("over", spec.get("sfx_over", smap.get("over", -4))), "why": f"{tr['kind']} into shot at {tr['at']:.2f}"})
         last_t = tr["at"]
     if grid.get("drop") and grid["drop"] < duration:
         for k in (smap.get("drop") or []):
@@ -999,7 +999,16 @@ def fetch(slug: str):
                 break
         if data:
             path.write_bytes(data)
-            print(f"{name}: {len(data) / 1e6:.1f} MB → {path.relative_to(proj)}")
+            if pl.get("crop"):  # [x0, y0, x1, y1] from 0 to 1: cut away a print's margin, a caption, a watermark
+                import io
+
+                from PIL import Image
+
+                im = Image.open(io.BytesIO(data)).convert("RGB")
+                x0, y0, x1, y1 = pl["crop"]
+                im = im.crop((round(x0 * im.width), round(y0 * im.height), round(x1 * im.width), round(y1 * im.height)))
+                im.save(path, "JPEG", quality=95)
+            print(f"{name}: {len(data) / 1e6:.1f} MB → {path.relative_to(proj)}{' (cropped)' if pl.get('crop') else ''}")
 
 
 def main():

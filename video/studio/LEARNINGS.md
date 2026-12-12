@@ -58,6 +58,35 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
 - **Our own render is the control.** Whenever a tool's reading of the library looks surprising, run it on a studio
   render, where the truth is known (timeline.json lists every cut and every cue).
 
+## Match cuts (one-shape)
+
+- **Guess the anchors, then set them by hand.** On 13 spiral stills the automatic guess (eyes, then a Hough circle)
+  found the centre on three (the aloe, the echeveria, the snail) and on the rest caught a galaxy's halo, a
+  sunflower's lower petals, the planet's limb. `match anchors` draws a 0–1 grid for the first pass; a crop of each
+  still at 2.5× its anchor, with a cross on the centre, settled the second (five more fixes), and the draft the
+  third (two sizes and a crop).
+- **A centre is where the shape turns, not where it is darkest.** The hurricane's visible sea is off-centre in its
+  eye; the eye's bowl is the anchor. Jupiter's pole has no single core: the ring of eight cyclones is the shape.
+- **Resolution is the budget.** An anchor of r pixels drawn at R pixels and pushed `through` k ends at R·k/r×.
+  `plan` warns past 2.6×. A 1080 px snail photo would have ended at 3×; a 2048 px one ends at 2.4×. Choose the still
+  by how many pixels its shape has, not by how pretty the thumbnail is. At the cut the centre is soft at 1:1, which
+  reads as the dive in motion.
+- **The border shows what the picture does not hold.** `reflect` mirrors the still at its edge: invisible in a
+  star field or a fern, a second galaxy core when a small plate is drawn wide, and a mirrored paper margin on a
+  woodblock print. Crop margins on download (`crop`) and give a small plate a smaller `r` so it is drawn larger.
+- **Museum image servers may refuse region requests.** The Art Institute of Chicago's IIIF gives full images but
+  answers 403 to a region; crop locally. Wikimedia's thumbnail servers rate-limit for 10 minutes at a time; NASA's
+  images API and iNaturalist's open-data bucket (`original` ≈ 2048 px, with the licence on each photo) are steady.
+- **A seam that turns with the spin reads as a morph, not a bug.** With `turns: true` the line through the centre
+  rotates with the camera; at the moment it lies flat, A fills the top and B the bottom, both cores on the line.
+- **Do not hide the best match under a flash.** The snail's core dissolving into the galaxy was the strongest cut in
+  the check sheet; a white flash on it left two white frames. A `mix` shows it.
+- **The house cue level is there for a reason.** Cutting every cue to 7 dB under the bed got them flagged as
+  buried; the style's −4 dB with the limiter touching for 20 ms in total is clean. Measure the gain reduction over
+  time before calling a −7 dB limiter reading a problem: it is the deepest instant, not the average.
+- **Measure titles with their letter spacing.** A tracked serif title was wrapped by its untracked width and ran off
+  both edges; text.py now counts the tracking when it wraps.
+
 ## Posting
 
 - **A slammed line makes a bad cover at the wrong frame.** A cover picked by sharpness alone caught "THE" from

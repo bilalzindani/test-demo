@@ -125,7 +125,7 @@ A travel montage (Faroe-style cliffs, waterfalls, a Canon lens, a road) shown ab
 - Every shot gets its own ambience bed and at least one foley sound, not only the music
 - "Use headphones" as a hook for a sound-design piece
 
-<sub>Measured: a cut every 30.72 s (p10 13.49 s, p90 47.95 s), 8.1 whips and 0.0 flashes per 10 s, saturation 0.31, contrast 0.68, crushed blacks, teal and orange · 172 BPM, 0.65 hits/s, 18% of changes on a hit (chance 13%), drop at 4.5 s, -14.9 LUFS (range 8.3 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 30.72 s (p10 13.49 s, p90 47.95 s), 8.1 whips and 0.0 flashes per 10 s, saturation 0.31, contrast 0.68, crushed blacks, teal and orange · 172 BPM, 0.65 hits/s, 18% of changes on a hit (chance 13%), drop at 4.5 s, -14.9 LUFS (range 8.3 LU), no VO</sub>
 
 ### Day 5/10, "Steal like an artist" (collage explainer)
 
@@ -430,7 +430,7 @@ A short motion promo ("Everything starts with a question … a feeling that some
 | Type | Blue rounded sans, one bold word per line |
 | Transitions | Diagonal colour wipes |
 
-<sub>Measured: a cut every 1.15 s (p10 0.16 s, p90 2.88 s), 7.0 whips and 0.9 flashes per 10 s, saturation 0.37, contrast 0.60 · 144 BPM, 0.70 hits/s, 0% of changes on a hit (chance 14%), drop at 3.2 s with a cut on it, -14.1 LUFS (range 1.8 LU), VO 186 wpm</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 1.15 s (p10 0.16 s, p90 2.88 s), 7.0 whips and 0.9 flashes per 10 s, saturation 0.37, contrast 0.60 · 144 BPM, 0.70 hits/s, 0% of changes on a hit (chance 14%), drop at 3.2 s with a cut on it, -14.1 LUFS (range 1.8 LU), VO 186 wpm</sub>
 
 <sub>Opening line: “Everything starts with a question, not a plan, not a product, a feeling that something's missing.”</sub>
 
@@ -444,7 +444,7 @@ A short motion piece ("Struggling to turn views … but does it convert?") with 
 |---|---|
 | Category | motion-design |
 
-<sub>Measured: a cut every 2.25 s (p10 1.50 s, p90 3.17 s), 4.5 whips and 0.0 flashes per 10 s, saturation 0.11, contrast 0.96, crushed blacks · 123 BPM, 1.40 hits/s, 36% of changes on a hit (chance 28%), drop at 17.6 s, -14.1 LUFS (range 0.7 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 2.25 s (p10 1.50 s, p90 3.17 s), 4.5 whips and 0.0 flashes per 10 s, saturation 0.11, contrast 0.96, crushed blacks · 123 BPM, 1.40 hits/s, 36% of changes on a hit (chance 28%), drop at 17.6 s, -14.1 LUFS (range 0.7 LU), no VO</sub>
 
 ### "Minimal edit", personal brand ident
 
@@ -456,7 +456,7 @@ A brand ident for "lohit visuals" - blackletter "visuals" on cobalt, a camera cu
 |---|---|
 | Category | motion-design |
 
-<sub>Measured: a cut every 1.34 s (p10 0.33 s, p90 3.15 s), 3.7 whips and 0.6 flashes per 10 s, saturation 0.34, contrast 0.84 · 118 BPM, 1.25 hits/s, 31% of changes on a hit (chance 25%), drop at 12.3 s, -14.2 LUFS (range 2.4 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 1.34 s (p10 0.33 s, p90 3.15 s), 3.7 whips and 0.6 flashes per 10 s, saturation 0.34, contrast 0.84 · 118 BPM, 1.25 hits/s, 31% of changes on a hit (chance 25%), drop at 12.3 s, -14.2 LUFS (range 2.4 LU), no VO</sub>
 
 ### Recreation of a motion edit (globe, "Across Europe")
 
@@ -468,7 +468,7 @@ After Effects practice, a 3D globe in clouds with "Lohit visuals presents" type.
 |---|---|
 | Category | motion-design |
 
-<sub>Measured: a cut every 5.16 s (p10 2.10 s, p90 8.34 s), 1.0 whips and 0.0 flashes per 10 s, saturation 0.42, contrast 0.90 · 123 BPM, 1.41 hits/s, 60% of changes on a hit (chance 28%), drop at 2.4 s, -14.0 LUFS (range 2.7 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 5.16 s (p10 2.10 s, p90 8.34 s), 1.0 whips and 0.0 flashes per 10 s, saturation 0.42, contrast 0.90 · 123 BPM, 1.41 hits/s, 60% of changes on a hit (chance 28%), drop at 2.4 s, -14.0 LUFS (range 2.7 LU), no VO</sub>
 
 ### Recreation of a SaaS animation (light UI)
 
@@ -480,7 +480,7 @@ After Effects practice in a pale UI style ("Turn books into audio, any language,
 |---|---|
 | Category | motion-design |
 
-<sub>Measured: a cut every 18.28 s (p10 18.28 s, p90 18.28 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.05, contrast 0.01 · 118 BPM, 1.04 hits/s, 0% of changes on a hit (chance 21%), drop at 4.1 s, -14.1 LUFS (range 2.9 LU), VO 146 wpm</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 18.28 s (p10 18.28 s, p90 18.28 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.05, contrast 0.01 · 118 BPM, 1.04 hits/s, 0% of changes on a hit (chance 21%), drop at 4.1 s, -14.1 LUFS (range 2.9 LU), VO 146 wpm</sub>
 
 <sub>Opening line: “1, 2, 3, 4, 3, 2, 1 There's no one going to do it, let's go with...”</sub>
 
@@ -494,7 +494,7 @@ After Effects practice with a pink-lilac gradient and a notes UI. Motion design,
 |---|---|
 | Category | motion-design |
 
-<sub>Measured: a cut every 22.97 s (p10 22.97 s, p90 22.97 s), 3.0 whips and 0.0 flashes per 10 s, saturation 0.10, contrast 0.29 · 136 BPM, 1.31 hits/s, 50% of changes on a hit (chance 26%), drop at 5.9 s, -14.1 LUFS (range 3.2 LU), VO 60 wpm</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 22.97 s (p10 22.97 s, p90 22.97 s), 3.0 whips and 0.0 flashes per 10 s, saturation 0.10, contrast 0.29 · 136 BPM, 1.31 hits/s, 50% of changes on a hit (chance 26%), drop at 5.9 s, -14.1 LUFS (range 3.2 LU), VO 60 wpm</sub>
 
 <sub>Opening line: “Never stopping, I'm keeping it going on your way before it ever”</sub>
 
@@ -508,7 +508,7 @@ macOS UI animation practice. Not editing.
 |---|---|
 | Category | motion-design |
 
-<sub>Measured: a cut every 13.51 s (p10 13.51 s, p90 13.51 s), 3.0 whips and 0.0 flashes per 10 s, saturation 0.09, contrast 0.95, crushed blacks · 99 BPM, 0.90 hits/s, 0% of changes on a hit (chance 18%), drop at 5.8 s, -14.1 LUFS (range 1.1 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 13.51 s (p10 13.51 s, p90 13.51 s), 3.0 whips and 0.0 flashes per 10 s, saturation 0.09, contrast 0.95, crushed blacks · 99 BPM, 0.90 hits/s, 0% of changes on a hit (chance 18%), drop at 5.8 s, -14.1 LUFS (range 1.1 LU), no VO</sub>
 
 ### Day 9/10, random animations (3D blocks, personal brand)
 
@@ -520,7 +520,7 @@ Three short AE studies (glowing cubes, a "PERSONAL BRAND" title, "My road to 10k
 |---|---|
 | Category | motion-design |
 
-<sub>Measured: a cut every 3.54 s (p10 1.08 s, p90 7.28 s), 2.8 whips and 0.0 flashes per 10 s, saturation 0.14, contrast 0.81, crushed blacks · 129 BPM, 1.87 hits/s, 33% of changes on a hit (chance 38%), drop at 11.6 s, -14.1 LUFS (range 1.1 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 3.54 s (p10 1.08 s, p90 7.28 s), 2.8 whips and 0.0 flashes per 10 s, saturation 0.14, contrast 0.81, crushed blacks · 129 BPM, 1.87 hits/s, 33% of changes on a hit (chance 38%), drop at 11.6 s, -14.1 LUFS (range 1.1 LU), no VO</sub>
 
 ### Day 01 of After Effects
 
@@ -532,7 +532,7 @@ A clock, "productive" icons and an "achieve your goals" road animation. Practice
 |---|---|
 | Category | motion-design |
 
-<sub>Measured: a cut every 5.27 s (p10 0.95 s, p90 10.24 s), 1.9 whips and 0.6 flashes per 10 s, saturation 0.07, contrast 0.87 · 172 BPM, 1.08 hits/s, 40% of changes on a hit (chance 22%), drop at 9.8 s, -14.0 LUFS (range 2.1 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 5.27 s (p10 0.95 s, p90 10.24 s), 1.9 whips and 0.6 flashes per 10 s, saturation 0.07, contrast 0.87 · 172 BPM, 1.08 hits/s, 40% of changes on a hit (chance 22%), drop at 9.8 s, -14.0 LUFS (range 2.1 LU), no VO</sub>
 
 ### Apple UI animation 2 (pov tutorial)
 
@@ -544,7 +544,7 @@ A "pov: you cook a little too hard" post mock-up and a pill UI animation. Practi
 |---|---|
 | Category | motion-design |
 
-<sub>Measured: a cut every 7.75 s (p10 7.75 s, p90 7.75 s), 5.2 whips and 0.0 flashes per 10 s, saturation 0.08, contrast 0.94 · 123 BPM, 1.05 hits/s, 50% of changes on a hit (chance 21%), drop at 1.9 s, -14.1 LUFS (range 0.4 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 7.75 s (p10 7.75 s, p90 7.75 s), 5.2 whips and 0.0 flashes per 10 s, saturation 0.08, contrast 0.94 · 123 BPM, 1.05 hits/s, 50% of changes on a hit (chance 21%), drop at 1.9 s, -14.1 LUFS (range 0.4 LU), no VO</sub>
 
 ### Day 2 of After Effects (graphs, lower thirds)
 
@@ -556,4 +556,4 @@ Graph bars, lower thirds and a "like, comment and share" animation. Practice.
 |---|---|
 | Category | motion-design |
 
-<sub>Measured: a cut every 20.11 s (p10 20.11 s, p90 20.11 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.00, contrast 0.07, crushed blacks · 172 BPM, 1.10 hits/s, 0% of changes on a hit (chance 22%), drop at 18.2 s, -14.0 LUFS (range 2.0 LU), no VO</sub>
+<sub>Measured, but not the edit (metrics_ok: false, left out of the benchmarks): a cut every 20.11 s (p10 20.11 s, p90 20.11 s), 0.0 whips and 0.0 flashes per 10 s, saturation 0.00, contrast 0.07, crushed blacks · 172 BPM, 1.10 hits/s, 0% of changes on a hit (chance 22%), drop at 18.2 s, -14.0 LUFS (range 2.0 LU), no VO</sub>

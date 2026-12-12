@@ -1,0 +1,205 @@
+{
+ "_how": "One entry per picture. file: where it lives (footage/ is not committed); url: where `studio.py match fetch` downloads it from; credit, license, page: for the end card and the caption. anchor: the shape that matches, in the picture's own coordinates: x, y from 0 to 1 across the width and height, r as a share of the shorter side, angle in degrees clockwise from 3 o'clock; or two points {\"a\": [x, y], \"b\": [x, y]} (two eyes). out: a smaller feature inside, to push into (or through: 2.5). flip: mirror it (spirals that turn the other way). border: reflect | black | replicate, for whatever the picture does not cover. adjust: {exposure, gamma, saturation}.",
+ "plates": {
+  "m101": {
+   "file": "footage/plates/m101.jpg",
+   "url": "https://images-assets.nasa.gov/image/PIA15630/PIA15630~orig.jpg",
+   "credit": "NASA/JPL-Caltech/ESA/STScI/CXC",
+   "license": "public domain (NASA)",
+   "page": "https://images.nasa.gov/details/PIA15630",
+   "label": "PINWHEEL GALAXY · 170,000 LIGHT-YEARS",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5,
+    "r": 0.4,
+    "angle": 0
+   },
+   "anchor_src": "auto: circle"
+  },
+  "m63": {
+   "file": "footage/plates/m63.jpg",
+   "url": "https://images-assets.nasa.gov/image/hubble-sees-a-galactic-sunflower_21136469209_o/hubble-sees-a-galactic-sunflower_21136469209_o~orig.jpg",
+   "credit": "ESA/Hubble & NASA",
+   "license": "CC BY 4.0 (ESA/Hubble)",
+   "page": "https://images.nasa.gov/details/hubble-sees-a-galactic-sunflower_21136469209_o",
+   "label": "SUNFLOWER GALAXY · 98,000 LIGHT-YEARS",
+   "anchor": {
+    "x": 0.585,
+    "y": 0.44,
+    "r": 0.32,
+    "angle": 0
+   },
+   "anchor_src": "auto: circle"
+  },
+  "m51": {
+   "file": "footage/plates/m51.jpg",
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001925/GSFC_20171208_Archive_e001925~orig.jpg",
+   "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA)",
+   "license": "public domain (NASA)",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001925",
+   "label": "WHIRLPOOL GALAXY · 76,000 LIGHT-YEARS",
+   "anchor": {
+    "x": 0.513,
+    "y": 0.335,
+    "r": 0.42,
+    "angle": 0
+   },
+   "anchor_src": "auto: circle"
+  },
+  "jupiter": {
+   "file": "footage/plates/jupiter.jpg",
+   "url": "https://images-assets.nasa.gov/image/PIA22335/PIA22335~orig.tif",
+   "credit": "NASA/JPL-Caltech/SwRI/ASI/INAF/JIRAM",
+   "license": "public domain (NASA)",
+   "page": "https://photojournal.jpl.nasa.gov/catalog/PIA22335",
+   "label": "JUPITER'S NORTH POLE · 4,000 KM",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.63,
+    "r": 0.28,
+    "angle": 0
+   },
+   "anchor_src": "auto: circle"
+  },
+  "michael": {
+   "file": "footage/plates/michael.jpg",
+   "url": "https://images-assets.nasa.gov/image/iss057e023121/iss057e023121~orig.jpg",
+   "credit": "NASA (ISS Expedition 57)",
+   "license": "public domain (NASA)",
+   "page": "https://images.nasa.gov/details/iss057e023121",
+   "label": "HURRICANE MICHAEL · 500 KM",
+   "anchor": {
+    "x": 0.528,
+    "y": 0.352,
+    "r": 0.35,
+    "angle": 0
+   },
+   "anchor_src": "auto: circle"
+  },
+  "naruto": {
+   "file": "footage/plates/naruto.jpg",
+   "url": "https://www.artic.edu/iiif/2/e51dec75-e984-b564-869e-143c739eb372/full/3000,/0/default.jpg",
+   "crop": [
+    0.1,
+    0.6,
+    0.985,
+    0.97
+   ],
+   "credit": "Utagawa Hiroshige, Awa Province: Naruto Whirlpools (1855), Art Institute of Chicago",
+   "license": "CC0",
+   "page": "https://www.artic.edu/artworks/130577",
+   "label": "NARUTO WHIRLPOOL · 20 M",
+   "anchor": {
+    "x": 0.364,
+    "y": 0.684,
+    "r": 0.36,
+    "angle": 0
+   }
+  },
+  "fern": {
+   "file": "footage/plates/fern.jpg",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4099950/original.jpg",
+   "credit": "iNaturalist observer, CC0 (Matteuccia struthiopteris)",
+   "license": "CC0",
+   "page": "https://www.inaturalist.org/observations/3519784",
+   "label": "FERN CROWN · 1 M",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.53,
+    "r": 0.45,
+    "angle": 0
+   },
+   "anchor_src": "auto: circle"
+  },
+  "aloe": {
+   "file": "footage/plates/aloe.jpg",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/366809855/original.jpeg",
+   "credit": "Justin Ponder via iNaturalist (Aloe polyphylla)",
+   "license": "CC BY 4.0",
+   "page": "https://www.inaturalist.org/observations/207384955",
+   "label": "SPIRAL ALOE · 60 CM",
+   "anchor": {
+    "x": 0.498,
+    "y": 0.497,
+    "r": 0.33,
+    "angle": 0
+   },
+   "anchor_src": "auto: circle"
+  },
+  "sunflower": {
+   "file": "footage/plates/sunflower.jpg",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/627648304/original.jpg",
+   "credit": "Philippe Hornus via iNaturalist (Helianthus annuus)",
+   "license": "CC BY 4.0",
+   "page": "https://www.inaturalist.org/observations/344471449",
+   "label": "SUNFLOWER · 30 CM",
+   "anchor": {
+    "x": 0.53,
+    "y": 0.39,
+    "r": 0.32,
+    "angle": 0
+   },
+   "anchor_src": "auto: circle"
+  },
+  "nautilus": {
+   "file": "footage/plates/nautilus.jpg",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/237114360/original.jpeg",
+   "credit": "Tom Field via iNaturalist (Nautilus pompilius)",
+   "license": "CC BY 4.0",
+   "page": "https://www.inaturalist.org/observations/138705680",
+   "label": "NAUTILUS · 20 CM",
+   "anchor": {
+    "x": 0.456,
+    "y": 0.633,
+    "r": 0.32,
+    "angle": 0
+   },
+   "anchor_src": "auto: circle"
+  },
+  "echeveria": {
+   "file": "footage/plates/echeveria.jpg",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60660051/original.jpg",
+   "credit": "Oscar Israel Rodríguez Ortiz via iNaturalist (Echeveria agavoides)",
+   "license": "CC BY 4.0",
+   "page": "https://www.inaturalist.org/observations/38191258",
+   "label": "ECHEVERIA · 15 CM",
+   "anchor": {
+    "x": 0.543,
+    "y": 0.567,
+    "r": 0.38,
+    "angle": 0
+   },
+   "anchor_src": "auto: circle"
+  },
+  "millipede": {
+   "file": "footage/plates/millipede.jpg",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/91567202/original.jpeg",
+   "credit": "Derek Hennen via iNaturalist (Narceus americanus)",
+   "license": "CC BY 4.0",
+   "page": "https://www.inaturalist.org/observations/57409108",
+   "label": "MILLIPEDE · 10 CM",
+   "anchor": {
+    "x": 0.53,
+    "y": 0.44,
+    "r": 0.26,
+    "angle": 0
+   },
+   "anchor_src": "auto: circle"
+  },
+  "snail": {
+   "file": "footage/plates/snail.jpg",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/587719364/original.jpg",
+   "credit": "Maksymilian Bobko via iNaturalist (Cepaea nemoralis)",
+   "license": "CC BY 4.0",
+   "page": "https://www.inaturalist.org/observations/324685230",
+   "label": "SNAIL SHELL · 2 CM",
+   "anchor": {
+    "x": 0.382,
+    "y": 0.43,
+    "r": 0.26,
+    "angle": 0
+   },
+   "anchor_src": "auto: circle"
+  }
+ }
+}
