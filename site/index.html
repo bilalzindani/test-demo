@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veil — Frosted Glass Studio</title>
+  <meta name="description" content="Veil frosts glass by hand, one pane at a time, so daylight stays and the street outside softens into a blur.">
+  <meta name="theme-color" content="#e9eaed">
+  <link rel="preload" href="fonts/work-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- The frosted pane everything sits on -->
+  <div class="glass" aria-hidden="true"></div>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <a class="nav__logo" href="#top" aria-label="Veil, home">Veil</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#studio">Studio</a>
+      <a href="#finishes">Finishes</a>
+      <a href="#method">Method</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__right">
+      <a class="nav__back" href="#top"><span aria-hidden="true">←</span> Index</a>
+      <a class="btn btn--ghost" href="#contact">Book a fitting</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <p class="label hero__eyebrow">Frosted glass studio · Lisbon</p>
+      <h1 class="hero__title">Everything looks softer through good glass.</h1>
+
+      <div class="hero__foot">
+        <p class="hero__lede">Veil frosts glass by hand, one pane at a time, so the daylight stays and the street outside softens into a blur.</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#finishes">View finishes</a>
+          <a class="btn btn--ghost" href="#method">See the method</a>
+        </div>
+      </div>
+
+      <p class="hint label">
+        <span class="hint--pointer">Move to find the hand · Press to touch the glass · Drag to scroll</span>
+        <span class="hint--touch">Touch to press the hand to the glass · Scroll as usual</span>
+      </p>
+    </section>
+
+    <!-- Studio -->
+    <section class="section" id="studio">
+      <div class="section__head">
+        <p class="label">The studio</p>
+        <h2 class="h2">Slow work, done by hand, for good reason.</h2>
+      </div>
+
+      <div class="cols cols--3">
+        <article class="col">
+          <p class="col__num">01</p>
+          <h3 class="h3">Frosted by hand</h3>
+          <p class="body">Each pane is washed, masked and sandblasted in our Lisbon workshop by one of four makers. The frost is cut into the glass rather than laid on top, so it never peels, fades or rubs away.</p>
+        </article>
+        <article class="col">
+          <p class="col__num">02</p>
+          <h3 class="h3">Bright, never bare</h3>
+          <p class="body">A frosted pane scatters hard light and keeps the day. Rooms stay luminous, shadows stay gentle, and nobody passing by can read the room.</p>
+        </article>
+        <article class="col">
+          <p class="col__num">03</p>
+          <h3 class="h3">Few, and finished well</h3>
+          <p class="body">We take on twelve projects a season. Every pane is numbered, signed along its edge and followed by the same maker from the first sample to the final fitting.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Finishes -->
+    <section class="section" id="finishes">
+      <div class="section__head">
+        <p class="label">Finishes</p>
+        <h2 class="h2">Five finishes, one for every kind of grey.</h2>
+      </div>
+
+      <div class="table" role="table" aria-label="Finishes">
+        <div class="table__row table__row--head" role="row">
+          <span class="label" role="columnheader">Finish</span>
+          <span class="label" role="columnheader">Character</span>
+          <span class="label" role="columnheader">Light</span>
+          <span class="label" role="columnheader">Thickness</span>
+        </div>
+        <div class="table__row" role="row">
+          <span class="table__name" role="cell">Neblina</span>
+          <span class="table__desc" role="cell">Fine mist, one face frosted</span>
+          <span class="table__val" role="cell">92%</span>
+          <span class="table__val" role="cell">6 mm</span>
+        </div>
+        <div class="table__row" role="row">
+          <span class="table__name" role="cell">Garoa</span>
+          <span class="table__desc" role="cell">Drizzle grain, deep single frost</span>
+          <span class="table__val" role="cell">85%</span>
+          <span class="table__val" role="cell">8 mm</span>
+        </div>
+        <div class="table__row" role="row">
+          <span class="table__name" role="cell">Nevoeiro</span>
+          <span class="table__desc" role="cell">Dense fog, both faces frosted</span>
+          <span class="table__val" role="cell">74%</span>
+          <span class="table__val" role="cell">10 mm</span>
+        </div>
+        <div class="table__row" role="row">
+          <span class="table__name" role="cell">Orvalho</span>
+          <span class="table__desc" role="cell">Dew pattern, clear margin</span>
+          <span class="table__val" role="cell">88%</span>
+          <span class="table__val" role="cell">6 mm</span>
+        </div>
+        <div class="table__row" role="row">
+          <span class="table__name" role="cell">Geada</span>
+          <span class="table__desc" role="cell">Hard frost, stippled by hand</span>
+          <span class="table__val" role="cell">80%</span>
+          <span class="table__val" role="cell">12 mm</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="quote">
+      <blockquote>
+        <p class="quote__text">We put Veil glass in the reading room and the whole building went quiet. You get all of the sky and none of the street.</p>
+        <footer class="label quote__by">Architect · Reading room, Alfama</footer>
+      </blockquote>
+    </section>
+
+    <!-- Method -->
+    <section class="section" id="method">
+      <div class="section__head">
+        <p class="label">Method</p>
+        <h2 class="h2">Four steps, about eight weeks.</h2>
+      </div>
+
+      <ol class="cols cols--4">
+        <li class="col">
+          <p class="col__num">01</p>
+          <h3 class="h3">Survey</h3>
+          <p class="body">Send us a photo, a plan or just a feeling. We frost small samples in three finishes and leave them with you for a week of real light.</p>
+        </li>
+        <li class="col">
+          <p class="col__num">02</p>
+          <h3 class="h3">Cut</h3>
+          <p class="body">Panes are cut to the millimetre. Every edge is ground and polished by hand so the glass feels as calm as it looks.</p>
+        </li>
+        <li class="col">
+          <p class="col__num">03</p>
+          <h3 class="h3">Frost</h3>
+          <p class="body">An hour under the blaster, a day of curing and cleaning. Each surface is checked under low, raking light before it leaves the bench.</p>
+        </li>
+        <li class="col">
+          <p class="col__num">04</p>
+          <h3 class="h3">Fit</h3>
+          <p class="body">Our own team carries, sets and seals every pane, then comes back after a month to see how the light has settled.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section--last" id="contact">
+      <div class="section__head">
+        <p class="label">Contact</p>
+        <h2 class="h2">Come and see it in daylight.</h2>
+      </div>
+
+      <div class="visit">
+        <div class="visit__left">
+          <address class="address">Veil Studio<br>Travessa da Neblina 4<br>1100-000 Lisboa<br>Portugal</address>
+          <p class="body visit__directions">Take the tram to the top of the hill and walk down past the bakery. Ours is the door with the window you can't see through.</p>
+          <dl class="hours">
+            <div><dt>Tuesday to Friday</dt><dd>10:00 – 18:00</dd></div>
+            <div><dt>Saturday</dt><dd>10:00 – 14:00</dd></div>
+            <div><dt>Sunday and Monday</dt><dd>By appointment</dd></div>
+          </dl>
+          <a class="mail" href="mailto:studio@veil.example">studio@veil.example</a>
+        </div>
+
+        <form class="visit__right letter" onsubmit="event.preventDefault(); this.classList.add('is-sent');">
+          <h3 class="h3 letter__title">The Veil notes</h3>
+          <p class="body letter__text">Three short letters a year: new finishes, open studio days, nothing else.</p>
+          <label class="label letter__label" for="email">Email address</label>
+          <div class="letter__row">
+            <input class="letter__input" id="email" type="email" name="email" placeholder="you@studio.com" autocomplete="email" required>
+            <button class="btn btn--solid" type="submit">Subscribe</button>
+          </div>
+          <p class="letter__thanks body" aria-live="polite">Thank you. The first letter arrives with the spring.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot__note">Veil is a fictional studio. Placeholder content, ready for yours.</p>
+    <nav class="foot__links" aria-label="Footer">
+      <a href="#contact">Contact</a>
+      <a href="#top">Back to top</a>
+      <a href="#top">Index</a>
+    </nav>
+  </footer>
+
+  <!-- The hand behind the glass. Four copies of one silhouette, each blurred
+       for a different depth and masked to its own band, so fingertips can be
+       sharper than the wrist. Painted white with mix-blend-mode: difference:
+       dark over the pale glass, and it flips any text it touches. -->
+  <div class="hand" aria-hidden="true">
+    <div class="hand__layer hand__layer--3"><svg><path/></svg></div>
+    <div class="hand__layer hand__layer--2"><svg><path/></svg></div>
+    <div class="hand__layer hand__layer--1"><svg><path/></svg></div>
+    <div class="hand__layer hand__layer--0"><svg><path/></svg></div>
+  </div>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <script src="js/hand-shape.js"></script>
+  <script src="js/glass.js"></script>
+</body>
+</html>

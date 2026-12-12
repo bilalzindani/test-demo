@@ -1,3 +1,7 @@
+> **Landing page:** [`site/`](site/) holds *Veil*, a frosted-glass landing page with an
+> interactive hand behind the glass. Run it with `cd site && python3 -m http.server 8000`.
+> See [`site/README.md`](site/README.md).
+
 # Data Project Template
 
 <a target="_blank" href="https://datalumina.com/">
