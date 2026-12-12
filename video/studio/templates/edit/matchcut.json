@@ -1,0 +1,18 @@
+{
+ "_how": "Match cuts from stills (tools/matchcut.py; the shape of it: edit-inspiration/breakdowns/Dg2RWyjoS0K.md). 1) Pick the rhyme: one shape that many worlds share (eyes, circles, spirals, a silhouette, a horizon). 2) List the plates in plates.json with their source and licence, `studio.py match fetch <slug>`. 3) `studio.py match auto <slug>`, then `studio.py match anchors <slug>` and LOOK: fix every anchor by hand on the 0–1 grid. 4) Write the sequence below as chapters of 4–10 plates that share one rhyme, joined by a move (through, iris, spin). 5) `studio.py match check <slug>` (A | A+B | B for every cut), then draft, render. Fields: video/studio/README.md → Match cuts.",
+ "fps": 30,
+ "style": "matchcut",
+ "plates": "plates.json",
+ "music": {"generate": "pulse", "seed": 1},
+ "camera": {"radius": 0.34, "push": 1.06, "spin": 0},
+ "sequence": [
+  {"plate": "a", "beats": 2, "_shot": "the opening plate: the anchor at its clearest"},
+  {"plate": "b", "beats": 1, "in": "seam"},
+  {"plate": "c", "beats": 1, "in": "seam"},
+  {"plate": "d", "beats": 2, "in": "mix", "through": 2.5, "_shot": "push into a smaller feature: the next chapter's anchor"},
+  {"plate": "a", "beats": 2, "in": {"kind": "iris", "from": 1.0}, "_shot": "back to the first plate: a loop"}
+ ],
+ "overlay": [],
+ "text": [],
+ "sfx": []
+}

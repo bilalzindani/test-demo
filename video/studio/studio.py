@@ -25,6 +25,13 @@ The chain, and the command for each step (projects/<slug>/ holds everything a pr
   6  posting    post <slug> [--draft]                cover candidates with the profile grid's crop marked; then post.md
                 all <slug>                           footage → plan → draft → render → measure → listen → post
 
+Match cuts (style matchcut: stills aligned on an anchor, tools/matchcut.py):
+                match fetch <slug>                   download the plates listed in plates.json (footage replaces this step)
+                match auto <slug>                    guess anchors (eyes, circles, else the centre)
+                match anchors <slug>                 draw every plate with its anchor on a 0–1 grid: look, then fix
+                match check <slug>                   every cut as A | A+B | B, before rendering
+                (plan, draft, render, sheets, measure, listen and post work on it as on any project)
+
 Music without a song: score <kind> <out.wav> generates a royalty-free bed (phonk, drill, pulse, bounce, epic) with an
 intro, a build, a stop and a drop; edit.json {"music": {"generate": "<kind>"}} does it inside a project.
 """
@@ -42,7 +49,7 @@ TOOLS = ROOT / "tools"
 LIB = ROOT.parent / "edit-inspiration"
 PY = sys.executable
 STYLES = [k for k in json.loads((TOOLS / "styles.json").read_text()) if not k.startswith("_")]
-FORMAT_OF = {"kinetic": "9:16", "essay": "4:3", "joy": "9:16", "archive": "4:5", "founder": "9:16", "cinematic": "9:16"}
+FORMAT_OF = {"kinetic": "9:16", "essay": "4:3", "joy": "9:16", "archive": "4:5", "founder": "9:16", "cinematic": "9:16", "matchcut": "9:16"}
 
 
 def run(*args, cwd=ROOT):
@@ -59,6 +66,11 @@ def proj(slug: str) -> Path:
     return p
 
 
+def is_match(slug: str) -> bool:
+    """A matchcut project is cut from plates by tools/matchcut.py instead of from footage by plan.py and render.py."""
+    return json.loads((proj(slug) / "edit.json").read_text()).get("style") == "matchcut"
+
+
 # ---------------------------------------------------------------- 1. idea
 
 def cmd_new(a):
@@ -71,6 +83,9 @@ def cmd_new(a):
     t = ROOT / "templates"
     for name in ("brief.md", "script.md", "shotlist.md", "post.md"):
         (p / name).write_text((t / name).read_text().replace("{slug}", a.slug).replace("{style}", style).replace("{format}", fmt))
+    if style == "matchcut":
+        (p / "footage" / "plates").mkdir()
+        (p / "plates.json").write_text((t / "plates.json").read_text())
     edit = json.loads((t / "edit" / f"{style}.json").read_text())
     edit.update(slug=a.slug, title=a.slug.replace("-", " ").capitalize(), format=fmt)
     (p / "edit.json").write_text(json.dumps(edit, indent=1, ensure_ascii=False) + "\n")
@@ -110,6 +125,9 @@ def cmd_refs(a):
 
 def cmd_footage(a):
     proj(a.slug)
+    if is_match(a.slug):
+        run(PY, TOOLS / "matchcut.py", "fetch", a.slug)
+        return
     run(PY, TOOLS / "footage.py", a.slug, *(["--force"] if a.force else []))
 
 
@@ -130,27 +148,51 @@ def cmd_music(a):
 
 def cmd_plan(a):
     proj(a.slug)
+    if is_match(a.slug):
+        run(PY, TOOLS / "matchcut.py", "plan", a.slug)
+        return
     run(PY, TOOLS / "plan.py", a.slug)
 
 
 def cmd_reframe(a):
+    if is_match(a.slug):
+        run(PY, TOOLS / "matchcut.py", "anchors", a.slug)
+        return
     cmd_plan(a)
     run(PY, TOOLS / "render.py", a.slug, "--reframe")
 
 
 def cmd_draft(a):
-    cmd_plan(a)
     extra = (["--from", a.t_from] if a.t_from is not None else []) + (["--to", a.t_to] if a.t_to is not None else [])
+    if is_match(a.slug):
+        run(PY, TOOLS / "matchcut.py", "render", a.slug, "--draft", *extra)
+        return
+    cmd_plan(a)
     run(PY, TOOLS / "render.py", a.slug, "--draft", *extra)
 
 
 def cmd_render(a):
+    if is_match(a.slug):
+        run(PY, TOOLS / "matchcut.py", "render", a.slug)
+        return
     cmd_plan(a)
     run(PY, TOOLS / "render.py", a.slug)
 
 
 def cmd_sheets(a):
+    if is_match(a.slug):
+        sys.path.insert(0, str(TOOLS))
+        import render as rnd  # noqa: E402
+        for p in rnd.sheets(a.slug, ROOT / "render" / a.slug / f"{a.slug}.mp4"):
+            print(p.relative_to(ROOT))
+        return
     run(PY, TOOLS / "render.py", a.slug, "--sheets")
+
+
+def cmd_match(a):
+    """The steps only a matchcut project has: fetch the plates, guess anchors, draw them, check every cut."""
+    proj(a.slug)
+    run(PY, TOOLS / "matchcut.py", a.step, a.slug, *a.names)
 
 
 def cmd_measure(a):
@@ -221,6 +263,11 @@ def main():
         p.add_argument("slug")
         p.add_argument("--draft", action="store_true")
         p.set_defaults(fn=fn)
+    p = sub.add_parser("match", help="matchcut projects: fetch | auto | anchors | check")
+    p.add_argument("step", choices=["fetch", "auto", "anchors", "check"])
+    p.add_argument("slug")
+    p.add_argument("names", nargs="*")
+    p.set_defaults(fn=cmd_match)
     p = sub.add_parser("score")
     p.add_argument("kind", choices=["phonk", "drill", "pulse", "bounce", "epic"])
     p.add_argument("out")

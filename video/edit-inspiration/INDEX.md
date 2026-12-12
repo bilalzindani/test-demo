@@ -177,3 +177,4 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 1 | [DbL2yFmIurq](https://www.instagram.com/reel/DbL2yFmIurq/) | _campstudios | ↻ "9 months ago, I quit my job with one goal." (re-post, 133) | essay | 51 | 0.96 s | 118 | 214 | 133 |  |
 | 1 | [DehaV1ER2jt](https://www.instagram.com/reel/DehaV1ER2jt/) | versionzeromedia | ↻ Kodak, Sasson-first caption (128) | archive | 74 | 1.04 s | 162 | 175 | 128 |  |
 | 1 | [DeebnhJKWNG](https://www.instagram.com/reel/DeebnhJKWNG/) | versionzeromedia | ↻ Kodak (re-post, 120) | archive | 79 | 0.96 s | 108 | 176 | 120 |  |
+| – | [Dg2RWyjoS0K](https://www.instagram.com/reel/Dg2RWyjoS0K/) | benkaluza.os |  |  | 34 | 34.46 s | 144 | 148 | 84K |  |

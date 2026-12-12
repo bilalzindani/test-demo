@@ -58,7 +58,7 @@ def busy(tl: dict, t: float) -> bool:
     if sh is None:
         return True
     titled = any(c["start"] <= t < c["end"] and c["kind"] in ("title", "serif", "slam") for c in tl["text"])
-    return sh["kind"] != "clip" and not titled  # a title card on black can be the cover
+    return sh["kind"] not in ("clip", "plate") and not titled  # a title card on black can be the cover
 
 
 def score(fr: np.ndarray, faces_det, has_words: bool) -> tuple[float, dict]:
@@ -86,7 +86,7 @@ def main():
     W, H = probe(video)
     cand = []
     for s in tl["shots"]:
-        if s["kind"] == "clip":
+        if s["kind"] in ("clip", "plate"):
             cand.append((s["start"] + 0.4 * (s["end"] - s["start"]), None))
     for c in tl["text"]:
         cand.append(((c["start"] + c["end"]) / 2, c["words"]))

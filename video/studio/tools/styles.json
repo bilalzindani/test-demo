@@ -298,5 +298,63 @@
    "ramp": "magic_whoosh"
   },
   "music_under_voice_db": -14
+ },
+ "matchcut": {
+  "_from": "@benkaluza.os's 'Afterimage' (edit-inspiration/breakdowns/Dg2RWyjoS0K.md): 44 match cuts in 30 s. Every picture is a plate aligned on an anchor (an eye, a circle, a spiral's centre) held at one place and size in the frame; split seams held 5 frames, short morph dissolves, camera moves that carry across the cut, a constant subject over changing worlds, a loop back to the first frame. Rendered by tools/matchcut.py.",
+  "lead": "music",
+  "score": "pulse",
+  "format": "9:16",
+  "grade": "neutral",
+  "accent": "#FFD76A",
+  "grain": 0.02,
+  "vignette": 0.25,
+  "transition": "seam",
+  "camera": {
+   "radius": 0.34,
+   "center": [
+    0.5,
+    0.5
+   ],
+   "push": 1.06,
+   "spin": 0,
+   "chain": true,
+   "ease": "linear",
+   "border": "reflect"
+  },
+  "flash_on_drop": false,
+  "shake_on_drop": false,
+  "text": {
+   "kind": "title",
+   "font": "instrument-serif",
+   "case": "as-is",
+   "size": 0.05,
+   "color": "#F4EDE1",
+   "y": 0.5
+  },
+  "labels": {
+   "x": 0.5,
+   "y": 0.9,
+   "size": 0.02,
+   "font": "geist-mono",
+   "color": "#FFFFFF",
+   "case": "upper"
+  },
+  "sfx": {
+   "seam": "kenney_tick_002",
+   "wipe": "swipe_fast",
+   "spin": "whoosh_transition",
+   "iris": "magic_whoosh",
+   "zoom": "remotion_whoosh",
+   "luma": "reverse_swell",
+   "flash": "impact_design",
+   "glitch": "glitch",
+   "drop": [
+    "boom_cinematic",
+    "sub_drop"
+   ],
+   "over": -4
+  },
+  "sfx_min_gap": 0.25,
+  "music_under_voice_db": -12
  }
 }

@@ -1,0 +1,9 @@
+{
+ "_how": "One entry per picture. file: where it lives (footage/ is not committed); url: where `studio.py match fetch` downloads it from; credit, license, page: for the end card and the caption. anchor: the shape that matches, in the picture's own coordinates: x, y from 0 to 1 across the width and height, r as a share of the shorter side, angle in degrees clockwise from 3 o'clock; or two points {\"a\": [x, y], \"b\": [x, y]} (two eyes). out: a smaller feature inside, to push into (or through: 2.5). flip: mirror it (spirals that turn the other way). border: reflect | black | replicate, for whatever the picture does not cover. adjust: {exposure, gamma, saturation}.",
+ "plates": {
+  "a": {"file": "footage/plates/a.jpg", "url": "", "credit": "", "license": "", "page": "", "anchor": null},
+  "b": {"file": "footage/plates/b.jpg", "url": "", "credit": "", "license": "", "page": "", "anchor": null},
+  "c": {"file": "footage/plates/c.jpg", "url": "", "credit": "", "license": "", "page": "", "anchor": null},
+  "d": {"file": "footage/plates/d.jpg", "url": "", "credit": "", "license": "", "page": "", "anchor": null}
+ }
+}

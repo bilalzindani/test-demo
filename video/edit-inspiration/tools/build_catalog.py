@@ -27,7 +27,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "cache"
-STYLES = ["kinetic", "essay", "joy", "archive", "founder", "cinematic"]  # the studio's styles (video/studio/tools/styles.json)
+STYLES = ["kinetic", "essay", "joy", "archive", "founder", "cinematic", "matchcut"]  # the studio's styles (video/studio/tools/styles.json)
 
 
 def aspect(w: int, h: int) -> str:
