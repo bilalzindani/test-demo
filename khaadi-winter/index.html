@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Khaadi · Winter ’26 — The Winter Rail (design concept)</title>
+  <meta name="description" content="An unofficial design concept for a Khaadi winter collection: a 3D clothing rail, shoppable stories, a try-on form and a walk-through store." />
+  <meta name="theme-color" content="#ebe6dd" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-intro">
+  <a class="skip-link" href="#rail">Skip to the collection</a>
+
+  <!-- ============ INTRO: the site loads behind cut-out letters ============ -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <canvas class="intro__canvas"></canvas>
+    <div class="intro__top mono"><span>Khaadi</span><span>Winter ’26</span><span>Design concept</span></div>
+    <div class="intro__bottom">
+      <div class="mono intro__status">Hanging the winter rail <span class="intro__count">000</span></div>
+      <div class="urdu intro__urdu">سرما</div>
+      <div class="mono intro__hint">Scroll or tap to step in</div>
+    </div>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <a class="nav__logo" href="#rail" aria-label="Khaadi, winter rail">KHAADI<span class="nav__tag mono">Concept</span></a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#rail">Rail</a><a href="#tryon">Try on</a><a href="#woven">Lookbook</a><a href="#store">Store</a>
+    </nav>
+    <button class="nav__bag" id="bagBtn" aria-label="Open bag">Bag <span class="nav__count" id="bagCount">0</span></button>
+  </header>
+
+  <main>
+    <!-- ============ HERO: the 3D winter rail ============ -->
+    <section class="rail" id="rail" aria-label="The winter rail">
+      <div class="rail__sticky">
+        <div class="stories" id="stories" aria-label="Winter diaries, shoppable stories"></div>
+
+        <svg class="rail__bar" id="railBar" aria-hidden="true"><polygon /></svg>
+        <div class="rail__stage" id="railStage"></div>
+
+        <div class="rail__progress" aria-hidden="true">
+          <span class="mono">01</span><i><b id="railProg"></b></i><span class="mono">08</span>
+        </div>
+
+        <div class="rail__copy" id="railCopy" aria-live="polite">
+          <div class="mono rail__idx ln"><span data-k="idx"></span></div>
+          <h1 class="rail__title"><span class="ln"><span data-k="name"></span></span><span class="ln"><em data-k="colour"></em></span></h1>
+          <div class="urdu rail__urdu ln"><span data-k="urdu"></span></div>
+          <i class="rule"></i>
+          <p class="rail__desc ln"><span data-k="desc"></span></p>
+          <dl class="rail__specs" data-k="specs"></dl>
+          <div class="rail__buy ln"><span><span class="price" data-k="price"></span><button class="link" id="railView">View piece <span aria-hidden="true">↗</span></button></span></div>
+        </div>
+
+        <div class="rail__foot mono" aria-hidden="true">
+          <span>Winter ’26</span><span class="dim">The winter rail</span>
+          <span class="rail__keys"><span>Scroll</span><span>Drag</span><span>Select</span></span>
+          <span class="rail__loading" id="railLoading">Hanging <b>00</b>/08</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRY-ON ============ -->
+    <section class="tryon" id="tryon" aria-label="Try it on">
+      <div class="tryon__sticky">
+        <div class="tryon__intro">
+          <div class="mono eyebrow">Try it on</div>
+          <h2 class="h2">One form,<br /><em>eight pieces.</em></h2>
+          <p>Scroll, and the next piece comes off the rail and onto the form. Same kurta-shalwar underneath, same chappals; only the outer layer changes.</p>
+        </div>
+        <div class="tryon__stage"><div class="tryon__fig" id="tryFig"></div></div>
+        <div class="tryon__now" id="tryNow">
+          <div class="mono ln"><span data-k="idx"></span></div>
+          <div class="tryon__name ln"><span data-k="name"></span></div>
+          <div class="tryon__colour ln"><em data-k="colour"></em></div>
+          <div class="tryon__buy"><span class="mono" data-k="price"></span><button class="pill" id="tryView">View piece</button></div>
+        </div>
+        <ol class="tryon__list mono" id="tryList"></ol>
+      </div>
+    </section>
+
+    <!-- ============ WOVEN ONCE: cut-out letters, zoom through, lookbook ============ -->
+    <section class="woven" id="woven" aria-label="Lookbook">
+      <div class="woven__sticky">
+        <div class="woven__scenes" id="scenes"></div>
+        <canvas class="woven__snow" id="snow" aria-hidden="true"></canvas>
+        <canvas class="woven__cut" id="cut" aria-hidden="true"></canvas>
+        <div class="woven__line woven__line--top"><h2 class="h2">Woven once.</h2></div>
+        <div class="woven__line woven__line--bottom"><h2 class="h2"><em>Worn for winters.</em></h2><div class="urdu">ایک بار بُنا، ہر سردی پہنا</div></div>
+        <div class="woven__caps" id="caps"></div>
+        <div class="woven__count mono" id="lookCount"></div>
+      </div>
+    </section>
+
+    <!-- ============ STORE: walk-through room ============ -->
+    <section class="store" id="store" aria-label="Walk the store">
+      <div class="store__head">
+        <div class="mono eyebrow">Walk the store</div>
+        <h2 class="h2">The whole winter, <em>in one room.</em></h2>
+        <p>Pick a wall from the bar below. Brush past the rail. Tap anything to take it down.</p>
+      </div>
+      <div class="store__viewport" id="storeView">
+        <div class="store__room" id="room">
+          <div class="wall wall--back" data-wall="rail">
+            <div class="wall__light"></div>
+            <div class="wall__sign"><span class="wall__brand">KHAADI</span><span class="mono">Winter ’26 · The rail</span></div>
+            <div class="wall__rail" id="wallRail"><i class="wall__bar"></i></div>
+            <div class="wall__bench" aria-hidden="true">
+              <span class="stack" style="--a:#9b4327;--b:#d6c8ab;--c:#3a3835"></span>
+              <span class="stack" style="--a:#1d2a5c;--b:#6a1a24;--c:#c4882c"></span>
+              <span class="stack" style="--a:#21402e;--b:#ece4d3;--c:#5a3c29"></span>
+            </div>
+          </div>
+          <div class="wall wall--left" data-wall="khussa">
+            <div class="wall__light"></div>
+            <div class="wall__sign"><span class="wall__brand">Khussa</span><span class="urdu">کھسہ</span></div>
+            <div class="shelves" id="shelfKhussa"></div>
+          </div>
+          <div class="wall wall--right" data-wall="acc">
+            <div class="wall__light"></div>
+            <div class="wall__sign"><span class="wall__brand">Topi &amp; Potli</span><span class="urdu">ٹوپی اور پوٹلی</span></div>
+            <div class="shelves" id="shelfAcc"></div>
+          </div>
+          <div class="floor"></div>
+        </div>
+        <div class="store__card" id="storeCard" hidden></div>
+        <div class="store__pills" role="tablist" aria-label="Walls">
+          <button role="tab" data-view="store" aria-selected="true">Store</button>
+          <button role="tab" data-view="rail" aria-selected="false">The rail</button>
+          <button role="tab" data-view="khussa" aria-selected="false">Khussa</button>
+          <button role="tab" data-view="acc" aria-selected="false">Topi &amp; Potli</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="letter" id="letter">
+      <div class="mono eyebrow">That’s the whole rail · 08 pieces</div>
+      <h2 class="h2">Hear when the <em>rail changes.</em></h2>
+      <p>One letter a season: new pieces, the weavers behind them, nothing else.</p>
+      <form class="letter__form" id="letterForm" autocomplete="off">
+        <label class="sr" for="email">Your email</label>
+        <input id="email" type="email" placeholder="Your email" required />
+        <button class="btn btn--dark" type="submit">Sign up →</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot">
+    <div class="foot__cols">
+      <div><div class="mono">Shop</div><a href="#rail">Kurtas</a><a href="#rail">Shawls</a><a href="#rail">Waistcoats</a><a href="#store">Khussa</a></div>
+      <div><div class="mono">The making</div><a href="#woven">Handloom</a><a href="#woven">Block print</a><a href="#woven">Phulkari</a><a href="#woven">Journal</a></div>
+      <div><div class="mono">Help</div><a href="#letter">Delivery</a><a href="#letter">Exchanges</a><a href="#letter">Size guide</a><a href="#letter">Contact</a></div>
+      <div><div class="mono">This page</div><p>An unofficial design concept made to show what a winter collection could feel like online.</p></div>
+    </div>
+    <div class="foot__mark" id="footMark" aria-hidden="true">KHAADI</div>
+    <div class="foot__base mono">
+      <span>Winter ’26 concept · Built as a demo</span>
+      <span>Not affiliated with or endorsed by Khaadi. Garments, prices and artwork are illustrative; the brand name belongs to its owner.</span>
+    </div>
+  </footer>
+
+  <!-- ============ PRODUCT PAGE (take one off, turn it around) ============ -->
+  <div class="pdp" id="pdp" hidden role="dialog" aria-modal="true" aria-label="Product" tabindex="-1">
+    <div class="pdp__bg"></div>
+    <i class="pdp__railstub"></i>
+    <button class="pdp__close mono" id="pdpClose">Back to the rail <span aria-hidden="true">×</span></button>
+    <div class="pdp__figure" id="pdpFig">
+      <div class="pdp__flip" id="pdpFlip"><img class="pdp__front" alt="" /><img class="pdp__back" alt="" /></div>
+    </div>
+    <div class="pdp__toggle" role="group" aria-label="View">
+      <button data-v="front" class="on">Front</button><button data-v="back">Back</button>
+    </div>
+    <div class="pdp__hint mono">Drag to turn it around</div>
+    <div class="pdp__info">
+      <div class="mono pdp__idx" data-k="idx"></div>
+      <h2 class="pdp__title"><span data-k="name"></span> <em data-k="colour"></em></h2>
+      <div class="urdu" data-k="urdu"></div>
+      <div class="pdp__price" data-k="price"></div>
+      <p class="pdp__desc" data-k="desc"></p>
+      <div class="pdp__sizehead"><span>Size</span><span class="mono">Fits true to size</span></div>
+      <div class="pdp__sizes" id="pdpSizes"></div>
+      <button class="btn btn--dark pdp__add" id="pdpAdd"><span class="pdp__addlabel">Add to bag</span><span data-k="price"></span></button>
+      <p class="pdp__note mono">Free delivery over Rs 5,000 · Exchanges within 30 days</p>
+      <dl class="pdp__specs" data-k="specs"></dl>
+    </div>
+    <div class="pdp__arrows"><button id="pdpPrev" aria-label="Previous piece">←</button><button id="pdpNext" aria-label="Next piece">→</button></div>
+  </div>
+
+  <!-- ============ STORY VIEWER ============ -->
+  <div class="sv" id="sv" hidden role="dialog" aria-modal="true" aria-label="Stories">
+    <div class="sv__backdrop"></div>
+    <button class="sv__side sv__side--prev" id="svPrevGroup" aria-label="Previous story">‹</button>
+    <div class="sv__frame" id="svFrame">
+      <div class="sv__stage" id="svStage"></div>
+      <div class="sv__bars" id="svBars"></div>
+      <div class="sv__head">
+        <span class="sv__avatar" id="svAvatar"></span>
+        <span class="sv__who"><b>khaadi</b> <span id="svTitle"></span> <span class="sv__time" id="svTime"></span></span>
+        <button class="sv__btn" id="svPause" aria-label="Pause">❚❚</button>
+        <button class="sv__btn" id="svClose" aria-label="Close stories">✕</button>
+      </div>
+      <div class="sv__tap sv__tap--l" id="svTapL"></div>
+      <div class="sv__tap sv__tap--r" id="svTapR"></div>
+      <div class="sv__tags" id="svTags"></div>
+      <div class="sv__foot">
+        <div class="sv__reply">Reply to khaadi…</div>
+        <button class="sv__btn" id="svLike" aria-label="Like">♡</button>
+        <button class="sv__btn" id="svShare" aria-label="Share">➚</button>
+      </div>
+      <div class="sv__sheet" id="svSheet" hidden></div>
+    </div>
+    <button class="sv__side sv__side--next" id="svNextGroup" aria-label="Next story">›</button>
+  </div>
+
+  <!-- ============ BAG ============ -->
+  <aside class="bag" id="bag" hidden aria-label="Bag">
+    <div class="bag__bg" id="bagBg"></div>
+    <div class="bag__panel">
+      <div class="bag__head"><h3>Your bag</h3><button class="mono" id="bagClose">Close ×</button></div>
+      <div class="bag__list" id="bagList"></div>
+      <div class="bag__total"><span>Subtotal</span><span id="bagTotal">Rs 0</span></div>
+      <button class="btn btn--dark" disabled>Checkout</button>
+      <p class="mono bag__note">Design concept: checkout is switched off and nothing is stored.</p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
