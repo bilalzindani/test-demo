@@ -101,6 +101,7 @@ uniform vec2 uPatLod;
 uniform vec2 uRes; uniform float uTopLod; uniform vec2 uLod; uniform vec3 uLight;
 uniform float uReveal, uShow; uniform vec3 uSplit;
 uniform vec4 uHands; uniform vec2 uHandR;
+uniform vec4 uFace; uniform float uFaceR; uniform float uSw;
 uniform vec4 uArm[4]; uniform float uArmR;
 uniform vec2 uSlide; uniform float uDetailK, uLowK; uniform int uDebug;
 uniform vec2 uSM, uDown; uniform float uT;
@@ -133,6 +134,16 @@ void main(){
 
   float hand = max(1.0 - smoothstep(uHandR.x * 0.75, uHandR.x, length(p - uHands.xy)),
                    1.0 - smoothstep(uHandR.y * 0.75, uHandR.y, length(p - uHands.zw)));
+  // skin past a wrist, along its forearm, is a hand (fingers can reach far
+  // beyond the pose model's hand points)
+  for (int i = 1; i < 4; i += 2) {
+    vec2 e = uArm[i].xy, wr = uArm[i].zw, d = wr - e;
+    float dl = max(length(d), 1e-3);
+    vec2 dir = d / dl;
+    float beyond = smoothstep(-0.01, 0.05, dot(p - wr, dir) / uSw);
+    float near = 1.0 - smoothstep(0.16, 0.22, segDist(p, wr, wr + dir * 0.32 * uSw) / uSw);
+    hand = max(hand, beyond * near);
+  }
   float arm = 0.0;
   for (int i = 0; i < 4; i++) arm = max(arm, 1.0 - smoothstep(uArmR * 0.85, uArmR * 1.15, segDist(p, uArm[i].xy, uArm[i].zw)));
 
@@ -142,8 +153,10 @@ void main(){
   float swApprox = uT / 1.32;
   float tt = dot(p - uSM, uDown) / uT;
   float xx = abs(dot(p - uSM, vec2(-uDown.y, uDown.x))) / swApprox;
-  float neckZone = (1.0 - smoothstep(0.2, 0.32, xx)) * smoothstep(-0.4, -0.25, tt) * (1.0 - smoothstep(0.22, 0.38, tt));
+  float neckZone = (1.0 - smoothstep(0.2, 0.32, xx)) * smoothstep(-0.4, -0.25, tt) * (1.0 - smoothstep(0.1, 0.22, tt));
   float skinOut = smoothstep(0.25, 0.6, skin) * max(1.0 - neckZone, arm);
+  float faceCap = 1.0 - smoothstep(uFaceR * 0.8, uFaceR * 1.1, segDist(p, uFace.xy, uFace.zw));
+  skinOut = max(skinOut, faceCap * max(smoothstep(0.15, 0.5, skin), faceHair));
   // the garment's own silhouette (sleeves may cover bare arms)
   float meshW = g.b * alb.a * (sleeve ? 1.0 : (1.0 - skinOut));
   meshW *= smoothstep(0.03, 0.45, person);
@@ -155,6 +168,7 @@ void main(){
   float rv = 1.0 - smoothstep(uReveal - 0.06, uReveal, auv.y);
   w *= rv * uShow;
   if (uDebug == 3) { o = vec4(vec3(w), 1.0); return; }
+  if (uDebug == 6) { o = vec4(mix(cam * 0.4, vec3(part < 1.5 ? 1.0 : 0.0, part > 1.5 && part < 2.5 ? 1.0 : 0.0, part > 2.5 ? 1.0 : 0.0), 0.5 * w) + vec3(hand * 0.35, hand * 0.35, 0.0), 1.0); return; }
   if (w <= 0.0) { o = vec4(cam, 1.0); return; }
 
   // ---- lighting transfer from the real clothes / skin underneath
@@ -451,6 +465,9 @@ export class Renderer {
       gl.uniform2f(f.u.uPatLod, Math.max(0, Math.log2(0.08 * sw / 4)), Math.max(0, Math.log2(0.18 * sw / 4)));
       gl.uniform4f(f.u.uHands, ...rig.handR.c, ...rig.handL.c);
       gl.uniform2f(f.u.uHandR, rig.handR.r, rig.handL.r);
+      gl.uniform4f(f.u.uFace, ...rig.face.a, ...rig.face.b);
+      gl.uniform1f(f.u.uFaceR, rig.face.r);
+      gl.uniform1f(f.u.uSw, sw);
       const segs = [rig.armR.s, rig.armR.e, rig.armR.e, rig.armR.w, rig.armL.s, rig.armL.e, rig.armL.e, rig.armL.w].flat();
       gl.uniform4fv(f.u.uArm, new Float32Array(segs));
       gl.uniform1f(f.u.uArmR, sw * (0.2 + (opts.ease || 0) * 0.8));
@@ -464,6 +481,9 @@ export class Renderer {
       gl.uniform2f(f.u.uPatLod, 0, 0);
       gl.uniform4f(f.u.uHands, -1e4, -1e4, -1e4, -1e4);
       gl.uniform2f(f.u.uHandR, 1, 1);
+      gl.uniform4f(f.u.uFace, -1e4, -1e4, -1e4, -1e4);
+      gl.uniform1f(f.u.uFaceR, 1);
+      gl.uniform1f(f.u.uSw, 1);
       gl.uniform4fv(f.u.uArm, new Float32Array(16).fill(-1e4));
       gl.uniform1f(f.u.uArmR, 1);
       gl.uniform2f(f.u.uSlide, 0, 0);

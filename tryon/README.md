@@ -23,7 +23,7 @@ Open `http://localhost:3000`, then press **Start camera** or **Use a video**.
 
 URL options:
 - `?lite`: a smaller pose model for low-end phones.
-- `?debug=1..5`: the masks, the garment UV, the blend weight, the shading, and print detection.
+- `?debug=1..6`: the masks, the garment UV, the blend weight, the shading, print detection, and the pattern pieces with hand occluders.
 
 ## How it works
 

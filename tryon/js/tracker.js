@@ -173,12 +173,16 @@ export class Tracker {
       const face = cm[3].getAsFloat32Array();
       const cloth = cm[4].getAsFloat32Array();
       const other = cm[5].getAsFloat32Array(); // accessories & held objects (phones, bags, straps)
-      const a = M.fresh ? 1 : 0.62; // temporal smoothing against flicker
+      // Temporal smoothing against flicker, asymmetric so that nothing lags into
+      // a moving hand: occluders (skin, face, hair, held objects) appear at once
+      // and clothes vanish at once; only the reverse transitions are smoothed.
+      const a = M.fresh ? 1 : 0.62, fast = M.fresh ? 1 : 0.92;
       const acc = M.acc, out = M.data;
       for (let i = 0, o = 0; i < n; i++, o += 4) {
-        acc[o] += a * (cloth[i] - acc[o]);
-        acc[o + 1] += a * (body[i] - acc[o + 1]);
-        acc[o + 2] += a * (Math.min(1, hair[i] + face[i] + other[i]) - acc[o + 2]);
+        const c = cloth[i], sk = body[i], fh = Math.min(1, hair[i] + face[i] + other[i]);
+        acc[o] += (c < acc[o] ? fast : a) * (c - acc[o]);
+        acc[o + 1] += (sk > acc[o + 1] ? fast : a) * (sk - acc[o + 1]);
+        acc[o + 2] += (fh > acc[o + 2] ? fast : a) * (fh - acc[o + 2]);
         acc[o + 3] += a * (1 - bgA[i] - acc[o + 3]);
         out[o] = acc[o] * 255 + 0.5;
         out[o + 1] = acc[o + 1] * 255 + 0.5;

@@ -117,21 +117,36 @@ export function computeRig(L, fit) {
   // fabric rides up when arms go overhead
   const lift = 0.085 * ((smooth(-0.35, 0.9, armR.elev) + smooth(-0.35, 0.9, armL.elev)) / 2);
 
-  const hand = (wi, ii, pi, ti) => {
+  // hand occluder: pose hand points cluster at the base of a fist, so the
+  // circle is pushed out along the forearm and never smaller than a fist
+  const hand = (wi, ii, pi, ti, ei) => {
     const w = P(wi), i = P(ii), p = P(pi), t = P(ti);
     const knuckles = lerp(i, p, 0.5);
-    const c = lerp(w, knuckles, 0.75);
-    const r = Math.max(len(sub(c, w)), len(sub(c, i)), len(sub(c, p)), len(sub(c, t)) * 0.8) * 1.75 + 0.03 * swEff;
+    const fwd = norm(sub(w, P(ei)));
+    const c = lerp(lerp(w, knuckles, 0.75), add(w, mul(fwd, 0.15 * swEff)), 0.5);
+    const r = Math.max(Math.max(len(sub(c, w)), len(sub(c, i)), len(sub(c, p)), len(sub(c, t)) * 0.8) * 1.75 + 0.03 * swEff, 0.19 * swEff);
     const ok = Math.min(vis(wi), vis(ii)) > 0.2;
     return { c: ok ? c : [-1e4, -1e4], r: ok ? r : 1 };
+  };
+
+  // face capsule (nose -> chin): a lowered chin is skin over the neckline and
+  // must stay in front of the garment
+  const face = () => {
+    if (Math.min(vis(0), vis(9), vis(10)) < 0.4) return { a: [-1e4, -1e4], b: [-1e4, -1e4], r: 1 };
+    const eye = lerp(P(2), P(5), 0.5), mouth = lerp(P(9), P(10), 0.5);
+    const chin = add(mouth, mul(sub(mouth, eye), 0.9));
+    const ear = len(sub(P(7), P(8)));
+    const r = Math.max(0.36 * ear, 0.55 * len(sub(mouth, eye)), 0.08 * swEff);
+    return { a: P(0), b: chin, r };
   };
 
   return {
     RS, LS, SM, HM, across, acrossHip: fixedAcrossHip, down, sw: swEff, T, hv, lift,
     armR, armL,
-    handR: hand(16, 20, 18, 22),
-    handL: hand(15, 19, 17, 21),
+    handR: hand(16, 20, 18, 22, 14),
+    handL: hand(15, 19, 17, 21, 13),
     nose: P(0),
+    face: face(),
     fit,
   };
 }
