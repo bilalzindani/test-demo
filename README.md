@@ -77,3 +77,6 @@ This command creates a copy of `.env.example` and names it `.env`, allowing you 
 ```
 
 --------
+## Virtual try-on demo
+
+See [`tryon/`](tryon/README.md): a real-time, on-device virtual try-on that runs in the browser.

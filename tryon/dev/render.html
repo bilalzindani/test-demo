@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Try-on offline renderer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&family=Graduate&display=swap">
+<style>body{margin:0;background:#111;color:#eee;font:14px sans-serif}canvas{max-width:100%}</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="out"></canvas>
+<video id="v" muted playsinline crossorigin="anonymous" style="display:none"></video>
+<script type="module">
+import { TryOn, COLLECTION } from '../js/tryon.js';
+const q = new URLSearchParams(location.search);
+const gl = document.getElementById('gl');
+const out = document.getElementById('out');
+const v = document.getElementById('v');
+const app = new TryOn(gl, { delegate: q.get('delegate') || 'GPU', lite: q.has('lite') });
+window.app = app;
+window.COLLECTION = COLLECTION;
+window.ready = (async () => {
+  try { await Promise.race([document.fonts.load('80px "Archivo Black"'), new Promise(r => setTimeout(r, 4000))]);
+        await Promise.race([document.fonts.load('80px Graduate'), new Promise(r => setTimeout(r, 4000))]); } catch {}
+  await app.init(p => { document.title = 'loading ' + Math.round(p * 100); });
+  return app.tracker.delegate;
+})();
+const seek = (t) => new Promise((res) => { const f = () => { v.removeEventListener('seeked', f); res(); }; v.addEventListener('seeked', f); v.currentTime = t; });
+window.load = async (src) => { v.src = src; await new Promise((r, j) => { v.onloadeddata = r; v.onerror = j; }); return [v.videoWidth, v.videoHeight, v.duration]; };
+window.setGarment = (id, size, length) => {
+  const g = COLLECTION.find(x => x.id === id) || COLLECTION[0];
+  if (size || length) { app.size = size || app.size; app.length = length || app.length; }
+  app.setGarment(g, { animate: false });
+};
+// render frame at time t; layout: 'side' (before|after) or 'after'
+window.frame = async (t, layout = 'side', debug = 0, warm = 0) => {
+  await seek(t);
+  app.debug = debug;
+  // warm-up passes let temporal filters settle on the first frame
+  for (let i = 0; i <= warm; i++) app.step(v, t * 1000 + i);
+  const W = v.videoWidth, H = v.videoHeight;
+  if (layout === 'side') {
+    out.width = W * 2; out.height = H;
+    const c = out.getContext('2d');
+    c.drawImage(v, 0, 0, W, H);
+    c.drawImage(gl, W, 0, W, H);
+  } else {
+    out.width = W; out.height = H;
+    out.getContext('2d').drawImage(gl, 0, 0);
+  }
+  if (q.has('skel') && app.lastLandmarks) {
+    const c = out.getContext('2d');
+    const off = layout === 'side' ? W : 0;
+    c.fillStyle = '#0f0';
+    for (const p of app.lastLandmarks) c.fillRect(off + p.x - 3, p.y - 3, 6, 6);
+  }
+  return out.toDataURL('image/jpeg', 0.9);
+};
+</script>
+</body>
+</html>

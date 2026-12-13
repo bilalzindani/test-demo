@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OVRA fitting room</title>
+<meta name="claude:search" content="A live virtual fitting room for a sample knitwear collection: the camera or an uploaded video shows the person wearing the chosen sweater, which follows their body, arms and folds in real time. Pick a product, size and length, compare before and after with a split slider, take snapshots or record a clip. Similar to AR try-on mirrors and virtual dressing rooms; everything runs in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Archivo+Black&family=Graduate&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>OVRA</b><span>Fitting room</span></div>
+  <p class="local">Runs on this device. Your camera never leaves the browser.</p>
+</header>
+
+<main class="app">
+  <section class="stage" id="stage" aria-label="Try-on view">
+    <canvas id="view"></canvas>
+    <video id="src" muted playsinline loop></video>
+
+    <div class="split" id="split" hidden><span>Before</span><i></i><span>After</span></div>
+    <p class="hint" id="hint" hidden>Step back so your shoulders and hips are in the frame</p>
+    <p class="chip fps" id="fps" hidden></p>
+    <p class="chip rec" id="recChip" hidden>Recording 0:00</p>
+
+    <div class="intro" id="intro">
+      <img id="introPic" alt="">
+      <div class="introText">
+        <h1>Try on the collection, live</h1>
+        <p>Stand two steps back with your head and hips in view. Raise your arms, turn, move: the knit follows you, folds and all.</p>
+        <div class="row">
+          <button id="startCam" class="primary" type="button">Start camera</button>
+          <label class="button" for="videoFile">Use a video</label>
+          <input id="videoFile" type="file" accept="video/*" hidden>
+        </div>
+        <div class="load" id="load"><div class="bar"><i id="loadBar"></i></div><span id="loadText">Loading body tracking</span></div>
+        <p class="err" id="err" hidden></p>
+      </div>
+    </div>
+
+    <nav class="tools" id="tools" hidden aria-label="View controls">
+      <button id="bCompare" type="button" aria-pressed="false">Compare</button>
+      <button id="bMirror" type="button" aria-pressed="false">Mirror</button>
+      <button id="bSnap" type="button">Snapshot</button>
+      <button id="bRec" type="button" aria-pressed="false">Record</button>
+      <button id="bSource" type="button">Change source</button>
+    </nav>
+  </section>
+
+  <aside class="panel">
+    <div class="product">
+      <h2 id="pName">Squiggle Knit</h2>
+      <p id="pMeta">Cobalt / chalk · €129</p>
+    </div>
+
+    <div class="opt">
+      <span id="sizeLabel">Size</span>
+      <div class="seg" role="radiogroup" aria-labelledby="sizeLabel" id="sizes"></div>
+    </div>
+    <div class="opt">
+      <span id="lenLabel">Length</span>
+      <div class="seg" role="radiogroup" aria-labelledby="lenLabel" id="lengths"></div>
+    </div>
+
+    <ul class="rail" id="rail"></ul>
+
+    <div class="own">
+      <label class="button wide" for="ownFile">Try your own product photo</label>
+      <input id="ownFile" type="file" accept="image/*" hidden>
+      <p>A front flat-lay on a plain background works best.</p>
+    </div>
+    <p class="note">OVRA is a fictional demo label; products and prices are samples.</p>
+  </aside>
+</main>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

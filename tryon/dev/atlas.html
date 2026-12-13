@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&family=Graduate&display=swap">
+</head><body>
+<script type="module">
+import { buildGarment, COLLECTION } from '../js/garments.js';
+import { SIZES, LENGTHS } from '../js/layout.js';
+window.dump = async () => {
+  try { await Promise.race([Promise.all([document.fonts.load('80px "Archivo Black"'), document.fonts.load('80px Graduate')]), new Promise(r => setTimeout(r, 5000))]); } catch {}
+  const out = [];
+  for (const g of COLLECTION) {
+    const b = buildGarment(g, { ease: SIZES.M, hemT: LENGTHS.Regular });
+    const c = document.createElement('canvas'); c.width = b.atlas.width; c.height = b.atlas.height;
+    c.getContext('2d').putImageData(b.atlas, 0, 0);
+    const s = document.createElement('canvas'); s.width = 1152; s.height = 1024;
+    s.getContext('2d').drawImage(c, 0, 0, 1152, 1024);
+    out.push({ name: `atlas_${g.id}.png`, url: s.toDataURL('image/png') });
+    out.push({ name: `thumb_${g.id}.png`, url: b.thumb.toDataURL('image/png') });
+  }
+  return out;
+};
+</script></body></html>
