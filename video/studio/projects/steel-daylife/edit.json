@@ -9,17 +9,9 @@
   "steel": "../../cache/stock/tears_of_steel_1080p.mov"
  },
  "music": {
-  "generate": "bounce",
-  "bpm": 140,
-  "bars": [
-   2,
-   4,
-   2,
-   1
-  ],
-  "seed": 2
+  "_how": "a library track, picked for the daylife style; one of its drops lands on beat 24, where the burst ends and the lyric starts",
+  "drop_beat": 24
  },
- "length": 13.71,
  "shots": [
   {
    "clip": "steel",
@@ -141,7 +133,7 @@
    ],
    "beats": 2,
    "frames": 3,
-   "_shot": "the burst: nine 3-frame shots with a click each, into the drop"
+   "_shot": "the burst: 3-frame shots with a click each, into the drop"
   },
   {
    "clip": "steel",
@@ -175,7 +167,7 @@
    "words": "Amsterdam",
    "over": "A day in",
    "at": 0.3,
-   "dur": 3.12,
+   "until": "shot:1",
    "on": [
     "sky"
    ],
@@ -190,10 +182,10 @@
    "y": 0.42
   },
   {
-   "at": "shot:19",
+   "at": "shot:-1",
    "words": "Tears of Steel · Blender Foundation · CC BY 3.0",
    "kind": "label",
-   "dur": 0.86,
+   "beats": 2,
    "y": 0.93,
    "size": 0.022
   }

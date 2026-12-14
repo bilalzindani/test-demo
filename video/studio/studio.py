@@ -13,7 +13,10 @@ The chain, and the command for each step (projects/<slug>/ holds everything a pr
                                                      hold it, the light, the sound, and the edit move it is for
   4  shooting   footage <slug>                       log the clips: split into shots, measure motion, light and colour,
                                                      draw contact sheets to pick from (projects/<slug>/build/footage/)
-                music <slug> <song> [--from S]       read a song's beat grid, sections, drop and stops into the project
+                tracks [--style S]                   the music library (assets/music): recorded tracks, each with its
+                                                     licence and how close it sounds to each style's reels
+                music <slug> <track|song> [--from S] set the project's music: a library track's key or a song file;
+                                                     reads its beat grid, sections, drop and stops
   5  editing    plan <slug>                          edit.json + footage + music (+ voice) → build/timeline.json, every
                                                      decision with its reason
                 reframe <slug>                       draw each clip's crop on its source frame (render/<slug>/reframe.jpg)
@@ -25,8 +28,8 @@ The chain, and the command for each step (projects/<slug>/ holds everything a pr
   6  posting    post <slug> [--draft]                cover candidates with the profile grid's crop marked; then post.md
                 all <slug>                           footage → plan → draft → render → measure → listen → post
 
-Music without a song: score <kind> <out.wav> generates a royalty-free bed (phonk, drill, pulse, bounce, epic) with an
-intro, a build, a stop and a drop; edit.json {"music": {"generate": "<kind>"}} does it inside a project.
+Music is always a recording: a song the user brings, or a track from assets/music (public domain or CC BY), picked for
+the style when edit.json names none. The studio never generates music. New tracks: tools/find_music.py search.
 """
 from __future__ import annotations
 
@@ -114,16 +117,23 @@ def cmd_footage(a):
 
 
 def cmd_music(a):
-    """Point the project at a song and read its grid (the planner caches the same read in build/music.grid.json)."""
+    """Point the project at a library track or a song and read its grid (the planner caches it in build/music.grid.json)."""
     p = proj(a.slug)
-    song = Path(a.song).resolve()
     spec = json.loads((p / "edit.json").read_text())
-    spec["music"] = {"file": str(song), "from": a.start, **({"length": a.length} if a.length else {})}
+    keep = {k: v for k, v in (spec.get("music") or {}).items() if k in ("gain", "lyrics")}
+    if Path(a.song).exists():
+        spec["music"] = {"file": str(Path(a.song).resolve()), "from": a.start or 0.0, **keep}
+    else:
+        spec["music"] = {"track": a.song, **({"from": a.start} if a.start is not None else {}), **keep}
+    if a.length:
+        spec["music"]["length"] = a.length
     (p / "edit.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
     sys.path.insert(0, str(TOOLS))
     import plan as planner  # noqa: E402
 
-    g, _ = planner.music_grid(spec, p, planner.style_of(spec))
+    g, m = planner.music_grid(spec, p, planner.style_of(spec))
+    if m.get("track"):
+        print(f"{m['title']} ({m['artist']}, {m['license']}) from {m['from']:.1f} s")
     print(f"{g['bpm']} BPM · {len(g['downbeats'])} bars · drop at {g['drop']} s · stops {[s_['at'] for s_ in g['stops']]}")
     print(" → ".join(f"{s_['energy']} {s_['start']:.1f}–{s_['end']:.1f}" for s_ in g["sections"]))
 
@@ -181,8 +191,8 @@ def cmd_all(a):
     cmd_post(a)
 
 
-def cmd_score(a):
-    run(PY, TOOLS / "score.py", a.kind, a.out, *(["--bpm", a.bpm] if a.bpm else []), "--seed", a.seed)
+def cmd_tracks(a):
+    run(PY, TOOLS / "find_music.py", "list", *(["--style", a.style] if a.style else []))
 
 
 def main():
@@ -204,9 +214,12 @@ def main():
     p = sub.add_parser("music")
     p.add_argument("slug")
     p.add_argument("song")
-    p.add_argument("--from", dest="start", type=float, default=0.0)
+    p.add_argument("--from", dest="start", type=float)
     p.add_argument("--length", type=float)
     p.set_defaults(fn=cmd_music)
+    p = sub.add_parser("tracks")
+    p.add_argument("--style", choices=STYLES)
+    p.set_defaults(fn=cmd_tracks)
     for name, fn in (("plan", cmd_plan), ("reframe", cmd_reframe), ("render", cmd_render), ("sheets", cmd_sheets), ("all", cmd_all)):
         p = sub.add_parser(name)
         p.add_argument("slug")
@@ -221,12 +234,6 @@ def main():
         p.add_argument("slug")
         p.add_argument("--draft", action="store_true")
         p.set_defaults(fn=fn)
-    p = sub.add_parser("score")
-    p.add_argument("kind", choices=["phonk", "drill", "pulse", "bounce", "epic"])
-    p.add_argument("out")
-    p.add_argument("--bpm", type=float)
-    p.add_argument("--seed", type=int, default=1)
-    p.set_defaults(fn=cmd_score)
     a = ap.parse_args()
     a.fn(a)
 

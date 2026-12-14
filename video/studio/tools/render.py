@@ -472,21 +472,6 @@ class Picture:
 
 # ---------------------------------------------------------------- sound
 
-def glitch_sfx(seed: int) -> np.ndarray:
-    r = np.random.default_rng(seed)
-    out = np.zeros(dsp.N(0.22))
-    k = 0
-    while k < len(out) - dsp.N(0.03):
-        n = dsp.N(r.uniform(0.01, 0.03))
-        f = r.choice([180, 420, 900, 1800])
-        seg = np.sign(np.sin(2 * np.pi * f * np.arange(n) / SR)) * r.uniform(0.2, 0.6)
-        seg += r.standard_normal(n) * 0.3
-        seg = np.round(seg * 6) / 6
-        out[k:k + n] += seg
-        k += n + dsp.N(r.uniform(0, 0.015))
-    return dsp.hp(out, 300) * 0.5
-
-
 def compress(x: np.ndarray, thr_db: float, ratio: float, att: float = 0.005, rel: float = 0.12) -> np.ndarray:
     """A plain feed-forward compressor for the voice (mono), with makeup to the threshold."""
     from scipy.ndimage import maximum_filter1d, uniform_filter1d
@@ -525,10 +510,11 @@ def short_levels(x: np.ndarray, win: float = 0.4, hop: float = 0.1) -> tuple[np.
     return (starts + w / 2) / SR, 10 * np.log10(pw + 1e-12)
 
 
-def level(x: np.ndarray, ratio: float = 4.0, max_boost: float = 14.0, gate: float = 35.0) -> np.ndarray:
+def level(x: np.ndarray, ratio: float = 2.0, max_boost: float = 8.0, gate: float = 35.0) -> np.ndarray:
     """Bring the quiet parts of the music up toward the loud part (upward compression on 0.4 s levels).
-    Reels stay loud the whole way: the library's loudness range is 1–4 LU, a composed score can be 15.
-    Silence (a stop before the drop) is gated and stays silent."""
+    Reels stay loud the whole way (the library's loudness range is 1–4 LU), but the music is a mastered recording
+    with a drop in it: 2:1 closes half the gap, so a drop keeps half its rise (Chillin Hard's +9.4 dB drop stays
+    +5.1 dB; at 4:1 it fell to +2.7 and the drop went flat). Silence (a stop before the drop) is gated and stays silent."""
     t, L = short_levels(x)
     ref = np.percentile(L, 95)
     boost = np.where(L > ref - gate, np.minimum(max_boost, np.maximum(0.0, (ref - L) * (1 - 1 / ratio))), 0.0)
@@ -587,11 +573,8 @@ def mix(tl: dict, out: Path) -> dict:
         vt, vl = short_levels(voice, 0.05, 0.01)
         v_on = float(np.percentile(vl[vl > vl.max() - 30], 50)) - 15  # speaking: within 15 dB of the usual speech level
     for k, c in enumerate(tl["sfx"]):
-        if c["key"] == "glitch":
-            y, t0 = glitch_sfx(k), c["t"] - 0.02
-        else:
-            key = "impact_design" if c["key"] == "impact" else c["key"]
-            y, t0 = dsp.library_cue(key, {"t": c["t"], "dur": 0.0}, {"sample": key, "align": c.get("align", "onset"), "lead": 0.0}, k)
+        key = "impact_design" if c["key"] == "impact" else c["key"]  # every effect is a recording from assets/sfx
+        y, t0 = dsp.library_cue(key, {"t": c["t"], "dur": 0.0}, {"sample": key, "align": c.get("align", "onset"), "lead": 0.0}, k)
         y = y if y.ndim == 2 else np.stack([y, y], 1)
         if "over" in c:  # ride the cue to sit `over` dB against the bed around it
             m = (bt >= c["t"] - 0.25) & (bt <= c["t"] + 0.35)

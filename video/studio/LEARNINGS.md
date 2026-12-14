@@ -58,9 +58,10 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
 
 ## Sound
 
-- **Reels stay loud the whole way.** A generated bed had a loudness range of 15 LU, while the library's reels
-  measure 1–5. The intro sounded like silence on a phone. The music is now levelled upward before the mix (the
-  steel demo: LRA 4.7).
+- **Reels stay loud the whole way, but keep the drop.** A composed bed had a loudness range of 15 LU, while the
+  library's reels measure 1–5, and its intro sounded like silence on a phone, so the music is levelled upward before
+  the mix. At 4:1 that also flattened a recorded track's drop: Chillin Hard's +9.4 dB rise came out +2.7 dB. At 2:1
+  it keeps +5.1 dB, and the demos measure LRA 4.6 (kinetic), 4.1 (daylife), 1.4 (story, under a voice).
 - **Set effects against the bed, not at a fixed gain.** Whooshes at a fixed −9 dB were buried under the drop and too
   loud in the intro. Each cue is now ridden to its `over` level against the music, voice and clip sound around it,
   and the render lists any cue more than 6 dB under.
@@ -84,6 +85,47 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
 - **Two passes to the loudness target.** One pass of gain then limiting lands under target, because the limiter
   takes some away. So the mix goes gain → limit → gain → limit.
 
+## Music
+
+- **Never generated music.** The first demos ran on beds built in code (phonk, drill, pulse, bounce, epic from synth
+  instruments). They sounded made by code, and the user ruled them out: the studio cuts to recorded music only.
+  `score.py` and the synth instruments are gone, the planner refuses `"generate"`, and the one synthesised effect
+  (the glitch) is now a recording.
+- **Pick music by what the reels sound like, not by tags.** Tags say "Driving, Intense"; the library's reels say dark
+  lofi, drill and phonk. `find_music.py fingerprint` averages CLAP embeddings of the music under each style's most
+  played reels (their music stems when a voice talks over them), and every track is scored against that.
+- **FreePD closed in 2025.** Its catalogue survives in archive.org mirrors, which nobody curates: the biggest one has a
+  BBC Earth soundtrack at its root. Only files from its genre folders, with an artist tag, are taken.
+- **Openverse without a key is slow and strict.** At most 20 results a page (40 is refused with a 401) and about one
+  search a minute (429, with the wait in the body). Search in the background, a minute apart.
+
+- **Fingerprints alone pick the wrong genre.** The style fingerprints of kinetic, essay, archive and joy sit at
+  0.89–0.98 cosine to each other, because the reels all run on dark beats. The first picker put a dreamy lofi beat
+  under the kinetic demo and a jazzy one (Chillin Hard) under daylife. Each style now names its genres in CLAP's
+  vocabulary, a track scores fingerprint × (0.5 + the share of it heard as those genres), and the demos came out on
+  trap: listen.py hears Lewis and Dekalb as trap (1.0), energetic and dark, and Vicious as trap (1.0), energetic.
+- **The right tracks were already downloaded.** Vicious, Lewis and Dekalb, Cruising for Goblins and Basic Implosion
+  were in the first Incompetech pool and lost to lofi on the fingerprint. Rank a pool by genre before deciding the
+  library lacks something.
+- **Count half-time beats at the style's tempo.** Trap at 72 BPM is a 144 BPM edit. The picker counts a track in
+  half or double time when that is nearer the style's median reel tempo, and the plan's grid is retimed to match
+  (`music.retime`).
+- **One beat grid for the picker and the planner.** The picker found drops on the whole track's grid; the planner
+  re-analysed 14 s of it and put the downbeat one beat later (18 beats are too few to find the kick's phase), so the
+  drop would have landed a beat off the cut. The plan's grid is now cut from the whole track's analysis, and a
+  `drop_beat` is counted on the track's own beats, not as beats × a tempo that drifts 1% from the stated one.
+- **A drop is a rise among the loud bars.** Requiring a bar above the median missed Furious Freak's +8.7 dB drop,
+  which comes out of a quiet half. A drop is now a rise of 3 dB or more onto a bar within 4 dB of the track's
+  85th-percentile bar, and rises less than two bars apart count once.
+- **Check a stated tempo before trusting it.** Furious Freak is listed at 160 BPM; its beats are at 129 (the kick
+  is 2.7 times stronger on the 129 grid than off it). The analysis keeps the tempo the track's beats show.
+- **Licences change.** "Trap Beats 03" (DaveJf) was CC0 when found and its page no longer said so when taken; `take`
+  re-checks at the source and refused it. Wikimedia's upload server answered every file with a 429 from here, so its
+  CC BY tracks are not in the library.
+- **Cue times in seconds break when the music changes.** The daylife place title lasted "3.12 s" and the credit
+  started on "shot:19"; on a faster track the shots moved and the plan crashed. Cues say `"until": "shot:1"` and
+  `"shot:-1"` now.
+
 ## Measuring and listening
 
 - **The beat tracker can be wrong; the plan's grid is not.** The analyser heard the 140 BPM phonk as 92 BPM (hat
@@ -98,6 +140,8 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
 - **Bell-like music hides pops.** The bounce score's plucks read as "ding" on every beat, so listen.py could not tell
   the pop sounds of steel-daylife apart from the music. It did find the whoosh, the burst clicks and the drop.
   Judge pops by the timeline and by ear, not by the soundmap.
+- **Stems go stale.** listen.py kept the stems of a render's previous version and described the old music (hits past
+  the new render's end). It now separates again when the render is newer than its stems.
 - **The analyser counts pops as flashes.** A pop turns part of the frame flat red for three frames; `measure` sees a
   jump in brightness and calls it a flash (1.46 a reel against 0 for the two reels the style was learned from).
   Read the flash line of a daylife edit with that in mind.

@@ -6,6 +6,10 @@ It edits real footage: beat-synced and phrase-synced cuts, speed ramps, whips, f
 animated words, sound design and a loud, even mix. It can see what is in a frame (sky, people, buildings,
 windows), so words sit behind the foreground and objects light up on the beat.
 
+Everything you hear is a recording. The music is a track from the music library (`assets/music`: public domain and
+CC BY), chosen because it sounds like the music under the style's reels, or a song you bring. Every sound effect is a
+recording from `assets/sfx`. The studio never generates music or sounds in code.
+
 ```bash
 python3 studio.py new my-reel --style essay        # a project from the templates: brief, script, shot list, post, edit.json
 python3 studio.py refs essay                       # the library reels to study for that style, and what to steal
@@ -47,13 +51,13 @@ under `style_overrides`):
 
 | style | from | lead | cut | moves | grade | words | sound | frame |
 |---|---|---|---|---|---|---|---|---|
-| **kinetic** | @lohitvisuals | music | 2 / 1 / ½ beat by energy | punch-in on the beat, whip on downbeats, black beat before the drop, flash + shake + ramp on it, glitch at a new section | `mono-accent` B&W with one red | slammed caps, one word per beat | phonk; whoosh, swipe, impact, sub drop, reverse swell, riser | 9:16 |
-| **essay** | @_campstudios | voice | on every phrase | jump zoom on the talking head, soft whip at a new section | `warm-natural` | captions, 1–3 words, lower case | drill bed 8 dB under the voice; soft swoosh, pop on inserts | 4:3 |
-| **joy** | @daizyywho | music | 2 / 1 / 1 beat | bounce on every beat, zoom on the drop, sparkles on the drop's downbeats | `pop` | stickers in colour pills | bounce; pops, bloops, sparkle | 9:16 |
-| **archive** | @versionzeromedia | voice | on every phrase | slow pushes, black between chapters | `archive-film`: heavy grain, full colour, firm blacks | key words only, italic serif, the number in red | drill bed 8 dB under; boom on the black | 4:5 |
-| **founder** | @founded | voice | on every phrase | pushes, red chapter cards, archive framed on black, a wordmark on every frame | `teal-amber` | key words, italic serif | drill bed 12 dB under; soft impact on each card | 9:16 |
-| **cinematic** | @lohitvisuals' mood pieces | music | 4 / 2 / 1 beat | drift, letterbox, ramps into slow motion, dips to black, flash on the drop | `teal-orange` | a small serif title | epic; boom, sub drop, reverse swell | 9:16 |
-| **daylife** | @callumajreid | music | 2 / 1 / 1 beat, a burst of 3-frame shots | hard cuts; white pops on the beat, the next shot's person as a white silhouette, a colour flip (see Picture devices) | `vivid` | a heavy red place name behind the foreground with a small script line; lyric words, small bold and huge script | bounce; whoosh + punch on the title, pops, a bloop, a click per burst frame, impact on the drop | 4:3 |
+| **kinetic** | @lohitvisuals | music | 2 / 1 / ½ beat by energy | punch-in on the beat, whip on downbeats, black beat before the drop, flash + shake + ramp on it, glitch at a new section | `mono-accent` B&W with one red | slammed caps, one word per beat | dark trap from the library; whoosh, swipe, glitch, impact, sub drop, reverse swell, riser | 9:16 |
+| **essay** | @_campstudios | voice | on every phrase | jump zoom on the talking head, soft whip at a new section | `warm-natural` | captions, 1–3 words, lower case | a dark lofi or drill track 8 dB under the voice; soft swoosh, pop on inserts | 4:3 |
+| **joy** | @daizyywho | music | 2 / 1 / 1 beat | bounce on every beat, zoom on the drop, sparkles on the drop's downbeats | `pop` | stickers in colour pills | a bright pop or funk track; pops, bloops, sparkle | 9:16 |
+| **archive** | @versionzeromedia | voice | on every phrase | slow pushes, black between chapters | `archive-film`: heavy grain, full colour, firm blacks | key words only, italic serif, the number in red | a dark lofi or drill track 8 dB under; boom on the black | 4:5 |
+| **founder** | @founded | voice | on every phrase | pushes, red chapter cards, archive framed on black, a wordmark on every frame | `teal-amber` | key words, italic serif | a tense track 12 dB under; soft impact on each card | 9:16 |
+| **cinematic** | @lohitvisuals' mood pieces | music | 4 / 2 / 1 beat | drift, letterbox, ramps into slow motion, dips to black, flash on the drop | `teal-orange` | a small serif title | a spacious ambient or piano track; boom, sub drop, reverse swell | 9:16 |
+| **daylife** | @callumajreid | music | 2 / 1 / 1 beat, a burst of 3-frame shots | hard cuts; white pops on the beat, the next shot's person as a white silhouette, a colour flip (see Picture devices) | `vivid` | a heavy red place name behind the foreground with a small script line; lyric words, small bold and huge script | a bouncy hip hop track; whoosh + punch on the title, pops, a bloop, a click per burst frame, impact on the drop | 4:3 |
 
 The numbers each style is held to (the library's medians and middle halves) are in
 `../edit-inspiration/catalog.json` → `benchmarks.by_style`. `studio.py refs <style>` prints them.
@@ -68,8 +72,10 @@ The numbers each style is held to (the library's medians and middle halves) are 
   "style": "kinetic",             // kinetic · essay · joy · archive · founder · cinematic · daylife
   "style_overrides": {},          // any field of the style, e.g. {"grade": "golden-night", "cuts": {"drop": "zoom"}}
   "clips": {"a": "footage/a.mp4"},// name → path (relative to the project, or absolute)
-  "music": {"generate": "phonk", "seed": 1, "bpm": 140, "bars": [4, 4, 8, 2]},   // a generated bed, or
-  "music": {"file": "song.mp3", "from": 31.5, "length": 30, "gain": 0},           // a song: its grid is read
+  "music": {},                                    // leave it empty: the library track that fits the style, or
+  "music": {"track": "lewis-and-dekalb", "from": 48.2},   // a library track (studio.py tracks), from a point, or
+  "music": {"drop_beat": 24},                     // the window where one of the track's drops lands on beat 24, or
+  "music": {"file": "song.mp3", "from": 31.5, "length": 30, "gain": 0},           // a song you bring: its grid is read
   "music": {"file": "song.mp3", "lyrics": true},  // …and its sung words (Whisper), for say: cues and lyric captions
   "voice": {"file": "footage/voice.wav", "script": "the script, to help Whisper"},  // voice-led styles
   "captions": true,               // captions from the voiceover, grouped the style's way
@@ -106,10 +112,10 @@ The numbers each style is held to (the library's medians and middle halves) are 
   - `cut` (the transition into the shot): `cut`, `whip`, `zoom`, `flash`, `glitch`, `dissolve`
   - `x`, `y`: where the crop sits (0–1) when the clip is reframed to the format; `frame: "fit"` puts the whole
     clip on black instead
-- **Cue times** (`at`): seconds, `drop`, `beat:N`, `shot:N` (the planned shot index), or `say:<phrase>`.
+- **Cue times** (`at`): seconds, `drop`, `beat:N`, `shot:N` (the planned shot index; `shot:-1` is the last shot), or `say:<phrase>`. A text cue lasts `beats`, `dur` seconds, or `until` another cue time (`"until": "shot:1"`: until the next cut, at any tempo).
 - **Text kinds:** `slam`, `caption`, `serif`, `sticker`, `title`, `label`, `place`, `lyric` (tools/text.py). Any cue
   can take `"on": ["sky"]` (drawn only there) or `"behind": ["person"]` (hidden there); see Picture devices.
-- **Sound keys:** the files in `assets/sfx/`, plus `glitch` (synthesised). `align`: `onset`, `peak` (a whoosh
+- **Sound keys:** the files in `assets/sfx/` (all recordings; `glitch` is a recorded vocal stutter). `align`: `onset`, `peak` (a whoosh
   peaks on the cut), `end` (a riser ends on the hit). `over`: where the cue sits against the bed around it, in dB.
   `"voice_safe": false` lets one cue stay loud over speech. `"sfx_under_voice_db"` at the top of edit.json (or in
   a style) sets how far under the voice effects stay while it speaks: 6 dB by default.
@@ -163,7 +169,7 @@ Pop targets: `building`, `tower`, `window`, `person`, `car`, `tree`, `water`, `b
   - white pops and silhouettes from the masks
   - the words (tools/text.py), cut by the masks where a cue says `on` or `behind`; sparkles, the watermark
 - **render**, the sound:
-  - the music is levelled upward, so a soft intro is not a dead intro
+  - the music is levelled upward at 2:1, so a soft intro is not a dead intro and a drop keeps half its rise
   - the voice is compressed and set against the music: under the words the music sits `music_under_voice_db` below
     the voice's speaking level, and between phrases it rises 3 dB. The render prints the measured gap.
   - kept clip sound ducks the music
@@ -180,14 +186,74 @@ Pop targets: `building`, `tower`, `window`, `person`, `car`, `tree`, `water`, `b
   - the buses are saved as `render/<slug>/bus_*.wav`
 - **Encoding.** H.264, CRF 18, capped at 18 Mbit/s (grain is noise to an encoder; uncapped it doubles the file),
   AAC 320k. Drafts are half size, CRF 24.
-- **Music without a song.** `tools/score.py` writes a royalty-free bed with an intro, a build, a stop and a drop
-  (phonk 140 · drill 144 · pulse 104 · bounce 122 · epic 90 BPM) and its grid. The voice-led styles default to drill:
-  the library's voice-led reels on their own audio run on dark lofi, drill or phonk beats at 118–152 BPM
-  (PLAYBOOK.md → Sound).
-  listen.py hears the drill bed as half-time lofi / hip hop, sad and nostalgic, and the bounce bed as trap / phonk,
-  tense and energetic: usable, but not yet the bright joy a daizy-style reel wants. A real song is still better.
-  A song: `studio.py music <slug> song.mp3 --from S` reads its beats, bars, sections, drop and stops
-  (`tools/music.py`).
+- **The music** is always a recording: see "Music" below. Its beats, bars, sections, drop and stops are read by
+  `tools/music.py`, and the cuts follow them.
+
+## Music
+
+Every edit is cut to a recording: a track from `assets/music`, or a song the user brings (`"file"`). Nothing is
+generated. The library holds tracks released for free use, **CC0** (nothing owed) or **CC BY** (free use with a
+credit line in the post), from Incompetech (Kevin MacLeod, CC BY 4.0) and from Freesound through Openverse. No
+SA, NC or ND licences: a reel cut to a track is an adaptation, and those forbid or bind it.
+
+```
+python3 studio.py tracks [--style kinetic]                   # the library, ranked for a style
+python3 studio.py music my-reel vicious [--from 159]         # name the track (or a song file) in edit.json
+python3 tools/find_music.py pick kinetic --beats 64 --drop-beat 32   # what the planner would choose, and where
+python3 tools/find_music.py search --style daylife ["bouncy rap beat"]   # find more: Incompetech, FreePD, Openverse
+python3 tools/find_music.py take 3 my-key --styles daylife   # keep one: licence re-checked, analysed, credited
+```
+
+- **How a track is chosen.** With no `"track"` in edit.json the planner picks one (`find_music.choose`):
+  - *sounds like the style's reels*: CLAP embeddings of the music under each style's most played library reels
+    (their drums, bass and other stems when a voice talks over them), averaged into a fingerprint
+    (`assets/music/fingerprints.json`); a track scores the mean of its three closest 10 s windows
+  - *is the style's kind of music*: the share of the track CLAP hears as the style's genres (`GENRES` in
+    find_music.py: kinetic trap, phonk, drill; daylife hip hop, trap, drill; archive lofi, jazz, drill …), because the
+    fingerprint alone heard dreamy lofi as close to drill
+  - *at the style's tempo*: counted in half or double time when that sits nearer the reels' median tempo (a 72 BPM
+    trap beat is cut as 144)
+  - *with its drop where the edit needs it*: `"drop_beat": 32` puts one of the track's drops exactly 32 beats in, and
+    a bigger drop wins; a music-led edit without one gets a drop a third of the way in; a voice-led edit gets a
+    steady stretch with no quiet bars
+- **Where it starts.** On a downbeat, past the intro, in the loudest stretch that sounds most like the style. The
+  beat grid the cuts follow is cut from the analysis of the whole track (`library.json`), so the drop the picker
+  chose is the drop the planner cuts on.
+- **Length in beats.** A music-led edit with no `length` lasts the sum of its shots' beats, so its seconds follow the
+  track's tempo. Text cues that must end on a cut say `"until": "shot:1"`, not a number of seconds.
+- **Credits.** `assets/music/CREDITS.md` lists every track's credit line. A CC BY track's line must go in the caption:
+  `studio.py post` writes it into post.md. The timeline's `music` block names the track, its licence and its credit.
+- **Listen before you post.** CLAP ranks by resemblance; it is not an ear. `find_music.py search` writes
+  `audition.wav` (the best 12 s of the top five) and `studio.py listen` reports the render's genre and mood.
+
+| key | title | artist | licence | BPM | heard as | best for |
+|---|---|---|---|---|---|---|
+| `twisting` | Twisting | Kevin MacLeod | CC BY 4.0 | 108 | corporate, lofi | archive, essay |
+| `soul-beat` | Soul Beat | Seth_Makes_Sounds | CC0 | 70 | lofi, ambient | archive, essay |
+| `chillin-hard` | Chillin Hard | Kevin MacLeod | CC BY 4.0 | 81 | synthwave, jazz | archive, essay |
+| `rock-hybrid` | Rock Hybrid | Kevin MacLeod | CC BY 4.0 | 117 | synthwave, lofi | essay, archive |
+| `lofi-beat` | Lofi Beat [67bpm] | Seth_Makes_Sounds | CC0 | 136 | lofi, hip hop | essay, archive |
+| `rising-tide` | Rising Tide (faster) | Kevin MacLeod | CC BY 4.0 | 123 | house, trap | joy, founder |
+| `voltaic` | Voltaic | Kevin MacLeod | CC BY 4.0 | 123 | pop, synthwave | joy, archive |
+| `southern-gothic` | Southern Gothic | Kevin MacLeod | CC BY 4.0 | 129 | classical, trailer | cinematic, kinetic |
+| `furious-freak` | Furious Freak | Kevin MacLeod | CC BY 4.0 | 129 | synthwave, ambient | archive, cinematic |
+| `morgana-rides` | Morgana Rides | Kevin MacLeod | CC BY 4.0 | 117 | corporate, trailer | cinematic, founder |
+| `good-vibe` | Good Vibe Background Music | Seth_Makes_Sounds | CC0 | 89 | corporate, lofi | archive, essay |
+| `hard-trap-beat` | (FREE) Hard trap beat | 3M4 | CC BY 3.0 | 99 | trap, drill | daylife, kinetic |
+| `district-four` | District Four | Kevin MacLeod | CC BY 4.0 | 172 | jazz, lofi | archive, essay |
+| `overcast` | Overcast | Kevin MacLeod | CC BY 4.0 | 117 | corporate, jazz | archive, joy |
+| `vicious` | Vicious | Kevin MacLeod | CC BY 4.0 | 81 | trap, house | daylife, kinetic |
+| `cruising-for-goblins` | Cruising for Goblins | Kevin MacLeod | CC BY 4.0 | 152 | phonk, drill | kinetic, essay |
+| `cyborg-ninja` | Cyborg Ninja | Kevin MacLeod | CC BY 4.0 | 162 | phonk, drill | kinetic, essay |
+| `basic-implosion` | Basic Implosion | Kevin MacLeod | CC BY 4.0 | 96 | trap, hip hop | daylife, kinetic |
+| `club-diver` | Club Diver | Kevin MacLeod | CC BY 4.0 | 144 | phonk, trap | kinetic, essay |
+| `lewis-and-dekalb` | Lewis and Dekalb | Kevin MacLeod | CC BY 4.0 | 72 | trap, house | kinetic, daylife |
+| `my-way` | My Way (Hard Trap Beat) | AudioWay | CC BY 4.0 | 96 | hip hop, drill | daylife, essay |
+| `spellbound` | Spellbound | Kevin MacLeod | CC BY 4.0 | 70 | trap, hip hop | daylife, kinetic |
+
+BPM is the track's own; the picker counts it double or half where a style needs. "Heard as" is CLAP's top two genres
+over the whole track; "best for" the two styles it ranks highest for. Tempo, drops and stops of each track are in
+`library.json`.
 
 ## Finding a sound
 
@@ -237,9 +303,9 @@ and `python3 studio.py render <slug>`.
 
 | project | what it tests | result |
 |---|---|---|
-| `steel-demo` | kinetic, 9:16, 32.6 s; a generated phonk bed, 59 shots on the beat grid, a black beat before the drop, a flash + shake + ramp on it, slammed words, a title card | −14.2 LUFS, LRA 4.7 LU, a cut every 0.54 s (faster than the library's kinetic reels, which measure says), B&W with one red |
-| `steel-story` | archive, 4:5, 23.6 s; a voice-led story of the footage itself: every shot starts on its phrase (Whisper word timings), key words in red serif at `say:` cues | −14.0 LUFS, the voice 8.1 dB over the music, 194 wpm |
-| `steel-daylife` | daylife, 4:3, 13.7 s, "A day in AMSTERDAM": the title on the sky behind the church tower, the tower and the windows popping white, the three walkers as white silhouettes before the cut to them, a 9-shot burst into the drop, a lyric line, a red-pink-blue flip; 51 masks | −14.0 LUFS; against callum's two reels: average shot 0.65 s (0.66), median shot 0.4 s (0.4), cuts on a hit 35% (35%), the same contrast and warmth; saturation 0.51 (0.44); the analyser counts the pops as flashes (1.5 per 10 s) |
+| `steel-demo` | kinetic, 9:16, 32.1 s, on *Lewis and Dekalb* (Kevin MacLeod, CC BY), picked by the planner and counted at 144 BPM; 60 shots on the beat grid, its +9.7 dB drop on beat 32, a black beat before it, a flash + shake + ramp on it, slammed words, a title card | −14.1 LUFS, LRA 4.6 LU, a cut every 0.56 s (faster than the library's kinetic reels, which measure says), B&W with one red; listen hears trap, energetic and dark |
+| `steel-story` | archive, 4:5, 23.6 s, on *Twisting* (Kevin MacLeod, CC BY), a steady stretch picked for under the voice; a voice-led story of the footage itself: every shot starts on its phrase (Whisper word timings), key words in red serif at `say:` cues | −14.0 LUFS, the voice 8.1 dB over the music, 194 wpm; listen hears lofi and jazz, tense |
+| `steel-daylife` | daylife, 4:3, 12.0 s, "A day in AMSTERDAM", on *Vicious* (Kevin MacLeod, CC BY), a swung rap beat counted at 161 BPM: the title on the sky behind the church tower, the tower and the windows popping white, the three walkers as white silhouettes before the cut to them, a burst of 3-frame shots into the drop on beat 24, a lyric line, a red-pink-blue flip | −14.3 LUFS; against callum's two reels: average shot 0.57 s (0.66), median shot 0.37 s (0.4), cuts on a hit 44% (35%), the same contrast and warmth; saturation 0.51 (0.44); listen hears trap, energetic |
 
 The story's voice is a scratch voice (Piper, above) and is not committed; regenerate it from `projects/steel-story/vo.txt`.
 
@@ -251,14 +317,16 @@ templates/                brief.md, script.md, shotlist.md, post.md, edit/<style
 tools/plan.py             edit.json → timeline.json            tools/render.py   timeline → mp4, mix, sheets
 tools/footage.py          log the clips                        tools/grade.py    the looks (LUTs)
 tools/music.py            a song's grid                        tools/text.py     the words on screen
-tools/score.py, dsp.py    the generated beds                   tools/measure.py  against the library
+tools/find_music.py       pick, find and keep a track          tools/measure.py  against the library
+tools/dsp.py              the mix's tools (limiter, loudness)
 tools/styles.json         the seven styles                     tools/post.py     covers
 tools/find_sfx.py         find, rank and keep a CC0 sound      tools/masks.py    what is in a frame (sky, people, windows)
 assets/fonts, assets/sfx  OFL fonts; CC0 sound effects (CREDITS.md; added.json: sounds kept with find_sfx)
+assets/music              CC0 and CC BY tracks; library.json (beats, drops, fit), fingerprints.json, CREDITS.md
 projects/<slug>/          brief, script, shot list, post, edit.json; footage/ and build/ stay local
 render/<slug>/            renders, sheets, measure.md, listen/ (local)
 ```
 
 Requirements: ffmpeg, Python 3.11+, numpy, scipy, Pillow, opencv-python, librosa, soundfile, faster-whisper; for
-the picture devices, torch and transformers (the model downloads on first use); for `listen`, the library's
+the picture devices and the music picker, torch and transformers (the models download on first use); for `listen`, the library's
 listening requirements. See LEARNINGS.md for what the demos taught.

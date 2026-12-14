@@ -186,7 +186,10 @@ def load_audio(path: Path, sr: int = SR, mono: bool = False) -> np.ndarray:
 def stems(path: Path, out: Path, force: bool = False) -> dict[str, np.ndarray]:
     d = out / "stems"
     names = ["vocals", "drums", "bass", "other"]
-    if not force and all((d / f"{n}.wav").exists() for n in names):
+    have = all((d / f"{n}.wav").exists() for n in names)
+    # stems older than the media are a past render's: a re-render gets new stems
+    fresh = have and min((d / f"{n}.wav").stat().st_mtime for n in names) >= Path(path).stat().st_mtime
+    if not force and fresh:
         return {n: sf.read(d / f"{n}.wav", dtype="float32")[0].mean(1) for n in names}
     import torch
     from openunmix import predict

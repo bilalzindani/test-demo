@@ -3,7 +3,7 @@
  "kinetic": {
   "_from": "@lohitvisuals: the Day-N edits, FightClub, 'This is Lohit'. Black and white with one red, word-by-word slams, a cut on every beat at the peak, flashes and punch-ins on hits.",
   "lead": "music",
-  "score": "phonk",
+  "music": "dark trap or phonk, hard 808s, 125–160 BPM (lohit's reels run on drill and phonk)",
   "pace": {
    "low": 2,
    "mid": 1,
@@ -55,7 +55,7 @@
  "essay": {
   "_from": "@_campstudios: the visual essays (the algorithm as food, the bet, the Swiss village). A voiceover at ~200 wpm, a new picture on every phrase, hands and props on a desk, small centred captions, jump zooms on the talking head.",
   "lead": "voice",
-  "score": "drill",
+  "music": "dark lofi or drill beat under the voice, 105–150 BPM (camp's essays)",
   "pace": {
    "low": 2,
    "mid": 1,
@@ -104,7 +104,7 @@
  "joy": {
   "_from": "@daizyywho: the fit checks, the café, the shoes. Saturated colour-blocked frames, a cut on every beat, chunky colourful words that pop, sparkles and stickers, a bounce on the beat.",
   "lead": "music",
-  "score": "bounce",
+  "music": "bright, bouncy pop or funk groove, 110–135 BPM (daizy)",
   "pace": {
    "low": 2,
    "mid": 1,
@@ -160,7 +160,7 @@
  "archive": {
   "_from": "@versionzeromedia: the business stories (Lisa Su, Arnault, the traitorous eight). A narrator over archive, news and interview footage, one or two words on screen in an italic serif with the key word in red, heavy film grain over full colour with firm blacks (the measured look: saturation 0.37, crushed blacks in 79%; the eye reads 'old film' from the grain, not from washed-out colour), slow pushes.",
   "lead": "voice",
-  "score": "drill",
+  "music": "dark lofi, jazz or drill beat, tense, 100–145 BPM (versionzero)",
   "pace": {
    "low": 2,
    "mid": 2,
@@ -206,7 +206,7 @@
  "founder": {
   "_from": "@founded: founder money stories. Full-bleed moody cinematic B-roll alternating with archive clips letterboxed on black, solid red date cards, a brand mark top-left on every frame, small captions mixing an italic serif and bold caps.",
   "lead": "voice",
-  "score": "drill",
+  "music": "tense drill or dark electronic pulse, 105–150 BPM (founded)",
   "pace": {
    "low": 2,
    "mid": 1,
@@ -253,7 +253,7 @@
  "cinematic": {
   "_from": "@lohitvisuals' mood pieces ('some nights glow differently', 'editing is a way of seeing', the travel edit with its sound timeline). Letterbox, a teal-orange or golden grade, speed ramps into slow motion on the hits, dips to black, a small title, layered sound design.",
   "lead": "music",
-  "score": "epic",
+  "music": "spacious, emotional: ambient, piano or strings, slow or half-time (lohit's mood pieces)",
   "pace": {
    "low": 4,
    "mid": 2,
@@ -302,7 +302,7 @@
  "daylife": {
   "_from": "@callumajreid's day-in-a-city montages ('A day in LONDON', the lyric edit): a title behind the foreground, objects lit up white on the beat, the next subject previewed as a white silhouette, lyric words in small bold and huge script, a colour flip, a burst of 3-frame shots into the drop. Vivid daylight, hard cuts.",
   "lead": "music",
-  "score": "bounce",
+  "music": "bouncy hip hop or rap instrumental, 130–165 BPM (callum's day-in-a-city reels)",
   "pace": {
    "low": 2,
    "mid": 1,

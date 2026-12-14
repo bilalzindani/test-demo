@@ -10,8 +10,7 @@
   "file": "footage/voice.wav"
  },
  "music": {
-  "generate": "drill",
-  "seed": 1
+  "_how": "Recorded music only. Leave \"track\" out and the planner picks the library track that sounds most like this style's reels, at the window where its drop lands about a third in. Or name one: \"track\": \"<key>\" (studio.py tracks --style archive), with \"from\": seconds; or a song the user brings: \"file\": \"footage/song.mp3\", \"from\": seconds."
  },
  "captions": false,
  "shots": [

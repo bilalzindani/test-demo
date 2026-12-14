@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read a song's structure so an edit can be cut to it: the beat grid, the bars, the energy of every bar,
-the drop and the stops. Writes the same grid that tools/score.py writes for a generated bed.
+the drop and the stops. The planner reads this grid for every library track (assets/music) and every song a
+user brings.
 
     python3 tools/music.py <song.mp3|wav> [--from 12.0] [--length 30] [--out grid.json]
 
@@ -35,11 +36,13 @@ def load(path: Path, start: float = 0.0, length: float | None = None) -> np.ndar
     return np.frombuffer(raw, np.float32).copy()
 
 
-def analyse(path: Path, start: float = 0.0, length: float | None = None) -> dict:
+def analyse(path: Path, start: float = 0.0, length: float | None = None, bpm_hint: float | None = None) -> dict:
+    """bpm_hint: the tempo the track's maker states, which keeps the tracker from locking on half or double time."""
     y = load(path, start, length)
     dur = len(y) / SR
     _, perc = librosa.effects.hpss(y)
-    tempo, beats = librosa.beat.beat_track(y=perc, sr=SR, units="time", tightness=120)
+    tempo, beats = librosa.beat.beat_track(y=perc, sr=SR, units="time", tightness=120,
+                                         **({"start_bpm": float(bpm_hint)} if bpm_hint else {}))
     beats = np.asarray(beats, float)
     bpm = float(np.atleast_1d(tempo)[0])
     if len(beats) < 8:  # no clear beat (ambient, speech): a grid at the estimated tempo
@@ -99,6 +102,23 @@ def analyse(path: Path, start: float = 0.0, length: float | None = None) -> dict
     return {"bpm": round(bpm, 2), "beat": round(step, 5), "beats": [round(float(b), 4) for b in beats],
             "downbeats": [round(float(b), 4) for b in downbeats], "sections": sections, "drop": drop, "stops": stops,
             "duration": round(dur, 3), "source": f"{path.name} from {start:.2f} s"}
+
+
+def retime(g: dict, factor: float) -> dict:
+    """Count a grid in double time (factor 2: a beat between every two) or half time (0.5: every other beat, kept on
+    the downbeats). The bars, sections, drop and stops stay where they are."""
+    if factor == 1.0:
+        return g
+    b = np.asarray(g["beats"], float)
+    if factor == 2.0:
+        mid = (b[:-1] + b[1:]) / 2
+        nb = np.sort(np.r_[b, mid, b[-1] + g["beat"] / 2])
+    else:
+        d0 = g["downbeats"][0] if g["downbeats"] else b[0]
+        k0 = int(np.argmin(np.abs(b - d0))) % 2
+        nb = b[k0::2]
+    return {**g, "beats": [round(float(x), 4) for x in nb], "bpm": round(g["bpm"] * factor, 2),
+            "beat": round(g["beat"] / factor, 5), "counted": f"{'double' if factor == 2 else 'half'} time"}
 
 
 def main():

@@ -16,6 +16,7 @@ A cover is what the profile grid and the share sheet show, so it is chosen like 
 Writes render/<slug>/covers.jpg (the best candidates, scored and labelled, the grid crop marked) and
 render/<slug>/cover_1.jpg … cover_3.jpg (full size, ready to upload as the cover).
 Then fill in projects/<slug>/post.md: the caption, the hook variants to re-post, and which cover goes with which.
+A library track under CC BY needs its credit line in the caption: post.py prints it and writes it into post.md.
 """
 from __future__ import annotations
 
@@ -151,6 +152,25 @@ def main():
     for i, (sc, t, words, why, _) in enumerate(picked):
         print(f"#{i + 1}  {t:6.2f} s  score {sc:.2f}  {('“' + words + '”') if words else '':28s} {why}")
     print(f"→ render/{a.slug}/covers.jpg and cover_1..3.jpg")
+    music_credit(a.slug, tl)
+
+
+def music_credit(slug: str, tl: dict) -> None:
+    """A library track's credit (CC BY needs it in the caption) goes on post.md's credit line, if that is still empty."""
+    m = tl.get("music") or {}
+    if not m.get("track"):
+        return
+    if m.get("license") == "CC0-1.0":
+        print(f"music: {m['title']} ({m['artist']}), public domain: no credit needed (naming it is still kind)")
+        return
+    line = f"Music: {m['credit']}"
+    print(f"music credit for the caption (required by {m['license']}):\n  {line}")
+    post = ROOT / "projects" / slug / "post.md"
+    if post.exists():
+        txt = post.read_text()
+        if "3. Credit line:\n" in txt:
+            post.write_text(txt.replace("3. Credit line:\n", f"3. Credit line: {line}\n", 1))
+            print("  written into post.md")
 
 
 if __name__ == "__main__":

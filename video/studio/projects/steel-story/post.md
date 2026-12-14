@@ -6,10 +6,11 @@
   - slower cutting than the library's archive reels (1.31 s a shot vs 0.81–1.06): a choice, because the lines are
     short and each needs its picture to land
   - less saturation and contrast: the source film is graded teal and soft, and the archive grade keeps it
-  - a flatter loudness range (1.2 LU): a 24 s piece with no quiet part
-- [x] `studio.py listen steel-story`: the voice sits 8.1 dB over the music; one boom at 18.5 s
+  - a flatter loudness range (1.4 LU): a 24 s piece with no quiet part
+- [x] `studio.py listen steel-story`: the voice sits 8.1 dB over the music, which reads as lofi and jazz, tense; a
+  riser into a boom on the music's drop at 11.1 s, as "They gave it all away" starts
 - [ ] replace the scratch voice with a recorded one
-- [x] credits: on the end card; the caption's last line
+- [x] credits: the footage on the end card; the footage and the music in the caption's credit line
 
 ## Cover
 
@@ -26,7 +27,9 @@ is the alternative for a profile grid of films.
    - The film, the raw footage and the effects files are all free to use, remix and even sell. The only condition
      is credit.
    - This edit is cut from it.
-3. Credit line: Footage: Tears of Steel, Blender Foundation, mango.blender.org (CC-BY 3.0)
+3. Credit line: Footage: Tears of Steel, Blender Foundation, mango.blender.org (CC-BY 3.0). Music: "Twisting" Kevin
+   MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License
+   http://creativecommons.org/licenses/by/4.0/
 4. Hashtags: #videoediting #blender #opensource #shortfilm #editingpractice
 
 ## Hook variants to re-post

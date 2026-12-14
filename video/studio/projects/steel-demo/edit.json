@@ -8,10 +8,9 @@
   "steel": "../../cache/stock/tears_of_steel_1080p.mov"
  },
  "music": {
-  "generate": "phonk",
-  "seed": 3
+  "_how": "a library track, picked for the kinetic style; one of its drops lands on beat 32 (the black beat, FIGHT BACK)",
+  "drop_beat": 32
  },
- "length": 32.6,
  "shots": [
   {
    "clip": "steel",
@@ -392,7 +391,7 @@
    ]
   },
   {
-   "at": "shot:59",
+   "at": "shot:-1",
    "beats": 6,
    "words": "TEARS OF STEEL",
    "kind": "title",
@@ -400,7 +399,7 @@
    "y": 0.47
   },
   {
-   "at": "shot:59",
+   "at": "shot:-1",
    "beats": 6,
    "words": "Footage: Blender Foundation \u00b7 mango.blender.org \u00b7 CC-BY",
    "kind": "label",
@@ -410,7 +409,7 @@
  ],
  "sfx": [
   {
-   "at": "shot:59",
+   "at": "shot:-1",
    "key": "boom_cinematic",
    "why": "the title lands"
   }

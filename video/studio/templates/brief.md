@@ -54,4 +54,4 @@ From `studio.py refs {style}`: the 2–3 reels this one borrows from, and exactl
 
 ## Constraints
 
-Where and when it can be filmed, who is in it, what music can be licensed (or `"music": {"generate": …}`), the deadline.
+Where and when it can be filmed, who is in it, the music (a song that can be licensed, or a library track: `studio.py tracks --style <style>`), the deadline.

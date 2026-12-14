@@ -77,7 +77,13 @@ Fill in `shotlist.md` so that someone else could film it:
    - music-led: `beats` per shot
    - voice-led: a `say` phrase per shot
    - text cues at `beat:N`, `drop`, `say:<phrase>` or `shot:N`
-   - with no licensed song, a generated bed (`"music": {"generate": …}`) or `studio.py music <slug> song.mp3 --from S`
+   - the music is always a recording, never generated in code. With no song from the user, leave `"music"` out and
+     the planner picks the library track (`video/studio/assets/music`) that sounds most like the style's reels and is
+     the style's genre (trap and phonk for kinetic, hip hop and trap for daylife, lofi for essay and archive), at its
+     tempo (half or double time counts), at a window where a drop lands a third in. Or name one: `studio.py tracks --style <style>`, then
+     `studio.py music <slug> <key> [--from S]`. A shot list built around a drop sets `"drop_beat"`. Missing a fitting
+     track: `python3 tools/find_music.py search --style <style> ["words"]`, listen to `audition.wav` (or have the user
+     listen), then `take <#> <key>`. Say which track was used and its licence
    - a sound `assets/sfx` does not have: `python3 tools/find_sfx.py search "<what it sounds like>"`, listen to its
      `audition.wav` (or have the user listen), then `take <#> <key>`. CC0 only; the credit is written for you
    - big hits (boom, impact) in the pauses: over speech every effect is held 6 dB under the voice, and the render
@@ -140,6 +146,9 @@ when, and what to compare after 48 h.
 - **Fetch tools only as REPOS.md says.** Check the licence first. A clone goes in `video/studio/cache/vendor/`, is read
   before it runs (Python with `python3 -I`) and is never committed. A repo that add-repo refuses is not fetched
   another way.
-- **Credit what you use:** CC-BY footage on the end card, archive sources and music in the caption.
+- **Never generate music or sound effects in code.** Every bed is a recorded track (the library or the user's song)
+  and every effect a recording from `assets/sfx`. The planner refuses `"generate"`.
+- **Credit what you use:** CC-BY footage on the end card, archive sources and music in the caption. A CC BY track's
+  credit line is in `assets/music/library.json` and goes into post.md.
 - **Look, then claim.** Never say a cut works, a face is in frame or a cue is audible without having looked at the
   sheet or the soundmap that shows it.

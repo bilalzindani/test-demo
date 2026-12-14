@@ -91,40 +91,56 @@ def style_of(spec: dict) -> dict:
 
 # ---------------------------------------------------------------- inputs
 
-def music_grid(spec: dict, proj: Path, st: dict) -> tuple[dict, dict]:
-    """(grid, music entry for the mix). Generates the score if asked."""
-    m = spec.get("music") or {"generate": st["score"]}
+def music_grid(spec: dict, proj: Path, st: dict, length: float | None = None) -> tuple[dict, dict]:
+    """(grid, music entry for the mix). The music is always a recording: a song the user brings ("file"), or a track
+    from the library (assets/music), named ("track") or picked for the style and the length (find_music.choose)."""
+    m = dict(spec.get("music") or {})
+    if m.get("generate"):
+        sys.exit('edit.json asks for generated music ("generate"). The studio only cuts to recorded music: name a '
+                 'library track ("music": {"track": "<key>"}; python3 tools/find_music.py list), a song file, or leave '
+                 '"music" out and the planner picks a library track for the style.')
     build = proj / "build"
     build.mkdir(parents=True, exist_ok=True)
-    if m.get("file"):
-        f = (proj / m["file"]).resolve() if not Path(m["file"]).is_absolute() else Path(m["file"])
-        start = float(m.get("from", 0.0))
-        gp = build / "music.grid.json"
-        key = f"{f}|{start}|{m.get('length')}"
-        g = json.loads(gp.read_text()) if gp.exists() else {}
-        if g.get("_key") != key:
+    info: dict = {}
+    hint = None
+    if not m.get("file"):
+        sys.path.insert(0, str(TOOLS))
+        import find_music  # noqa: E402
+        shots = spec.get("shots", [])
+        lead = "voice" if (st["lead"] == "voice" and length) else "music"
+        beats = (sum(float(x["beats"]) for x in shots) if lead == "music" and shots and not spec.get("length")
+                 and all("beats" in x for x in shots) else None)
+        want = float(spec.get("length") or m.get("length") or length or 30.0)
+        c = find_music.choose(spec.get("style"), want, m.get("track"), m.get("from"), beats=beats,
+                              drop_beat=m.get("drop_beat"), lead=lead)
+        m["file"], m["from"] = c["file"], c["from"]
+        m.setdefault("length", round(c["length"] + 2.0, 2))
+        hint = c["bpm"]
+        info = {"track": c["track"], "title": c["title"], "artist": c["artist"], "license": c["license"],
+                "credit": c["credit"], "picked": not spec.get("music", {}).get("track"), "drop_in": c.get("drop_in"),
+                "tempo_factor": c.get("tempo_factor", 1.0)}
+    f = (proj / m["file"]).resolve() if not Path(m["file"]).is_absolute() else Path(m["file"])
+    if not f.exists():
+        sys.exit(f"music file not found: {f}")
+    start = float(m.get("from", 0.0))
+    if info:  # a library track: its grid comes from the analysis of the whole track, the one the drops were found on
+        g = find_music.grid(info["track"], start, float(m["length"]), info.get("drop_in"))
+        if info.get("tempo_factor", 1.0) != 1.0:  # a half-time beat counted at the style's tempo (or the reverse)
             sys.path.insert(0, str(TOOLS))
             import music  # noqa: E402
-            g = music.analyse(f, start, m.get("length"))
-            g["_key"] = key
-            gp.write_text(json.dumps(g, indent=1))
-        return g, {"file": str(f), "from": start, "gain": m.get("gain", 0.0)}
-    kind = m.get("generate", st["score"])
-    out = build / f"score_{kind}.wav"
-    args = [sys.executable, str(TOOLS / "score.py"), kind, str(out)]
-    for k in ("bpm", "key", "seed"):
-        if m.get(k):
-            args += [f"--{k}", str(m[k])]
-    if m.get("bars"):
-        args += ["--bars", ",".join(str(b) for b in m["bars"])]
-    gp = out.with_suffix(".grid.json")
-    sig = json.dumps(args[2:])
-    if not gp.exists() or json.loads(gp.read_text()).get("_args") != sig:
-        subprocess.run(args, check=True)
-        g = json.loads(gp.read_text())
-        g["_args"] = sig
+            g = music.retime(g, info["tempo_factor"])
+        (build / "music.grid.json").write_text(json.dumps(g, indent=1))
+        return g, {"file": str(f), "from": start, "gain": m.get("gain", 0.0), **info}
+    gp = build / "music.grid.json"
+    key = f"{f}|{f.stat().st_size}|{start}|{m.get('length')}|{hint}"
+    g = json.loads(gp.read_text()) if gp.exists() else {}
+    if g.get("_key") != key:
+        sys.path.insert(0, str(TOOLS))
+        import music  # noqa: E402
+        g = music.analyse(f, start, m.get("length"), bpm_hint=hint)
+        g["_key"] = key
         gp.write_text(json.dumps(g, indent=1))
-    return json.loads(gp.read_text()), {"file": str(out), "from": 0.0, "gain": m.get("gain", 0.0)}
+    return g, {"file": str(f), "from": start, "gain": m.get("gain", 0.0), **info}
 
 
 def song_words(spec: dict, proj: Path) -> list[dict]:
@@ -268,9 +284,12 @@ def plan(slug: str) -> dict:
     W, H = FORMATS[spec.get("format", "9:16")]
     fps = spec.get("fps", 30)
     fl = json.loads((proj / "build" / "footage.json").read_text()) if (proj / "build" / "footage.json").exists() else {}
-    grid, music = music_grid(spec, proj, st)
     words, voice = voice_words(spec, proj)
+    grid, music = music_grid(spec, proj, st, (words[-1]["e"] + 2.5) if words else None)
     notes: list[str] = []
+    if music.get("track"):
+        notes.append(f"music: {music['title']} ({music['artist']}, {music['license']}) from {music['from']:.1f} s"
+                     + (", picked from the library for the style" if music.get("picked") else ""))
     beat = grid["beat"]
     drop = grid.get("drop")
     stop = (grid.get("stops") or [{}])[-1] if grid.get("stops") else None
@@ -287,8 +306,7 @@ def plan(slug: str) -> dict:
     windows: list[tuple[float, float, str]] = []
     if lead == "music":
         t = 0.0
-        music_end = grid["duration"] if spec.get("music", {}).get("generate") or "generate" not in spec.get("music", {}) else grid["duration"]
-        end_limit = float(spec.get("length") or music_end)
+        end_limit = float(spec.get("length") or grid["duration"])
         black_done = False
         for sh in shots_in:
             if t >= end_limit - 0.05:
@@ -477,11 +495,11 @@ def plan(slug: str) -> dict:
         if stop and st["sfx"].get("black") and st["cuts"].get("stop") in ("black", "card") \
                 and st["sfx"]["black"] not in st["sfx"].get("drop", []):  # the same boom twice would just be louder
             sfx.append({"key": st["sfx"]["black"], "t": drop, "align": "end", "gain": SFX_GAIN.get(st["sfx"]["black"], -9), "why": "into the drop"})
-        if music.get("file") and not str(music["file"]).endswith(".wav") or (spec.get("music") or {}).get("file"):
-            b0 = next((s["start"] for s in grid["sections"] if s["end"] >= drop - 0.05 and s["energy"] == "mid"), None)
-            if b0 is not None and st["sfx"].get("build"):
-                sfx.append({"key": st["sfx"]["build"], "t": (stop["at"] if stop else drop), "align": "end",
-                            "gain": SFX_GAIN.get(st["sfx"]["build"], -11), "why": "riser over the build"})
+        # a recorded song has no riser of its own where the edit wants one
+        b0 = next((s["start"] for s in grid["sections"] if s["end"] >= drop - 0.05 and s["energy"] == "mid"), None)
+        if b0 is not None and st["sfx"].get("build"):
+            sfx.append({"key": st["sfx"]["build"], "t": (stop["at"] if stop else drop), "align": "end",
+                        "gain": SFX_GAIN.get(st["sfx"]["build"], -11), "why": "riser over the build"})
     for t in trans:
         if t["kind"] == "flash" and t["why"] != "the drop":
             fx.append({"kind": "flash", "at": t["at"], "dur": t["dur"], "why": t["why"]})
@@ -617,6 +635,8 @@ def plan(slug: str) -> dict:
         a = at_of(c.get("at", 0))
         if "beats" in c:
             b = a + c["beats"] * beat
+        elif "until" in c:  # e.g. "shot:1": on screen until the next cut, at any tempo
+            b = at_of(c["until"])
         elif "dur" in c:
             b = a + c["dur"]
         elif isinstance(c.get("at"), str) and c["at"].startswith("say:") and said(c["at"][4:]):

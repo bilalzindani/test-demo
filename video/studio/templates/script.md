@@ -37,7 +37,7 @@ rather than splicing.
 
 ## Music-led styles (kinetic, joy, cinematic)
 
-The script is the beat map. Count it in beats of the song (or the generated bed: phonk 140, bounce 118, epic 90 BPM):
+The script is the beat map. Count it in beats of the song or the library track (`studio.py tracks` lists each one's BPM):
 
 | part | beats | shots | what is on screen | words (slammed or stickers) |
 |---|---|---|---|---|

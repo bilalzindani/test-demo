@@ -7,5 +7,14 @@
   "creator": "klangkonserve",
   "source": "https://freesound.org/people/klangkonserve/sounds/205982",
   "license": "CC0-1.0"
+ },
+ "glitch": {
+  "align": "peak",
+  "over": -2.0,
+  "words": "a short digital glitch stutter",
+  "title": "Stutter Vox",
+  "creator": "adh.dreaming",
+  "source": "https://freesound.org/people/adh.dreaming/sounds/617144",
+  "license": "CC0-1.0"
  }
 }

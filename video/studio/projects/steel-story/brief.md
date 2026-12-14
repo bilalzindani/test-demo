@@ -49,4 +49,5 @@ The library's archive reels run 57–88 s. This one is 24 s on purpose: one idea
 - **Footage:** *Tears of Steel* (Blender Foundation, mango.blender.org), CC-BY 3.0. The credit goes on the end card
   and in the caption.
 - **Voice:** a scratch voice (Piper) to time the cut. Record a real one before posting.
-- **Music:** generated (`"generate"`), so nothing to license.
+- **Music:** a library track the planner picks for the archive style: *Twisting* (Kevin MacLeod, CC BY 4.0). Its
+  credit line goes in the caption.

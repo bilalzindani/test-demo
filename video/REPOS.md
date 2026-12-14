@@ -20,8 +20,22 @@ the link, what it is for, where the licence was checked and the command to get i
 | [CPJKU/beat_this](https://github.com/CPJKU/beat_this) | MIT (PyPI) | Beat and downbeat tracking from a recent model; more reliable than onset peaks on songs with soft drums | optional | `pip install beat-this` |
 | [csteinmetz1/pyloudnorm](https://github.com/csteinmetz1/pyloudnorm) | MIT (PyPI) | LUFS loudness in Python (the kit measures with ffmpeg's ebur128) | optional | `pip install pyloudnorm` |
 | [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) | MIT or Apache-2.0 (PyPI) | Removes background noise from a phone-recorded voiceover before the mix | optional | `pip install deepfilternet` |
-| [romainsimon/uisfx](https://github.com/romainsimon/uisfx) | code MIT, sounds CC0 (npm, LICENSE) | 78 generated UI sounds: clicks, pops, ticks, swipes | optional; a source for `assets/sfx` | `npm pack uisfx`, then unpack it into the cache |
+| [romainsimon/uisfx](https://github.com/romainsimon/uisfx) | code MIT, sounds CC0 (npm, LICENSE) | 78 UI sounds (clicks, pops, ticks, swipes), but synthesised in code | not for this kit: every effect is a recording | — |
 | [Clipwing/skills](https://github.com/Clipwing/skills) (`skills/real-sfx`) | scripts MIT, bundled uisfx sounds CC0 (its README and LICENSE) | An agent skill that places real recorded effects on cuts; it gave us the idea for find_sfx.py | studied, not vendored | `git clone --depth 1 https://github.com/Clipwing/skills studio/cache/vendor/clipwing-skills` |
+
+## Music
+
+The studio never generates music in code. Every bed is a recorded track from `studio/assets/music` or a song the
+user brings. `studio/tools/find_music.py` searches these sources, checks each licence again at the source, and keeps
+only CC0 or CC BY tracks. A reel cut to music is an adaptation, so CC BY-SA would bind the reel and NC or ND forbid it.
+
+| source | licence (checked on) | what it gives | status | get it |
+|---|---|---|---|---|
+| [Incompetech](https://incompetech.com/music/royalty-free/music.html), Kevin MacLeod | CC BY 4.0 ([incompetech.com/llms.txt](https://incompetech.com/llms.txt), 2026-12-14) | ~1,400 tracks with genre, mood and BPM; the catalogue is a JSON file ([pieces.json](https://incompetech.com/music/royalty-free/pieces.json)) | in use | `find_music.py search --source incompetech` |
+| [FreePD](https://archive.org/details/freepd) catalogue, mirrored on archive.org | CC0: FreePD's own statement, repeated on incompetech.com/llms.txt. freepd.com closed in 2025. | ~1,000 public-domain tracks in genre folders (upbeat, epic, electronic, scoring…) | in use, only from its genre folders and only with an artist tag: the mirror is not curated | `--source freepd` |
+| [Openverse](https://api.openverse.org/v1/audio/) (Jamendo, Freesound, ccMixter, Wikimedia) | per track: CC0 or CC BY only, checked again on the track's own page | modern beats (lofi, trap, hip hop) that the two catalogues lack | in use | `--source openverse`. Without a key: about one search a minute, at most 20 results a page. |
+| Pixabay Music, Mixkit, Uppbeat | their own licences: free to use in a video, not to redistribute the files | — | not for this repo (the files would be redistributed) | — |
+| Free Music Archive | per track, many NC or SA; its file host refuses this session | — | not used | — |
 
 ## Picture
 

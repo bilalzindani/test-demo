@@ -7,10 +7,7 @@
   "b": "footage/b.mp4"
  },
  "music": {
-  "generate": "bounce",
-  "bpm": 140,
-  "bars": [2, 4, 2, 1],
-  "seed": 1
+  "_how": "Recorded music only. Leave \"track\" out and the planner picks the library track that sounds most like this style's reels, at the window where its drop lands about a third in. Or name one: \"track\": \"<key>\" (studio.py tracks --style daylife), with \"from\": seconds; or a song the user brings: \"file\": \"footage/song.mp3\", \"from\": seconds. With a sung song, \"lyrics\": true puts its words on the lyric cues."
  },
  "length": 13.7,
  "shots": [
@@ -27,7 +24,7 @@
   {"clip": "b", "beats": 2, "tint": ["#D7263D", "#FF7EB6", "#3A5BFF"], "_shot": "S9 the colour flip"}
  ],
  "text": [
-  {"kind": "place", "words": "London", "over": "A day in", "at": 0.3, "dur": 3.1, "on": ["sky"], "flash": "beat:5"},
+  {"kind": "place", "words": "London", "over": "A day in", "at": 0.3, "until": "shot:1", "on": ["sky"], "flash": "beat:5"},
   {"kind": "lyric", "words": "the city *never* stops", "at": "drop", "x": 0.7}
  ],
  "sfx": []
