@@ -2,12 +2,13 @@
  "_doc": "Inspiration library of edited reels (video editing: cutting, pacing, grade, type, sound). Built by tools/build_catalog.py; see README.md.",
  "creators": [
   "_campstudios",
+  "artem.novitckii",
   "daizyywho",
   "founded",
   "lohitvisuals",
   "versionzeromedia"
  ],
- "count": 173,
+ "count": 174,
  "benchmarks": {
   "all": {
    "n": 103,
@@ -285,6 +286,9 @@
     "crushed_blacks_share": 0.0,
     "teal_orange_share": 0.0,
     "cut_on_drop_share": 0.29
+   },
+   "artem.novitckii": {
+    "n": 0
    },
    "daizyywho": {
     "n": 24,
@@ -1731,8 +1735,8 @@
    "hook": null
   },
   "studio_steel-story": {
-   "width": 1080,
-   "height": 1350,
+   "width": 540,
+   "height": 674,
    "fps": 30.0,
    "duration_s": 23.6,
    "hard_cuts": 17,
@@ -1745,43 +1749,43 @@
    "second_half_shot_s": 0.87,
    "visual_changes_per_10s": 9.75,
    "avg_change_s": 0.98,
-   "motion_mean": 6.84,
+   "motion_mean": 7.623,
    "hold_share": 0.132,
    "dark_share": 0.169,
-   "light_share": 0.085,
+   "light_share": 0.081,
    "flashes_per_10s": 0.0,
    "dips_to_black": 1,
    "whips_per_10s": 0.85,
    "ramps": 0,
    "letterbox_share": 0.0,
-   "saturation": 0.288,
-   "contrast": 0.774,
-   "warmth": 0.074,
+   "saturation": 0.295,
+   "contrast": 0.776,
+   "warmth": 0.072,
    "teal_orange": false,
    "crushed_blacks": true,
    "palette_dominant": [
     "#000000",
-    "#CEBDA0",
-    "#242927",
-    "#90705A",
-    "#9F9C85"
+    "#CEBFA1",
+    "#9E9D86",
+    "#8F705A",
+    "#242A27"
    ],
    "palette_accents": [
     "#B09951",
-    "#4D443E",
-    "#88553A",
-    "#80403A"
+    "#4B453F",
+    "#87563A",
+    "#7F4139"
    ],
    "tempo_bpm": 103.4,
    "onsets_per_s": 5.25,
-   "hits_per_s": 0.89,
-   "changes_on_hit": 0.217,
-   "chance_on_hit": 0.178,
+   "hits_per_s": 0.85,
+   "changes_on_hit": 0.174,
+   "chance_on_hit": 0.169,
    "drop_at": 9.66,
    "cut_on_drop": false,
    "audio_in_download": true,
    "lufs": -14.0,
-   "true_peak_dbfs": -1.6,
+   "true_peak_dbfs": -2.2,
    "lra": 1.2,
    "voiceover": true,
    "speech_share": 0.892,
@@ -11822,6 +11826,138 @@
     ],
     "summary": "A 50 s science story (Katie Milkman's 54 interventions).",
     "hook_note": "An earlier cut, Degv3ojKiVN (139), opened with \"Scientists tested 54 ways… only one actually f***ing worked\" and had slower cuts (2.9 s)."
+   },
+   "breakdown": null
+  },
+  {
+   "code": "Dg5miA1BVhn",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/Dg5miA1BVhn/",
+   "creator": "artem.novitckii",
+   "owner": "artem.novitckii",
+   "date": "2026-12-13",
+   "aspect": "9:16",
+   "plays": 41771,
+   "likes": 593,
+   "comments": 431,
+   "music": "original audio",
+   "mentions": [],
+   "caption": "comment “SOUND” and i’ll send you all 3 github tools + the prompt to set them up i just found 3 niche github tools that turn claude into a sound engineer. one finds the sounds, one actually listens to them, one puts them on the right frame",
+   "metrics": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30.0,
+    "duration_s": 44.59,
+    "hard_cuts": 12,
+    "avg_shot_s": 3.43,
+    "median_shot_s": 3.07,
+    "shot_p10_s": 2.09,
+    "shot_p90_s": 5.87,
+    "rapid_share": 0.0,
+    "first_half_shot_s": 2.73,
+    "second_half_shot_s": 3.15,
+    "visual_changes_per_10s": 3.36,
+    "avg_change_s": 2.79,
+    "motion_mean": 1.906,
+    "hold_share": 0.029,
+    "dark_share": 0.119,
+    "light_share": 0.0,
+    "flashes_per_10s": 0.0,
+    "dips_to_black": 0,
+    "whips_per_10s": 1.79,
+    "ramps": 1,
+    "letterbox_share": 0.0,
+    "saturation": 0.249,
+    "contrast": 0.932,
+    "warmth": 0.062,
+    "teal_orange": false,
+    "crushed_blacks": false,
+    "palette_dominant": [
+     "#0F1113",
+     "#977A63",
+     "#111416",
+     "#FDF2C9",
+     "#505346"
+    ],
+    "palette_accents": [
+     "#FDD434",
+     "#7C4A33",
+     "#B07D53",
+     "#FEBF3E"
+    ],
+    "tempo_bpm": 117.5,
+    "onsets_per_s": 4.81,
+    "hits_per_s": 1.3,
+    "changes_on_hit": 0.533,
+    "chance_on_hit": 0.261,
+    "drop_at": 26.59,
+    "cut_on_drop": false,
+    "audio_in_download": true,
+    "lufs": -14.2,
+    "true_peak_dbfs": -1.0,
+    "lra": 3.3,
+    "voiceover": true,
+    "speech_share": 0.926,
+    "vo_words": 145,
+    "vo_wpm": 210.8,
+    "hook": "I just found 3 niche github tools that turned Claude into a professional sound engineer."
+   },
+   "sound": {
+    "genre": [
+     [
+      "acoustic",
+      0.36
+     ],
+     [
+      "drill",
+      0.33
+     ],
+     [
+      "slowed reverb",
+      0.13
+     ]
+    ],
+    "mood": [
+     [
+      "sad",
+      0.43
+     ],
+     [
+      "nostalgic",
+      0.21
+     ],
+     [
+      "tense",
+      0.17
+     ]
+    ],
+    "key": "D minor",
+    "sfx_per_10s": 19.78,
+    "sfx_kinds": {
+     "record scratch": 77,
+     "pop": 7,
+     "bass note": 3,
+     "tape stop": 1
+    }
+   },
+   "notes": {
+    "title": "\"3 GitHub tools that turn Claude into a sound engineer\" (sent for its sound tools)",
+    "category": "tool-explainer",
+    "relevance": 2,
+    "styles": [
+     "founder"
+    ],
+    "summary": "A 44 s tool round-up. Each tool gets a dark card on the top half (a big white name, its GitHub repo, a short demo) over a webcam talking head in a green corner frame. 01 Openverse finds CC0 sounds, 02 Earshot ranks candidate clips against a description and can generate one, 03 Real SFX finds the moments, puts each sound on its frame and turns the effects down under the voice. Fast VO, 211 wpm.",
+    "structure": "The claim over all three logos → tool 01 finds → tool 02 listens and ranks → tool 03 places and ducks → one prompt that sets them up → \"comment SOUND\"",
+    "look": "Near-black UI cards, one accent colour per tool (yellow, green, orange-red); the webcam half is ungraded",
+    "type": "Big white sans names with an \"01 / 02 / 03 tool\" counter; small burned-in captions on the seam between the halves",
+    "transitions": "Hard cuts on every card change (16 shots, a change every 2.8 s), a few soft pushes inside a card",
+    "sound": "A quiet sad, drill-like bed (157 BPM, D minor). About 10 of the 15 card changes carry a soft hit, kept well under the voice, the voice-safe mix the reel itself shows (effects \"-6.6 dB avg\" on its own card). listen.py could not label them. Under a voice this loud and close, the separation sweeps them into the voice stem, and the leak filter sets them aside (88 hits, 27-55 dB under the voice).",
+    "steal": [
+     "A counter on each card (\"01 tool\") so a list reads as progress",
+     "One accent colour per item",
+     "A soft hit on every card change, under the voice rather than over it"
+    ]
    },
    "breakdown": null
   },

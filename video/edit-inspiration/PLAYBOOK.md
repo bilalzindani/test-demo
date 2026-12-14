@@ -126,7 +126,7 @@ Measured with tools/listen.py on six of the most played reels:
 | camp, circle test (1.7M) DdHn0ELznRB | 118, lofi / drill, dark | 4 | 7.7 dB | −0.1 dB |
 | founded, Lisa Su (450K) DgSLJJNO95L | 148, drill / ambient, tense | 0 | 13.5 dB | +0.2 dB |
 | daizy, "This is Daisy" (395K) DdtZNG9PXkP | 56 (111), lofi / drill, dreamy | 16 | 19.7 dB | +4.2 dB |
-| lohit, "This is Lohit" (156K) DdBsE5cu0Gu | 162, drill / phonk, tense | 14 | 15.8 dB | +9.5 dB |
+| lohit, "This is Lohit" (156K) DdBsE5cu0Gu | 162, a licensed song (Tame Impala) heard as drill / phonk, tense | 14 | 15.8 dB | +9.5 dB |
 
 - **Loud the whole way.**
   - every channel masters to about −14 LUFS
@@ -141,8 +141,10 @@ Measured with tools/listen.py on six of the most played reels:
     `music_under_voice_db`), with a 3 dB duck. The render prints the measured gap: "voice 8.1 dB over the music
     while it speaks". These gaps come from separated stems; the voice leaks a little into the music stems, so read
     them as the low end.
-- **The bed is dark even when the story is not.** Drill, lofi and phonk at 118–162 BPM, in minor keys or heard as
-  dark or tense, under every voice-led reel. Even daizy's self-introduction runs on a dreamy lofi-drill beat.
+- **The bed is dark even when the story is not.** The five reels on their own audio run on drill, lofi and phonk at
+  118–152 BPM, in minor keys or heard as dark or tense. Even daizy's self-introduction runs on a dreamy lofi-drill
+  beat. lohit's recap is the exception: a licensed indie song (Tame Impala). CLAP heard it as tense drill too, so read
+  its genre words as a mood, not as a genre.
 - **Stops are a music-led device.**
   - lohit's "This is Lohit" has 14 stops in 60 s (the music cuts out for 0.2–0.9 s, then a hit) and daizy's
     intro has 16
@@ -153,6 +155,10 @@ Measured with tools/listen.py on six of the most played reels:
   - over the whole library, 18–29% of changes land on a sound hit, about what chance gives (19–26%)
   - effects mark the big moments only: a whoosh on a whip, an impact and a sub on the drop, a pop under each
     sticker (daizy), a soft hit on a red card (founded)
+- **Effects sit under the voice.** Over speech, an effect is a texture, not an announcement. The tool-explainer reel
+  Dg5miA1BVhn puts a soft hit on about 10 of its 15 card changes and keeps them under the voice (its own card says
+  "−6.6 dB avg"). The studio now holds any effect that overlaps speech at least 6 dB under the voice
+  (`sfx_under_voice_db`), and the big hits go in the pauses.
 - **A tool limit.** Under a fast voiceover the separation leaks: consonants come through as clicks that CLAP calls
   "record scratch" or "glitch". listen.py leaves out any hit the voice is more than 4 dB louder than (36–159 per
   reel above). The 4 dB line comes from a control test: our own render with one known boom under the voice. Even so, "record scratch" stays the most common label on the lofi reels, which may be the beat's vinyl

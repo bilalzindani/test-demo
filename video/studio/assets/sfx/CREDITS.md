@@ -39,3 +39,4 @@ Which sound plays on which edit moment is set in `tools/sfx.json`.
 | `remotion_whip` | SWSH_Badminton Racquet_Recording_01 by JW_Audio (freesound.org/s/838766) | JW_Audio | Remotion | [remotion.media/whip.wav](https://remotion.media/whip.wav) | CC0-1.0 |
 | `remotion_whoosh` | Woosh by 1bob (freesound.org/s/831936) | 1bob | Remotion | [remotion.media/whoosh.wav](https://remotion.media/whoosh.wav) | CC0-1.0 |
 | `remotion_shutter` | DSLR Shutter fast 006.wav by ristooooo1 (freesound.org/s/539136) | ristooooo1 | Remotion | [remotion.media/shutter-modern.wav](https://remotion.media/shutter-modern.wav) | CC0-1.0 |
+| `record_scratch` | Scratch3.wav | klangkonserve | Freesound via Openverse | [freesound.org/people/klangkonserve/sounds/205982](https://freesound.org/people/klangkonserve/sounds/205982) | CC0-1.0 |

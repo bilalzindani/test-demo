@@ -113,6 +113,7 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 3 | [DghHADbPvih](https://www.instagram.com/reel/DghHADbPvih/) | daizyywho | Stills from recent videos, green screen (1.7K) | joy | 7 | 1.70 s | 129 | – | 1719 |  |
 | 3 | [Dejy1Xyxfpp](https://www.instagram.com/reel/Dejy1Xyxfpp/) | versionzeromedia | Yahoo said no to Google twice (1.5K) | archive | 67 | 1.14 s | 152 | 155 | 1460 |  |
 | 3 | [DfUZZVJKrIJ](https://www.instagram.com/reel/DfUZZVJKrIJ/) | versionzeromedia | The gym experiment - the idea worth ten cents (1.5K) | archive, essay | 50 | 0.80 s | 103 | 202 | 1458 |  |
+| 2 | [Dg5miA1BVhn](https://www.instagram.com/reel/Dg5miA1BVhn/) | artem.novitckii | "3 GitHub tools that turn Claude into a sound engineer" (sent for its sound tools) | founder | 45 | 3.43 s | 118 | 211 | 42K |  |
 | 2 | [Dc-8-odPbPW](https://www.instagram.com/reel/Dc-8-odPbPW/) | daizyywho | Janmashtami, dancing during bhajans (33K) | joy | 13 | 13.12 s | 152 | – | 33K |  |
 | 2 | [DeUaNiLupka](https://www.instagram.com/reel/DeUaNiLupka/) | founded | Jeff Skoll, pumping gas to eBay to Hollywood (23K) | founder | 91 | 0.94 s | 123 | 167 | 23K |  |
 | 2 | [DeZIK-3OrJa](https://www.instagram.com/reel/DeZIK-3OrJa/) | founded | A refugee with $2.50 to $5B (19K) | founder | 85 | 1.10 s | 152 | 162 | 19K |  |

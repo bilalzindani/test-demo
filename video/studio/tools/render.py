@@ -408,6 +408,7 @@ def level(x: np.ndarray, ratio: float = 4.0, max_boost: float = 14.0, gate: floa
 
 
 VOICE_DUCK_DB = -3.0  # the library's story reels barely duck: the music is 0-2 dB louder between phrases than under them
+SFX_UNDER_VOICE_DB = 6.0  # voice-safe: an effect that overlaps speech peaks at least this far under the voice
 
 
 def mix(tl: dict, out: Path) -> dict:
@@ -449,6 +450,10 @@ def mix(tl: dict, out: Path) -> dict:
     bt, bl = short_levels(bed, 0.05, 0.01)
     floor = float(np.percentile(bl, 60)) - 6  # a cue in the silence of a stop is set against the usual bed, not the silence
     fx = np.zeros((n, 2))
+    v_on = None
+    if tl.get("voice") and np.abs(voice).max() > 1e-6:
+        vt, vl = short_levels(voice, 0.05, 0.01)
+        v_on = float(np.percentile(vl[vl > vl.max() - 30], 50)) - 15  # speaking: within 15 dB of the usual speech level
     for k, c in enumerate(tl["sfx"]):
         if c["key"] == "glitch":
             y, t0 = glitch_sfx(k), c["t"] - 0.02
@@ -463,14 +468,14 @@ def mix(tl: dict, out: Path) -> dict:
             y = y * dsp.db(float(np.clip(b_lvl + c["over"] - own, -40, 12)))
         else:
             y = y * dsp.db(c.get("gain", -10))
+        if v_on is not None and c.get("voice_safe", True):
+            y, c["_under_voice"] = voice_safe(y, t0, vt, vl, v_on, tl.get("sfx_under_voice_db", SFX_UNDER_VOICE_DB))
         i = dsp.N(t0)
         if i < 0:
             y, i = y[-i:], 0
         j = min(n, i + len(y))
         if j > i:
             fx[i:j] += y[: j - i]
-    if tl.get("voice"):
-        fx *= envelope(tl.get("duck") or [], n, -4)[:, None]
     raw_mix = mus + voice + clip + fx
     gain = dsp.db(-14 - dsp.lufs(raw_mix))
     full, gr = dsp.limiter(raw_mix * gain, -1.5)
@@ -482,9 +487,29 @@ def mix(tl: dict, out: Path) -> dict:
         if np.abs(bus).max() > 1e-6:
             sf.write(out.with_name(f"bus_{name}.wav"), (bus * gain).astype(np.float32), SR, subtype="PCM_24")
     res = {"lufs": round(dsp.lufs(full), 1), "limiter_db": round(gr, 1), "cues": cue_levels(tl, mus * gain, fx * gain)}
+    under = [c.pop("_under_voice") for c in tl["sfx"] if c.get("_under_voice") is not None]
+    if under:
+        res["sfx_under_voice_db"] = round(float(np.median(under)), 1)
+        res["sfx_over_speech"] = len(under)
     if tl.get("voice") and tl.get("duck"):
         res["voice_over_music_db"] = voice_over_music(tl, voice, mus)
     return res
+
+
+def voice_safe(y: np.ndarray, t0: float, vt: np.ndarray, vl: np.ndarray, v_on: float, margin: float) -> tuple[np.ndarray, float | None]:
+    """Keep an effect `margin` dB under the voice wherever the two overlap and the voice is speaking (50 ms levels).
+    Returns the effect, turned down if it had to be, and how far under the voice it peaks (None: no speech under it)."""
+    yt, yl = short_levels(y if y.ndim == 2 else np.stack([y, y], 1), 0.05, 0.01)
+    at = np.searchsorted(vt, yt + t0).clip(0, len(vt) - 1)
+    speaking = (vl[at] > v_on) & (yl > yl.max() - 20)
+    if not speaking.any():
+        return y, None
+    # the effect's loudest point over speech against the voice's usual level there (not its quietest syllable)
+    gap = float(yl[speaking].max() - np.median(vl[at][speaking]))
+    if gap > -margin:
+        y = y * dsp.db(-margin - gap)
+        gap = -margin
+    return y, -gap
 
 
 def voice_over_music(tl: dict, voice: np.ndarray, mus: np.ndarray) -> float:
@@ -516,7 +541,8 @@ def cue_levels(tl: dict, mus: np.ndarray, fx: np.ndarray) -> list[dict]:
     for c in tl["sfx"]:
         a, b = c["t"] - 0.25, c["t"] + 0.35
         f, m = lvl(fx, a, b), lvl(mus, a, b)
-        out.append({"t": round(c["t"], 2), "key": c["key"], "sfx_db": round(f, 1), "music_db": round(m, 1), "over": round(f - m, 1)})
+        out.append({"t": round(c["t"], 2), "key": c["key"], "sfx_db": round(f, 1), "music_db": round(m, 1), "over": round(f - m, 1),
+                    "under_voice": c.get("_under_voice")})
     return out
 
 
@@ -530,11 +556,16 @@ def render(slug: str, draft: bool, t_from: float | None = None, t_to: float | No
     wav = out_dir / "mix.wav"
     lv = mix(tl, wav)
     print(f"mix: {lv['lufs']} LUFS, limiter {lv['limiter_db']} dB"
-          + (f", voice {lv['voice_over_music_db']} dB over the music while it speaks" if lv.get("voice_over_music_db") is not None else ""), flush=True)
+          + (f", voice {lv['voice_over_music_db']} dB over the music while it speaks" if lv.get("voice_over_music_db") is not None else "")
+          + (f"; {lv['sfx_over_speech']} effects over speech peak {lv['sfx_under_voice_db']} dB under the voice (median)"
+             if lv.get("sfx_under_voice_db") is not None else ""), flush=True)
     quiet = [c for c in lv["cues"] if c["over"] < -6]
     if quiet:
         print("  buried sound cues (more than 6 dB under the music around them): "
-              + ", ".join(f"{c['key']} @{c['t']} ({c['over']:+.0f} dB)" for c in quiet), flush=True)
+              + ", ".join(f"{c['key']} @{c['t']} ({c['over']:+.0f} dB{', held under the voice' if c.get('under_voice') is not None else ''})"
+                          for c in quiet), flush=True)
+        if any(c.get("under_voice") is not None for c in quiet):
+            print("  a cue held under the voice: move it into a pause, or give it \"voice_safe\": false", flush=True)
     pic = Picture(tl, 0.5 if draft else 1.0)
     fps = tl["fps"]
     a = t_from or 0.0

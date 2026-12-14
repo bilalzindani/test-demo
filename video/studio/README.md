@@ -100,6 +100,10 @@ The numbers each style is held to (the library's medians and middle halves) are 
 - **Text kinds:** `slam`, `caption`, `serif`, `sticker`, `title`, `label` (tools/text.py).
 - **Sound keys:** the files in `assets/sfx/`, plus `glitch` (synthesised). `align`: `onset`, `peak` (a whoosh
   peaks on the cut), `end` (a riser ends on the hit). `over`: where the cue sits against the bed around it, in dB.
+  `"voice_safe": false` lets one cue stay loud over speech. `"sfx_under_voice_db"` at the top of edit.json (or in
+  a style) sets how far under the voice effects stay while it speaks: 6 dB by default.
+- **A sound the library does not have:** `python3 tools/find_sfx.py search "<what it sounds like>"` (see Finding a
+  sound below).
 
 ## How the edit is made
 
@@ -123,6 +127,9 @@ The numbers each style is held to (the library's medians and middle halves) are 
   - kept clip sound ducks the music
   - every effect is placed by its alignment, then ridden to `over` dB against the bed (music + voice + clip) around
     it, so a whoosh is heard over a loud drop and does not jump out of a quiet intro
+  - voice-safe: an effect that overlaps speech is turned down until it peaks at least `sfx_under_voice_db` (6 dB)
+    under the voice there, measured on the voice track itself, word by word. The render prints the median gap. An
+    effect that ends up buried this way is named, with the advice to move it into a pause
   - two-pass loudness to −14 LUFS with a −1.5 dBTP limiter (the AAC encode overshoots −1)
   - the render lists any cue that ends up buried
   - the buses are saved as `render/<slug>/bus_*.wav`
@@ -130,11 +137,35 @@ The numbers each style is held to (the library's medians and middle halves) are 
   AAC 320k. Drafts are half size, CRF 24.
 - **Music without a song.** `tools/score.py` writes a royalty-free bed with an intro, a build, a stop and a drop
   (phonk 140 · drill 144 · pulse 104 · bounce 122 · epic 90 BPM) and its grid. The voice-led styles default to drill:
-  the library's voice-led reels run on dark lofi, drill or phonk beats at 118–162 BPM (PLAYBOOK.md → Sound).
+  the library's voice-led reels on their own audio run on dark lofi, drill or phonk beats at 118–152 BPM
+  (PLAYBOOK.md → Sound).
   listen.py hears the drill bed as half-time lofi / hip hop, sad and nostalgic, and the bounce bed as trap / phonk,
   tense and energetic: usable, but not yet the bright joy a daizy-style reel wants. A real song is still better.
   A song: `studio.py music <slug> song.mp3 --from S` reads its beats, bars, sections, drop and stops
   (`tools/music.py`).
+
+## Finding a sound
+
+`tools/find_sfx.py` finds a sound the library does not have, listens to the candidates and keeps the best one:
+
+```
+python3 tools/find_sfx.py search "a quick vinyl record scratch" [--max 2.5]
+python3 tools/find_sfx.py take 1 record_scratch
+```
+
+- **search** asks Openverse (api.openverse.org) for CC0 sounds only (Freesound, Wikimedia and others), downloads
+  them into `cache/sfx_search/`, and ranks them with CLAP against your words, together with our own `assets/sfx`,
+  so you see whether we already have it. It writes `audition.wav`, the top five one after another: listen before
+  you take one. CLAP ranks by description; it is not an ear.
+- **take** checks the licence again on the sound's own page, trims the silence before it, sets its peak to −1 dBFS,
+  saves `assets/sfx/<key>.wav`, adds the credit row to `assets/sfx/CREDITS.md`, and records its alignment (a sound
+  that peaks late is a whoosh: `peak`) in `assets/sfx/added.json`, which the planner reads.
+- **rank** `"<words>" a.wav b.mp3 …` ranks any files you already have.
+- Openverse allows a few anonymous requests a minute; the tool waits when it is asked to.
+
+The split comes from a reel the user sent (library: Dg5miA1BVhn), which showed three tools: Openverse finds, Earshot
+listens and ranks, Real SFX (Clipwing, MIT) places and ducks. find_sfx.py does the first two with our own CLAP.
+The render's voice-safe levels and the mono check come from Real SFX's `--voice-safe` and `verify.py`.
 
 ## Checking a render
 
@@ -144,7 +175,8 @@ The numbers each style is held to (the library's medians and middle halves) are 
 - **measure** runs the library's analyser on the render and compares every number with the middle half of the
   library's reels in the same style: length, shot lengths, rapid cuts, whips, flashes, letterbox, saturation,
   contrast, warmth, tempo, cuts on hits, loudness, loudness range, VO pace. Outside the middle half is either a
-  choice or a fix.
+  choice or a fix. It also folds the mix and every effect to mono, as a phone speaker plays it: an effect whose
+  channels cancel is named.
 - **listen** runs `../edit-inspiration/tools/listen.py` on the render with our cuts, so the soundmap shows whether
   each cut has its sound.
 - **post** scores cover frames (sharpness, contrast, words; faces where OpenCV has its detector) and marks the
@@ -174,7 +206,8 @@ tools/footage.py          log the clips                        tools/grade.py   
 tools/music.py            a song's grid                        tools/text.py     the words on screen
 tools/score.py, dsp.py    the generated beds                   tools/measure.py  against the library
 tools/styles.json         the six styles                       tools/post.py     covers
-assets/fonts, assets/sfx  OFL fonts; CC0 sound effects (CREDITS.md)
+tools/find_sfx.py         find, rank and keep a CC0 sound
+assets/fonts, assets/sfx  OFL fonts; CC0 sound effects (CREDITS.md; added.json: sounds kept with find_sfx)
 projects/<slug>/          brief, script, shot list, post, edit.json; footage/ and build/ stay local
 render/<slug>/            renders, sheets, measure.md, listen/ (local)
 ```

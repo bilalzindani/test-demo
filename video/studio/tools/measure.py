@@ -19,6 +19,8 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+
+import numpy as np
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -95,6 +97,36 @@ def compare(summary: dict, bench: dict, style: str) -> tuple[list[str], list[str
     return lines, flags
 
 
+def mono_loss(x) -> float:
+    """dB lost when the two channels are summed to one, as a phone speaker does: 0 when they are the same,
+    about -3 when they are unrelated, far below when one cancels the other."""
+    import numpy as np
+    if x.ndim == 1 or not len(x):
+        return 0.0
+    st, mo = float((x ** 2).mean()), float((x.mean(1) ** 2).mean())
+    return round(10 * np.log10((mo + 1e-12) / (st + 1e-12)), 1)
+
+
+def mono_check(slug: str, tl: dict) -> list[str]:
+    """The mix and every effect folded to mono (an idea from the real-sfx skill: a sound whose channels cancel
+    is gone on a phone)."""
+    import soundfile as sf
+    d = ROOT / "render" / slug
+    if not (d / "mix.wav").exists():
+        return []
+    mix, sr = sf.read(d / "mix.wav", always_2d=True)
+    out = [f"- the mix loses {-mono_loss(mix)} dB in mono"]
+    if (d / "bus_sfx.wav").exists() and tl.get("sfx"):
+        fx, _ = sf.read(d / "bus_sfx.wav", always_2d=True)
+        bad = []
+        for c in tl["sfx"]:
+            seg = fx[max(0, int((c["t"] - 0.05) * sr)): int((c["t"] + 0.6) * sr)]
+            if len(seg) and np.abs(seg).max() > 1e-4 and mono_loss(seg) < -4.5:
+                bad.append(f"{c['key']} at {c['t']:.2f} s ({mono_loss(seg)} dB)")
+        out.append("- effects that cancel in mono: " + (", ".join(bad) if bad else "none"))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("slug")
@@ -132,6 +164,9 @@ def main():
         md += ["Outside the middle half:", "", *[f"- {f}" for f in flags], ""]
     else:
         md += ["Every number sits in the middle half of the library's reels for this style.", ""]
+    mono = mono_check(a.slug, tl)
+    if mono:
+        md += ["Mono (what a phone speaker plays):", "", *mono, ""]
     (ROOT / "render" / a.slug / "measure.md").write_text("\n".join(md))
     print("\n".join(md))
     print(f"metrics → {out.relative_to(ROOT.parent)} · comparison → render/{a.slug}/measure.md")

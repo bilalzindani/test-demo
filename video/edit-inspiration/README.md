@@ -11,6 +11,7 @@ and measured. The numbers say how fast and how loud. The notes say what the edit
 | [@daizyywho](https://www.instagram.com/daizyywho) | joyful, colourful lifestyle and brand edits: stickers, sparkles, the beat | 40 |
 | [@versionzeromedia](https://www.instagram.com/versionzeromedia) | the best story scripts: business stories over archive, italic serif, red key word | 40 |
 | [@founded](https://www.instagram.com/founded) | founder money stories: moody B-roll, archive on black, red chapter cards | 40 |
+| [@artem.novitckii](https://www.instagram.com/reel/Dg5miA1BVhn/) | one reel, sent for the sound tools it shows (Openverse, Earshot, Real SFX); relevance 2, outside the benchmarks | 1 |
 
 Start with:
 
@@ -86,6 +87,11 @@ Limits, measured on a control:
   a dozen "record scratch" hits. These are consonants that leak into the music stems. Hits drowned by the voice
   (4 dB or more) are now left out.
 - **CLAP still names some notes of the music bed** "ding", "cash" or "pop".
+- **Quiet effects under a loud voice are invisible.** On Dg5miA1BVhn, whose card changes carry soft hits under the
+  voice, it found none: the separation put them in the voice stem and the leak filter set the rest aside. "No
+  effects" can mean well-mixed effects; check the cuts against the hits in `cache/frames/<code>/read.md`.
+- **Genre words are a mood.** It heard a licensed Tame Impala song (lohit) as tense drill. The scrape's
+  `musicInfo` names licensed songs.
 - So read effect counts as an upper bound, and a label as "a short sound" unless the soundmap agrees. The music
   readings (tempo, sections, drop, stops, genre and mood) and the voice-over-music balance are the reliable part.
 

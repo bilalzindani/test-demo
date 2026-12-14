@@ -65,6 +65,11 @@ SFX_OVER = {"whoosh_passby": 2, "whoosh_transition": 1, "whoosh_light": -1, "swo
             "impact": 1, "remotion_whip": 1, "swipe_throw": 0, "bell_thin": -4, "remotion_mouse_click": -6, "kenney_tick_002": -6}
 SFX_ALIGN = {"whoosh_passby": "peak", "whoosh_transition": "peak", "whoosh_light": "peak", "swoosh_soft_c": "peak",
              "swipe_fast": "peak", "reverse_swell": "end", "riser_short": "end", "riser_subtle": "end", "magic_whoosh": "end"}
+# sounds added with tools/find_sfx.py take: their alignment and level come from assets/sfx/added.json
+_ADDED = Path(__file__).resolve().parent.parent / "assets/sfx/added.json"
+for _k, _m in (json.loads(_ADDED.read_text()) if _ADDED.exists() else {}).items():
+    SFX_ALIGN.setdefault(_k, _m.get("align", "onset"))
+    SFX_OVER.setdefault(_k, _m.get("over", -2))
 
 
 def style_of(spec: dict) -> dict:
@@ -421,7 +426,8 @@ def plan(slug: str) -> dict:
             fx.append({"kind": "shake", "at": drop, "dur": 0.5, "amp": 0.022, "why": "the drop"})
         if st["cuts"].get("drop") == "flash":
             fx.append({"kind": "flash", "at": drop, "dur": 0.22, "why": "the drop"})
-        if stop and st["sfx"].get("black") and st["cuts"].get("stop") in ("black", "card"):
+        if stop and st["sfx"].get("black") and st["cuts"].get("stop") in ("black", "card") \
+                and st["sfx"]["black"] not in st["sfx"].get("drop", []):  # the same boom twice would just be louder
             sfx.append({"key": st["sfx"]["black"], "t": drop, "align": "end", "gain": SFX_GAIN.get(st["sfx"]["black"], -9), "why": "into the drop"})
         if music.get("file") and not str(music["file"]).endswith(".wav") or (spec.get("music") or {}).get("file"):
             b0 = next((s["start"] for s in grid["sections"] if s["end"] >= drop - 0.05 and s["energy"] == "mid"), None)
@@ -531,7 +537,8 @@ def plan(slug: str) -> dict:
     for c in spec.get("sfx", []):
         sfx.append({"key": c["key"], "t": round(at_of(c["at"]) + float(c.get("offset", 0)), 4),
                     "align": c.get("align", SFX_ALIGN.get(c["key"], "onset")), "gain": SFX_GAIN.get(c["key"], -10),
-                    "over": c.get("over", SFX_OVER.get(c["key"], -2)), "why": c.get("why", "set in the spec")})
+                    "over": c.get("over", SFX_OVER.get(c["key"], -2)), "why": c.get("why", "set in the spec"),
+                    "voice_safe": c.get("voice_safe", True)})
     for c in sfx:
         c.setdefault("over", SFX_OVER.get(c["key"], -2))
 
@@ -553,6 +560,7 @@ def plan(slug: str) -> dict:
         "shots": shots, "transitions": trans, "fx": fx, "text": sorted(text, key=lambda x: x["start"]),
         "sfx": sorted(sfx, key=lambda x: x["t"]), "music": music, "voice": voice, "duck": duck,
         "music_under_voice_db": st.get("music_under_voice_db", -12), "end": spec.get("end"), "notes": notes,
+        "sfx_under_voice_db": spec.get("sfx_under_voice_db", st.get("sfx_under_voice_db", 6.0)),
     }
     (proj / "build" / "timeline.json").write_text(json.dumps(tl, indent=1))
     return tl

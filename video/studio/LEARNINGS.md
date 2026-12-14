@@ -27,7 +27,8 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
 - **Time past the music's last beat runs free.** The end card was snapped back onto the beat grid and cut 2 s short.
   `snap()` leaves times past the grid alone.
 - **One sound per moment.** The stop got its reverse swell twice (once as a transition, once as the drop's lead-in).
-  The planner now skips the transition sound at the stop.
+  The planner now skips the transition sound at the stop. The same happened at the archive drop: a boom on the drop
+  and the same boom "into the drop", stacked 6 dB louder. The lead-in is now skipped when it is the drop's own sound.
 - **Voice-led cuts land on the words.** Each shot starts 60 ms before the first word of its `say` phrase, so the
   picture changes as the sentence does. Text cues use `say:<phrase>` for the same reason, instead of seconds that
   break when the voice is re-recorded.
@@ -44,6 +45,14 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
   The two most played voice-led reels in the library keep the music only 4–5 dB under the voice and hardly duck
   between phrases. The mix now measures the voice's speaking level and sets the music `music_under_voice_db` below
   it (essay and archive −8, founder −12), and the render prints the result.
+- **Effects stay under the voice, not over it.** Riding an effect against the whole bed put it level with the voice
+  when it landed mid-sentence, because the voice was the loudest thing there. An effect that overlaps speech is now
+  held at least 6 dB under the voice, measured on the voice track word by word (the idea is Real SFX's
+  `--voice-safe`; the reel that showed it, Dg5miA1BVhn, keeps its own effects about 6.6 dB under). The steel-story
+  drop boom landed under "Credit the Blender Foundation" and is now held under the words; the render names it and
+  says to move it into a pause if it should hit.
+- **Check the mix in mono.** Phones play one speaker. `measure` folds the mix and each effect to mono; none of our
+  33 effects cancel (the widest, a stereo pass-by, loses 2.9 dB).
 - **Leave headroom for the encode.** A −1 dBTP limiter came out at −0.5 dBTP after AAC. The ceiling is −1.5.
 - **Two passes to the loudness target.** One pass of gain then limiting lands under target, because the limiter
   takes some away. So the mix goes gain → limit → gain → limit.
@@ -55,6 +64,12 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
 - **The listener has a measured blind spot.** On a render with one known effect under a voice, listen.py reported a
   dozen "record scratch" hits: consonants leaking into the music stems. It now leaves out hits that the voice drowns
   by 4 dB or more. CLAP still calls some notes of the bed "ding" or "pop", so effect counts are an upper bound.
+- **Quiet effects under a loud voice are invisible to it.** On Dg5miA1BVhn, whose card changes carry soft hits under
+  the voice, listen.py found no effects at all: the separation put them in the voice stem, and the leak filter set
+  aside all 88 hits it did see (27–55 dB under the voice). About 10 of the 15 cuts had one within 0.12 s. A reel with
+  "no effects" may have well-mixed ones.
+- **CLAP's genre words are a mood.** It heard lohit's licensed Tame Impala song as tense drill. Check the scrape's
+  `musicInfo` before calling a bed a genre.
 - **Our own render is the control.** Whenever a tool's reading of the library looks surprising, run it on a studio
   render, where the truth is known (timeline.json lists every cut and every cue).
 

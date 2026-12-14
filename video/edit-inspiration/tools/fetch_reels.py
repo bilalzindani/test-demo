@@ -15,6 +15,7 @@ import json
 import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -24,19 +25,30 @@ RAW = ROOT / "cache/raw"
 UA = {"User-Agent": "Mozilla/5.0"}
 
 
+def mirrors(url: str) -> list[str]:
+    """The link as given, then the same path on Instagram's main CDN host. A regional host
+    (instagram.f<pop>.fna.fbcdn.net) is sometimes unreachable from here while the main one serves the file."""
+    host = urllib.parse.urlsplit(url).hostname or ""
+    alt = "scontent.cdninstagram.com"
+    if host.endswith(".fbcdn.net") or (host.endswith(".cdninstagram.com") and host != alt):
+        return [url, url.replace(host, alt, 1)]
+    return [url]
+
+
 def fetch(job):
     url, out = job
     if out.exists() and out.stat().st_size > 10_000:
         return out, "cached"
     for attempt in range(4):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
-                data = r.read()
-            out.write_bytes(data)
-            return out, f"{len(data) / 1e6:.1f} MB"
-        except Exception as e:  # noqa: BLE001
-            err = e
-            time.sleep(3 * (attempt + 1))
+        for u in mirrors(url):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=120) as r:
+                    data = r.read()
+                out.write_bytes(data)
+                return out, f"{len(data) / 1e6:.1f} MB"
+            except Exception as e:  # noqa: BLE001
+                err = e
+        time.sleep(3 * (attempt + 1))
     return out, f"FAILED {err}"
 
 

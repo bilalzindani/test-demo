@@ -75,14 +75,18 @@ Fill in `shotlist.md` so that someone else could film it:
    - voice-led: a `say` phrase per shot
    - text cues at `beat:N`, `drop`, `say:<phrase>` or `shot:N`
    - with no licensed song, a generated bed (`"music": {"generate": …}`) or `studio.py music <slug> song.mp3 --from S`
+   - a sound `assets/sfx` does not have: `python3 tools/find_sfx.py search "<what it sounds like>"`, listen to its
+     `audition.wav` (or have the user listen), then `take <#> <key>`. CC0 only; the credit is written for you
+   - big hits (boom, impact) in the pauses: over speech every effect is held 6 dB under the voice, and the render
+     names any that end up buried
 4. `studio.py reframe <slug>`, then **look at** `render/<slug>/reframe.jpg` and fix `x` until every face is in the
    box.
 5. `studio.py draft <slug>`, then **look at** every `render/<slug>/sheet_NN.jpg`, and at full-size frames
    (`ffmpeg -ss T -i render/<slug>/<slug>_draft.mp4 -frames:v 1 f.jpg`) of the hook, the drop and every text cue.
    Fix what you see before the final.
 6. `studio.py render <slug>`, then `measure` and `listen`. **Read** `measure.md`: everything outside the middle half
-   is either a choice you can name or something to fix. **Look at** `listen/soundmap.png`: every cue audible, the
-   voice clear, nothing buried.
+   is either a choice you can name or something to fix, and its mono lines must name no effect. **Look at**
+   `listen/soundmap.png`: every cue audible, the voice clear, nothing buried.
 
 ## 5. Post
 

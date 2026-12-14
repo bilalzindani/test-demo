@@ -2,7 +2,8 @@
 # contact sheets, the measured numbers, the transcript) - the numbers say how fast, the notes say what and why.
 # Fields:
 #   title, category (creator-story | video-essay | mini-doc | founder-story | kinetic-edit | client-edit | podcast-clip |
-#     cinematic-broll | brand-collab | fashion | lifestyle | bts | bts-vlog | comedy | sound-design | agency-ad | motion-design),
+#     cinematic-broll | brand-collab | fashion | lifestyle | bts | bts-vlog | comedy | sound-design | agency-ad | motion-design |
+#     tool-explainer),
 #   relevance (1-5 for video editing; motion design and single held shots score low),
 #   styles [the studio styles it teaches: kinetic, essay, joy, archive, founder, cinematic],
 #   summary, structure, look (grade and colour), type, transitions, sound, steal [moves worth reusing],
@@ -1671,3 +1672,23 @@ Dd0aMfrzLwP:
   styles: [joy]
   summary: Not watched - the video link had expired before it could be downloaded, so there are no frames or numbers. Caption and song only.
   metrics_ok: false
+
+# ───────────────────────────── @artem.novitckii ─────────────────────────────
+# One reel, sent for the sound tools it shows, not as a channel to follow. What the studio took from the tools is in
+# video/studio: tools/find_sfx.py (find + listen), voice-safe effect levels in the render, the mono check in measure.
+
+Dg5miA1BVhn:
+  title: '"3 GitHub tools that turn Claude into a sound engineer" (sent for its sound tools)'
+  category: tool-explainer
+  relevance: 2
+  styles: [founder]
+  summary: A 44 s tool round-up. Each tool gets a dark card on the top half (a big white name, its GitHub repo, a short demo) over a webcam talking head in a green corner frame. 01 Openverse finds CC0 sounds, 02 Earshot ranks candidate clips against a description and can generate one, 03 Real SFX finds the moments, puts each sound on its frame and turns the effects down under the voice. Fast VO, 211 wpm.
+  structure: The claim over all three logos → tool 01 finds → tool 02 listens and ranks → tool 03 places and ducks → one prompt that sets them up → "comment SOUND"
+  look: Near-black UI cards, one accent colour per tool (yellow, green, orange-red); the webcam half is ungraded
+  type: Big white sans names with an "01 / 02 / 03 tool" counter; small burned-in captions on the seam between the halves
+  transitions: Hard cuts on every card change (16 shots, a change every 2.8 s), a few soft pushes inside a card
+  sound: A quiet sad, drill-like bed (157 BPM, D minor). About 10 of the 15 card changes carry a soft hit, kept well under the voice, the voice-safe mix the reel itself shows (effects "-6.6 dB avg" on its own card). listen.py could not label them. Under a voice this loud and close, the separation sweeps them into the voice stem, and the leak filter sets them aside (88 hits, 27-55 dB under the voice).
+  steal:
+    - A counter on each card ("01 tool") so a list reads as progress
+    - One accent colour per item
+    - A soft hit on every card change, under the voice rather than over it

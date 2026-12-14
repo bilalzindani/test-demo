@@ -98,5 +98,5 @@ has turned before the words do.
   black promises a series. A borrowed clip needs a credit and carries a rights risk; our own version should shoot
   its own answer.
 - **The cuts follow the voice, not the beat:** 22% of changes land on a sound hit, about chance (20.5%). The bed is a
-  tense drill beat (161.5 BPM, C minor); record scratches (6) and glitches (5) sit on the collage flashes, and the
-  voice runs at 145 wpm.
+  licensed song (Tame Impala, "Loser") that listen.py hears as tense and drill-like (161.5 BPM, C minor). Record
+  scratches (6) and glitches (5) sit on the collage flashes, and the voice runs at 145 wpm.
