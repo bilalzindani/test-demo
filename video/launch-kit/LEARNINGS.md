@@ -209,6 +209,13 @@ everything you see and hear around them changes from film to film:
 - **Check the accent on every floor of the look.** Each look has its own floors (paper, ink fields, colour blocks),
   and an accent that reads on one can vanish on the next. Read the stills before the draft:
   `python3 tools/kit.py <slug> stills 3 9.5 14 20 …`.
+- **Grid cuts must finish whole, and their edge sits outside the scene.** The `pixel` and `dots` cuts give each cell
+  its own threshold. Spread the thresholds so every cell is fully on when the cut ends, or the last cells snap in
+  on one frame. Draw the leading band of signal-colour cells as its own layer between the two scenes: inside the
+  incoming scene it would be clipped away and scaled by the scene's slow push, and the cells would no longer line up.
+- **Frame where the word lands, not the word in motion.** The `select` frame is drawn around the word's final box,
+  outside its entrance. Inside a `mask` entrance it would be clipped, and inside a `slam` it would shake with the word.
+  On the accent floor its stroke turns to ink, like every accent there.
 
 | Look | Feels | Suits |
 |---|---|---|
@@ -233,3 +240,9 @@ The looks and the new motion were designed for this kit and written in our own w
   Apache-2.0), a catalogue of shot techniques. Its transition and typography categories shaped the cuts (bottom push,
   wipes, page turns, print textures, glitch) and the entrances and accents (typewriter, type entrances, marker
   underline). The kit's versions are our own implementations.
+- **motion-remix** by MaksZeD ([github.com/MaksZeD/motion-remix](https://github.com/MaksZeD/motion-remix), MIT), a
+  frame-exact Python rebuild of one motion-design study. It is a single fixed film, not a generator, and its `art/`
+  folder was traced from someone else's video, so nothing of it is used here. Three of its techniques became options:
+  the `pixel` cut (tiles switching on in a jittered staircase), the `dots` cut (a dot matrix whose discs grow until
+  they merge), and the `select` accent (a selection frame with square handles, as when a layer is picked in a design
+  tool). Each cut leads with a band of cells in the signal colour. The code is ours.

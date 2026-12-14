@@ -13,15 +13,18 @@ loadFonts();
 /*
  * The whole film, driven by one timeline (tools/plan.py writes it from a spec and its voice take) and drawn in
  * the timeline's look (tools/looks.json). Layers, back to front: each scene in its own window over its own ground,
- * arriving by the look's cut (a hard cut, an expand out of a card, a knife wipe, a stamp, a glitch, a push or a
- * page slide) · the camera punch-ins · grain, scanlines and vignette · the mix.
+ * arriving by the look's cut (a hard cut, an expand out of a card, a knife wipe, a stamp, a glitch, a push, a
+ * page slide, a staircase of pixel tiles or a halftone of growing dots) · the camera punch-ins · grain, scanlines and
+ * vignette · the mix.
  */
 
 const XF = 0.35; // soft crossfade length
 const OWN_CAMERA = new Set(["reveal", "triple", "cta"]);
 /** How long each kind of cut takes, and which ones keep the outgoing scene underneath while they run. */
-const CUT_D: Record<Look["cut"], number> = { blur: 0, expand: 0.22, wipe: 0.24, stamp: 0.18, glitch: 0.1, push: 0.3, slide: 0.32 };
-const UNDER = new Set<Look["cut"]>(["expand", "wipe", "push", "slide"]);
+const CUT_D: Record<Look["cut"], number> = { blur: 0, expand: 0.22, wipe: 0.24, stamp: 0.18, glitch: 0.1, push: 0.3, slide: 0.32, pixel: 0.3, dots: 0.36 };
+const UNDER = new Set<Look["cut"]>(["expand", "wipe", "push", "slide", "pixel", "dots"]);
+/** Cuts that reveal the next scene through a grid of cells, led by a band of cells in the signal colour. */
+const TILED = new Set<Look["cut"]>(["pixel", "dots"]);
 const precise = Easing.bezier(0.7, 0, 0.2, 1);
 
 type Win = { b: Beat; follow: Beat[]; from: number; to: number; softIn: boolean; softOut: boolean };
@@ -65,10 +68,62 @@ const cutIn = (cut: Look["cut"], p: number): { transform?: string; clipPath?: st
       return { transform: `translateY(${(1 - ease.inOut(p)) * 1080}px)` };
     case "slide":
       return { transform: `translateX(${(1 - ease.out(p)) * 1920}px)` };
+    case "pixel":
+    case "dots":
+      return { clipPath: `path('${cells(cut, p, 0)}')` };
     default:
       return {};
   }
 };
+
+/*
+ * The tiled cuts. A grid of cells, each with its own threshold: a diagonal staircase from the lower left with a
+ * little jitter, so the edge reads as steps rather than a line. pixel: a square cell switches on whole when p passes
+ * its threshold. dots: a disc grows from the cell's centre until neighbours merge (a halftone that fills in). The
+ * band just ahead of the edge is drawn first in the signal colour (TileFront), so the cut has a leading edge.
+ * Learned from the tile and dot-matrix transitions in motion-remix (MaksZeD, MIT); the code is ours.
+ */
+const CELL = { pixel: 60, dots: 54 } as const;
+const cellGrid = (cut: "pixel" | "dots") => {
+  const c = CELL[cut];
+  const cols = Math.ceil(1920 / c);
+  const rows = Math.ceil(1080 / c);
+  const out: { x: number; y: number; th: number }[] = [];
+  for (let j = 0; j < rows; j++)
+    for (let i = 0; i < cols; i++) {
+      const diag = (i / (cols - 1)) * 0.62 + ((rows - 1 - j) / (rows - 1)) * 0.38;
+      out.push({ x: i * c, y: j * c, th: diag * 0.78 + rand(i * 131 + j * 17 + (cut === "dots" ? 7 : 0)) * 0.12 });
+    }
+  return out;
+};
+const GRIDS = { pixel: cellGrid("pixel"), dots: cellGrid("dots") };
+/** The union of the cells shown at progress p (shifted ahead by `lead`), as an SVG path in frame pixels. */
+const cells = (cut: Look["cut"], p: number, lead: number): string => {
+  if (cut !== "pixel" && cut !== "dots") return "";
+  const c = CELL[cut];
+  // thresholds are spread over [0, 1 - span], so every cell is fully on at p = 1 and the clip can drop without a jump
+  const span = cut === "pixel" ? 0.1 : 0.24;
+  const parts: string[] = [];
+  for (const g of GRIDS[cut]) {
+    const th = (g.th / 0.9) * (1 - span);
+    if (cut === "pixel") {
+      if (p + lead >= th + span) parts.push(`M${g.x} ${g.y}h${c}v${c}h${-c}Z`);
+    } else {
+      const k = Math.min(1, Math.max(0, (p + lead - th) / span));
+      if (k <= 0) continue;
+      const r = (k * c * 0.74).toFixed(1);
+      const cx = g.x + c / 2;
+      const cy = g.y + c / 2;
+      parts.push(`M${(cx - Number(r)).toFixed(1)} ${cy}a${r} ${r} 0 1 0 ${2 * Number(r)} 0a${r} ${r} 0 1 0 ${-2 * Number(r)} 0Z`);
+    }
+  }
+  return parts.length ? parts.join("") : "M0 0Z";
+};
+
+/** The leading band of a tiled cut, in the incoming floor's signal colour (`vars`), under the incoming scene. */
+const TileFront: React.FC<{ cut: Look["cut"]; p: number; vars: React.CSSProperties }> = ({ cut, p, vars }) => (
+  <AbsoluteFill style={{ ...vars, background: "var(--accent-solid)", clipPath: `path('${cells(cut, p, cut === "dots" ? 0.14 : 0.07)}')`, pointerEvents: "none" }} />
+);
 
 /** The outgoing scene, still underneath, while the next one cuts in. */
 const cutOut = (cut: Look["cut"], p: number): { transform?: string; filter?: string } => {
@@ -119,6 +174,7 @@ export const Launch: React.FC<Timeline> = (tl) => {
               const push = OWN_CAMERA.has(w.b.scene) ? 1 : 1 + look.push * Math.min(1, Math.max(0, (t - w.from) / Math.max(1, w.to - w.from)));
               const filters = [blur > 0.05 ? `blur(${blur}px)` : "", cin.filter ?? "", cout.filter ?? ""].filter(Boolean).join(" ");
               const glitching = hardIn && look.cut === "glitch" && t < w.from + D;
+              const front = hardIn && TILED.has(look.cut) && t < w.from + D;
               const body = (
                 <>
                   {w.b.floor !== "own" ? <Ground t={t} floor={w.b.floor} since={t - w.from} index={i} label={tl.product} /> : null}
@@ -126,8 +182,9 @@ export const Launch: React.FC<Timeline> = (tl) => {
                 </>
               );
               return (
+                <React.Fragment key={i}>
+                {front ? <TileFront cut={look.cut} p={Math.min(1, (t - w.from) / D)} vars={floorVars(w.b.floor === "own" ? "dark" : w.b.floor, tl.palette, look)} /> : null}
                 <AbsoluteFill
-                  key={i}
                   style={{
                     ...floorVars(w.b.floor === "own" ? "dark" : w.b.floor, tl.palette, look),
                     opacity: o,
@@ -141,6 +198,7 @@ export const Launch: React.FC<Timeline> = (tl) => {
                   {glitching ? <Glitch t={t} seed={i} /> : null}
                   {hardIn && look.cut === "wipe" && t < w.from + D ? <WipeEdge p={precise(Math.min(1, (t - w.from) / D))} color={tl.palette.a1} /> : null}
                 </AbsoluteFill>
+                </React.Fragment>
               );
             })}
           </AbsoluteFill>

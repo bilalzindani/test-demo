@@ -121,6 +121,9 @@ const AccentWord: React.FC<{ look: Look; text: string; t: number; s0: number; si
         </span>
       );
     }
+    case "select":
+      // the word stays in the floor's colour; Words draws the selection frame around where it lands
+      return <span>{text}</span>;
     case "scramble": {
       const q = tw(t, [s0, s0 + 0.55], [0, 1], (x) => x);
       return (
@@ -153,6 +156,55 @@ const AccentWord: React.FC<{ look: Look; text: string; t: number; s0: number; si
       );
     }
   }
+};
+
+/*
+ * The "select" accent: the word gets picked like a layer in a design tool. A hairline frame in the signal colour
+ * with a faint fill snaps onto the word's final place, then four square handles pop at the corners. It frames where
+ * the word lands, not the word in motion, so it sits outside the entrance (and outside a mask's clip).
+ * Learned from the selection handles in motion-remix (MaksZeD, MIT); the code is ours.
+ */
+const SelectFrame: React.FC<{ t: number; s0: number; size: number; settle: number }> = ({ t, s0, size, settle }) => {
+  const q = tw(t, [s0 + settle, s0 + settle + 0.12], [0, 1], ease.out);
+  if (q <= 0) return null;
+  const k = spr(t, s0 + settle + 0.08, { stiffness: 420, damping: 16 });
+  const sw = Math.max(2, Math.round(size * 0.026));
+  const hs = Math.max(9, Math.round(size * 0.12));
+  return (
+    <span
+      style={{
+        position: "absolute",
+        left: "-0.1em",
+        right: "-0.1em",
+        top: "0.08em",
+        bottom: "0.02em",
+        border: `${sw}px solid var(--accent-solid)`,
+        opacity: q,
+        transform: `scale(${1.05 - 0.05 * q})`,
+        pointerEvents: "none",
+      }}
+    >
+      <span style={{ position: "absolute", inset: 0, background: "var(--accent-solid)", opacity: 0.1 }} />
+      {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y]) => (
+        <span
+          key={`${x}${y}`}
+          style={{
+            position: "absolute",
+            left: x ? undefined : -hs / 2 - sw / 2,
+            right: x ? -hs / 2 - sw / 2 : undefined,
+            top: y ? undefined : -hs / 2 - sw / 2,
+            bottom: y ? -hs / 2 - sw / 2 : undefined,
+            width: hs,
+            height: hs,
+            background: "#FFFFFF",
+            border: `${sw}px solid var(--accent-solid)`,
+            boxSizing: "border-box",
+            transform: `scale(${k})`,
+          }}
+        />
+      ))}
+    </span>
+  );
 };
 
 /** Kinetic headline: every word arrives exactly when it is spoken, in the look's manner. Colours come from the
@@ -233,9 +285,18 @@ export const Words: React.FC<Props> = ({
         const span = (
           <span style={{ display: "inline-block", color: dim.includes(i) ? "var(--fg-dim)" : "var(--fg)", ...a.css }}>{content}</span>
         );
+        const placed = a.mask ? <span style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", padding: "0.06em 0.04em 0.16em", margin: "-0.06em -0.04em -0.16em" }}>{span}</span> : span;
         return (
           <React.Fragment key={i}>
-            {a.mask ? <span style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", padding: "0.06em 0.04em 0.16em", margin: "-0.06em -0.04em -0.16em" }}>{span}</span> : span}
+            {isAccent && !custom && look.accent === "select" ? (
+              <span style={{ position: "relative", display: "inline-block", verticalAlign: a.mask ? "bottom" : undefined }}>
+                {placed}
+                {/* snap on once the word has landed: a springy entrance overshoots its box for a moment */}
+                <SelectFrame t={t} s0={s0} size={size} settle={look.enter === "pop" || look.enter === "slam" ? 0.3 : 0.12} />
+              </span>
+            ) : (
+              placed
+            )}
             {j < words.length - 1 ? (breakAfter.includes(i) ? <br /> : " ") : null}
           </React.Fragment>
         );

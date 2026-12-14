@@ -1,5 +1,5 @@
 {
-  "_doc": "Looks: whole visual and sonic styles for a film. A spec picks one with \"style\": \"swiss\", or mixes: {\"look\": \"swiss\", \"accent\": \"box\", \"score\": \"pop\"} (any key below can be overridden). tools/director.py picks a look and overrides that recent films have not used. Fields: floors (which floor each part of the arc gets: penny | stage | paper | print | blocks), palette.mode (how the brand palette is turned into this look's colours: brand | stage | signal | riso | hud | blocks), ground (the floor renderer), font (head: headlines, sans: UI, accent, mono), enter (how words arrive: blur | light | mask | slam | type | pop), accent (how the accent word is set: serif | signal | box | underline | double | scramble), cut (what a hard cut does: blur | expand | wipe | stamp | glitch | push | slide), mark (the product's mark: orb | tile | disc | stamp | reticle | ring), card (UI card treatment: glass | raised | flat | key | bracket | paper), reveal / payoff / end (the floors of those scenes), grain, vignette, glow (soft light fields, 0 = flat), push (slow drift per scene), punch (punch-in scale), score (the music preset in tools/audio.py), sfx (sound-effect swaps: kind → library sample or synth:<name>). Director fields: fit (product words that suit the look), reels (library style tags it pairs with), remix (alternatives that stay coherent, from which tools/director.py varies a film). The sources are credited in LEARNINGS.md; the descriptions are ours.",
+  "_doc": "Looks: whole visual and sonic styles for a film. A spec picks one with \"style\": \"swiss\", or mixes: {\"look\": \"swiss\", \"accent\": \"box\", \"score\": \"pop\"} (any key below can be overridden). tools/director.py picks a look and overrides that recent films have not used. Fields: floors (which floor each part of the arc gets: penny | stage | paper | print | blocks), palette.mode (how the brand palette is turned into this look's colours: brand | stage | signal | riso | hud | blocks), ground (the floor renderer), font (head: headlines, sans: UI, accent, mono), enter (how words arrive: blur | light | mask | slam | type | pop), accent (how the accent word is set: serif | signal | box | underline | double | scramble | select), cut (what a hard cut does: blur | expand | wipe | stamp | glitch | push | slide | pixel | dots), mark (the product's mark: orb | tile | disc | stamp | reticle | ring), card (UI card treatment: glass | raised | flat | key | bracket | paper), reveal / payoff / end (the floors of those scenes), grain, vignette, glow (soft light fields, 0 = flat), push (slow drift per scene), punch (punch-in scale), score (the music preset in tools/audio.py), sfx (sound-effect swaps: kind → library sample or synth:<name>). Director fields: fit (product words that suit the look), reels (library style tags it pairs with), remix (alternatives that stay coherent, from which tools/director.py varies a film). The sources are credited in LEARNINGS.md; the descriptions are ours.",
 
   "aurora": {
     "about": "Liquid light. A dark floor lit by a low aurora, pastel daylight floors for the walkthrough, an italic serif accent with a moving gradient, and a liquid orb for a mark. Warm, premium and friendly: the Penny look.",
@@ -54,7 +54,7 @@
     "sfx": {"pop": "synth:glass", "tick": "synth:glass", "ding": "synth:glass", "bloop": "synth:glass", "thud": "synth:thud"},
     "fit": ["developer", "api", "infrastructure", "cloud", "platform", "enterprise", "b2b", "workflow", "productivity", "meeting", "team", "saas"],
     "reels": ["dark", "black", "navy", "cinematic", "midnight", "slate", "ui-fragments", "dashboards", "glow-words"],
-    "remix": {"accent": ["signal", "scramble"], "cut": ["expand", "blur", "glitch"], "score": ["night", "synth"], "enter": ["light", "blur", "type"], "mark": ["tile", "reticle", "orb"]}
+    "remix": {"accent": ["signal", "scramble", "select"], "cut": ["expand", "blur", "glitch"], "score": ["night", "synth"], "enter": ["light", "blur", "type"], "mark": ["tile", "reticle", "orb"]}
   },
 
   "swiss": {
@@ -82,7 +82,7 @@
     "sfx": {"pop": "synth:clack", "tick": "synth:clack", "bloop": "synth:clack", "whoosh": "paper_slide_photo", "whooshSoft": "paper_on_paper", "swish": "paper_on_paper", "thud": "synth:thud"},
     "fit": ["design", "analytics", "agency", "data", "precision", "metrics", "dashboard", "report", "tool", "studio", "portfolio"],
     "reels": ["white", "black-white", "black-to-white", "minimal", "grid", "giant", "condensed", "poster", "bw", "guide", "swatch", "specimen"],
-    "remix": {"accent": ["signal", "box", "underline"], "cut": ["wipe", "push", "stamp"], "score": ["motorik", "pop", "night"], "enter": ["mask", "slam", "pop"], "mark": ["disc", "ring"]}
+    "remix": {"accent": ["signal", "box", "underline", "select"], "cut": ["wipe", "push", "stamp", "pixel"], "score": ["motorik", "pop", "night"], "enter": ["mask", "slam", "pop"], "mark": ["disc", "ring"]}
   },
 
   "riso": {
@@ -110,7 +110,7 @@
     "sfx": {"pop": "synth:stamp", "thud": "synth:stamp", "bloop": "synth:stamp", "whoosh": "paper_slide_photo", "whooshSoft": "paper_on_paper", "swish": "paper_on_paper"},
     "fit": ["creator", "community", "indie", "social", "newsletter", "writing", "music", "art", "event", "booking", "travel", "food", "podcast"],
     "reels": ["illustration", "texture", "dot", "sticker", "collage", "flat", "line-art", "line-draw", "orange", "character", "squiggle"],
-    "remix": {"accent": ["double", "box", "underline"], "cut": ["stamp", "push", "wipe"], "score": ["lofi", "pop", "keys"], "enter": ["slam", "pop", "mask"], "mark": ["stamp", "disc"]}
+    "remix": {"accent": ["double", "box", "underline"], "cut": ["stamp", "push", "wipe", "dots"], "score": ["lofi", "pop", "keys"], "enter": ["slam", "pop", "mask"], "mark": ["stamp", "disc"]}
   },
 
   "hud": {
@@ -138,7 +138,7 @@
     "sfx": {"pop": "synth:blip", "tick": "synth:blip", "click": "synth:blip", "bloop": "synth:blip", "chime": "synth:lock", "ding": "synth:lock", "notif": "synth:notif", "scan": "synth:scan"},
     "fit": ["security", "agent", "agents", "monitoring", "logs", "observability", "threat", "devops", "automation", "scraping", "data", "network"],
     "reels": ["hud", "dot-matrix", "mono", "grid", "neon", "typewriter", "node", "signal", "wireframe", "crt", "dot-network"],
-    "remix": {"accent": ["scramble", "signal", "box"], "cut": ["glitch", "wipe", "expand"], "score": ["synth", "night", "motorik"], "enter": ["type", "light", "mask"], "mark": ["reticle", "tile"]}
+    "remix": {"accent": ["scramble", "signal", "box"], "cut": ["glitch", "wipe", "expand", "pixel"], "score": ["synth", "night", "motorik"], "enter": ["type", "light", "mask"], "mark": ["reticle", "tile"]}
   },
 
   "block": {
@@ -166,7 +166,7 @@
     "sfx": {"pop": "pop_best_bubble", "whoosh": "swipe_fast", "thud": "synth:thud"},
     "fit": ["consumer", "social", "education", "learning", "kids", "marketplace", "shopping", "fitness", "game", "habit", "language", "dating"],
     "reels": ["colour", "block", "tiles", "giant-type", "giant", "cobalt", "yellow", "lime", "pastel-product", "sticker", "kinetic-type-heavy"],
-    "remix": {"accent": ["box", "signal", "double"], "cut": ["push", "wipe", "stamp"], "score": ["pop", "motorik", "lofi"], "enter": ["pop", "slam", "mask"], "mark": ["disc", "stamp"]}
+    "remix": {"accent": ["box", "signal", "double", "select"], "cut": ["push", "wipe", "stamp", "pixel"], "score": ["pop", "motorik", "lofi"], "enter": ["pop", "slam", "mask"], "mark": ["disc", "stamp"]}
   },
 
   "editorial": {
@@ -194,6 +194,6 @@
     "sfx": {"whoosh": "paper_slide_photo", "whooshSoft": "paper_on_paper", "swish": "paper_on_paper", "pop": "synth:clack", "tick": "synth:tick"},
     "fit": ["writing", "research", "legal", "health", "finance", "wealth", "consulting", "journal", "notes", "knowledge", "reading", "insurance"],
     "reels": ["serif", "cream", "terracotta", "warm", "beige", "book", "editorial", "sage", "olive", "photography"],
-    "remix": {"accent": ["underline", "serif", "signal"], "cut": ["slide", "blur", "wipe"], "score": ["keys", "lofi", "night"], "enter": ["blur", "mask", "light"], "mark": ["ring", "orb", "disc"]}
+    "remix": {"accent": ["underline", "serif", "signal"], "cut": ["slide", "blur", "wipe", "dots"], "score": ["keys", "lofi", "night"], "enter": ["blur", "mask", "light"], "mark": ["ring", "orb", "disc"]}
   }
 }

@@ -104,7 +104,8 @@ spec's `style`.
 | `editorial` | Cream paper, hairline rules, running head and folio, dark paper slips, ring mark | Instrument Serif, italic accent with a marker underline; page-slide cuts | `keys`: felt piano, brushes; paper foley |
 
 Overridable values: `enter` blur · light · mask · slam · type · pop; `accent` serif · signal · box · underline ·
-double · scramble; `cut` blur · expand · wipe · stamp · glitch · push · slide; `mark` orb · tile · disc · stamp ·
+double · scramble · select (a design-tool selection frame with corner handles); `cut` blur · expand · wipe · stamp ·
+glitch · push · slide · pixel (a staircase of square tiles) · dots (a halftone of growing discs); `mark` orb · tile · disc · stamp ·
 reticle · ring; `card` glass · raised · flat · key · bracket · paper; `score` bright · night · motorik · lofi · synth ·
 pop · keys (the scores are in `tools/audio.py`). A look's `remix` lists the alternatives the director may choose.
 

@@ -77,8 +77,8 @@ export type Look = {
   font: { head: string; sans: string; accent: string; mono: string; weight: number; tracking: number; accentItalic: boolean; accentScale: number; upper: boolean; size?: number };
   align: "center" | "left";
   enter: "blur" | "light" | "mask" | "slam" | "type" | "pop";
-  accent: "serif" | "signal" | "box" | "underline" | "double" | "scramble";
-  cut: "blur" | "expand" | "wipe" | "stamp" | "glitch" | "push" | "slide";
+  accent: "serif" | "signal" | "box" | "underline" | "double" | "scramble" | "select";
+  cut: "blur" | "expand" | "wipe" | "stamp" | "glitch" | "push" | "slide" | "pixel" | "dots";
   mark: "orb" | "tile" | "disc" | "stamp" | "reticle" | "ring";
   card: "glass" | "raised" | "flat" | "key" | "bracket" | "paper";
   reveal: Floor;
