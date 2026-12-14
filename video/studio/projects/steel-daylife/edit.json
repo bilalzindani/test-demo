@@ -1,0 +1,202 @@
+{
+ "slug": "steel-daylife",
+ "title": "A day in Amsterdam",
+ "format": "4:3",
+ "fps": 30,
+ "style": "daylife",
+ "_about": "The daylife style on stock footage (Tears of Steel, CC BY, Blender Foundation): every device of @callumajreid's 'A day in LONDON' and his lyric edit. The film's Amsterdam scenes stand in for a day in the city.",
+ "clips": {
+  "steel": "../../cache/stock/tears_of_steel_1080p.mov"
+ },
+ "music": {
+  "generate": "bounce",
+  "bpm": 140,
+  "bars": [
+   2,
+   4,
+   2,
+   1
+  ],
+  "seed": 2
+ },
+ "length": 13.71,
+ "shots": [
+  {
+   "clip": "steel",
+   "shot": 14,
+   "beats": 8,
+   "in": 0.2,
+   "x": 0.36,
+   "pops": {
+    "target": "tower",
+    "count": 1,
+    "skip": 3,
+    "pick": "largest"
+   },
+   "_shot": "title: the skyline, AMSTERDAM on the sky behind the tower; the tower pops, then the letters flash"
+  },
+  {
+   "clip": "steel",
+   "shot": 97,
+   "beats": 2,
+   "x": 0.3,
+   "pops": {
+    "target": "building",
+    "count": 1,
+    "pick": "largest"
+   }
+  },
+  {
+   "clip": "steel",
+   "shot": 57,
+   "beats": 1,
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 60,
+   "beats": 2,
+   "x": 0.4
+  },
+  {
+   "clip": "steel",
+   "shot": 54,
+   "beats": 1,
+   "x": 0.35
+  },
+  {
+   "clip": "steel",
+   "shot": 65,
+   "beats": 2,
+   "x": 0.4
+  },
+  {
+   "clip": "steel",
+   "shot": 45,
+   "beats": 4,
+   "in": 25.2,
+   "x": 0.62,
+   "pops": {
+    "target": "window",
+    "every": 0.5,
+    "count": 4
+   },
+   "silhouette": true,
+   "_shot": "the facade: windows light up one per half beat, then the next shot's people appear white"
+  },
+  {
+   "clip": "steel",
+   "shot": 42,
+   "beats": 2,
+   "x": 0.45,
+   "_shot": "the match: the three walkers where the silhouette was"
+  },
+  {
+   "burst": [
+    {
+     "clip": "steel",
+     "shot": 5,
+     "x": 0.5
+    },
+    {
+     "clip": "steel",
+     "shot": 40,
+     "x": 0.5
+    },
+    {
+     "clip": "steel",
+     "shot": 44,
+     "x": 0.5
+    },
+    {
+     "clip": "steel",
+     "shot": 51,
+     "x": 0.4
+    },
+    {
+     "clip": "steel",
+     "shot": 64,
+     "x": 0.6
+    },
+    {
+     "clip": "steel",
+     "shot": 91,
+     "x": 0.4
+    },
+    {
+     "clip": "steel",
+     "shot": 106,
+     "x": 0.5
+    },
+    {
+     "clip": "steel",
+     "shot": 114,
+     "x": 0.5
+    },
+    {
+     "clip": "steel",
+     "shot": 31,
+     "x": 0.5
+    }
+   ],
+   "beats": 2,
+   "frames": 3,
+   "_shot": "the burst: nine 3-frame shots with a click each, into the drop"
+  },
+  {
+   "clip": "steel",
+   "shot": 59,
+   "beats": 4,
+   "x": 0.4,
+   "_shot": "the drop: a held face, the lyric line beside it"
+  },
+  {
+   "clip": "steel",
+   "shot": 56,
+   "beats": 2,
+   "x": 0.45,
+   "tint": [
+    "#D7263D",
+    "#FF7EB6",
+    "#3A5BFF"
+   ],
+   "_shot": "the colour flip"
+  },
+  {
+   "clip": "steel",
+   "shot": 115,
+   "beats": 2,
+   "x": 0.45
+  }
+ ],
+ "text": [
+  {
+   "kind": "place",
+   "words": "Amsterdam",
+   "over": "A day in",
+   "at": 0.3,
+   "dur": 3.12,
+   "on": [
+    "sky"
+   ],
+   "flash": "beat:5",
+   "y": 0.27
+  },
+  {
+   "kind": "lyric",
+   "words": "the city *never* stops",
+   "at": "drop",
+   "x": 0.7,
+   "y": 0.42
+  },
+  {
+   "at": "shot:19",
+   "words": "Tears of Steel · Blender Foundation · CC BY 3.0",
+   "kind": "label",
+   "dur": 0.86,
+   "y": 0.93,
+   "size": 0.022
+  }
+ ],
+ "sfx": []
+}

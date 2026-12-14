@@ -42,7 +42,7 @@ TOOLS = ROOT / "tools"
 LIB = ROOT.parent / "edit-inspiration"
 PY = sys.executable
 STYLES = [k for k in json.loads((TOOLS / "styles.json").read_text()) if not k.startswith("_")]
-FORMAT_OF = {"kinetic": "9:16", "essay": "4:3", "joy": "9:16", "archive": "4:5", "founder": "9:16", "cinematic": "9:16"}
+FORMAT_OF = {"kinetic": "9:16", "essay": "4:3", "joy": "9:16", "archive": "4:5", "founder": "9:16", "cinematic": "9:16", "daylife": "4:3"}
 
 
 def run(*args, cwd=ROOT):

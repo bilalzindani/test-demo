@@ -11,6 +11,7 @@ and measured. The numbers say how fast and how loud. The notes say what the edit
 | [@daizyywho](https://www.instagram.com/daizyywho) | joyful, colourful lifestyle and brand edits: stickers, sparkles, the beat | 40 |
 | [@versionzeromedia](https://www.instagram.com/versionzeromedia) | the best story scripts: business stories over archive, italic serif, red key word | 40 |
 | [@founded](https://www.instagram.com/founded) | founder money stories: moody B-roll, archive on black, red chapter cards | 40 |
+| [@callumajreid](https://www.instagram.com/callumajreid) | two reels: day-in-a-city montages that pop objects white on the beat and put the title behind the foreground; a lyric edit in big script words | 2 |
 | [@artem.novitckii](https://www.instagram.com/reel/Dg5miA1BVhn/) | one reel, sent for the sound tools it shows (Openverse, Earshot, Real SFX); relevance 2, outside the benchmarks | 1 |
 
 Start with:

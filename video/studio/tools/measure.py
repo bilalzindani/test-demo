@@ -162,6 +162,9 @@ def main():
           "(relevance 3+, originals only, clean footage)", "", *rows, ""]
     if flags:
         md += ["Outside the middle half:", "", *[f"- {f}" for f in flags], ""]
+    elif bench.get("n", 0) < 4:
+        md += [f"Only {bench.get('n', 0)} library reels teach {style}: there is no middle half yet, so read the medians as a "
+               "direction, not a range. Add reels in this style to the library to firm them up.", ""]
     else:
         md += ["Every number sits in the middle half of the library's reels for this style.", ""]
     mono = mono_check(a.slug, tl)

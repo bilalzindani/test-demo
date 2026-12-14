@@ -3,134 +3,135 @@
  "creators": [
   "_campstudios",
   "artem.novitckii",
+  "callumajreid",
   "daizyywho",
   "founded",
   "lohitvisuals",
   "versionzeromedia"
  ],
- "count": 174,
+ "count": 176,
  "benchmarks": {
   "all": {
-   "n": 103,
+   "n": 105,
    "duration_s": {
-    "median": 60.67,
-    "p25": 28.44,
-    "p75": 78.36,
-    "n": 103
+    "median": 58.05,
+    "p25": 25.82,
+    "p75": 78.295,
+    "n": 105
    },
    "avg_shot_s": {
     "median": 1.01,
-    "p25": 0.84,
-    "p75": 1.57,
-    "n": 103
+    "p25": 0.835,
+    "p75": 1.55,
+    "n": 105
    },
    "median_shot_s": {
-    "median": 0.81,
+    "median": 0.8,
     "p25": 0.67,
-    "p75": 1.37,
-    "n": 103
+    "p75": 1.335,
+    "n": 105
    },
    "shot_p10_s": {
     "median": 0.33,
     "p25": 0.17,
-    "p75": 0.58,
-    "n": 103
+    "p75": 0.565,
+    "n": 105
    },
    "shot_p90_s": {
     "median": 1.81,
     "p25": 1.5,
-    "p75": 2.97,
-    "n": 103
+    "p75": 2.91,
+    "n": 105
    },
    "rapid_share": {
-    "median": 0.196,
-    "p25": 0.067,
-    "p75": 0.316,
-    "n": 103
+    "median": 0.197,
+    "p25": 0.069,
+    "p75": 0.318,
+    "n": 105
    },
    "first_half_shot_s": {
     "median": 0.8,
     "p25": 0.67,
-    "p75": 1.65,
-    "n": 103
+    "p75": 1.56,
+    "n": 105
    },
    "second_half_shot_s": {
     "median": 0.83,
-    "p25": 0.72,
-    "p75": 1.2,
-    "n": 95
+    "p25": 0.705,
+    "p75": 1.195,
+    "n": 97
    },
    "whips_per_10s": {
-    "median": 3.08,
-    "p25": 2.13,
-    "p75": 4.56,
-    "n": 103
+    "median": 3.06,
+    "p25": 1.89,
+    "p75": 4.555,
+    "n": 105
    },
    "flashes_per_10s": {
     "median": 0.12,
     "p25": 0.0,
-    "p75": 0.45,
-    "n": 103
+    "p75": 0.44,
+    "n": 105
    },
    "letterbox_share": {
     "median": 0.0,
     "p25": 0.0,
-    "p75": 0.029,
-    "n": 103
+    "p75": 0.03,
+    "n": 105
    },
    "saturation": {
-    "median": 0.348,
-    "p25": 0.29,
-    "p75": 0.428,
-    "n": 103
+    "median": 0.351,
+    "p25": 0.291,
+    "p75": 0.438,
+    "n": 105
    },
    "contrast": {
-    "median": 0.858,
-    "p25": 0.781,
-    "p75": 0.934,
-    "n": 103
+    "median": 0.856,
+    "p25": 0.78,
+    "p75": 0.933,
+    "n": 105
    },
    "warmth": {
-    "median": 0.066,
-    "p25": 0.031,
-    "p75": 0.123,
-    "n": 103
+    "median": 0.065,
+    "p25": 0.028,
+    "p75": 0.121,
+    "n": 105
    },
    "tempo_bpm": {
-    "median": 117.5,
+    "median": 123.0,
     "p25": 107.7,
     "p75": 136.0,
-    "n": 103
+    "n": 105
    },
    "hits_per_s": {
     "median": 1.15,
     "p25": 1.05,
-    "p75": 1.28,
-    "n": 103
+    "p75": 1.27,
+    "n": 105
    },
    "changes_on_hit": {
     "median": 0.267,
     "p25": 0.222,
-    "p75": 0.306,
-    "n": 100
+    "p75": 0.308,
+    "n": 102
    },
    "chance_on_hit": {
     "median": 0.23,
     "p25": 0.21,
-    "p75": 0.256,
-    "n": 103
+    "p75": 0.254,
+    "n": 105
    },
    "lufs": {
     "median": -14.1,
     "p25": -14.2,
     "p75": -14.1,
-    "n": 103
+    "n": 105
    },
    "lra": {
-    "median": 2.9,
-    "p25": 1.7,
-    "p75": 4.3,
-    "n": 103
+    "median": 2.8,
+    "p25": 1.85,
+    "p75": 4.25,
+    "n": 105
    },
    "vo_wpm": {
     "median": 179.7,
@@ -140,13 +141,13 @@
    },
    "speech_share": {
     "median": 0.945,
-    "p25": 0.663,
+    "p25": 0.655,
     "p75": 0.983,
-    "n": 103
+    "n": 105
    },
    "crushed_blacks_share": 0.63,
    "teal_orange_share": 0.04,
-   "cut_on_drop_share": 0.3
+   "cut_on_drop_share": 0.31
   },
   "by_creator": {
    "_campstudios": {
@@ -289,6 +290,138 @@
    },
    "artem.novitckii": {
     "n": 0
+   },
+   "callumajreid": {
+    "n": 2,
+    "duration_s": {
+     "median": 11.24,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "avg_shot_s": {
+     "median": 0.66,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "median_shot_s": {
+     "median": 0.4,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "shot_p10_s": {
+     "median": 0.235,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "shot_p90_s": {
+     "median": 1.275,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "rapid_share": {
+     "median": 0.442,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "first_half_shot_s": {
+     "median": 0.66,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "second_half_shot_s": {
+     "median": 0.32,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "whips_per_10s": {
+     "median": 0.82,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "flashes_per_10s": {
+     "median": 0.0,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "letterbox_share": {
+     "median": 0.032,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "saturation": {
+     "median": 0.441,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "contrast": {
+     "median": 0.762,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "warmth": {
+     "median": -0.01,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "tempo_bpm": {
+     "median": 148.75,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "hits_per_s": {
+     "median": 1.12,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "changes_on_hit": {
+     "median": 0.353,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "chance_on_hit": {
+     "median": 0.224,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "lufs": {
+     "median": -14.1,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "lra": {
+     "median": 2.7,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "speech_share": {
+     "median": 0.495,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "crushed_blacks_share": 0.5,
+    "teal_orange_share": 0.0,
+    "cut_on_drop_share": 1.0
    },
    "daizyywho": {
     "n": 24,
@@ -1671,10 +1804,201 @@
     "crushed_blacks_share": 0.83,
     "teal_orange_share": 0.17,
     "cut_on_drop_share": 0.33
+   },
+   "daylife": {
+    "n": 2,
+    "duration_s": {
+     "median": 11.24,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "avg_shot_s": {
+     "median": 0.66,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "median_shot_s": {
+     "median": 0.4,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "shot_p10_s": {
+     "median": 0.235,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "shot_p90_s": {
+     "median": 1.275,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "rapid_share": {
+     "median": 0.442,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "first_half_shot_s": {
+     "median": 0.66,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "second_half_shot_s": {
+     "median": 0.32,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "whips_per_10s": {
+     "median": 0.82,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "flashes_per_10s": {
+     "median": 0.0,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "letterbox_share": {
+     "median": 0.032,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "saturation": {
+     "median": 0.441,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "contrast": {
+     "median": 0.762,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "warmth": {
+     "median": -0.01,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "tempo_bpm": {
+     "median": 148.75,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "hits_per_s": {
+     "median": 1.12,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "changes_on_hit": {
+     "median": 0.353,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "chance_on_hit": {
+     "median": 0.224,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "lufs": {
+     "median": -14.1,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "lra": {
+     "median": 2.7,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "speech_share": {
+     "median": 0.495,
+     "p25": null,
+     "p75": null,
+     "n": 2
+    },
+    "crushed_blacks_share": 0.5,
+    "teal_orange_share": 0.0,
+    "cut_on_drop_share": 1.0
    }
   }
  },
  "ours": {
+  "studio_steel-daylife": {
+   "width": 1440,
+   "height": 1080,
+   "fps": 30.0,
+   "duration_s": 13.7,
+   "hard_cuts": 20,
+   "avg_shot_s": 0.65,
+   "median_shot_s": 0.4,
+   "shot_p10_s": 0.1,
+   "shot_p90_s": 1.4,
+   "rapid_share": 0.667,
+   "first_half_shot_s": 0.43,
+   "second_half_shot_s": 0.23,
+   "visual_changes_per_10s": 14.6,
+   "avg_change_s": 0.65,
+   "motion_mean": 7.733,
+   "hold_share": 0.0,
+   "dark_share": 0.0,
+   "light_share": 0.015,
+   "flashes_per_10s": 1.46,
+   "dips_to_black": 0,
+   "whips_per_10s": 0.0,
+   "ramps": 0,
+   "letterbox_share": 0.0,
+   "saturation": 0.506,
+   "contrast": 0.741,
+   "warmth": -0.015,
+   "teal_orange": true,
+   "crushed_blacks": false,
+   "palette_dominant": [
+    "#0D324B",
+    "#86805D",
+    "#0C171C",
+    "#DACEAD",
+    "#4B7980"
+   ],
+   "palette_accents": [
+    "#814333",
+    "#214A7F",
+    "#5793AC",
+    "#9C9E4E"
+   ],
+   "tempo_bpm": 92.3,
+   "onsets_per_s": 4.45,
+   "hits_per_s": 1.31,
+   "changes_on_hit": 0.35,
+   "chance_on_hit": 0.263,
+   "drop_at": 10.47,
+   "cut_on_drop": false,
+   "audio_in_download": true,
+   "lufs": -14.1,
+   "true_peak_dbfs": -1.4,
+   "lra": 1.9,
+   "voiceover": false,
+   "speech_share": 0.0,
+   "vo_words": 0,
+   "vo_wpm": null,
+   "hook": null
+  },
   "studio_steel-demo": {
    "width": 1080,
    "height": 1920,
@@ -4382,6 +4706,144 @@
    "breakdown": null
   },
   {
+   "code": "Dg3Dh4co83v",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/Dg3Dh4co83v/",
+   "creator": "callumajreid",
+   "owner": "callumajreid",
+   "date": "2026-12-12",
+   "aspect": "4:3",
+   "plays": 3894,
+   "likes": 83,
+   "comments": 33,
+   "music": "Loser – Tame Impala",
+   "mentions": [
+    "nicociraolo"
+   ],
+   "caption": "Day in London with @nicociraolo Comment Claude and I’ll send over my editor agent that edited this reel",
+   "metrics": {
+    "width": 960,
+    "height": 720,
+    "fps": 25.0,
+    "duration_s": 12.16,
+    "hard_cuts": 22,
+    "avg_shot_s": 0.53,
+    "median_shot_s": 0.16,
+    "shot_p10_s": 0.12,
+    "shot_p90_s": 1.07,
+    "rapid_share": 0.652,
+    "first_half_shot_s": 0.44,
+    "second_half_shot_s": 0.12,
+    "visual_changes_per_10s": 10.69,
+    "avg_change_s": 0.87,
+    "motion_mean": 6.213,
+    "hold_share": 0.05,
+    "dark_share": 0.0,
+    "light_share": 0.0,
+    "flashes_per_10s": 0.0,
+    "dips_to_black": 0,
+    "whips_per_10s": 1.64,
+    "ramps": 1,
+    "letterbox_share": 0.0,
+    "saturation": 0.38,
+    "contrast": 0.703,
+    "warmth": -0.043,
+    "teal_orange": false,
+    "crushed_blacks": false,
+    "palette_dominant": [
+     "#373536",
+     "#6898BD",
+     "#5E362B",
+     "#0B0C0D",
+     "#72655C"
+    ],
+    "palette_accents": [
+     "#4883B7",
+     "#683025",
+     "#6394B8",
+     "#834F38"
+    ],
+    "tempo_bpm": 161.5,
+    "onsets_per_s": 3.98,
+    "hits_per_s": 1.16,
+    "changes_on_hit": 0.538,
+    "chance_on_hit": 0.232,
+    "drop_at": 10.57,
+    "cut_on_drop": true,
+    "audio_in_download": true,
+    "lufs": -14.1,
+    "true_peak_dbfs": -0.4,
+    "lra": 2.6,
+    "voiceover": false,
+    "speech_share": 0.0,
+    "vo_words": 0,
+    "vo_wpm": null,
+    "hook": null
+   },
+   "sound": {
+    "genre": [
+     [
+      "lofi",
+      0.49
+     ],
+     [
+      "edm",
+      0.29
+     ],
+     [
+      "drill",
+      0.14
+     ]
+    ],
+    "mood": [
+     [
+      "playful",
+      1.0
+     ],
+     [
+      "energetic",
+      0.0
+     ],
+     [
+      "dreamy",
+      0.0
+     ]
+    ],
+    "key": "F major",
+    "sfx_per_10s": 17.43,
+    "sfx_kinds": {
+     "record scratch": 7,
+     "bass note": 5,
+     "snare": 3,
+     "punch": 2,
+     "pop": 2,
+     "glitch": 1
+    }
+   },
+   "notes": {
+    "title": "\"A day in LONDON\": a 12 s city montage with white pops on the beat",
+    "category": "lifestyle",
+    "relevance": 5,
+    "styles": [
+     "daylife"
+    ],
+    "summary": "A sunny day in London, cut to a licensed indie song. The title \"LONDON\" drops in behind the bridge railing, and then the edit keeps lighting things up white on the beat. Letters, buildings, a bridge tower and windows each fill pure white for a frame or two, and a white human silhouette appears in a window before the cut to a man in that pose. It ends with a burst of about ten 0.1 s shots and a held profile.",
+    "structure": "Title on the bridge (3.4 s) → close-ups and city details on the beat → bridge → the facade's windows pop, then the silhouette → match cut to the balcony → a music stop → a ten-shot burst into the drop → a held profile",
+    "look": "Bright blue sky and warm sun, firm contrast, real colour (red brick, red buses); shallow-focus portraits between wide city frames",
+    "type": "\"LONDON\" in a heavy red grotesk with a small white handwritten \"A day in\" above it, dropped in from above with vertical motion blur and sitting behind the railing and the walkers (a sky matte). No other text.",
+    "transitions": "Hard cuts on the beat (54% on a hit, chance 23%), a passing car that wipes the frame to hide a cut, white pops as accents inside shots, a silhouette match cut, a burst of 3-frame shots",
+    "sound": "Added effects on the picture devices: a whoosh and a punch as the title lands, hits on the letter flashes, an impact on the first cut, a pop under the silhouette, a click on nearly every frame of the burst. The music stops four times; the last stop runs straight into the burst and the drop.",
+    "steal": [
+     "A title behind the foreground (only on the sky)",
+     "White object pops on the beat, each with a pop",
+     "Preview the next shot's subject as a white silhouette, then cut to it",
+     "Stop the music, then burst ten 3-frame shots with clicks into the drop",
+     "Let a passing car or person hide a cut"
+    ]
+   },
+   "breakdown": "breakdowns/Dg3Dh4co83v.md"
+  },
+  {
    "code": "DOn_GO0EcxE",
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/DOn_GO0EcxE/",
@@ -5310,6 +5772,139 @@
     "summary": "A 75 s profile. A school photo, MIT, \"desperately\" over the big-tech CEOs, a data-network graphic, self-driving footage, a Fortune headline with a red underline, a Scale logo."
    },
    "breakdown": null
+  },
+  {
+   "code": "Dgfn0eMiZZh",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/Dgfn0eMiZZh/",
+   "creator": "callumajreid",
+   "owner": "callumajreid",
+   "date": "2026-12-03",
+   "aspect": "16:9",
+   "plays": 30780,
+   "likes": 2916,
+   "comments": 2,
+   "music": "NOW OR NEVER II – Tkandz, Lil Baby",
+   "mentions": [],
+   "caption": "they told me to get a proper job. this is the proper job.",
+   "metrics": {
+    "width": 1280,
+    "height": 720,
+    "fps": 25.0,
+    "duration_s": 10.32,
+    "hard_cuts": 12,
+    "avg_shot_s": 0.79,
+    "median_shot_s": 0.64,
+    "shot_p10_s": 0.35,
+    "shot_p90_s": 1.48,
+    "rapid_share": 0.231,
+    "first_half_shot_s": 0.88,
+    "second_half_shot_s": 0.52,
+    "visual_changes_per_10s": 11.63,
+    "avg_change_s": 0.79,
+    "motion_mean": 6.726,
+    "hold_share": 0.0,
+    "dark_share": 0.431,
+    "light_share": 0.0,
+    "flashes_per_10s": 0.0,
+    "dips_to_black": 0,
+    "whips_per_10s": 0.0,
+    "ramps": 0,
+    "letterbox_share": 0.063,
+    "saturation": 0.501,
+    "contrast": 0.821,
+    "warmth": 0.022,
+    "teal_orange": false,
+    "crushed_blacks": true,
+    "palette_dominant": [
+     "#111317",
+     "#000111",
+     "#D3CFBF",
+     "#A2AFA1",
+     "#414D47"
+    ],
+    "palette_accents": [
+     "#921D13",
+     "#291266",
+     "#7F4F42",
+     "#836F57"
+    ],
+    "tempo_bpm": 136.0,
+    "onsets_per_s": 5.48,
+    "hits_per_s": 1.08,
+    "changes_on_hit": 0.167,
+    "chance_on_hit": 0.215,
+    "drop_at": 8.13,
+    "cut_on_drop": true,
+    "audio_in_download": true,
+    "lufs": -14.1,
+    "true_peak_dbfs": -3.3,
+    "lra": 2.8,
+    "voiceover": false,
+    "speech_share": 0.99,
+    "vo_words": null,
+    "vo_wpm": null,
+    "hook": null
+   },
+   "sound": {
+    "genre": [
+     [
+      "drill",
+      1.0
+     ],
+     [
+      "hip hop",
+      0.0
+     ],
+     [
+      "edm",
+      0.0
+     ]
+    ],
+    "mood": [
+     [
+      "energetic",
+      1.0
+     ],
+     [
+      "dark",
+      0.0
+     ],
+     [
+      "calm",
+      0.0
+     ]
+    ],
+    "key": "F# minor",
+    "sfx_per_10s": 15.66,
+    "sfx_kinds": {
+     "bass note": 11,
+     "kick drum": 4,
+     "glitch": 1
+    }
+   },
+   "notes": {
+    "title": "\"They told me to get a proper job\": a 10 s montage cut to the lyrics",
+    "category": "lifestyle",
+    "relevance": 4,
+    "styles": [
+     "daylife"
+    ],
+    "summary": "Thirteen shots in 10 s, one per sung phrase of a licensed rap song. A mall at night, a balcony, a desk, a car, a boat, the gym, a rooftop terrace, a neon studio. The song's words appear one by one next to him, as he lives the line.",
+    "structure": "The song's claim over a wide night shot → the life, one place per sung phrase → the one line sung to the lens → his studio to close",
+    "look": "Vivid and contrasty, wide and ultra-wide lenses (a fisheye selfie on the boat), night shots in deep blue and orange, one overhead shot whose colour flips red, pink, blue on the beat",
+    "type": "Two faces only: a small bold grotesk for the joining words and either a big bold grotesk or a huge italic script for the word that matters (one per line: \"you\", \"work\", \"around\"). Each word blurs in over about 0.1 s on its syllable, stacked beside him, and clears at the cut.",
+    "transitions": "Hard cuts on the phrases, not the drums (17% on a hit, below chance)",
+    "sound": "The song alone, no added effects (listen.py found none). The vocal carries the cut at about 260 words a minute.",
+    "voiceover": false,
+    "steal": [
+     "Cut one place per sung phrase; the words on screen are the song's",
+     "Pair a small bold sans with one huge script word per line",
+     "Blur each word in on its syllable instead of cutting it in",
+     "Flip one shot's colour on the beat (red, pink, blue) for a lift without a cut"
+    ]
+   },
+   "breakdown": "breakdowns/Dgfn0eMiZZh.md"
   },
   {
    "code": "Dd3vhTBvAeF",

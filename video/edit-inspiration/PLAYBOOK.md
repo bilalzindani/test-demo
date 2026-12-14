@@ -51,6 +51,7 @@ catalog.json → benchmarks). Each rule names the reel it came from, so it can b
 | archive | two numbers (then and now) → the person → the obstacle → the move that won → headline screenshots as proof → the lesson | versionzero Lisa Su, Arnault, the traitorous eight |
 | founder | the most dramatic fact → the number that reverses it → the grind (their own phone videos) → the payoff → the wink (a film clip) | founded FBI raid, birthday photo |
 | cinematic | establishing wide → slow drifts → ramp into slow motion on the hit → dip to black → small title | lohit mood pieces |
+| daylife | the city title behind the foreground → details and portraits on the beat, each lit up white on a hit → the next subject previewed as a white silhouette → a music stop → a burst of 3-frame shots into the drop → one held frame | callum "A day in LONDON", the lyric edit |
 
 The turn lands about a third of the way in, in all the voice-led reels: "But there was a problem." / "Until…" /
 "Then the FBI showed up."
@@ -65,6 +66,7 @@ The turn lands about a third of the way in, in all the voice-led reels: "But the
 | archive | 72 s | 0.93 s (0.69) | 26% | 0.69 → 0.74 s | 2.9 | 0.46 |
 | founder | 78 s | 0.94 s (0.81) | 19% | 0.75 → 0.83 s | 4.6 | 0.11 |
 | cinematic | 45 s | 1.71 s (1.61) | 26% | 2.09 → 1.83 s | 2.5 | 0 |
+| daylife | 11 s | 0.66 s (0.40) | 44% | 0.66 → 0.32 s | 0.8 | 0 |
 
 - **Voice-led reels hold a steady pace.** A new picture every 0.7–1.1 s from the first second to the last, because
   every phrase gets its own picture. They do not speed up.
@@ -84,6 +86,7 @@ The turn lands about a third of the way in, in all the voice-led reels: "But the
 | archive | film grain over full colour, firm blacks (`archive-film`) | 0.37 | 0.85 | 79% | – | italic serif, key word in red |
 | founder | teal shadows, amber highs (`teal-amber`) | 0.35 | 0.98 | 83% | some (archive framed on black) | italic serif + bold caps, wordmark top-left |
 | cinematic | teal-orange or golden night | 0.39 | 0.77 | 83% | some | small serif title, wide tracking |
+| daylife | vivid daylight, blue sky, real reds (`vivid`) | 0.44 | 0.76 | 50% | – | heavy red grotesk title with a small script line; lyric words in small bold sans with huge script key words |
 
 - **One accent colour, used for one thing:**
   - lohit's red marks the word that matters
@@ -96,6 +99,17 @@ The turn lands about a third of the way in, in all the voice-led reels: "But the
   - kinetic: 3–8 words in a whole edit
   - archive and founder: one or two words, only the number or the name
   - essay: captions of 1–3 words, the only style that subtitles everything
+- **Picture devices instead of transitions** (callum's daylife reels, both studied at 10 frames a second):
+  - *the title behind the foreground*: "LONDON" sits on the sky only, so the railing and the walkers pass in
+    front of it. It drops in from above with vertical motion blur in 0.2 s.
+  - *white pops*: an object (a letter, a building, a tower, one window after another) fills pure white for 1–3
+    frames on a beat, inside a shot, with no cut. The edit gets the energy of a cut without losing the shot.
+  - *the silhouette preview*: the next shot's person appears as a white figure at the end of the current shot,
+    then the cut lands on them in that pose.
+  - *the lyric edit*: the sung words appear one at a time beside the subject, small bold for the joining words and
+    a huge italic script for the word that matters, each blurring in over about 0.1 s.
+  - *a colour flip*: the whole frame tinted red, pink, blue on three beats in a row.
+  - *a burst*: about ten shots of 3 frames each, one click per frame, out of a music stop and into the drop.
 
 ## 5. Frame format
 
@@ -165,6 +179,11 @@ Measured with tools/listen.py on six of the most played reels:
   crackle, so read those labels as "a click".
 - **lohit's sound-design pieces** ("Use headphones") give every shot its own ambience bed and at least one foley
   sound on top of the music. That is the next level after whooshes.
+- **A device gets a sound; a lyric gets none.** The London montage puts an effect on every picture device: a
+  whoosh and a punch as the title lands, a hit on each letter flash, a pop under the silhouette, a click on nearly
+  every frame of the burst. 54% of its picture changes land on a hit (chance 23%), the most of any reel measured.
+  The lyric edit adds no effects at all: its words land on the sung syllables, not on the drums, so only 17% of
+  its changes are on a hit (chance 22%). The song is the sound design.
 
 ## 7. Posting
 

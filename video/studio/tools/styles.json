@@ -298,5 +298,68 @@
    "ramp": "magic_whoosh"
   },
   "music_under_voice_db": -14
+ },
+ "daylife": {
+  "_from": "@callumajreid's day-in-a-city montages ('A day in LONDON', the lyric edit): a title behind the foreground, objects lit up white on the beat, the next subject previewed as a white silhouette, lyric words in small bold and huge script, a colour flip, a burst of 3-frame shots into the drop. Vivid daylight, hard cuts.",
+  "lead": "music",
+  "score": "bounce",
+  "pace": {
+   "low": 2,
+   "mid": 1,
+   "high": 1
+  },
+  "grade": "vivid",
+  "accent": "#B3121B",
+  "grain": 0.0,
+  "vignette": 0.0,
+  "letterbox": 0,
+  "zoom": "none",
+  "shake_on_drop": false,
+  "ramp_on_drop": false,
+  "cuts": {
+   "default": "cut",
+   "downbeat": "cut",
+   "drop": "cut",
+   "section": "cut",
+   "stop": "cut"
+  },
+  "text": {
+   "kind": "place",
+   "font": "archivo-black",
+   "case": "upper",
+   "size": 0.13,
+   "color": "#B3121B",
+   "y": 0.3,
+   "other_color": "#FFFFFF"
+  },
+  "captions": {
+   "kind": "lyric",
+   "max_words": 4
+  },
+  "lyric": {
+   "small": 0.045,
+   "script": 0.17,
+   "bold": 0.12,
+   "x": 0.68,
+   "y": 0.45
+  },
+  "pop_frames": 3,
+  "silhouette_s": 0.33,
+  "burst_frames": 3,
+  "sfx": {
+   "title": [
+    "whoosh_light",
+    "kenney_impact_soft"
+   ],
+   "letters": "pop_ui_bubble",
+   "pop": "pop_ui_bubble",
+   "silhouette": "bloop_popup_open",
+   "burst": "remotion_mouse_click",
+   "drop": [
+    "impact_design"
+   ],
+   "build": "riser_short"
+  },
+  "music_under_voice_db": -14
  }
 }

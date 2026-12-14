@@ -25,13 +25,19 @@ The planner makes the timing decisions an editor makes, by the rules of the edit
       a reverse swell into it, a riser over the build, a pop under every sticker, a swish under every slammed word.
   words on screen
       `text` cues and per-shot `text` (slammed a word per beat, or held), and captions from the voiceover grouped the
-      style's way (one word, three words, a sticker).
+      style's way (one word, three words, a sticker, a lyric line). A `place` title can sit behind the foreground
+      (`"on": ["sky"]`); a `lyric` line shows its words one at a time, on the beats or on the sung words.
+  picture devices (daylife)
+      white pops on the beats inside a shot (`"pops"`), the next shot's person as a white silhouette at the end of a
+      shot (`"silhouette"`), a colour flip on the half beats (`"tint"`), a burst of 3-frame shots (`"burst"`). Each
+      gets the style's sound. The masks they need are computed here (tools/masks.py) and cached in build/masks/.
 
 Every decision is written to the timeline with the reason, so a review can trace any frame back to a rule.
 """
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -121,10 +127,33 @@ def music_grid(spec: dict, proj: Path, st: dict) -> tuple[dict, dict]:
     return json.loads(gp.read_text()), {"file": str(out), "from": 0.0, "gain": m.get("gain", 0.0)}
 
 
+def song_words(spec: dict, proj: Path) -> list[dict]:
+    """The sung words of the music (Whisper on the song, from its `from`), for lyric cues: "music": {"lyrics": true}."""
+    m = spec.get("music") or {}
+    if not (m.get("file") and m.get("lyrics")):
+        return []
+    f = (proj / m["file"]).resolve() if not Path(m["file"]).is_absolute() else Path(m["file"])
+    start = float(m.get("from", 0.0))
+    out = proj / "build" / "song_words.json"
+    key = f"{f}:{f.stat().st_mtime}:{start}:{m.get('length')}"
+    if out.exists() and json.loads(out.read_text()).get("_file") == key:
+        return json.loads(out.read_text())["words"]
+    from faster_whisper import WhisperModel
+
+    args = ["ffmpeg", "-v", "error", "-ss", f"{start:.3f}", "-i", str(f)] + (["-t", str(m["length"])] if m.get("length") else [])
+    raw = subprocess.run(args + ["-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
+    model = WhisperModel(m.get("asr_model", "small"), device="cpu", compute_type="int8")
+    segs, _ = model.transcribe(np.frombuffer(raw, np.float32).copy(), word_timestamps=True, vad_filter=True,
+                               initial_prompt=m.get("lyrics") if isinstance(m.get("lyrics"), str) else None)
+    words = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in (s.words or [])]
+    out.write_text(json.dumps({"_file": key, "words": words}, indent=1))
+    return words
+
+
 def voice_words(spec: dict, proj: Path) -> tuple[list[dict], dict | None]:
     v = spec.get("voice")
     if not v or not v.get("file"):
-        return [], None
+        return song_words(spec, proj), None
     f = (proj / v["file"]).resolve()
     out = proj / "build" / "voice_words.json"
     if out.exists() and json.loads(out.read_text()).get("_file") == f"{f}:{f.stat().st_mtime}":
@@ -324,22 +353,14 @@ def plan(slug: str) -> dict:
     # ---- 2. shots
     shots, jump_state, prev_clip = [], [False], None
     si = 0
-    for (a, b, why) in windows:
-        if why == "stop":
-            shots.append({"i": len(shots), "start": a, "end": b, "kind": "black" if st["cuts"]["stop"] == "black" else "card",
-                          "color": "#000000" if st["cuts"]["stop"] == "black" else st["accent"], "why": "the stop before the drop"})
-            continue
-        sh = shots_in[si]
-        si += 1
+
+    def clip_shot(sh: dict, a: float, b: float, why: str, spec_i: int, ramps: bool = True) -> dict:
+        nonlocal prev_clip
         dur = b - a
-        rec = {"i": len(shots), "start": a, "end": b, "why": why, "spec": si}
-        if sh.get("kind") in ("black", "card", "color"):
-            rec.update(kind=sh["kind"], color=sh.get("color", "#000000" if sh["kind"] == "black" else st["accent"]))
-            shots.append(rec)
-            continue
+        rec = {"i": len(shots), "start": a, "end": b, "why": why, "spec": spec_i}
         clip = fl.get(sh["clip"])
         if not clip:
-            sys.exit(f"shot {si}: clip '{sh.get('clip')}' is not in the footage log (run footage first)")
+            sys.exit(f"shot {spec_i}: clip '{sh.get('clip')}' is not in the footage log (run footage first)")
         if "shot" in sh:
             src = next(x for x in clip["shots"] if x["id"] == sh["shot"])
             base, avail_end, peak = src["start"], src["end"], src["peak"]
@@ -348,7 +369,7 @@ def plan(slug: str) -> dict:
         is_drop = drop is not None and abs(a - drop) < 0.03
         before_drop = drop is not None and abs(b - drop) < 0.03 or (stop and abs(b - stop["at"]) < 0.03)
         sp = sh.get("speed")
-        if sp is None and st.get("ramp_on_drop") and lead == "music":
+        if sp is None and ramps and st.get("ramp_on_drop") and lead == "music":
             if is_drop:
                 sp = "ramp-out"
             elif before_drop and dur >= beat * 0.9:
@@ -365,7 +386,7 @@ def plan(slug: str) -> dict:
         if need > avail + 1e-3:
             k = avail / need
             if k >= 0.5:
-                curve = [[u, s * k] for u, s in curve]
+                curve = [[u, s_ * k] for u, s_ in curve]
                 notes.append(f"shot {len(shots)}: clip too short, slowed to {k:.2f}×")
             else:
                 notes.append(f"shot {len(shots)}: clip too short ({avail:.2f} s for {need:.2f} s), the last frame holds")
@@ -380,7 +401,32 @@ def plan(slug: str) -> dict:
         if st.get("zoom") == "bounce" and lead == "music":
             rec["pulses"] = [round(x - a, 4) for x in grid["beats"] if a - 1e-3 <= x < b - 0.05]
         prev_clip = sh["clip"]
-        shots.append(rec)
+        return rec
+
+    for (a, b, why) in windows:
+        if why == "stop":
+            shots.append({"i": len(shots), "start": a, "end": b, "kind": "black" if st["cuts"]["stop"] == "black" else "card",
+                          "color": "#000000" if st["cuts"]["stop"] == "black" else st["accent"], "why": "the stop before the drop"})
+            continue
+        sh = shots_in[si]
+        si += 1
+        if sh.get("kind") in ("black", "card", "color"):
+            shots.append({"i": len(shots), "start": a, "end": b, "why": why, "spec": si, "kind": sh["kind"],
+                          "color": sh.get("color", "#000000" if sh["kind"] == "black" else st["accent"])})
+            continue
+        if sh.get("burst"):
+            # a burst: the window split into shots of a few frames each, cycling through the listed clips
+            refs = sh["burst"]
+            sub = sh.get("frames", st.get("burst_frames", 3)) / fps
+            n = max(1, int(round((b - a) / sub)))
+            for j in range(n):
+                sa, sb = round(a + j * sub, 4), (round(a + (j + 1) * sub, 4) if j < n - 1 else b)
+                ref = {**{k: v for k, v in sh.items() if k not in ("burst", "frames", "beats")}, **refs[j % len(refs)]}
+                rec = clip_shot(ref, sa, sb, f"burst {j + 1}/{n}", si, ramps=False)
+                rec["burst"] = True
+                shots.append(rec)
+            continue
+        shots.append(clip_shot(sh, a, b, why, si))
 
     # ---- 3. transitions and fx
     trans, fx, sfx = [], [], []
@@ -406,13 +452,15 @@ def plan(slug: str) -> dict:
                 kind, why = st["cuts"]["downbeat"], "downbeat"
         if sh_spec.get("cut"):
             kind, why = sh_spec["cut"], "set in the spec"
+        if s.get("burst"):
+            kind, why = "cut", "burst"
         prev_sec = sec
         if kind in ("cut", "black", "card"):
             trans.append({"at": t, "kind": "cut", "why": why})
         else:
             d = {"whip": 0.16, "zoom": 0.2, "flash": 0.22, "glitch": 0.12, "dissolve": 0.4}.get(kind, 0.15)
             trans.append({"at": t, "kind": kind, "dur": d, "dir": -1 if k % 2 else 1, "why": why})
-        key = st["sfx"].get(kind)
+        key = st["sfx"].get("burst") if why == "burst" else st["sfx"].get(kind)
         if why == "the stop":
             key = None  # the swell into the drop is placed with the drop's sounds below
         if kind == "flash" and why == "the drop":
@@ -442,6 +490,44 @@ def plan(slug: str) -> dict:
     for s in shots:
         for f in (shots_in[s["spec"] - 1].get("fx", []) if s.get("spec") else []):
             fx.append({"kind": f, "at": s["start"], "dur": min(0.5, s["end"] - s["start"]), "amp": 0.02, "why": "set in the spec"})
+        sp_ = shots_in[s["spec"] - 1] if s.get("spec") and not s.get("burst") else {}
+        if sp_.get("pops") and s["kind"] == "clip":
+            # one object lit up white per beat inside the shot (the first beat after the cut is left alone)
+            pc = sp_["pops"] if isinstance(sp_["pops"], dict) else {"target": sp_["pops"]}
+            step = float(pc.get("every", 1)) * beat
+            ts = [x for x in (grid["beats"] if pc.get("every", 1) >= 1 else half_grid(grid)) if s["start"] + 0.6 * beat < x < s["end"] - 0.05]
+            ts = [x for k_, x in enumerate(ts) if k_ % max(1, int(round(step / beat))) == 0][int(pc.get("skip", 0)):][: pc.get("count", 99)]
+            for k_, x in enumerate(ts):
+                fx.append({"kind": "pop", "at": round(x, 4), "dur": round(pc.get("frames", st.get("pop_frames", 3)) / fps, 4),
+                           "target": pc.get("target", "building"), "index": k_ if pc.get("pick", "each") == "each" else None,
+                           "color": pc.get("color", "#FFFFFF"), "shot": s["i"], "why": f"pop {k_ + 1}/{len(ts)}"})
+                if st["sfx"].get("pop"):
+                    sfx.append({"key": st["sfx"]["pop"], "t": round(x, 4), "align": "onset", "gain": SFX_GAIN.get(st["sfx"]["pop"], -12),
+                                "why": "white pop"})
+            if not ts:
+                notes.append(f"shot {s['i']}: no beat inside it for the pops")
+        if sp_.get("silhouette") and s["kind"] == "clip":
+            d_ = float(sp_["silhouette"]) if not isinstance(sp_["silhouette"], bool) else st.get("silhouette_s", 0.33)
+            d_ = min(d_, (s["end"] - s["start"]) * 0.6)
+            nxt = shots[s["i"] + 1] if s["i"] + 1 < len(shots) else None
+            if nxt and nxt["kind"] == "clip":
+                fx.append({"kind": "silhouette", "at": round(s["end"] - d_, 4), "dur": round(d_, 4), "target": sp_.get("silhouette_of", "person"),
+                           "color": "#FFFFFF", "why": f"the next shot's {sp_.get('silhouette_of', 'person')}, white"})
+                if st["sfx"].get("silhouette"):
+                    sfx.append({"key": st["sfx"]["silhouette"], "t": round(s["end"] - d_, 4), "align": "onset",
+                                "gain": SFX_GAIN.get(st["sfx"]["silhouette"], -10), "why": "silhouette"})
+            else:
+                notes.append(f"shot {s['i']}: a silhouette needs a clip after it")
+        if sp_.get("tint"):
+            cols = sp_["tint"] if isinstance(sp_["tint"], list) else [sp_["tint"]]
+            step = float(sp_.get("tint_every", 0.5)) * beat
+            ta = s["start"]
+            for k_, col in enumerate(cols):
+                tb = s["end"] if k_ == len(cols) - 1 else min(s["end"], snap(ta + step, grid_pts) if snap(ta + step, grid_pts) > ta + 0.05 else ta + step)
+                if tb <= ta + 1e-3:
+                    break
+                fx.append({"kind": "tint", "at": round(ta, 4), "dur": round(tb - ta, 4), "color": col, "why": "colour flip"})
+                ta = tb
         if s.get("speed") and min(p[1] for p in s["speed"]) < 0.5 and st["sfx"].get("ramp"):
             u = next(p[0] for p in s["speed"] if p[1] < 0.5)
             sfx.append({"key": st["sfx"]["ramp"], "t": s["start"] + u * (s["end"] - s["start"]), "align": "end",
@@ -494,6 +580,39 @@ def plan(slug: str) -> dict:
         if sp_.get("text"):
             add_words(sp_["text"], s["start"], s["end"], sp_.get("text_kind", tdef["kind"]), sp_.get("accent", []), "beat", "shot text",
                       sp_.get("text_y"), sp_.get("text_size"))
+    def device_text(c: dict, a: float, b: float, kind: str):
+        """The daylife kinds: a place title (behind the foreground, letters flashing) and a lyric line (word by word)."""
+        rec = {"start": round(a, 4), "end": round(b, 4), "words": c["words"], "kind": kind, "accent": c.get("accent", []), "why": "text cue",
+               "y": c.get("y"), "size": c.get("size"), "x": c.get("x"), "on": c.get("on"), "behind": c.get("behind")}
+        if kind == "place":
+            rec["over"] = c.get("over", "")
+            land = a + 0.2  # the drop-in lands after 0.2 s (text.place_drop)
+            for key in st["sfx"].get("title", []):
+                sfx.append({"key": key, "t": round(land, 4), "align": SFX_ALIGN.get(key, "onset"), "gain": SFX_GAIN.get(key, -10),
+                            "why": "the title lands"})
+            if c.get("flash") is not None:
+                rec["flash_at"] = round(at_of(c["flash"]), 4)
+                rec["letter_frames"] = c.get("letter_frames", 2)
+                if st["sfx"].get("letters"):
+                    sfx.append({"key": st["sfx"]["letters"], "t": rec["flash_at"], "align": "onset",
+                                "gain": SFX_GAIN.get(st["sfx"]["letters"], -12), "why": "the letters flash"})
+        else:
+            n = len(c["words"].split())
+            times = None
+            if isinstance(c.get("at"), str) and c["at"].startswith("say:") and words:
+                i = find_phrase(words, c["at"][4:], 0)
+                if i is not None and i + n <= len(words):
+                    times = [words[i + j]["s"] for j in range(n)]
+            if times is None:
+                step = beat * (0.5 if c.get("per") == "half" else float(c.get("every", 1)))
+                times = [a + j * step for j in range(n)]
+                times = [snap(x, grid_pts) if j else x for j, x in enumerate(times)]
+            rec["times"] = [round(x, 4) for x in times]
+            # the words stay until the cut after the last one clears them
+            last = next((sh_ for sh_ in shots if sh_["start"] - 1e-3 <= times[-1] < sh_["end"] - 1e-3), None)
+            rec["end"] = round(last["end"] if last and not c.get("dur") and "beats" not in c else max(b, times[-1] + 0.5), 4)
+        text.append(rec)
+
     for c in spec.get("text", []):
         a = at_of(c.get("at", 0))
         if "beats" in c:
@@ -504,6 +623,9 @@ def plan(slug: str) -> dict:
             b = said(c["at"][4:])[1] + 0.35  # on screen while it is said, and a beat after
         else:
             b = a + 1.0
+        if c.get("kind", tdef["kind"]) in ("place", "lyric"):
+            device_text(c, a, b, c.get("kind", tdef["kind"]))
+            continue
         add_words(c["words"], a, b, c.get("kind", tdef["kind"]), c.get("accent", []), c.get("per", "beat"), "text cue", c.get("y"), c.get("size"))
     if spec.get("captions") and words:
         cap = st["captions"]
@@ -521,6 +643,11 @@ def plan(slug: str) -> dict:
             a = g[0]["s"]
             b = groups[j + 1][0]["s"] if j + 1 < len(groups) else g[-1]["e"] + 0.3
             ws = " ".join(x["w"] for x in g).strip()
+            if cap.get("kind") == "lyric":  # a line of the song, word by word; the accent words in script
+                ws = " ".join(f"*{x['w'].strip('.,!?;:')}*" if norm(x["w"]) in acc else x["w"].strip(".,;:") for x in g)
+                text.append({"start": round(a, 4), "end": round(min(b, g[-1]["e"] + 0.8), 4), "words": ws, "kind": "lyric",
+                             "times": [round(x["s"], 4) for x in g], "accent": [], "why": "lyric caption"})
+                continue
             if cap.get("kind") == "caption":
                 ws = re.sub(r"[.,;:]+(\s|$)", r"\1", ws)
             text.append({"start": round(a, 4), "end": round(min(b, g[-1]["e"] + 0.6), 4), "words": ws, "kind": cap["kind"],
@@ -561,8 +688,16 @@ def plan(slug: str) -> dict:
         "sfx": sorted(sfx, key=lambda x: x["t"]), "music": music, "voice": voice, "duck": duck,
         "music_under_voice_db": st.get("music_under_voice_db", -12), "end": spec.get("end"), "notes": notes,
         "sfx_under_voice_db": spec.get("sfx_under_voice_db", st.get("sfx_under_voice_db", 6.0)),
+        "lyric": st.get("lyric"),
     }
     (proj / "build" / "timeline.json").write_text(json.dumps(tl, indent=1))
+    sys.path.insert(0, str(TOOLS))
+    import masks  # noqa: E402
+
+    if masks.needs_masks(tl) and not os.environ.get("STUDIO_NO_MASKS"):
+        n = masks.prepare(tl, proj / "build")
+        if n:
+            print(f"{n} masks computed (build/masks/)")
     return tl
 
 

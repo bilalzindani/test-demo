@@ -27,7 +27,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "cache"
-STYLES = ["kinetic", "essay", "joy", "archive", "founder", "cinematic"]  # the studio's styles (video/studio/tools/styles.json)
+STYLES = [k for k in json.loads((Path(__file__).resolve().parents[2] / "studio/tools/styles.json").read_text())
+          if not k.startswith("_")]  # the studio's styles
 
 
 def aspect(w: int, h: int) -> str:

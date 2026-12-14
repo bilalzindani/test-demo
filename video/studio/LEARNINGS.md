@@ -22,6 +22,26 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
 - **Grain costs bitrate.** The encoder spends bits on noise. The first final was 208 MB for 33 s; capping the rate at
   18 Mbit/s made it 73 MB with no visible loss.
 
+## Picture devices (pops, silhouettes, behind-the-building titles)
+
+- **Segmentation is slow, so it is cached.** UperNet takes about 2 s a frame on this CPU. The planner works out the
+  frames that need a mask (12 a second, inside the shots that use a device) and computes them once; steel-daylife
+  needed 51, about 2 minutes. Re-renders read the cache. A draft that finds a frame missing takes a cached neighbour
+  1/12 s away instead of loading the model mid-render.
+- **Look at the frames of every pop.** The model reads labels, not shapes: on #60 it called the scaffolding in front
+  of a building part of the building, and the pop lit the scaffold. The demo drops that shot's pops. Check each pop
+  on a full-size frame before the final, and pick another target or shot when it lights the wrong thing.
+- **A skyline needs the peaks, not the bumps.** The first "tower" pop lit a chimney on a roof line. The skyline is now
+  split at peaks that stand at least 30% as tall as the highest one and at least 3.5% of the frame wide, down only
+  to the valley between them. For one building in frame, `building` with `pick: largest` is safer than `tower`.
+- **Windows need a flat facade.** Window pops look for rectangles on a lined-up grid. On a facade seen straight on they
+  find 3–7 windows a frame; on railings, leaves or a steep angle they find noise or nothing. Film the facade square
+  on, or skip window pops for that shot.
+- **Hard mask edges stair-step.** The first silhouettes and pops had jagged edges from the nearest-neighbour mask.
+  A blur and a steep ramp (about 0.4% of the frame height) gives a clean edge that still reads as a flat cut-out.
+- **Every word a style draws inherits its colour.** The credit label came out red, like the place title. Text kinds
+  that are not the style's own now use `other_color`.
+
 ## Timing
 
 - **Time past the music's last beat runs free.** The end card was snapped back onto the beat grid and cut 2 s short.
@@ -32,6 +52,9 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
 - **Voice-led cuts land on the words.** Each shot starts 60 ms before the first word of its `say` phrase, so the
   picture changes as the sentence does. Text cues use `say:<phrase>` for the same reason, instead of seconds that
   break when the voice is re-recorded.
+- **A lyric leaves with its shot.** Timed by the word, the last lyric word stayed two frames into the next shot and
+  looked like a mistake. A lyric now ends at the end of the shot that holds its last word, unless `dur` or `beats`
+  is given.
 
 ## Sound
 
@@ -53,6 +76,10 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
   says to move it into a pause if it should hit.
 - **Check the mix in mono.** Phones play one speaker. `measure` folds the mix and each effect to mono; none of our
   33 effects cancel (the widest, a stereo pass-by, loses 2.9 dB).
+- **A click can drive the limiter.** In steel-daylife the burst's mouse clicks have a sharp sample peak far above
+  their loudness, and the limiter pulled the whole mix down 6.9 dB to hold them (1.5 dB without them). An effect's
+  peak may now not pass the music's peak within 0.3 s of it: the limiter then took 2.6 dB. The mix line says how many
+  effects were held, and those are not reported as buried.
 - **Leave headroom for the encode.** A −1 dBTP limiter came out at −0.5 dBTP after AAC. The ceiling is −1.5.
 - **Two passes to the loudness target.** One pass of gain then limiting lands under target, because the limiter
   takes some away. So the mix goes gain → limit → gain → limit.
@@ -68,6 +95,14 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
   the voice, listen.py found no effects at all: the separation put them in the voice stem, and the leak filter set
   aside all 88 hits it did see (27–55 dB under the voice). About 10 of the 15 cuts had one within 0.12 s. A reel with
   "no effects" may have well-mixed ones.
+- **Bell-like music hides pops.** The bounce score's plucks read as "ding" on every beat, so listen.py could not tell
+  the pop sounds of steel-daylife apart from the music. It did find the whoosh, the burst clicks and the drop.
+  Judge pops by the timeline and by ear, not by the soundmap.
+- **The analyser counts pops as flashes.** A pop turns part of the frame flat red for three frames; `measure` sees a
+  jump in brightness and calls it a flash (1.46 a reel against 0 for the two reels the style was learned from).
+  Read the flash line of a daylife edit with that in mind.
+- **Two reels make no middle half.** daylife is learned from two reels, so `measure` says so instead of calling every
+  number normal. Add reels to a style before trusting its ranges.
 - **CLAP's genre words are a mood.** It heard lohit's licensed Tame Impala song as tense drill. Check the scrape's
   `musicInfo` before calling a bed a genre.
 - **Our own render is the control.** Whenever a tool's reading of the library looks surprising, run it on a studio

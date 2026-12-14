@@ -9,6 +9,10 @@
     sticker   a chunky word in a coloured pill, tilted, bouncing in with an overshoot (@daizyywho "Dashing!", "Slay!")
     title     a calm serif title with wide tracking, slow fade (cinematic openers and end cards)
     label     small tracked mono caps: a day count, a place, a timecode ("DAY 5", "LISBON, 1998")
+    place     a heavy red word with a small white script line over it ("A day in" / "LONDON"), dropped in from
+              above with vertical motion blur; its letters can flash white one by one (@callumajreid)
+    lyric     the words of a line one at a time, each blurring in on its syllable: the joining words small and bold,
+              the word that matters huge in script (*word*) or big and heavy (**word**) (@callumajreid's lyric edit)
 """
 from __future__ import annotations
 
@@ -22,9 +26,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 FONTS = Path(__file__).resolve().parent.parent / "assets" / "fonts"
 FILES = {"anton": "anton.ttf", "bricolage": "bricolage-var.ttf", "inter-tight": "inter-tight-var.ttf",
          "instrument-serif": "instrument-serif.ttf", "instrument-serif-italic": "instrument-serif-italic.ttf",
-         "geist-mono": "geist-mono-var.ttf", "dm-serif-italic": "dm-serif-display-italic.ttf"}
+         "geist-mono": "geist-mono-var.ttf", "dm-serif-italic": "dm-serif-display-italic.ttf",
+         "great-vibes": "great-vibes.ttf", "archivo-black": "archivo-black.ttf"}
 DEFAULT_FONT = {"slam": "anton", "caption": "inter-tight", "serif": "instrument-serif-italic", "sticker": "bricolage",
-                "title": "instrument-serif", "label": "geist-mono"}
+                "title": "instrument-serif", "label": "geist-mono", "place": "archivo-black", "lyric": "inter-tight"}
 
 
 def hex_rgb(h: str) -> tuple[int, int, int]:
@@ -187,3 +192,129 @@ def sparkle(size: int, color=(255, 255, 255)) -> np.ndarray:
     out.alpha_composite(glow)
     out.alpha_composite(img)
     return np.array(out)
+
+
+# ---------------------------------------------------------------- place: "A day in" / "LONDON"
+
+@lru_cache(maxsize=64)
+def render_place(word: str, over: str, W: int, H: int, size: float, color: str, over_color: str = "#FFFFFF",
+                 white: int = -1, font_name: str = "archivo-black", max_w: float = 0.8) -> np.ndarray:
+    """RGBA patch: the word in a heavy face, the small script line above its left half. `white` = the index of a
+    letter drawn white (the letter flash), -1 for none."""
+    px = max(12, int(size * H))
+    word = word.upper()
+    f = font(font_name, px)
+    while f.getlength(word) > max_w * W and px > 12:
+        px = int(px * 0.94)
+        f = font(font_name, px)
+    asc, desc = f.getmetrics()
+    fs = font("great-vibes", max(10, int(px * 0.42)))
+    s_asc, s_desc = fs.getmetrics()
+    over_h = int((s_asc + s_desc) * 0.75) if over else 0
+    pad = int(px * 0.12)
+    w = int(f.getlength(word) + 2 * pad)
+    h = int(asc + desc * 0.4 + over_h + 2 * pad)
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    x, y = pad, pad + over_h
+    for k, ch in enumerate(word):
+        d.text((x, y), ch, font=f, fill=hex_rgb("#FFFFFF" if k == white else color) + (255,))
+        x += f.getlength(ch)
+    if over:
+        d.text((pad + int(px * 0.15), pad - int(s_asc * 0.1)), over, font=fs, fill=hex_rgb(over_color) + (255,))
+    return np.array(_shadowed(img, max(2, px // 16), 0.3))
+
+
+def place_drop(tau: float, H: int, fall: float = 0.4, dur: float = 0.2) -> tuple[float, int]:
+    """(dy in px, vertical blur in px) of the title dropping in: from `fall`×H above, landing after `dur` seconds."""
+    if tau >= dur:
+        return 0.0, 0
+    p = max(0.0, tau / dur)
+    y = -fall * H * (1 - ease_out(p))
+    v = fall * H * 3 * (1 - p) ** 2 / dur  # px per second
+    return y, int(v / 30 * 0.8)
+
+
+def blur_v(patch: np.ndarray, length: int) -> np.ndarray:
+    if length < 3:
+        return patch
+    length = min(length, 201) | 1
+    pad = length // 2
+    p = np.pad(patch, ((pad, pad), (0, 0), (0, 0)))
+    k = np.full((length, 1), 1.0 / length, np.float32)
+    return cv2.filter2D(p, -1, k)
+
+
+# ---------------------------------------------------------------- lyric: words one at a time
+
+def lyric_tokens(line: str) -> list[tuple[str, str]]:
+    """[(word, 'small' | 'script' | 'bold')]: *word* is script, **word** is big and heavy."""
+    out = []
+    for t in line.split():
+        if t.startswith("**") and t.rstrip(".,!?").endswith("**") and len(t) > 4:
+            out.append((t.replace("*", ""), "bold"))
+        elif t.startswith("*") and t.rstrip(".,!?").endswith("*") and len(t) > 2:
+            out.append((t.replace("*", ""), "script"))
+        else:
+            out.append((t, "small"))
+    return out
+
+
+@lru_cache(maxsize=512)
+def lyric_word(word: str, look: str, H: int, sizes: tuple, color: str = "#FFFFFF") -> np.ndarray:
+    small, script, bold = sizes
+    if look == "script":
+        f, txt = font("great-vibes", max(12, int(script * H))), word.lower()
+    elif look == "bold":
+        f, txt = font("archivo-black", max(12, int(bold * H))), word.upper()
+    else:
+        f, txt = font("inter-tight", max(10, int(small * H)), 800), word.lower()
+    asc, desc = f.getmetrics()
+    pad = int((asc + desc) * 0.2)
+    img = Image.new("RGBA", (int(f.getlength(txt) + 2 * pad), int(asc + desc + 2 * pad)), (0, 0, 0, 0))
+    ImageDraw.Draw(img).text((pad, pad), txt, font=f, fill=hex_rgb(color) + (255,))
+    return np.array(_shadowed(img, max(2, int((asc + desc) * 0.08)), 0.45))
+
+
+@lru_cache(maxsize=128)
+def lyric_layout(line: str, W: int, H: int, sizes: tuple, max_w: float = 0.42) -> list[tuple[str, str, float, float]]:
+    """Where each word of the line sits, as (word, look, dx, dy) from the block's centre, in px. Small words flow on a
+    line; a big word takes a line of its own and tucks up under the words above it, the way script is set."""
+    toks = lyric_tokens(line)
+    lines: list[list[tuple[str, str]]] = []
+    for wd, look in toks:
+        if look != "small":
+            lines.append([(wd, look)])
+        elif lines and lines[-1][0][1] == "small" and sum(lyric_word(x, l, H, sizes).shape[1] for x, l in lines[-1]) \
+                + lyric_word(wd, look, H, sizes).shape[1] < max_w * W:
+            lines[-1].append((wd, look))
+        else:
+            lines.append([(wd, look)])
+    rows, y = [], 0.0
+    for ln in lines:
+        ps = [lyric_word(x, l, H, sizes) for x, l in ln]
+        big = ln[0][1] != "small"
+        hh = max(p.shape[0] for p in ps) * (0.62 if big else 0.78)  # script and caps overlap the line above
+        rows.append((ln, ps, y + hh / 2))
+        y += hh
+    out = []
+    for ln, ps, cy in rows:
+        tw = sum(p.shape[1] for p in ps) * 0.94
+        x = -tw / 2
+        for (wd, look), p in zip(ln, ps):
+            out.append((wd, look, x + p.shape[1] * 0.47, cy - y / 2))
+            x += p.shape[1] * 0.94
+    return out
+
+
+def blur_in(patch: np.ndarray, p: float, H: int) -> tuple[np.ndarray, float, float]:
+    """(patch, scale, alpha) of a word `p` (0–1) of the way through its blur-in."""
+    p = float(np.clip(p, 0, 1))
+    if p >= 1:
+        return patch, 1.0, 1.0
+    s = (1 - p) * 0.012 * H
+    if s > 0.6:
+        k = int(s * 3) * 2 + 1
+        pad = k
+        patch = cv2.GaussianBlur(np.pad(patch, ((pad, pad), (pad, pad), (0, 0))), (k, k), s)
+    return patch, 1.06 - 0.06 * ease_out(p), min(1.0, 0.25 + p)

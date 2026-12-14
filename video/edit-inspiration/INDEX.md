@@ -29,6 +29,7 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 5 | [DdLQM8PPyLy](https://www.instagram.com/reel/DdLQM8PPyLy/) | daizyywho | Shirt O'Clock ep. 1, 80s trend (9.7K) | joy, kinetic | 12 | 0.82 s | 123 | – | 9676 |  |
 | 5 | [DgPnBvtPef3](https://www.instagram.com/reel/DgPnBvtPef3/) | daizyywho | Coffeeza, "Daisy's lifelong dream is to own a cafe" (9K) | joy | 42 | 3.21 s | 112 | 161 | 8967 |  |
 | 5 | [DUik1WTDerZ](https://www.instagram.com/reel/DUik1WTDerZ/) | lohitvisuals | Edit for a creator (Daniel Dalen), motivational | kinetic, essay | 39 | 1.43 s | 162 | 188 | 5141 |  |
+| 5 | [Dg3Dh4co83v](https://www.instagram.com/reel/Dg3Dh4co83v/) | callumajreid | "A day in LONDON": a 12 s city montage with white pops on the beat | daylife | 12 | 0.53 s | 162 | – | 3894 | [shots](breakdowns/Dg3Dh4co83v.md) |
 | 5 | [DOn_GO0EcxE](https://www.instagram.com/reel/DOn_GO0EcxE/) | lohitvisuals | "Watching without headphones should be illegal", sound design timeline | cinematic | 61 | 30.72 s | 172 | – | 3008 |  |
 | 4 | [DggRpDHsX5q](https://www.instagram.com/reel/DggRpDHsX5q/) | versionzeromedia | Ashton Kutcher, the "celebrity tourist" who turned $435M into $7B (301K) | archive | 102 | 1.07 s | 144 | 152 | 301K |  |
 | 4 | [De7ZRKxuzM2](https://www.instagram.com/reel/De7ZRKxuzM2/) | founded | Ronnie Fieg and Kith, from the stockroom (119K) | founder | 71 | 0.79 s | 92 | 203 | 119K |  |
@@ -39,6 +40,7 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 4 | [Dfceb2buXfk](https://www.instagram.com/reel/Dfceb2buXfk/) | founded | Dwayne Johnson and $7 (39K) | founder | 81 | 0.81 s | 123 | 179 | 39K |  |
 | 4 | [DfAKySUqtvj](https://www.instagram.com/reel/DfAKySUqtvj/) | versionzeromedia | PayPal let the Russian mob steal $12M a month (36K) | archive | 82 | 1.06 s | 112 | 192 | 36K |  |
 | 4 | [DfH6JYPqNjk](https://www.instagram.com/reel/DfH6JYPqNjk/) | versionzeromedia | Alexandr Wang and Scale AI (35K) | archive | 75 | 0.90 s | 123 | 172 | 35K |  |
+| 4 | [Dgfn0eMiZZh](https://www.instagram.com/reel/Dgfn0eMiZZh/) | callumajreid | "They told me to get a proper job": a 10 s montage cut to the lyrics | daylife | 10 | 0.79 s | 136 | – | 31K | [shots](breakdowns/Dgfn0eMiZZh.md) |
 | 4 | [Dd3vhTBvAeF](https://www.instagram.com/reel/Dd3vhTBvAeF/) | daizyywho | "From 90 to 1000", the thank-you sequel (29K) | joy, essay | 29 | 2.66 s | 108 | 171 | 29K |  |
 | 4 | [DeeRTB4qbQl](https://www.instagram.com/reel/DeeRTB4qbQl/) | versionzeromedia | Concorde, the ego project (29K) | archive | 58 | 0.98 s | 108 | 199 | 29K |  |
 | 4 | [DgGWaDZRkwD](https://www.instagram.com/reel/DgGWaDZRkwD/) | founded | Grandmother's soap to a $1.6B Unilever sale (28K) | founder | 78 | 0.98 s | 108 | 191 | 28K |  |

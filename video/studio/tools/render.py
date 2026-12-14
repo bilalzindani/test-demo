@@ -8,8 +8,10 @@ Picture, per output frame:
   2. one affine warp: cover-fit to the format, the shot's reframe (x, y), zoom curve, beat bounce, shake, whip offset
   3. transitions: whip (both shots slide with motion blur), zoom (scale through with blur), flash, glitch (RGB split
      and slice offsets), dissolve; black and colour cards
-  4. the grade (a lookup table, tools/grade.py), the vignette, the grain, the letterbox bars
-  5. the words (tools/text.py), the sparkles, the watermark
+  4. the grade (a lookup table, tools/grade.py), a colour flip (tint), the vignette, the grain, the letterbox bars
+  5. white pops and silhouettes (masks from tools/masks.py, warped with the picture)
+  6. the words (tools/text.py), drawn only on the classes a cue names ("on") or behind them ("behind"); the
+     sparkles, the watermark
 Sound: the music (ducked under the voice and any kept clip sound), the voiceover, the clip sound, every sound effect
 cue placed by its alignment (onset, peak on the cut, or end on the hit), then −14 LUFS and a −1 dBTP limiter.
 
@@ -34,6 +36,7 @@ ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 import dsp  # noqa: E402
 import grade  # noqa: E402
+import masks as mk  # noqa: E402
 import text as tx  # noqa: E402
 
 SR = dsp.SR
@@ -137,7 +140,8 @@ def shake_at(fx: list[dict], t: float, H: int) -> tuple[float, float, float]:
     return dx, dy, rot
 
 
-def place(src: np.ndarray, W: int, H: int, zoom: float, cx: float, cy: float, dx: float, dy: float, rot: float, mode: str) -> np.ndarray:
+def place(src: np.ndarray, W: int, H: int, zoom: float, cx: float, cy: float, dx: float, dy: float, rot: float, mode: str,
+          nearest: bool = False, border: int = 0) -> np.ndarray:
     sh, sw = src.shape[:2]
     if mode == "fit":
         s = min(W / sw, H / sh) * zoom
@@ -155,12 +159,35 @@ def place(src: np.ndarray, W: int, H: int, zoom: float, cx: float, cy: float, dx
     M = cv2.getRotationMatrix2D((px, py), rot, s)
     M[0, 2] += W / 2 - px + dx
     M[1, 2] += H / 2 - py + dy
-    return cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0))
+    return cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_NEAREST if nearest else cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT,
+                          borderValue=(border, border, border))
+
+
+def tint(img: np.ndarray, color: str) -> np.ndarray:
+    """The whole frame in one colour: shadows to black, mid-tones to the colour, highlights toward white."""
+    c = np.array(tx.hex_rgb(color), np.float32) / 255
+    y = (img.astype(np.float32) @ np.array([0.2126, 0.7152, 0.0722], np.float32) / 255)[..., None]
+    y = np.clip((y - 0.04) / 0.86, 0, 1)
+    lo = c * np.clip(y / 0.7, 0, 1)
+    hi = c + (1 - c) * np.clip((y - 0.7) / 0.3, 0, 1) * 0.8
+    return (np.where(y < 0.7, lo, hi) * 255).astype(np.uint8)
+
+
+def fill_flat(img: np.ndarray, mask: np.ndarray, color: str, feather: int) -> np.ndarray:
+    """The mask's pixels filled flat with the colour. The mask comes up from the model's resolution in steps of a few
+    pixels: a blur over `feather` px, then a steep ramp, rounds the steps into a clean edge."""
+    a = mask.astype(np.float32)
+    if feather >= 1:
+        k = feather * 2 + 1
+        a = np.clip((cv2.GaussianBlur(a, (k, k), 0) - 0.5) * 3 + 0.5, 0, 1)
+    a = a[..., None]
+    return (img * (1 - a) + np.array(tx.hex_rgb(color), np.float32) * a).astype(np.uint8)
 
 
 class Picture:
-    def __init__(self, tl: dict, scale: float):
+    def __init__(self, tl: dict, scale: float, build: Path | None = None):
         self.tl = tl
+        self.masks = mk.Masks(build) if build is not None and mk.needs_masks(tl) else None
         self.W, self.H = int(tl["size"][0] * scale) // 2 * 2, int(tl["size"][1] * scale) // 2 * 2
         self.scale = scale
         self.fps = tl["fps"]
@@ -180,6 +207,39 @@ class Picture:
             if t["kind"] in ("whip", "dissolve", "zoom") and abs(t["at"] - sh["end"]) < 1e-3:
                 post = max(post, d / 2)
         return pre, post
+
+    def src_time(self, sh: dict, t: float) -> float:
+        i = sh["i"]
+        if i not in self.maps:
+            pre, post = self.window(sh)
+            self.maps[i] = src_times(sh, self.fps, pre, post)
+        st, a = self.maps[i]
+        k = min(max(int(round((t - a) * self.fps)), 0), len(st) - 1)
+        return float(st[k])
+
+    def shot_labels(self, sh: dict, t: float, extra_zoom: float = 1.0, dx: float = 0.0) -> np.ndarray | None:
+        """The shot's label map (masks.py) at output time t, warped exactly as the picture is: 255 = no class."""
+        if self.masks is None or sh["kind"] != "clip":
+            return None
+        lab = self.masks.labels(sh["path"], self.src_time(sh, t))
+        r = self.readers.get(sh["i"])
+        if r is not None:
+            size = (r.w, r.h)
+        else:  # not opened yet (the silhouette looks one shot ahead): the clip's own aspect, at the mask's height
+            w, h = mk.dims(sh["path"])
+            size = (int(round(lab.shape[0] * w / h)), lab.shape[0])
+        lab = cv2.resize(lab, size, interpolation=cv2.INTER_NEAREST)
+        if sh.get("flip"):
+            lab = lab[:, ::-1]
+        u = np.clip((t - sh["start"]) / max(sh["end"] - sh["start"], 1e-6), 0, 1)
+        z = interp(sh["zoom"], u) * extra_zoom
+        for pt in sh.get("pulses", []):
+            q = (t - sh["start"]) - pt
+            if 0 <= q < 0.35:
+                z *= 1 + 0.06 * np.exp(-q / 0.09)
+        sdx, sdy, rot = shake_at(self.tl["fx"], t, self.H)
+        return place(np.ascontiguousarray(lab), self.W, self.H, z, sh.get("x", 0.5), sh.get("y", 0.5), dx + sdx, sdy, rot,
+                     sh.get("frame", "fill"), nearest=True, border=255)
 
     def shot_frame(self, sh: dict, t: float, extra_zoom: float = 1.0, dx: float = 0.0) -> np.ndarray:
         W, H = self.W, self.H
@@ -277,6 +337,9 @@ class Picture:
         if cur["kind"] == "clip" or img is not None:
             if cur["kind"] == "clip":
                 img = grade.apply(img, tl["grade"])
+        for f in tl["fx"]:
+            if f["kind"] == "tint" and f["at"] - 1e-6 <= t < f["at"] + f["dur"] - 1e-6:
+                img = tint(img, f["color"])
         if fit_mask:  # keep the bars around a fitted (letterboxed) clip pure black
             sw, sh_ = self.readers[cur["i"]].w, self.readers[cur["i"]].h
             s = min(W / sw, H / sh_)
@@ -294,6 +357,20 @@ class Picture:
             b = int(lb * H)
             img[:b] = 0
             img[H - b:] = 0
+        # white pops: one object of the class (or a window) filled flat for a few frames
+        for f in tl["fx"]:
+            if f["kind"] == "pop" and f["at"] - 1e-6 <= t < f["at"] + f["dur"] - 1e-6 and cur["kind"] == "clip":
+                lab = self.shot_labels(cur, t)
+                m = mk.pick(lab, img, f["target"], f.get("index")) if lab is not None else None
+                if m is not None:
+                    img = fill_flat(img, m, f.get("color", "#FFFFFF"), max(2, int(0.004 * H)))
+            elif f["kind"] == "silhouette" and f["at"] - 1e-6 <= t < f["at"] + f["dur"] - 1e-6:
+                nxt = next((s for s in shots if abs(s["start"] - (f["at"] + f["dur"])) < 1e-3), None)
+                lab = self.shot_labels(nxt, nxt["start"]) if nxt else None
+                if lab is not None:
+                    m = np.isin(lab, mk.class_ids(f.get("target", "person")))
+                    if m.any():
+                        img = fill_flat(img, m, f.get("color", "#FFFFFF"), max(2, int(0.004 * H)))
         # flashes
         for f in tl["fx"]:
             if f["kind"] == "flash":
@@ -309,6 +386,9 @@ class Picture:
         # words
         ts = tl["text_style"]
         for c in tl["text"]:
+            if c["start"] - 1e-6 <= t < c["end"] - 1e-6 and c["kind"] in ("place", "lyric"):
+                img = self.device_words(img, c, t, cur)
+                continue
             if c["start"] - 1e-6 <= t < c["end"] - 1e-6:
                 kind = c["kind"]
                 font_name = tx.DEFAULT_FONT.get(kind) if kind != ts["kind"] else ts.get("font", tx.DEFAULT_FONT.get(kind))
@@ -316,7 +396,8 @@ class Picture:
                                                                                 "sticker": 0.07, "title": 0.05, "label": 0.022}[kind])
                 pal = tl.get("palette") or [tl["accent"]]
                 fill = pal[int(c["start"] * 7) % len(pal)] if kind == "sticker" else None
-                fg = "#141414" if kind == "sticker" and fill in ("#FFD23F", "#7CE577", "#FFFFFF", "#2EC4F1") else ts.get("color", "#FFFFFF")
+                fg = "#141414" if kind == "sticker" and fill in ("#FFD23F", "#7CE577", "#FFFFFF", "#2EC4F1") else (
+                    ts.get("color", "#FFFFFF") if kind == ts["kind"] else ts.get("other_color", ts.get("color", "#FFFFFF")))
                 if kind == "sticker" and fg != "#141414":
                     fg = "#FFFFFF"
                 patch = tx.render(c["words"], kind, W, H, size, fg, tl["accent"] if kind != "sticker" else fg, tuple(c.get("accent") or []),
@@ -337,6 +418,56 @@ class Picture:
             patch = tx.render(str(tl["watermark"]).upper(), "label", W, H, 0.02, "#FFFFFF", "#FFFFFF", (), "inter-tight", 800, "upper")
             tx.composite(img, patch, 0.06 * W + patch.shape[1] / 2, 0.05 * H, 1.0, 0.92)
         return img
+
+    def visible(self, c: dict, cur: dict, t: float) -> np.ndarray | None:
+        """Where a cue's words may show (0–1, soft edged): only on the classes in "on", or not on those in "behind"."""
+        if not (c.get("on") or c.get("behind")):
+            return None
+        lab = self.shot_labels(cur, t)
+        if lab is None:
+            return None
+        if c.get("on"):
+            v = np.isin(lab, mk.class_ids(c["on"]))
+        else:
+            v = ~np.isin(lab, mk.class_ids(c["behind"])) & (lab != 255)
+        k = max(1, int(0.003 * self.H)) * 2 + 1
+        return cv2.GaussianBlur(v.astype(np.float32), (k, k), 0)[..., None]
+
+    def device_words(self, img: np.ndarray, c: dict, t: float, cur: dict) -> np.ndarray:
+        """The place title and the lyric line, drawn on a layer that the masks cut where the foreground is."""
+        tl, W, H = self.tl, self.W, self.H
+        ts = tl["text_style"]
+        layer = img.copy()
+        tau = t - c["start"]
+        if c["kind"] == "place":
+            size = c.get("size") or (ts["size"] if ts["kind"] == "place" else 0.13)
+            col = ts.get("color", tl["accent"]) if ts["kind"] == "place" else tl["accent"]
+            white = -1
+            if c.get("flash_at") is not None:
+                k = int(np.floor((t - c["flash_at"]) * self.fps / c.get("letter_frames", 2) + 1e-6))
+                white = k if 0 <= k < len(c["words"]) else -1
+            patch = tx.render_place(c["words"], c.get("over", ""), W, H, size, col, "#FFFFFF", white)
+            dy, blur = tx.place_drop(tau, H)
+            patch = tx.blur_v(patch, int(blur * self.scale)) if blur else patch
+            y = (c.get("y") if c.get("y") is not None else ts.get("y", 0.3) if ts["kind"] == "place" else 0.3) * H
+            tx.composite(layer, patch, (c.get("x") or 0.5) * W, y + dy)
+        else:
+            lc = tl.get("lyric") or {}
+            sizes = (lc.get("small", 0.045), lc.get("script", 0.17), lc.get("bold", 0.12))
+            if c.get("size"):
+                sizes = tuple(x * c["size"] / sizes[0] for x in sizes)
+            bx = (c.get("x") if c.get("x") is not None else lc.get("x", 0.68)) * W
+            by = (c.get("y") if c.get("y") is not None else lc.get("y", 0.45)) * H
+            times = c.get("times") or [c["start"]]
+            for (wd, look, dx, dy), ta in zip(tx.lyric_layout(c["words"], W, H, sizes), times):
+                if t < ta - 1e-6:
+                    continue
+                p, s_, a_ = tx.blur_in(tx.lyric_word(wd, look, H, sizes), (t - ta) / 0.1, H)
+                tx.composite(layer, p, bx + dx, by + dy, s_, a_)
+        v = self.visible(c, cur, t)
+        if v is None:
+            return layer
+        return (img * (1 - v) + layer * v).astype(np.uint8)
 
 
 # ---------------------------------------------------------------- sound
@@ -409,6 +540,7 @@ def level(x: np.ndarray, ratio: float = 4.0, max_boost: float = 14.0, gate: floa
 
 VOICE_DUCK_DB = -3.0  # the library's story reels barely duck: the music is 0-2 dB louder between phrases than under them
 SFX_UNDER_VOICE_DB = 6.0  # voice-safe: an effect that overlaps speech peaks at least this far under the voice
+SFX_PEAK_OVER_BED_DB = 0.0  # an effect's sample peak at most this far over the bed's peak around it
 
 
 def mix(tl: dict, out: Path) -> dict:
@@ -468,6 +600,14 @@ def mix(tl: dict, out: Path) -> dict:
             y = y * dsp.db(float(np.clip(b_lvl + c["over"] - own, -40, 12)))
         else:
             y = y * dsp.db(c.get("gain", -10))
+        # a click is loud for a millisecond: its spike may not top the bed's own peak around it, or the limiter
+        # pulls the whole mix down on every click
+        a_, b_ = max(0, dsp.N(c["t"] - 0.3)), min(n, dsp.N(c["t"] + 0.3))
+        bed_pk = float(np.abs(bed[a_:b_]).max()) if b_ > a_ else 0.0
+        own_pk = float(np.abs(y).max())
+        if bed_pk > 1e-4 and own_pk > bed_pk * dsp.db(SFX_PEAK_OVER_BED_DB):
+            y = y * (bed_pk * dsp.db(SFX_PEAK_OVER_BED_DB) / own_pk)
+            c["_peak_capped"] = True
         if v_on is not None and c.get("voice_safe", True):
             y, c["_under_voice"] = voice_safe(y, t0, vt, vl, v_on, tl.get("sfx_under_voice_db", SFX_UNDER_VOICE_DB))
         i = dsp.N(t0)
@@ -487,6 +627,7 @@ def mix(tl: dict, out: Path) -> dict:
         if np.abs(bus).max() > 1e-6:
             sf.write(out.with_name(f"bus_{name}.wav"), (bus * gain).astype(np.float32), SR, subtype="PCM_24")
     res = {"lufs": round(dsp.lufs(full), 1), "limiter_db": round(gr, 1), "cues": cue_levels(tl, mus * gain, fx * gain)}
+    res["peak_capped"] = sum(1 for c in tl["sfx"] if c.pop("_peak_capped", False))
     under = [c.pop("_under_voice") for c in tl["sfx"] if c.get("_under_voice") is not None]
     if under:
         res["sfx_under_voice_db"] = round(float(np.median(under)), 1)
@@ -542,7 +683,7 @@ def cue_levels(tl: dict, mus: np.ndarray, fx: np.ndarray) -> list[dict]:
         a, b = c["t"] - 0.25, c["t"] + 0.35
         f, m = lvl(fx, a, b), lvl(mus, a, b)
         out.append({"t": round(c["t"], 2), "key": c["key"], "sfx_db": round(f, 1), "music_db": round(m, 1), "over": round(f - m, 1),
-                    "under_voice": c.get("_under_voice")})
+                    "under_voice": c.get("_under_voice"), "peak_capped": bool(c.get("_peak_capped"))})
     return out
 
 
@@ -558,15 +699,17 @@ def render(slug: str, draft: bool, t_from: float | None = None, t_to: float | No
     print(f"mix: {lv['lufs']} LUFS, limiter {lv['limiter_db']} dB"
           + (f", voice {lv['voice_over_music_db']} dB over the music while it speaks" if lv.get("voice_over_music_db") is not None else "")
           + (f"; {lv['sfx_over_speech']} effects over speech peak {lv['sfx_under_voice_db']} dB under the voice (median)"
-             if lv.get("sfx_under_voice_db") is not None else ""), flush=True)
-    quiet = [c for c in lv["cues"] if c["over"] < -6]
+             if lv.get("sfx_under_voice_db") is not None else "")
+          + (f"; {lv['peak_capped']} effects with a sharp spike held to the music's peak" if lv.get("peak_capped") else ""), flush=True)
+    # a capped click is quiet on a 50 ms meter but its spike meets the music's peak: it is heard
+    quiet = [c for c in lv["cues"] if c["over"] < -6 and not c.get("peak_capped")]
     if quiet:
         print("  buried sound cues (more than 6 dB under the music around them): "
               + ", ".join(f"{c['key']} @{c['t']} ({c['over']:+.0f} dB{', held under the voice' if c.get('under_voice') is not None else ''})"
                           for c in quiet), flush=True)
         if any(c.get("under_voice") is not None for c in quiet):
             print("  a cue held under the voice: move it into a pause, or give it \"voice_safe\": false", flush=True)
-    pic = Picture(tl, 0.5 if draft else 1.0)
+    pic = Picture(tl, 0.5 if draft else 1.0, proj / "build")
     fps = tl["fps"]
     a = t_from or 0.0
     b = min(tl["duration"], t_to or tl["duration"])

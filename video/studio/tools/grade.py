@@ -12,6 +12,8 @@ Each look is a function on RGB floats in 0–1. It is baked once into a 128×128
     teal-amber     moody: teal shadows, amber highlights, deep blacks (@founded's cinematic B-roll)
     teal-orange    the blockbuster split tone with an S-curve (cinematic mood edits)
     golden-night   orange city light on crushed black (@lohitvisuals 'some nights glow differently')
+    vivid          bright daylight: a deeper blue sky, warm sun, real reds, firm contrast (@callumajreid's city days:
+                   measured saturation 0.44)
 """
 from __future__ import annotations
 
@@ -98,8 +100,18 @@ def golden_night(c):
     return _levels(_scurve(c, 0.6), -0.02, 1.0)
 
 
+def vivid(c):
+    mx, mn = c.max(1, keepdims=True), c.min(1, keepdims=True)
+    sat = (mx - mn) / np.maximum(mx, 1e-6)
+    c = _sat(c, 1.0 + 0.35 * (1 - sat) + 0.12)  # vibrance, then a little saturation for all
+    b = np.clip((c[:, 2:3] - c[:, 0:1]) / 0.25, 0, 1)  # the blue of the sky: a touch deeper
+    c = np.clip(c - b * np.array([0.02, 0.01, -0.01], np.float32), 0, 1)
+    c = _split(c, [0.0, 0.0, 0.015], [0.03, 0.015, -0.02])
+    return _levels(_scurve(c, 0.3), 0.0, 0.99)
+
+
 LOOKS = {"neutral": neutral, "mono-accent": mono_accent, "warm-natural": warm_natural, "pop": pop, "archive-film": archive_film,
-         "teal-amber": teal_amber, "teal-orange": teal_orange, "golden-night": golden_night}
+         "teal-amber": teal_amber, "teal-orange": teal_orange, "golden-night": golden_night, "vivid": vivid}
 _CACHE: dict[str, np.ndarray] = {}
 
 

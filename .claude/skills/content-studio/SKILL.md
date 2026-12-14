@@ -15,6 +15,8 @@ Read first, once per session:
 - `video/edit-inspiration/PLAYBOOK.md`: hooks, structure, pace, look, frame, sound and posting, with numbers
 - `video/studio/README.md`: the commands, the styles, edit.json
 - `video/studio/LEARNINGS.md`: mistakes already made once
+- `video/REPOS.md` when a step needs a tool the kit lacks: MIT and other permissive projects, with links and how to
+  fetch them safely
 
 ## 1. Idea → brief
 
@@ -28,6 +30,7 @@ Read first, once per session:
    | energy, hype, a recap, a trailer | `kinetic` | @lohitvisuals |
    | a happy moment, an outfit, a place, a product | `joy` | @daizyywho |
    | a mood, a city, a trip | `cinematic` | @lohitvisuals' mood pieces |
+   | a day somewhere, a city diary, a lyric montage | `daylife` (4:3) | @callumajreid |
 
 2. `python3 video/studio/studio.py new <slug> --style <style>` makes `projects/<slug>/` from the templates.
 3. Fill in `brief.md`:
@@ -79,11 +82,17 @@ Fill in `shotlist.md` so that someone else could film it:
      `audition.wav` (or have the user listen), then `take <#> <key>`. CC0 only; the credit is written for you
    - big hits (boom, impact) in the pauses: over speech every effect is held 6 dB under the voice, and the render
      names any that end up buried
+   - picture devices on a shot (README.md → Picture devices): `pops` (a building, the sky, a person or the windows
+     flash flat colour for 3 frames), `silhouette`, `tint`, a `burst` of one-frame shots, a `place` title that drops
+     in behind the buildings, `lyric` words on the song's syllables. A device gets a sound; a lyric gets none
+   Shots with a device need masks: `plan` segments those frames once and caches them, about 2 s a frame (a minute
+   or two for a reel). Say so before it runs.
 4. `studio.py reframe <slug>`, then **look at** `render/<slug>/reframe.jpg` and fix `x` until every face is in the
    box.
 5. `studio.py draft <slug>`, then **look at** every `render/<slug>/sheet_NN.jpg`, and at full-size frames
    (`ffmpeg -ss T -i render/<slug>/<slug>_draft.mp4 -frames:v 1 f.jpg`) of the hook, the drop and every text cue.
-   Fix what you see before the final.
+   Fix what you see before the final. **Look at a full-size frame of every pop and silhouette**: the model can call
+   scaffolding a building or find no windows on a slanted facade. Change the target, the `pick` or the shot.
 6. `studio.py render <slug>`, then `measure` and `listen`. **Read** `measure.md`: everything outside the middle half
    is either a choice you can name or something to fix, and its mono lines must name no effect. **Look at**
    `listen/soundmap.png`: every cue audible, the voice clear, nothing buried.
@@ -114,11 +123,23 @@ when, and what to compare after 48 h.
 4. `library.py build`. Update PLAYBOOK.md where the new channel teaches something. If it is a new kind of editing,
    add a style to `video/studio/tools/styles.json` (and a look, a score or a text kind if it needs one).
 
+## A single reel the user sends
+
+1. Scrape it with `apify/instagram-scraper` (`"directUrls": ["https://www.instagram.com/reel/<code>/"]`,
+   `"resultsType": "posts"`), then `library.py add <owner> <dataset.json>` right away.
+2. Watch it frame by frame (`library.py frames <code>` and `study <code>`), listen (`tools/listen.py`), and write a
+   `breakdowns/<code>.md`: every cut, device, word and sound with its time. Quote at most a few words of a lyric.
+3. Say what to steal and whether the kit can already make it. If it cannot, build the move into the kit (a style, a
+   device, a text kind, a sound key), make a demo, and measure it against the reel.
+
 ## Rules
 
 - **The repository is public.** Never commit other creators' videos, frames, stems or full transcripts, the user's
   footage or voice, or renders. `cache/`, `render/`, `projects/*/footage/` and `projects/*/build/` are gitignored.
   Commit edit.json, the brief, script, shot list and post plan, and our notes and numbers.
+- **Fetch tools only as REPOS.md says.** Check the licence first. A clone goes in `video/studio/cache/vendor/`, is read
+  before it runs (Python with `python3 -I`) and is never committed. A repo that add-repo refuses is not fetched
+  another way.
 - **Credit what you use:** CC-BY footage on the end card, archive sources and music in the caption.
 - **Look, then claim.** Never say a cut works, a face is in frame or a cue is audible without having looked at the
   sheet or the soundmap that shows it.

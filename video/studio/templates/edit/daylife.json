@@ -1,0 +1,34 @@
+{
+ "_how": "Music-led and short (the library's two reels: 11 s, a cut every 0.66 s): a title behind the foreground, objects lit up white on the beat, the next shot's person as a white silhouette, a burst of 3-frame shots into the drop, a lyric line or a colour flip after it. Film a locked-off wide with open sky for the title, a flat-on facade with windows, the person you will cut to standing where the silhouette goes, and ten small details for the burst. Fill in after the shoot: run `studio.py footage <slug>`, look at build/footage/*.jpg and name each shot by {\"clip\": name, \"shot\": id} or {\"clip\": name, \"in\": seconds}. Fields: see video/studio/README.md (Picture devices).",
+ "fps": 30,
+ "style": "daylife",
+ "clips": {
+  "a": "footage/a.mp4",
+  "b": "footage/b.mp4"
+ },
+ "music": {
+  "generate": "bounce",
+  "bpm": 140,
+  "bars": [2, 4, 2, 1],
+  "seed": 1
+ },
+ "length": 13.7,
+ "shots": [
+  {"clip": "a", "beats": 8, "pops": {"target": "tower", "count": 1, "skip": 3, "pick": "largest"},
+   "_shot": "S1 the wide: sky over a skyline or a railing, people walking through; the title sits on the sky"},
+  {"clip": "b", "beats": 2, "pops": {"target": "building", "count": 1, "pick": "largest"}, "_shot": "S2 one building against the sky"},
+  {"clip": "a", "beats": 1, "_shot": "S3 a profile, shallow focus"},
+  {"clip": "b", "beats": 1, "_shot": "S4 a detail: a drink, a door, a shoe"},
+  {"clip": "a", "beats": 4, "pops": {"target": "window", "every": 0.5, "count": 4}, "silhouette": true,
+   "_shot": "S5 a facade flat on, windows in rows; the windows light up, then the next shot's person appears white"},
+  {"clip": "b", "beats": 2, "_shot": "S6 the person, standing where the silhouette stood"},
+  {"burst": [{"clip": "a"}, {"clip": "b"}], "beats": 2, "frames": 3, "_shot": "S7 the burst: ten details, 3 frames each"},
+  {"clip": "a", "beats": 4, "_shot": "S8 the held face on the drop"},
+  {"clip": "b", "beats": 2, "tint": ["#D7263D", "#FF7EB6", "#3A5BFF"], "_shot": "S9 the colour flip"}
+ ],
+ "text": [
+  {"kind": "place", "words": "London", "over": "A day in", "at": 0.3, "dur": 3.1, "on": ["sky"], "flash": "beat:5"},
+  {"kind": "lyric", "words": "the city *never* stops", "at": "drop", "x": 0.7}
+ ],
+ "sfx": []
+}
