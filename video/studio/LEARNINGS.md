@@ -51,7 +51,7 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
 - **Measure the edit, not the package.** Every eightsenses reel is a showcase frame (a comment card, BEFORE and AFTER
   cards, a timeline), so its cut rate and colour describe the package. Their notes say `metrics_ok: false`, the fbf
   reads crop to the AFTER card, and `measure` has no room benchmark: compare the sound by hand (−14 LUFS, about 1.1
-  hits a second; our demo 1.05).
+  hits a second; our demo 1.1).
 - **A soft mask edge keeps the room's colour.** With the room greyed and the person in colour, the mask's soft rim
   kept the trees' green on Thom's jacket as a yellow halo. The colour now stays only inside a mask pulled in by 0.4%
   of the frame height.
@@ -152,6 +152,12 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
 - **Cue times in seconds break when the music changes.** The daylife place title lasted "3.12 s" and the credit
   started on "shot:19"; on a faster track the shots moved and the plan crashed. Cues say `"until": "shot:1"` and
   `"shot:-1"` now.
+
+- **Adding a style's fingerprint can move the others.** `find_music.py fingerprint` recomputes every style; the
+  committed ones were made from 6 reels a style, the command now takes 8, and re-running it moved archive's tempo
+  from 110 to 120 BPM and switched steel-story from Twisting to Soul Beat. For the room style only room's
+  fingerprint was added (from 8 eightsenses reels) and the others kept as they were; then `refit`. Re-plan the demos
+  after any refit and compare their music lines.
 
 ## Measuring and listening
 
