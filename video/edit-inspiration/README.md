@@ -12,6 +12,7 @@ and measured. The numbers say how fast and how loud. The notes say what the edit
 | [@versionzeromedia](https://www.instagram.com/versionzeromedia) | the best story scripts: business stories over archive, italic serif, red key word | 40 |
 | [@founded](https://www.instagram.com/founded) | founder money stories: moody B-roll, archive on black, red chapter cards | 40 |
 | [@callumajreid](https://www.instagram.com/callumajreid) | two reels: day-in-a-city montages that pop objects white on the beat and put the title behind the foreground; a lyric edit in big script words | 2 |
+| [@eightsenses.media](https://www.instagram.com/eightsenses.media) | the best teacher of single-take talking heads: huge words behind the speaker's head in a black-and-white room, the in-between words swapping in front, cards and photos around them, a sound on every move. Every reel is packaged as a before/after showcase opened on a hater's comment. Read at every frame | 40 |
 | [@artem.novitckii](https://www.instagram.com/reel/Dg5miA1BVhn/) | one reel, sent for the sound tools it shows (Openverse, Earshot, Real SFX); relevance 2, outside the benchmarks | 1 |
 
 Start with:
@@ -39,6 +40,11 @@ of a hook or a caption where the lesson needs them.
    track where a reel has one), measures every reel, cuts the frame-by-frame read, rebuilds the index, and lists the
    reels that need notes.
 3. Watch each reel through its sheets (`python3 tools/library.py study <code>`) and write its entry in `notes.yaml`.
+   For a reel with no cuts, where everything moves inside one take, read every frame with the sound under it:
+   `python3 tools/library.py fbf <code> --crop w:h:x:y` (one tile per frame with its time, the loudness of the
+   non-voice stems, white ticks on the onsets, the word that starts there and listen.py's label; sheets of 60 frames
+   in `cache/frames/<code>/fbf_*.jpg`). `--from/--to` pick a window, `--fps` a rate, `--crop` the part of a packaged
+   frame that holds the edit.
    The fields are described at the top of that file. Mark re-posts with `repost_of` and say what the versions teach
    in `hook_note`.
 4. `python3 tools/library.py build`, then update PLAYBOOK.md if the channel teaches something new.

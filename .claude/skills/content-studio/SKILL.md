@@ -31,6 +31,7 @@ Read first, once per session:
    | a happy moment, an outfit, a place, a product | `joy` | @daizyywho |
    | a mood, a city, a trip | `cinematic` | @lohitvisuals' mood pieces |
    | a day somewhere, a city diary, a lyric montage | `daylife` (4:3) | @callumajreid |
+   | one person talking to camera, one take: a pitch, an intro, a tip, a listing | `room` | @eightsenses.media |
 
 2. `python3 video/studio/studio.py new <slug> --style <style>` makes `projects/<slug>/` from the templates.
 3. Fill in `brief.md`:
@@ -124,6 +125,9 @@ when, and what to compare after 48 h.
 2. `python3 video/edit-inspiration/tools/library.py add <name> <dataset.json>`. Run it right after scraping: the
    video links expire within hours.
 3. Watch every reel through its sheets (`library.py study <code>`) and listen to the best ones (`tools/listen.py`).
+   Read the best ones at every frame with the sound under it (`library.py fbf <code>`; `--crop w:h:x:y` when the
+   edit sits inside a packaged frame, `--from/--to` for a window). A 0.5 s sheet misses a 2-frame flash, a 6-frame
+   flight and every sound on a move; the every-frame sheet shows them.
    Write each `notes.yaml` entry: title, category, relevance, styles, summary, structure, look, type, transitions,
    sound, steal, and repost_of / hook_note for re-posts.
 4. `library.py build`. Update PLAYBOOK.md where the new channel teaches something. If it is a new kind of editing,
@@ -133,7 +137,8 @@ when, and what to compare after 48 h.
 
 1. Scrape it with `apify/instagram-scraper` (`"directUrls": ["https://www.instagram.com/reel/<code>/"]`,
    `"resultsType": "posts"`), then `library.py add <owner> <dataset.json>` right away.
-2. Watch it frame by frame (`library.py frames <code>` and `study <code>`), listen (`tools/listen.py`), and write a
+2. Watch it frame by frame (`library.py frames <code>`, `study <code>`, and `fbf <code>` for every frame with its
+   sound), listen (`tools/listen.py`), and write a
    `breakdowns/<code>.md`: every cut, device, word and sound with its time. Quote at most a few words of a lyric.
 3. Say what to steal and whether the kit can already make it. If it cannot, build the move into the kit (a style, a
    device, a text kind, a sound key), make a demo, and measure it against the reel.

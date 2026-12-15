@@ -1,0 +1,221 @@
+{
+ "_doc": "A test of the room style (@eightsenses.media, read frame by frame): one take of dialogue from Tears of Steel (Blender Foundation, CC BY 3.0), the film's own sound as the voice, reframed 9:16 onto whoever speaks, the words in their room. footage/ is not committed: footage/voice.wav is the film's sound from 25.1 s for 17.2 s (ffmpeg -ss 25.1 -t 17.2 -i <film> -vn -ac 1 -ar 44100 footage/voice.wav), footage/hand.jpg the frame at 33.4 s (crop=560:560:700:80), footage/robot.jpg the frame at 41.0 s (crop=700:700:400:50). Every shot is in sync with the voice (\"sync\": the film's time = the edit's time + 25.1). The ear hears \"by these giant robotic claws\" as \"but he's dying robotic\" and loses \"claws\" at the clip's end, so the last two cuts and the last line are set by time (the film's 41.12, 41.42 and 42.06 s, minus 25.1).",
+ "slug": "steel-talk",
+ "title": "Steel talk",
+ "format": "9:16",
+ "fps": 30,
+ "style": "room",
+ "clips": {
+  "steel": "../../cache/stock/tears_of_steel_1080p.mov"
+ },
+ "voice": {
+  "file": "footage/voice.wav"
+ },
+ "music": {
+  "_how": "a library track picked for the room style, under the dialogue"
+ },
+ "captions": false,
+ "tail": 1.2,
+ "shots": [
+  {
+   "clip": "steel",
+   "say": "we have to follow",
+   "sync": 25.1,
+   "x": 0.34,
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     1,
+     1.07
+    ]
+   ],
+   "_who": "Thom"
+  },
+  {
+   "clip": "steel",
+   "say": "Why don't you",
+   "sync": 25.1,
+   "x": 0.63,
+   "zoom": [
+    [
+     0,
+     1.04
+    ],
+    [
+     1,
+     1.1
+    ]
+   ],
+   "_who": "Celia"
+  },
+  {
+   "clip": "steel",
+   "say": "I'm not freaked",
+   "sync": 25.1,
+   "x": 0.32,
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     1,
+     1.05
+    ]
+   ],
+   "_who": "Thom"
+  },
+  {
+   "clip": "steel",
+   "say": "Alright fine",
+   "sync": 25.1,
+   "x": 0.33,
+   "zoom": [
+    [
+     0,
+     1.16
+    ],
+    [
+     1,
+     1.2
+    ]
+   ],
+   "_who": "Thom, closer: the confession"
+  },
+  {
+   "clip": "steel",
+   "sync": 25.1,
+   "x": 0.45,
+   "zoom": [
+    [
+     0,
+     1.0
+    ],
+    [
+     1,
+     1.08
+    ]
+   ],
+   "_who": "the film cuts to the hologram robot here",
+   "at": 15.15
+  },
+  {
+   "clip": "steel",
+   "in": 41.5,
+   "speed": "slow",
+   "x": 0.45,
+   "zoom": [
+    [
+     0,
+     1.08
+    ],
+    [
+     1,
+     1.16
+    ]
+   ],
+   "_who": "the robot, held in slow motion to the end",
+   "at": 16.96
+  }
+ ],
+ "text": [
+  {
+   "kind": "room",
+   "at": "say",
+   "words": "we have to follow our **passions**"
+  },
+  {
+   "kind": "swap",
+   "at": "say",
+   "words": "you have your **robotics**",
+   "y": 0.62
+  },
+  {
+   "kind": "ring",
+   "at": "say",
+   "words": "awesome in **space**",
+   "y": 0.235,
+   "r": 0.4
+  },
+  {
+   "kind": "room",
+   "at": "say",
+   "words": "| you just **admit**"
+  },
+  {
+   "kind": "swap",
+   "at": "say",
+   "words": "that you're **freaked** out",
+   "y": 0.6
+  },
+  {
+   "kind": "card",
+   "card": "photo",
+   "image": "footage/hand.jpg",
+   "at": "say:robot hand",
+   "until": 9.42,
+   "x": 0.7,
+   "y": 0.3
+  },
+  {
+   "kind": "card",
+   "card": "photo",
+   "image": "footage/robot.jpg",
+   "at": "say:hand",
+   "until": 9.42,
+   "x": 0.8,
+   "y": 0.52
+  },
+  {
+   "kind": "swap",
+   "at": "say",
+   "words": "I'm **not** freaked out",
+   "y": 0.6
+  },
+  {
+   "kind": "room",
+   "at": "say",
+   "words": "alright fine I'm **freaked** out"
+  },
+  {
+   "kind": "card",
+   "card": "search",
+   "at": "say:nightmares",
+   "until": 16.9,
+   "text": "how to stop robot nightmares",
+   "cps": 20,
+   "y": 0.8
+  },
+  {
+   "kind": "room",
+   "at": 16.02,
+   "words": "giant robotic **claws**",
+   "y": 0.3,
+   "times": [
+    16.02,
+    16.32,
+    16.96
+   ]
+  },
+  {
+   "kind": "label",
+   "at": 16.02,
+   "words": "Tears of Steel · Blender Foundation · CC BY 3.0",
+   "dur": 1.8,
+   "y": 0.95
+  }
+ ],
+ "fx": [
+  {
+   "kind": "shake",
+   "at": 13.7,
+   "dur": 0.45,
+   "amp": 0.018,
+   "why": "I'm freaked out"
+  }
+ ],
+ "sfx": []
+}

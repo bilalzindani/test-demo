@@ -1,6 +1,6 @@
 # Playbook: what the library teaches about editing
 
-Distilled from 173 reels of five channels, each watched frame by frame and measured (INDEX.md, reels/*.md,
+Distilled from 216 reels of eight channels, each watched frame by frame and measured (INDEX.md, reels/*.md,
 HOOKS.md). The numbers are medians of the reels that teach each style (relevance 3+, originals only, clean footage;
 catalog.json → benchmarks). Each rule names the reel it came from, so it can be checked by watching.
 
@@ -11,6 +11,7 @@ catalog.json → benchmarks). Each rule names the reel it came from, so it can b
 | [@daizyywho](reels/daizyywho.md) | joyful lifestyle and brand edits, stickers, colour | 9:16 | 12 s | 3.05 s | 150 wpm, some |
 | [@versionzeromedia](reels/versionzeromedia.md) | business stories over archive, the best scripts | **4:5**, 16:9, 1:1 | 67 s | 0.90 s | 179 wpm |
 | [@founded](reels/founded.md) | founder money stories, moody B-roll, red cards | 9:16 | 78 s | 0.93 s | 183 wpm |
+| [@eightsenses.media](reels/eightsenses.media.md) | single-take talking heads with words and cards in the room, a sound on every move | 9:16 | 13 s | one take (a move every 0.2–0.5 s) | 174 wpm |
 
 ## 1. The hook is a sentence and a frame
 
@@ -34,6 +35,14 @@ catalog.json → benchmarks). Each rule names the reel it came from, so it can b
   - a generic question ("Everyone says the algorithm is bad, but why?")
 - **Luck is real.** The same Kodak hook got 4.5K, 174 and 120 on three posts. One post says little, so a hook test
   needs two or three posts per version (studio templates/post.md).
+- **Quote the hater.** Every eightsenses reel opens on a comment card with a doubter's line ("Claude can't edit.
+  It's garbage.", "Editors, are we cooked?"), then shows the proof. The package matters as much as the line:
+  - the same rooftop edit did 63K in the comment-card package and 9K on an iMac under a headline (Dguoof_v8GZ vs
+    Dg2d1_BhzTj); the Van Gogh collage 40K vs 28K
+  - one speaker full size beat the same edits in a four-speaker grid: 391K vs 86K and 2K (DfsjIgTj8-9)
+  - "Editors, are we cooked?" beat "Claude can't edit. It's garbage." on the same collage film, 94K vs 66K
+  - the plainest package, one chat window with the prompt and the finished reel in the reply, did 133K
+    (DfZnxlXtzO_): the prompt-and-answer is itself the before and after
 - **The frame hooks before the words do:**
   - a face looking into the lens
   - a giant word
@@ -51,6 +60,7 @@ catalog.json → benchmarks). Each rule names the reel it came from, so it can b
 | archive | two numbers (then and now) → the person → the obstacle → the move that won → headline screenshots as proof → the lesson | versionzero Lisa Su, Arnault, the traitorous eight |
 | founder | the most dramatic fact → the number that reverses it → the grind (their own phone videos) → the payoff → the wink (a film clip) | founded FBI raid, birthday photo |
 | cinematic | establishing wide → slow drifts → ramp into slow motion on the hit → dip to black → small title | lohit mood pieces |
+| room | one take of a person talking. Each phrase gets one huge key word behind the head and its other words swapped in front, one at a time; a bar, a chat card, a search bar or photos when the words name them; the line smears out as the next one flies in. Open on two white flashes of the speaker | eightsenses rooftop realtor, lime founder, two realtors |
 | daylife | the city title behind the foreground → details and portraits on the beat, each lit up white on a hit → the next subject previewed as a white silhouette → a music stop → a burst of 3-frame shots into the drop → one held frame | callum "A day in LONDON", the lyric edit |
 
 The turn lands about a third of the way in, in all the voice-led reels: "But there was a problem." / "Until…" /
@@ -86,6 +96,7 @@ The turn lands about a third of the way in, in all the voice-led reels: "But the
 | archive | film grain over full colour, firm blacks (`archive-film`) | 0.37 | 0.85 | 79% | – | italic serif, key word in red |
 | founder | teal shadows, amber highs (`teal-amber`) | 0.35 | 0.98 | 83% | some (archive framed on black) | italic serif + bold caps, wordmark top-left |
 | cinematic | teal-orange or golden night | 0.39 | 0.77 | 83% | some | small serif title, wide tracking |
+| room | the room in black and white, the person in full colour (`mono_bg`) | – | – | – | – | a heavy rounded sans (Poppins ExtraBold): the key word huge, blue, filled with the room; the rest small white or outlined |
 | daylife | vivid daylight, blue sky, real reds (`vivid`) | 0.44 | 0.76 | 50% | – | heavy red grotesk title with a small script line; lyric words in small bold sans with huge script key words |
 
 - **One accent colour, used for one thing:**
@@ -110,6 +121,19 @@ The turn lands about a third of the way in, in all the voice-led reels: "But the
     a huge italic script for the word that matters, each blurring in over about 0.1 s.
   - *a colour flip*: the whole frame tinted red, pink, blue on three beats in a row.
   - *a burst*: about ten shots of 3 frames each, one click per frame, out of a music stop and into the drop.
+
+- **Words in the room** (eightsenses, read at every frame, breakdowns/Dguoof_v8GZ.md and DfsjIgTj8-9.md):
+  - *grey the room, keep the person*: one mask, and every coloured word and the person read at once
+  - *the big word behind the head*, filled with the picture behind it tinted blue, small white lead-in words at
+    its corners (up to all four). It flies up from chest height in about 6 frames with vertical motion blur, or
+    slides in from the side, and leaves as a sideways smear in about 5 frames.
+  - *swap words*: the words between key words show one at a time in front of the speaker, outlined; the key word
+    solid
+  - *the ring*: words land one by one on an arc round the heads, then the ring turns, its far side behind them
+  - *cards that do what is said*: a bar counting to 100% on "how long", a search bar typing the address about a
+    letter a frame, a chat card with the prompt, photos tilted in 3D floating round the head, a row of phone cards
+    popping 2 frames apart
+  - *the white open*: the speaker flashes white on frames 1–2 and again as the first big word lands
 
 ## 5. Frame format
 
@@ -185,6 +209,16 @@ Measured with tools/listen.py on six of the most played reels:
   The lyric edit adds no effects at all: its words land on the sung syllables, not on the drums, so only 17% of
   its changes are on a hit (chance 22%). The song is the sound design.
 
+- **A sound on every move** (eightsenses). About 1.1 sound hits a second across the 40 reels (0.6–1.4), all at
+  −14 LUFS, on a quiet dreamy drill or phonk bed:
+  - a thump as the first big word lands (Dguoof_v8GZ 0.43 s)
+  - a scratchy swish as a line smears out (1.42 s), a whoosh as the next flies in (3.15 s)
+  - a camera-flash pop on each card of a staggered row (DgxGwVsvkrl 0.43, 0.55, 0.67 s)
+  - a glitch or scratch on each white flash (Dg4ggH3P-hl 0.03, 0.34 s)
+  - the music stops for 0.15–0.4 s before a key word, up to five times in 13 s (DgxGwVsvkrl)
+  - most of these sit under the voice, where listen.py drops them as possible voice; the onset ticks on the
+    every-frame sheets (`library.py fbf`) show them
+
 ## 7. Posting
 
 - **Re-post the same edit with a new hook** instead of making a new edit. The story channels do it every week.
@@ -201,3 +235,4 @@ Measured with tools/listen.py on six of the most played reels:
 - `python3 ../studio/studio.py refs <style>`: the reels to study for a style, with what to steal from each
 - `breakdowns/<code>.md`: shot-by-shot reads of the best reels
 - `python3 tools/library.py study <code>`: the frame-by-frame sheets of any reel (needs the cached video)
+- `python3 tools/library.py fbf <code>`: every frame of a reel (or a window of it) with the sound under each

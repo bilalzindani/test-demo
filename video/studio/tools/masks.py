@@ -155,7 +155,7 @@ class Masks:
 # ---------------------------------------------------------------- what a timeline needs
 
 def needs_masks(tl: dict) -> bool:
-    return any(c.get("on") or c.get("behind") for c in tl["text"]) or any(f["kind"] in ("pop", "silhouette") for f in tl["fx"])
+    return any(c.get("on") or c.get("behind") for c in tl["text"]) or any(f["kind"] in ("pop", "silhouette", "mono", "ghost") for f in tl["fx"])
 
 
 def wanted(tl: dict) -> list[tuple[str, float]]:
@@ -170,7 +170,7 @@ def wanted(tl: dict) -> list[tuple[str, float]]:
         if c.get("on") or c.get("behind"):
             spans.append((c["start"], c["end"]))
     for f in tl["fx"]:
-        if f["kind"] == "pop":
+        if f["kind"] in ("pop", "mono", "ghost"):
             spans.append((f["at"], f["at"] + f["dur"]))
     out: set[tuple[str, float]] = set()
     for sh in shots:

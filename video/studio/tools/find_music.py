@@ -84,6 +84,8 @@ HINTS = {
                   "folders": ["misc", "upbeat", "electronic"], "words": "lofi hip hop beat, chill and dark"},
     "cinematic": {"feel": ["Calming", "Somber", "Mysterious", "Epic", "Uplifting"], "genre": ["Soundtrack", "Contemporary", "Modern", "Electronica"],
                   "folders": ["epic", "romantic", "scoring"], "words": "cinematic ambient, emotional and spacious"},
+    "room":      {"feel": ["Mysterious", "Grooving", "Relaxed", "Calming"], "genre": ["Urban", "Electronica", "Unclassifiable"],
+                  "folders": ["electronic", "misc"], "words": "dreamy drill beat, soft and atmospheric, under a voice"},
 }
 
 # the genres each style's music is, in listen.py's CLAP vocabulary, weighted: what the library reels run on (listen.py
@@ -97,6 +99,7 @@ GENRES = {
     "founder":   {"drill": 0.45, "trap": 0.15, "ambient": 0.2, "cinematic": 0.2},
     "essay":     {"lofi": 0.55, "drill": 0.2, "phonk": 0.15, "hip hop": 0.1},
     "cinematic": {"cinematic": 0.35, "ambient": 0.25, "piano": 0.2, "trailer": 0.2},
+    "room":      {"drill": 0.5, "phonk": 0.3, "slowed reverb": 0.1, "rnb": 0.1},  # eightsenses: drill/phonk, mood dreamy
 }
 
 

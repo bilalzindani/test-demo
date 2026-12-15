@@ -30,6 +30,12 @@ Commands:
                                    cut the frame-by-frame read (the N most relevant reels with --best,
                                    only those teaching studio style S with --style)
     study <code>                   print the read (shots, timings, words, sound hits) and the sheets to look at
+    fbf <code> [--from S] [--to E] [--fps F] [--crop w:h:x:y]
+                                   frame by frame: EVERY frame of a window (native rate by default), tiled 12 a row
+                                   with its time, the word that starts on it and the sound under it (onsets of the
+                                   non-voice stems when tools/listen.py has split them, labelled where it named
+                                   them). A word's fly-in is 5-6 frames: the half-second flipbook can't show it.
+                                   --crop reads one panel of a packaged reel (a before/after showcase)
     todo                           what still needs notes or a breakdown
     restore                        after a fresh clone: which videos are missing and how to get them back
     build                          rebuild catalog.json, INDEX.md and reels/*.md
@@ -434,6 +440,109 @@ def cmd_study(a):
     print(f"Our breakdown: {b}" if b.exists() else f"No breakdown yet: `library.py scaffold {a.code}` starts one in breakdowns/")
 
 
+def sfx_layer(code: str, v: Path):
+    """(signal, sr, labels) for the sound that is not the voice: drums + bass + other stems if listen.py has split
+    the reel, else the whole mix. labels: [(time, name)] from listen.json, voice leaks left out."""
+    import librosa
+
+    d = CACHE / "listen" / code
+    st = d / "stems"
+    if all((st / f"{n}.wav").exists() for n in ("drums", "bass", "other")):
+        y = None
+        for n in ("drums", "bass", "other"):
+            x, sr = librosa.load(str(st / f"{n}.wav"), sr=22050, mono=True)
+            y = x if y is None else y[:len(x)] + x[:len(y)]
+        src = "drums+bass+other stems"
+    else:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(v), "-ac", "1", "-ar", "22050", "-f", "f32le", "-"], capture_output=True).stdout
+        y, sr = np.frombuffer(raw, np.float32).copy(), 22050
+        src = "the whole mix (run tools/listen.py first to hear the effects apart from the voice)"
+    labels = []
+    if (d / "listen.json").exists():
+        for e in json.loads((d / "listen.json").read_text()).get("events", []):
+            if not e.get("voice_leak"):
+                labels.append((e["at"], e.get("label", e["kind"])))
+    return y, sr, labels, src
+
+
+def cmd_fbf(a):
+    """Every frame of a window, tiled, with the time, the word and the sound under each."""
+    import librosa
+
+    v = video_path(a.code)
+    if not v:
+        sys.exit(f"no video for {a.code}")
+    m = metrics(a.code)
+    fps = a.fps or float(m.get("fps") or 30)
+    dur = float(m.get("duration") or 0) or float(subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(v)], capture_output=True, text=True).stdout)
+    t0, t1 = a.start, min(a.end or dur, dur)
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(v)],
+                           capture_output=True, text=True).stdout.split(",")
+    sw, sh = (int(a.crop.split(":")[0]), int(a.crop.split(":")[1])) if a.crop else (int(probe[0]), int(probe[1]))
+    w = a.width
+    h = int(round(sh * w / sw / 2)) * 2
+    vf = ([f"crop={a.crop}"] if a.crop else []) + [f"fps={fps}", f"scale={w}:{h}"]
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t0}", "-t", f"{t1 - t0}", "-i", str(v), "-vf", ",".join(vf),
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    n = len(raw) // (w * h * 3)
+    frames = np.frombuffer(raw[:n * w * h * 3], np.uint8).reshape(n, h, w, 3)
+    y, sr, labels, src = sfx_layer(a.code, v)
+    hop = 256
+    env = librosa.onset.onset_strength(y=y, sr=sr, hop_length=hop)
+    on = librosa.onset.onset_detect(onset_envelope=env, sr=sr, hop_length=hop, units="frames")
+    thr = env.mean() + 0.5 * env.std()
+    onsets = [(float(f * hop / sr), float(env[f] / (env.max() + 1e-9))) for f in on if env[f] > thr]
+    rms = librosa.feature.rms(y=y, hop_length=hop)[0]
+    rms = rms / (rms.max() + 1e-9)
+    ws = []
+    wf = FRAMES / a.code / "words.json"
+    if wf.exists():
+        ws = json.loads(wf.read_text())
+    out = FRAMES / a.code
+    out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob(f"fbf_{t0:g}_*.jpg"):
+        old.unlink()
+    cols, band = a.cols, 30
+    per = cols * a.rows
+    f_s, f_b = font(13), font(13, True)
+    paths = []
+    for k in range(0, n, per):
+        chunk = frames[k:k + per]
+        rows = (len(chunk) + cols - 1) // cols
+        sheet = Image.new("RGB", (cols * w, rows * (h + band)), (14, 14, 16))
+        d = ImageDraw.Draw(sheet)
+        for i, fr in enumerate(chunk):
+            t = t0 + (k + i) / fps
+            x, yy = (i % cols) * w, (i // cols) * (h + band)
+            sheet.paste(Image.fromarray(fr), (x, yy))
+            d.rectangle([x, yy, x + 50, yy + 16], fill=(0, 0, 0))
+            d.text((x + 3, yy + 1), f"{t:.2f}", font=f_s, fill=(255, 230, 0))
+            by = yy + h
+            # loudness of the non-voice sound across this frame, then its onsets as ticks
+            a_, b_ = int(t * sr / hop), int((t + 1 / fps) * sr / hop) + 1
+            lv = float(rms[a_:b_].max()) if b_ > a_ and a_ < len(rms) else 0.0
+            d.rectangle([x, by + 2, x + int((w - 2) * lv), by + 6], fill=(70, 160, 200))
+            for ot, st in onsets:
+                if t <= ot < t + 1 / fps:
+                    ox = x + int((ot - t) * fps * w)
+                    d.rectangle([ox, by + 1, ox + 3, by + 9], fill=(255, 255, 255) if st > 0.4 else (170, 170, 170))
+                    d.rectangle([x, yy + h - 4, x + w, yy + h], fill=(255, 255, 255) if st > 0.4 else (150, 150, 150))
+            lab = [nm for lt, nm in labels if t - 0.02 <= lt < t + 1 / fps + 0.02]
+            word = [wd["w"] for wd in ws if t <= wd["s"] < t + 1 / fps]
+            txt = " ".join(([f"[{lab[0]}]"] if lab else []) + word)
+            if txt:
+                d.text((x + 3, by + 11), txt[:28], font=f_b if lab else f_s, fill=(120, 220, 255) if lab else (235, 235, 235))
+        path = out / f"fbf_{t0:g}_{k // per}.jpg"
+        sheet.save(path, quality=88)
+        paths.append(path)
+    print(f"{n} frames at {fps:g} fps, {t0:g}-{t1:g} s; sound from {src}")
+    print("Each tile: the time; under it a blue bar for how loud the non-voice sound is on that frame, a white tick where "
+          "a sound starts (grey = a soft one) and the frame's bottom edge lit; the word that starts there; [label] where listen.py named the sound.")
+    for p_ in paths:
+        print(f"  {p_}")
+
+
 # ---------------------------------------------------------------- breakdowns (committed)
 
 def scaffold(code: str) -> Path:
@@ -551,6 +660,16 @@ def main():
     p = sub.add_parser("study")
     p.add_argument("code")
     p.set_defaults(fn=cmd_study)
+    p = sub.add_parser("fbf", help="every frame of a window, with the sound under it")
+    p.add_argument("code")
+    p.add_argument("--from", dest="start", type=float, default=0.0)
+    p.add_argument("--to", dest="end", type=float, default=0.0)
+    p.add_argument("--fps", type=float, default=0.0, help="default: the reel's own rate")
+    p.add_argument("--crop", help="w:h:x:y in source pixels, e.g. the AFTER panel of a showcase")
+    p.add_argument("--width", type=int, default=180)
+    p.add_argument("--cols", type=int, default=12)
+    p.add_argument("--rows", type=int, default=5)
+    p.set_defaults(fn=cmd_fbf)
     sub.add_parser("todo").set_defaults(fn=lambda a: todo())
     sub.add_parser("restore").set_defaults(fn=cmd_restore)
     sub.add_parser("build").set_defaults(fn=lambda a: build())

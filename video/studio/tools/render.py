@@ -37,6 +37,7 @@ sys.path.insert(0, str(TOOLS))
 import dsp  # noqa: E402
 import grade  # noqa: E402
 import masks as mk  # noqa: E402
+import room as rm  # noqa: E402
 import text as tx  # noqa: E402
 
 SR = dsp.SR
@@ -184,9 +185,13 @@ def fill_flat(img: np.ndarray, mask: np.ndarray, color: str, feather: int) -> np
     return (img * (1 - a) + np.array(tx.hex_rgb(color), np.float32) * a).astype(np.uint8)
 
 
+ROOM_KINDS = ("room", "swap", "ring", "card")  # tools/room.py draws these
+
+
 class Picture:
     def __init__(self, tl: dict, scale: float, build: Path | None = None):
         self.tl = tl
+        self.proj = build.parent if build is not None else Path(".")
         self.masks = mk.Masks(build) if build is not None and mk.needs_masks(tl) else None
         self.W, self.H = int(tl["size"][0] * scale) // 2 * 2, int(tl["size"][1] * scale) // 2 * 2
         self.scale = scale
@@ -357,6 +362,29 @@ class Picture:
             b = int(lb * H)
             img[:b] = 0
             img[H - b:] = 0
+        # the room style: the background in black and white with the person in colour, and the person flashing white
+        for f in tl["fx"]:
+            if f["kind"] in ("mono", "ghost") and f["at"] - 1e-6 <= t < f["at"] + f["dur"] - 1e-6 and cur["kind"] == "clip":
+                lab = self.shot_labels(cur, t)
+                if lab is None:
+                    continue
+                k = max(1, int(0.003 * H)) * 2 + 1
+                m = np.isin(lab, mk.class_ids(f.get("target", "person"))).astype(np.float32)
+                if f["kind"] == "mono":  # pull the edge in, or the mask's rim keeps the room's colour as a halo
+                    e = max(1, int(0.004 * H)) * 2 + 1
+                    m = cv2.erode(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (e, e)))
+                m = cv2.GaussianBlur(m, (k, k), 0)[..., None]
+                q = t - f["at"]
+                if f["kind"] == "mono":
+                    fade_in = 1.0 if f["at"] < 1.5 / self.fps else q / 0.1  # from the first frame: grey at once
+                    ramp = float(min(1.0, fade_in, (f["at"] + f["dur"] - t) / 0.1)) * f.get("amount", 1.0)
+                    g = cv2.cvtColor(cv2.cvtColor(img, cv2.COLOR_RGB2GRAY), cv2.COLOR_GRAY2RGB).astype(np.float32)
+                    bgc = img * (1 - ramp) + g * ramp
+                    img = (img * m + bgc * (1 - m)).astype(np.uint8)
+                else:  # two frames of white, then it drains away over the rest of the span
+                    hold = 2 / self.fps
+                    a = 0.8 if q < hold else 0.8 * max(0.0, 1 - (q - hold) / max(f["dur"] - hold, 1e-3)) ** 1.5
+                    img = (img * (1 - m * a) + 255 * m * a).astype(np.uint8)
         # white pops: one object of the class (or a window) filled flat for a few frames
         for f in tl["fx"]:
             if f["kind"] == "pop" and f["at"] - 1e-6 <= t < f["at"] + f["dur"] - 1e-6 and cur["kind"] == "clip":
@@ -388,6 +416,9 @@ class Picture:
         for c in tl["text"]:
             if c["start"] - 1e-6 <= t < c["end"] - 1e-6 and c["kind"] in ("place", "lyric"):
                 img = self.device_words(img, c, t, cur)
+                continue
+            if c["start"] - 1e-6 <= t < c["end"] - 1e-6 and c["kind"] in ROOM_KINDS:
+                img = self.room_cue(img, c, t, cur)
                 continue
             if c["start"] - 1e-6 <= t < c["end"] - 1e-6:
                 kind = c["kind"]
@@ -432,6 +463,28 @@ class Picture:
             v = ~np.isin(lab, mk.class_ids(c["behind"])) & (lab != 255)
         k = max(1, int(0.003 * self.H)) * 2 + 1
         return cv2.GaussianBlur(v.astype(np.float32), (k, k), 0)[..., None]
+
+    def room_cue(self, img: np.ndarray, c: dict, t: float, cur: dict) -> np.ndarray:
+        """The room style's words and cards (tools/room.py), cut by the person where the cue says "behind"."""
+        W, H = self.W, self.H
+        rs = self.tl.get("room") or {}
+        layer = img.copy()
+        if c["kind"] == "ring":  # the far half behind the person, the near half in front
+            rm.draw_ring(layer, c, t, W, H, "back")
+            v = self.visible(c, cur, t)
+            out = layer if v is None else (img * (1 - v) + layer * v).astype(np.uint8)
+            rm.draw_ring(out, c, t, W, H, "front")
+            return out
+        if c["kind"] == "room":
+            rm.draw_room(layer, img, c, t, W, H, (c.get("size") or rs.get("big", 0.2), rs.get("small", 0.034)), self.fps)
+        elif c["kind"] == "swap":
+            rm.draw_swap(layer, img, c, t, W, H, self.fps)
+        else:
+            if c.get("card") == "photo":
+                c = dict(c, image=rm.photo_path(self.proj, c["image"]))
+            rm.draw_card(layer, img, c, t, W, H)
+        v = self.visible(c, cur, t)
+        return layer if v is None else (img * (1 - v) + layer * v).astype(np.uint8)
 
     def device_words(self, img: np.ndarray, c: dict, t: float, cur: dict) -> np.ndarray:
         """The place title and the lyric line, drawn on a layer that the masks cut where the foreground is."""

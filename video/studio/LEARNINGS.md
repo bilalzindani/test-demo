@@ -42,6 +42,33 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
 - **Every word a style draws inherits its colour.** The credit label came out red, like the place title. Text kinds
   that are not the style's own now use `other_color`.
 
+## The room style (words and cards in a talking head's room)
+
+- **Read every frame, not every half second.** At 0.5 s a sheet showed eightsenses' big words already in place. At
+  30 fps (`library.py fbf`) they fly up from chest height in 6 frames with a vertical blur, leave as a 5-frame smear,
+  and the speaker flashes white on frames 1–2. None of that shows at 2 frames a second, and neither does the sound on
+  each move: the onset ticks under the stills put a thump on the landing and a swish on the smear.
+- **Measure the edit, not the package.** Every eightsenses reel is a showcase frame (a comment card, BEFORE and AFTER
+  cards, a timeline), so its cut rate and colour describe the package. Their notes say `metrics_ok: false`, the fbf
+  reads crop to the AFTER card, and `measure` has no room benchmark: compare the sound by hand (−14 LUFS, about 1.1
+  hits a second; our demo 1.05).
+- **A soft mask edge keeps the room's colour.** With the room greyed and the person in colour, the mask's soft rim
+  kept the trees' green on Thom's jacket as a yellow halo. The colour now stays only inside a mask pulled in by 0.4%
+  of the frame height.
+- **Grey from the first frame.** The grey faded in over 0.1 s, so frame 0 (the cover a feed may show) was in full
+  colour. A mono span that starts the reel is grey at once.
+- **Words cut out of a person die at the cut.** The ring held 1.3 s past the cut onto the next speaker, with the
+  mask of a different body. Anything `behind` a person now ends at the next cut, however short the read.
+- **Place by the frame, then check the frame.** A photo card at x 0.22 sat behind Celia for its whole life, and the
+  ring at y 0.2 ran its front arc across Thom's chin. Both were fine in edit.json and wrong on screen. Put cards in
+  the half the person leaves free, and the ring at the collar.
+- **A typed query must fit its box.** "how to stop robot nightmares" ran under the Search button. The text now
+  shrinks to fit (down to 70%), then scrolls like a real field.
+- **Ring letters take the room they are drawn at.** Letters shrink toward the sides of the ellipse, so spacing them
+  at full width left gaps ("a wesome"); the advance now shrinks with them.
+- **Whisper misses words over a film mix.** On the film's own dialogue it heard "but he's dying robotic" for "giant
+  robotic claws". Cues take `"times"` by hand, shots a numeric `"at"`, and `until` a second.
+
 ## Timing
 
 - **Time past the music's last beat runs free.** The end card was snapped back onto the beat grid and cut 2 s short.

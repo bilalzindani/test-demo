@@ -361,5 +361,79 @@
    "build": "riser_short"
   },
   "music_under_voice_db": -14
+ },
+ "room": {
+  "_from": "@eightsenses.media's talking-head edits, read frame by frame: the room behind the speaker turned black and white while they stay in colour; one huge blue word behind their head, filled with the room itself, flying up from chest height on its syllable with small white lead-in words at its corners; plain words swapping in front of them as outlines and the key word solid; glass cards (a search bar that types, a bar that counts to 100%, a chat), photos tilted in 3D, words on a ring that turns around the head; the speaker flashing white on frame one and again as the first word lands; a sound on every move, a quiet dreamy drill beat under the voice.",
+  "lead": "voice",
+  "music": "dreamy drill or phonk, soft under the voice, 70-150 BPM (eightsenses)",
+  "pace": {
+   "low": 2,
+   "mid": 1,
+   "high": 1
+  },
+  "grade": "neutral",
+  "accent": "#3C93F5",
+  "grain": 0.0,
+  "vignette": 0.0,
+  "letterbox": 0,
+  "zoom": "push",
+  "shake_on_drop": false,
+  "ramp_on_drop": false,
+  "cuts": {
+   "default": "cut",
+   "downbeat": "cut",
+   "drop": "cut",
+   "section": "cut",
+   "stop": "cut"
+  },
+  "text": {
+   "kind": "room",
+   "font": "poppins-extrabold",
+   "case": "as-is",
+   "size": 0.2,
+   "color": "#3C93F5",
+   "y": 0.25
+  },
+  "captions": false,
+  "room": {
+   "big": 0.2,
+   "small": 0.034,
+   "min_hold": 0.45,
+   "max_hold": 1.6,
+   "behind": {
+    "room": [
+     "person"
+    ],
+    "ring": [
+     "person"
+    ],
+    "capsule": [
+     "person"
+    ],
+    "photo": [
+     "person"
+    ]
+   }
+  },
+  "open_ghost": true,
+  "mono_bg": true,
+  "sfx": {
+   "room_fly": "swipe_fast",
+   "room_land": "kenney_impact_soft",
+   "room_out": "swoosh_soft_c",
+   "swap": "kenney_tick_002",
+   "swap_key": "pop_ui_bubble",
+   "ring": "whoosh_light",
+   "card": "pop_ui_bubble",
+   "card_photo": "remotion_shutter",
+   "card_chat": "bloop_popup_open",
+   "typing": "keyboard_typing",
+   "done": "bell_thin",
+   "reply": "message_sent",
+   "ghost": "glitch",
+   "shake": "impact_design",
+   "flash": "remotion_shutter"
+  },
+  "music_under_voice_db": -16
  }
 }

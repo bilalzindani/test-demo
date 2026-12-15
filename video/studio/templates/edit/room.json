@@ -1,0 +1,82 @@
+{
+ "_how": "One take of one person talking to camera (the library's eightsenses reels: 7–20 s, about 175 words a minute). Build every phrase round one word that can be drawn: that word goes huge behind the head (kind room, the **key** word), the words between swap in front of the body (kind swap), and anything the voice names becomes a card (a search bar for a place, a bar for 'how long', a chat card for a prompt, photos of the thing). Film: locked off, the person centred with room above the head and one side of the frame free for cards, a background with texture (it shows through the big words). Fill in after the shoot: run `studio.py footage <slug>`, check where the head sits, and set the cues' y. Fields: see video/studio/README.md (The room style).",
+ "fps": 30,
+ "style": "room",
+ "clips": {
+  "a": "footage/a.mp4"
+ },
+ "voice": {
+  "file": "footage/voice.wav",
+  "script": "the script, to help Whisper"
+ },
+ "music": {
+  "_how": "Recorded music only. Leave \"track\" out and the planner picks the library track that sounds most like this style's reels (a dreamy drill or phonk bed), 16 dB under the voice."
+ },
+ "captions": false,
+ "tail": 1.0,
+ "shots": [
+  {
+   "clip": "a",
+   "say": "the first words",
+   "sync": 0,
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "_shot": "S1 the whole talk, one take; sync: the clip's second at the reel's 0 s (0 when the voice is the clip's own sound)"
+  }
+ ],
+ "text": [
+  {
+   "kind": "room",
+   "at": "say",
+   "words": "send | **this**",
+   "_cue": "the hook: the key word flies up behind the head"
+  },
+  {
+   "kind": "swap",
+   "at": "say",
+   "words": "to your **editor**",
+   "y": 0.62
+  },
+  {
+   "kind": "room",
+   "at": "say",
+   "words": "ask how | **long**"
+  },
+  {
+   "kind": "card",
+   "card": "capsule",
+   "at": "say:how long",
+   "y": 0.36,
+   "fill": 0.6,
+   "_cue": "a bar behind the person that counts to 100% as they say it"
+  },
+  {
+   "kind": "card",
+   "card": "chat",
+   "at": "say:made it",
+   "text": "Edit my raw clip",
+   "reply": "Here is your reel",
+   "chip": "reel.mp4",
+   "y": 0.72
+  },
+  {
+   "kind": "card",
+   "card": "photo",
+   "image": "footage/photo.jpg",
+   "at": "say:watch",
+   "x": 0.78,
+   "y": 0.3
+  },
+  {
+   "kind": "ring",
+   "at": "say",
+   "words": "watch their **face**",
+   "y": 0.3,
+   "r": 0.4,
+   "_cue": "the words land round the person, then turn; set y at the collar"
+  }
+ ],
+ "fx": []
+}

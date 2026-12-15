@@ -5,7 +5,7 @@
 #     cinematic-broll | brand-collab | fashion | lifestyle | bts | bts-vlog | comedy | sound-design | agency-ad | motion-design |
 #     tool-explainer),
 #   relevance (1-5 for video editing; motion design and single held shots score low),
-#   styles [the studio styles it teaches: kinetic, essay, joy, archive, founder, cinematic],
+#   styles [the studio styles it teaches: kinetic, essay, joy, archive, founder, cinematic, daylife, room],
 #   summary, structure, look (grade and colour), type, transitions, sound, steal [moves worth reusing],
 #   repost_of (the same edit posted again - see HOOKS.md), hook_note (what the versions tell us about hooks),
 #   metrics_ok (false = the measured numbers describe a frame around the video, or there is no edit to measure),
@@ -1732,3 +1732,401 @@ Dg3Dh4co83v:
     - Preview the next shot's subject as a white silhouette, then cut to it
     - Stop the music, then burst ten 3-frame shots with clicks into the drop
     - Let a passing car or person hide a cut
+
+# ───────────────────────────── @eightsenses.media ─────────────────────────────
+# An agency selling editing "skills" for an AI assistant. Every reel is a showcase package, not a bare edit: a dark
+# chrome room of vertical blinds, a hater's comment as the hook ("Claude can't edit. It's garbage."), a chat card
+# with the one prompt, a small tilted BEFORE card (the raw clip) and a big AFTER card (the edit), and a real-looking
+# editor timeline under it (word, graphics, tap and sound tracks, a moving playhead). CTA: "Comment EDIT". So the
+# measured numbers describe the package (one shot, no cuts): metrics_ok is false everywhere. The edits inside are of
+# two families: talking heads with words and cards in the speaker's room (the studio's "room" style, read frame by
+# frame with `library.py fbf`), and Vox-style paper-collage animations from a pencil sketch (motion design).
+# Sound, by ear and by listen.py: a quiet dreamy drill or phonk beat under the voice (-14 LUFS), and a short effect
+# on every move: a whoosh and a soft thump as each big word lands, a scratchy swish as a line smears out, a click or
+# camera-flash pop per card, a glitch on the white flash. About 1.1 sound hits a second (0.6 to 1.4 across the 40).
+
+DfsjIgTj8-9:
+  title: '"Wait... CLAUDE edited this?": one speaker, a lime brand world built around her chair'
+  category: client-edit
+  relevance: 5
+  styles: [room]
+  summary: A founder sits in an armchair on a white set and introduces herself and her agency, which is hiring editors. Around her the edit builds a brand world in lime green. A glossy 3D ribbon swirls in from the top and wraps around her, passing behind her and in front of her legs. Her name rides the ribbon's curve. A strip of three thumbnails slides in above her head and a frosted name card springs in at her lap. Big italic lime words ("Personal", "social", "agency", "editors") blur in behind her head, with small words around them. Social icons pop in one at a time. A hard cut goes to a circle portrait with a text ring that builds word by word, lime arcs sweeping around it, a search bar typing "hard-working" and three profile cards popping. It comes back on a film strip that zooms out of the camera, and the last frame matches the first, so it loops.
+  structure: 'Name on a curve → ribbon wraps her (0.2–0.8 s) → film strip + name card → big word per phrase ("Personal", "social", "agency") → icons pop → cut to circle portrait + ring text + search + cards (5.0–6.8 s) → film strip "editors" zooms in from the lens → segmented timeline bar fills → icons pop → everything ghosts out → loop'
+  look: White cyclorama, black clothes, one brand colour (lime) on everything added; glass cards blur what is behind them
+  type: 'A big bold italic serif in lime for the one word a phrase is about, small white sans for the words around it, a sans on a curve for the name. Every word blurs in (about 4 frames) where it sits.'
+  transitions: One hard cut to the circle portrait and back; everything else enters and leaves inside the one take
+  sound: 'Drill at 110 BPM under the voice; the music stops for 0.33 s at 4.67 s, right before the circle cut. listen.py hears camera-flash pops at 5.21, 5.62 and 6.64 s and glitches from 3.5 to 5.0 s, but flags them all as possibly the voice'
+  steal:
+    - Build a brand world around one seated take; one colour for everything added
+    - Wrap a ribbon around the speaker (behind at the top, in front at the legs)
+    - Pop icons in one at a time, 4–6 frames apart, each with its own pop
+    - Cut once to a circle portrait with a ring of text that builds word by word
+    - End on the first frame so the reel loops
+  hook_note: 'The single-speaker cut with a hater comment ("AI can''t do this effect.") and the line "Wait... CLAUDE edited this?" did 390K. The four-speaker grid "ALL OF THIS" (DfhhdADEYs_) did 86K and the third version (Dg3b1PkBUi3) 2K. One face beats a grid.'
+  metrics_ok: false
+
+DfhhdADEYs_:
+  title: '"ALL OF THIS": four speakers, four brand styles, one prompt'
+  category: client-edit
+  relevance: 4
+  styles: [room]
+  summary: The four-speaker version of DfsjIgTj8-9. Four AFTER cards in a row, each a different speaker with a different brand look. A prompt bar at the bottom reads "Edit all 4 clips in my style".
+  repost_of: DfsjIgTj8-9
+  hook_note: Same edits as DfsjIgTj8-9 in a grid; 86K against 390K for one speaker full size
+  metrics_ok: false
+
+Dg3b1PkBUi3:
+  title: '"One Claude skill did all of THIS": the four speakers again'
+  category: client-edit
+  relevance: 3
+  styles: [room]
+  summary: The same four-speaker grid with a new headline and a hater comment ("My editor's quality is so shit"). 2K plays.
+  repost_of: DfhhdADEYs_
+  metrics_ok: false
+
+Dguoof_v8GZ:
+  title: '"send THIS to your editor": a realtor on a rooftop, the big words behind her head'
+  category: client-edit
+  relevance: 5
+  styles: [room]
+  summary: 'A realtor stands on a penthouse terrace and tells you to send this to your editor and watch their face drop when you say how long it took. The city behind her is black and white and she stays in colour. Each phrase''s key word is huge and blue behind her head ("this", "long", "Claude", "minutes", "face"), with small white lead-ins at its corners. The other words swap one at a time in front of her. A bar counts to 100% behind her as she says "how long", and a dark chat card shows the prompt and "Here is your reel". Listing photos tilted in 3D float around her head at the end.'
+  structure: 'White flash (frames 1–2) → "send / this" flies up and lands, white flash again → "to your" → "editor" slides in, in front → smear out → "ask how / long" + the bar counting → "it" "would" "take" outlined, "them" solid → "then / tell / them" → chat card + "Claude / made it" → "in / minutes" + the bar → photos + "and watch their / face / drop"'
+  look: Greyscale city, the speaker in full colour (a person cut-out), daylight
+  type: 'Poppins-like heavy rounded sans. The big word is filled with the picture behind it tinted blue (the buildings show through the letters). It flies up from chest height to the top in 6 frames with a vertical motion blur and lands behind her head. Small lead-ins are semi-bold white with a soft shadow and blur in where they sit. Unstressed words in front are outlines, the key word solid. Lines leave as a sideways smear in about 5 frames.'
+  transitions: None; one take, everything moves inside it
+  sound: 'Phonk at 152 BPM, very quiet. A low thump (listen.py: "heartbeat") at 0.43 s as "this" lands, a scratchy swish as the line smears out ("record scratch" at 1.42 s, where "this" and "editor" leave). The music drops out for 0.19 s at the two phrase ends (1.21 s, 2.95 s), and a whoosh at 3.15 s as "long" smears out.'
+  steal:
+    - Turn the room black and white and keep the speaker in colour
+    - One huge word per phrase behind the head, filled with the room, small lead-ins at its corners
+    - Fly the big word up from chest height (6 frames, vertical blur), exit sideways as a smear
+    - Swap the in-between words in front, outlined, and the key word solid
+    - Flash the speaker white on frame one and again as the first word lands
+    - A bar that counts to 100% when they say "how long"
+  hook_note: 'The same edit in an iMac package ("i thought Claude couldn''t edit. until...", Dg2d1_BhzTj) did 9K against 62K here: the comment-card package wins.'
+  metrics_ok: false
+
+Dg2d1_BhzTj:
+  title: '"i thought Claude couldn''t edit. until...": Dguoof''s edit on an iMac'
+  category: client-edit
+  relevance: 3
+  styles: [room]
+  summary: The rooftop realtor edit from Dguoof_v8GZ, shown on an iMac on a desk with a headline above it.
+  repost_of: Dguoof_v8GZ
+  metrics_ok: false
+
+Dg7u4ENggMe:
+  title: '"Claude edits are complete garbage": a desk talker, the words running round the frame'
+  category: client-edit
+  relevance: 5
+  styles: [room]
+  summary: 'A woman at a desk in front of a blue curtain says her captions went viral and editors keep asking how. The packaging is a fake editor window (PROGRAM and SOURCE monitors, a code panel, a render bar, a multi-track timeline). In the AFTER monitor, words circle the frame''s edges like a ring around her: "These" swoops down the left side, "captions" bends along the floor, "went" climbs the right side, all blurred in motion. A tilted phone card swoops in at the top left, "viral" lands by her head with a hand-drawn arrow to it, and a glass comment card ("me: video editor, omg how do you make these captions?") slides in from the right. A hard cut goes to a wide desk shot by a window, where comment cards stack in one by one and small words type in.'
+  structure: 'Words around the frame (0–1.0 s) → phone card + "viral" + arrow + comment card → hold → cut (2.7 s) → stacked comment pops + "but no one tells you" + blue word from the right'
+  look: Night interior, blue curtain, warm lamps; landscape 16:9 inside the package
+  type: 'Bold sans bent along curved paths at the frame edges, white or blue, entering with heavy motion blur along the path'
+  transitions: One hard cut, with a scratchy swish just before it
+  sound: 'Drill at 89 BPM. A short scratchy click on almost every entrance ("record scratch" 0.5, 2.64, 2.98, 3.13, 3.47 s), camera-flash pops at 6.98 and 7.12 s, glitches at 5.05 and 9.96 s'
+  steal:
+    - Run words along the frame's edges as a ring around the speaker
+    - Draw an arrow from a word to the thing it names
+    - Stack comment cards in one by one, a click each
+  metrics_ok: false
+
+DgxGwVsvkrl:
+  title: '"Every AI reel looks the same": the big word with small words at all four corners, a row of reels on her lap'
+  category: client-edit
+  relevance: 5
+  styles: [room]
+  summary: 'A woman in a white dress on a lounge chair. Big blue words behind her head carry small words at their four corners ("claude skills / for / reels / that don''t / look ai-made", then "without the / right skill / instead / you get / this"). A row of phone-shaped reel cards tilted in 3D springs in across her lap, one every 2 frames, each with a camera-flash pop. The cards swap their pictures while she talks, then fly out sideways and are replaced, one wearing an "× AI slop" tag. She flashes white on frames 1–2 and again at 0.23–0.30 s.'
+  structure: 'White flash ×2 → headline line in the room → reel cards pop in a row (0.4–0.7 s) → cards swap → "instead" line → cards fly out, "AI slop" cards in → ...'
+  look: Grey living room, white dress, flowers; the cards are dark with UI on them
+  type: 'The big word in picture-filled blue, the small words in white at its top-left, top-right, bottom-left and bottom-right corners'
+  transitions: None (one take)
+  sound: 'Drill at 132 BPM. Camera-flash pops on the cards at 0.43, 0.55 and 0.67 s; the music drops out five times (3.2, 4.9, 6.5, 8.0, 10.2 s) under the key words'
+  steal:
+    - Put small words at all four corners of the big word
+    - Pop a row of cards in two frames apart, a pop each
+    - Swap what is on the cards while the speaker talks; fly them out when the point changes
+  metrics_ok: false
+
+Dg5y2jSAH-T:
+  title: '"I tried AI once. Worst edit I''ve ever seen.": two realtors, their words on a ring round their heads'
+  category: client-edit
+  relevance: 5
+  styles: [room]
+  summary: 'Two realtors at a front door. As each word is said ("four", "days", "multiple") it lands in white on an arc above their heads. Then "offers" lands huge and blue behind them, and the camera pulls back as the white words become a ring turning around their heads, the far side blurred behind them. Glass cards glow blue at their waists (a "Four days" calendar with day chips, "Multiple offers ✓✓✓"), house photos float at the sides, and later a price counts to "$33,000".'
+  structure: 'Words land on the arc one by one → big blue word → ring turns, the camera pulls back → cards with a blue under-glow → "exactly" → "$33,000"'
+  look: Dark house front, black and white outfits, cool blue light from the cards
+  type: 'White bold sans on the ring, blue for the big word'
+  transitions: None
+  sound: 'Drill/phonk at 120 BPM; a sub drop at 8.67 s under the price'
+  steal:
+    - Let the words land on the ring as they are said, then turn the ring
+    - Give glass cards a coloured glow underneath
+    - Count up to the number they say
+  metrics_ok: false
+
+Dg4ggH3P-hl:
+  title: '"No way AI edited this": a villa tour with a search bar that types the address'
+  category: client-edit
+  relevance: 5
+  styles: [room]
+  summary: 'An agent walks across a villa terrace. She flashes white twice (frames 1–2 and 0.23–0.27 s, with a scratch and a glitch). Then "surin" lands big and blue behind her with "welcome to · villa" small above it, and a frosted search bar rises from below and types "villa surin, marbella" about one letter a frame. A location chip pops under it. Later come a map and the bedroom count.'
+  look: Overcast terrace, sea and palms, the speaker full figure
+  type: Big word in a script-like heavy blue, small white words above; a white search pill with a blue "Search" button
+  sound: 'RnB-ish beat at 126 BPM; a scratch on frame 1 and a glitch at 0.34 s on the white flashes'
+  steal:
+    - Open on two white flashes of the speaker, a glitch on each
+    - Type the place into a search bar as they say it, a letter a frame
+  metrics_ok: false
+
+Dg8cCIYutP0:
+  title: '"Claude can''t edit videos": a podcast talker in the editor-window package'
+  category: client-edit
+  relevance: 4
+  styles: [room]
+  summary: A woman at a microphone with big blue words ("Pro", "Music") and cards around her, in the editor-window package (monitors, code panel, timeline).
+  sound: 'Drill at 88 BPM; a camera-flash pop at 5.0 s, a glitch at 9.5 s, a scratch at 14.0 s'
+  metrics_ok: false
+
+DfZnxlXtzO_:
+  title: '"Nobody touched the timeline": a chat window as the whole package'
+  category: client-edit
+  relevance: 4
+  styles: [room]
+  summary: The second most played reel. The whole frame is one chat window. A message with the raw clip attached ("Edit this in my style"), then the reply with the finished reel playing in it (a man with "social people" in big words) and a checklist of what was done (cut the pauses, words, captions, sound). Nothing else moves; the reel inside sells it.
+  hook_note: 'A hater comment above a chat window, with no BEFORE/AFTER cards, did 133K: the prompt-and-reply is itself the before and after.'
+  metrics_ok: false
+
+DgxbUiGsOUi:
+  title: '"Nobody touched the timeline": a woman in the city, blue words, the chat package'
+  category: client-edit
+  relevance: 3
+  styles: [room]
+  summary: A different edit (a woman on a city street, big blue words) in the chat-card package with the caption of DfZnxlXtzO_.
+  metrics_ok: false
+
+Dg41j6wB2OA:
+  title: '"AI can''t be creative": a portrait talker in the editor window'
+  category: client-edit
+  relevance: 3
+  styles: [room]
+  summary: A woman in glasses, her raw clips on the left, and the edit with big words in the program monitor of the editor-window package.
+  metrics_ok: false
+
+Dg8lYaztHXz:
+  title: '"Claude can''t edit. It''s garbage.": an AI presenter clip, words and a ring'
+  category: client-edit
+  relevance: 3
+  styles: [room]
+  summary: A presenter in a black dress in a white room. Big blue words ("Edit", "Plan", "Look") and a glass ring around her.
+  metrics_ok: false
+
+Dg967wvNBBw:
+  title: '"Claude can''t replace a real editor": an AI presenter in the editor window'
+  category: client-edit
+  relevance: 2
+  styles: [room]
+  summary: A presenter clip cut with red-lit and studio shots in the editor-window package; 1K plays.
+  metrics_ok: false
+
+Dgrt-QvuqDa:
+  title: '"AI will never replace my editor": a podcast clip turned into a thumbnail-style edit'
+  category: podcast-clip
+  relevance: 3
+  styles: [room]
+  summary: A raw podcast clip of a man becomes YouTube-thumbnail frames. A big face, heavy caps ("THE DAYS OF SPENDING HOURS", "ARE OVER", "TIMELINE"), and a circle portrait on a white card.
+  sound: Phonk at 118 BPM; a ding at 5.5 s
+  metrics_ok: false
+
+Dgz5OVAhqmm:
+  title: '"Claude can''t edit. It''s garbage.": a woman on a sofa, glass cards in front'
+  category: client-edit
+  relevance: 3
+  styles: [room]
+  summary: A woman on a sofa with blue words ("edit", "edited") behind her and glass UI cards at her lap.
+  metrics_ok: false
+
+Dg06BcoJtjd:
+  title: '"I can build this skill myself": the sofa talker in the editor window'
+  category: client-edit
+  relevance: 3
+  styles: [room]
+  summary: 'The sofa woman in the editor-window package: big blue words ("one", "glow") and a black-and-white BEFORE monitor'
+  sound: 'Drill/jazz at 70 BPM; camera-flash pops at 0.03 and 0.17 s (the white flashes), whooshes at 6.6, 9.7 and 12.6 s; four music stops'
+  metrics_ok: false
+
+Dg2UnWet3aG:
+  title: '"Claude can''t edit. It''s garbage.": an abstract chair on white, a deck of cards'
+  category: client-edit
+  relevance: 3
+  styles: [room]
+  summary: A woman on a sculptural chair on a white set; a fanned deck of blurred cards behind her, then words ("default", "or Slow") around her.
+  metrics_ok: false
+
+Dg0UrGXOMso:
+  title: '"Claude can''t edit. It''s garbage.": a terrace talker, glass cards, "creative / text / glow"'
+  category: client-edit
+  relevance: 3
+  styles: [room]
+  summary: A woman on a garden terrace with big blue words ("creative", "text", "glow") and a glass card that changes per word.
+  metrics_ok: false
+
+Dg21IPFvM92:
+  title: '"My editor is way better than this": a director''s chair in an orange room, neon words'
+  category: client-edit
+  relevance: 3
+  styles: [room]
+  summary: 'A woman on a director''s chair in a warm orange room; the words are neon signs ("5", "3D") and phone cards float at her side'
+  sound: 'Acoustic/phonk at 94 BPM; seven music stops, glitches at 3.4 and 7.3 s, whooshes at 6.1 and 14.2 s'
+  metrics_ok: false
+
+Dg7eaKdBwOa:
+  title: '"No way AI edited this": an agent on a beachfront terrace, search bar and map'
+  category: client-edit
+  relevance: 3
+  styles: [room]
+  summary: A man in white walks a beachfront terrace; a search bar types the address ("frontline beach, golden..."), blue words, and a sea view card.
+  metrics_ok: false
+
+Dg7cxwFBcST:
+  title: '"AI is complete crap": a realtor at her front door in the editor window'
+  category: client-edit
+  relevance: 3
+  styles: [room]
+  summary: 'A realtor at her front door: "house", "days", "sale" in big blue words, glass cards at her waist (the Dg5y2jSAH-T set-up for one person)'
+  metrics_ok: false
+
+Dgu7pt8xY7X:
+  title: '"Clients can always tell when it''s AI": a man in a suit, chat package'
+  category: client-edit
+  relevance: 3
+  styles: [room]
+  summary: A man in a dark suit in a showroom; big blue words ("clients", "do") behind him, shown inside the chat-card package.
+  metrics_ok: false
+
+DgvR-3YhIfV:
+  title: '"AI edits always look cheap": a man reading by the pool'
+  category: client-edit
+  relevance: 3
+  styles: [room]
+  summary: A man in a suit by a pool; big blue words ("answer", "graphics") behind him.
+  metrics_ok: false
+
+Dg4gmU_BzMN:
+  title: '"people keep telling me Claude edits are garbage": Gabe''s clip on an iMac'
+  category: client-edit
+  relevance: 2
+  styles: [room]
+  summary: A man's talking-head edit ("investor") on an iMac on a desk under a headline; 3K plays.
+  metrics_ok: false
+
+Dgw82b2t436:
+  title: '"I stopped working with my editor": red silhouette and "HIRE" on an iMac'
+  category: client-edit
+  relevance: 2
+  styles: [room]
+  summary: An edit with a red-lit silhouette and a woman in a warm room ("HIRE"), on an iMac under the headline.
+  metrics_ok: false
+
+Dgwz7u2hvPX:
+  title: '"Editors are not ready for this": four hours against thirty minutes'
+  category: client-edit
+  relevance: 3
+  styles: [room]
+  summary: 'A different package: a blue grid. A man talks at the bottom while words land behind him ("ready", "four", "thirty") and cards above show the hand-made reel at "4 hours" against "30 minutes".'
+  steal:
+    - Put the time saved on screen as two numbers, by hand against with the tool
+  metrics_ok: false
+
+Dgr4uCnBw2I:
+  title: '"Editors, are we cooked?": a Vox-style paper collage from a pencil sketch'
+  category: motion-design
+  relevance: 3
+  summary: 'The second family. A pencil sketch (BEFORE) becomes a torn-paper collage animation (AFTER): a domed building, a bridge, a file folder circled in red marker, the word "CLAUDE" built from cut-out letters. Photos, paper textures and halftone, moving on two planes.'
+  look: Paper whites, red marker, cyan sky cut-outs
+  sound: 'Phonk/drill at 71 BPM; eight music stops, a glitch at 0.74 s'
+  steal:
+    - Circle the thing in red marker, drawn on
+    - Tear photos out of their background and stack them as paper
+  hook_note: '"Editors, are we cooked?" did 93K, against 66K for the same film under "Claude can''t edit. It''s garbage." (Dg5ePzrOaXz)'
+  metrics_ok: false
+
+Dg5ePzrOaXz:
+  title: '"Claude can''t edit. It''s garbage.": the collage film of Dgr4uCnBw2I again'
+  category: motion-design
+  relevance: 2
+  summary: The same Vox-style collage as Dgr4uCnBw2I under a different hater comment.
+  repost_of: Dgr4uCnBw2I
+  metrics_ok: false
+
+DgzmPz2tuI1:
+  title: '"Claude can''t edit. It''s garbage.": a Vox collage of Switzerland'
+  category: motion-design
+  relevance: 3
+  summary: 'A collage over alpine postcards: big cut-out words ("UPDATE", "CREATE", "PRODUCT") on mountains, a viaduct, a lake town'
+  metrics_ok: false
+
+DgxnW6oMaNq:
+  title: '"Claude can''t edit. It''s garbage.": a collage that spells "MADE BY CLAUDE"'
+  category: motion-design
+  relevance: 2
+  summary: A collage of a ship on the sea, a cypress torn out of paper and an old poster that spells "MADE BY CLAUDE"
+  metrics_ok: false
+
+Dg5GpBqANXV:
+  title: '"AI is weaker than 70% of editors": a collage with a monkey and an old computer'
+  category: motion-design
+  relevance: 2
+  summary: A collage over a monkey photo, a beige computer ("Cut") and a red damask wall
+  metrics_ok: false
+
+Dg3bD6Kh0RT:
+  title: '"Claude can''t edit. It''s garbage.": Van Gogh as a collage ("Starry")'
+  category: motion-design
+  relevance: 3
+  summary: A painter in a studio, "Starry Night" painted on, framed on a wall, then turned to ink; cut-out words ("Paint", "Starry", "Ink")
+  hook_note: 'The comment-card package did 40K; the same film on an iMac under "people keep telling me..." (Dg7IM6gBOEw) did 28K'
+  metrics_ok: false
+
+Dg7IM6gBOEw:
+  title: '"people keep telling me Claude edits are garbage": the Van Gogh film on an iMac'
+  category: motion-design
+  relevance: 2
+  summary: The Van Gogh collage of Dg3bD6Kh0RT on an iMac on a desk under a headline.
+  repost_of: Dg3bD6Kh0RT
+  metrics_ok: false
+
+Dg2IZ11v38R:
+  title: '"Claude can''t edit. It''s garbage.": a Christmas market as a collage'
+  category: motion-design
+  relevance: 2
+  summary: A pencil sketch of a street becomes a collage of a Christmas market with a giant tree and "CHRISTMAS" in cut-out letters
+  metrics_ok: false
+
+Dg-QKoahMP5:
+  title: '"Claude can''t animate. It''s garbage.": a collage about style ("Animation")'
+  category: motion-design
+  relevance: 2
+  summary: A collage of a man in a coat on a street, hands and coins, cut-out words ("Style", "Animation")
+  metrics_ok: false
+
+Dgsn44JPMKw:
+  title: '"AI can''t do real motion design": a sketch animated into a lit scene'
+  category: motion-design
+  relevance: 2
+  summary: A pencil sketch animated into a glowing sci-fi scene ("HATE" sign, an astronaut), shown inside the chat package with the checklist of what was done
+  metrics_ok: false
+
+DgtBKQZguWJ:
+  title: '"Editors, are we cooked?": a 3D desk UI, holograms of cars from a tablet'
+  category: motion-design
+  relevance: 2
+  summary: Hands over a tablet on a desk; a car (G-CLASS, a supercar, JUNGLE) rises from the screen as a blue hologram with UI chips around it
+  metrics_ok: false
+
+DgugrFBOty7:
+  title: '"AI is only for talking reels": hands moving toy cars, turned into a 3D scene'
+  category: motion-design
+  relevance: 2
+  summary: A plain clip of hands moving model cars becomes a lit 3D product scene (an orange off-roader on a turntable)
+  metrics_ok: false

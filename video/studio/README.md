@@ -57,6 +57,7 @@ under `style_overrides`):
 | **archive** | @versionzeromedia | voice | on every phrase | slow pushes, black between chapters | `archive-film`: heavy grain, full colour, firm blacks | key words only, italic serif, the number in red | a dark lofi or drill track 8 dB under; boom on the black | 4:5 |
 | **founder** | @founded | voice | on every phrase | pushes, red chapter cards, archive framed on black, a wordmark on every frame | `teal-amber` | key words, italic serif | a tense track 12 dB under; soft impact on each card | 9:16 |
 | **cinematic** | @lohitvisuals' mood pieces | music | 4 / 2 / 1 beat | drift, letterbox, ramps into slow motion, dips to black, flash on the drop | `teal-orange` | a small serif title | a spacious ambient or piano track; boom, sub drop, reverse swell | 9:16 |
+| **room** | @eightsenses.media | voice | one take, or a cut only where the talk moves on | a slow push; the speaker flashes white on frames 1–2 and as the first big word lands | the room black and white, the person in colour (`mono_bg`) | one huge blue key word per phrase behind the head, the other words swapping in front; a ring, cards and photos (see The room style) | a dreamy drill or phonk track 16 dB under; a sound on every move: whoosh + soft thump as a word lands, a swish as a line smears out, a tick per swap word, a pop per card, typing, a bell when a bar fills, a glitch on the white flash | 9:16 |
 | **daylife** | @callumajreid | music | 2 / 1 / 1 beat, a burst of 3-frame shots | hard cuts; white pops on the beat, the next shot's person as a white silhouette, a colour flip (see Picture devices) | `vivid` | a heavy red place name behind the foreground with a small script line; lyric words, small bold and huge script | a bouncy hip hop track; whoosh + punch on the title, pops, a bloop, a click per burst frame, impact on the drop | 4:3 |
 
 The numbers each style is held to (the library's medians and middle halves) are in
@@ -69,7 +70,7 @@ The numbers each style is held to (the library's medians and middle halves) are 
   "slug": "my-reel", "title": "My reel",
   "format": "9:16",               // 9:16 · 4:5 · 1:1 · 4:3 · 16:9
   "fps": 30,
-  "style": "kinetic",             // kinetic · essay · joy · archive · founder · cinematic · daylife
+  "style": "kinetic",             // kinetic · essay · joy · archive · founder · cinematic · daylife · room
   "style_overrides": {},          // any field of the style, e.g. {"grade": "golden-night", "cuts": {"drop": "zoom"}}
   "clips": {"a": "footage/a.mp4"},// name → path (relative to the project, or absolute)
   "music": {},                                    // leave it empty: the library track that fits the style, or
@@ -91,7 +92,10 @@ The numbers each style is held to (the library's medians and middle halves) are 
     // daylife devices (any style can use them):
     {"clip": "a", "shot": 5, "beats": 4, "pops": {"target": "window", "every": 0.5, "count": 4}, "silhouette": true},
     {"clip": "a", "shot": 6, "beats": 2, "tint": ["#D7263D", "#FF7EB6", "#3A5BFF"]},
-    {"burst": [{"clip": "a", "shot": 7}, {"clip": "a", "shot": 9}], "beats": 2, "frames": 3}
+    {"burst": [{"clip": "a", "shot": 7}, {"clip": "a", "shot": 9}], "beats": 2, "frames": 3},
+    // voice-led, one take: the clip in sync with a voice taken from it ("sync": the clip's second at the reel's 0 s),
+    // starting at a second of the reel instead of on a phrase (when Whisper misses the words)
+    {"clip": "a", "say": "we have to follow", "sync": 25.1}, {"clip": "a", "at": 15.15, "sync": 25.1}
   ],
   "text": [
     {"at": "beat:2", "words": "THE CITY FELL", "beats": 6, "accent": ["FELL"]},
@@ -99,8 +103,12 @@ The numbers each style is held to (the library's medians and middle halves) are 
     {"at": "say:two billion", "words": "$2 billion", "accent": ["$2"]},   // on screen while the phrase is said
     {"at": "shot:14", "words": "Tears of Steel", "kind": "title", "dur": 3, "y": 0.46, "size": 0.075},
     {"kind": "place", "words": "London", "over": "A day in", "at": 0.3, "dur": 3.1, "on": ["sky"], "flash": "beat:5"},
-    {"kind": "lyric", "words": "the city *never* stops", "at": "drop", "x": 0.7}   // or "at": "say:the city never stops"
+    {"kind": "lyric", "words": "the city *never* stops", "at": "drop", "x": 0.7},  // or "at": "say:the city never stops"
+    // the room style's cues (see The room style); "at": "say" = when the cue's own words are said
+    {"kind": "room", "at": "say", "words": "send | **this**"}, {"kind": "swap", "at": "say", "words": "how **long** it takes"},
+    {"kind": "card", "card": "search", "at": "say:the address", "text": "villa surin, marbella"}
   ],
+  "fx": [{"kind": "shake", "at": 13.7, "dur": 0.45, "amp": 0.018}],   // effects by time: shake · flash · ghost · mono
   "sfx": [{"at": "shot:14", "key": "boom_cinematic", "align": "onset", "over": 2, "offset": 0, "why": "the end card"}]
 }
 ```
@@ -151,6 +159,34 @@ Pop targets: `building`, `tower`, `window`, `person`, `car`, `tree`, `water`, `b
   its pops for that reason.
 - **Shoot for it.** A locked-off wide with open sky for the title; a facade flat on; the person you cut to standing
   where the silhouette will be; ten details for the burst.
+
+## The room style
+
+From @eightsenses.media, read at every frame (`../edit-inspiration/tools/library.py fbf`; breakdowns
+Dguoof_v8GZ.md and DfsjIgTj8-9.md). One take of a person talking, with the words and cards living in their room
+(`tools/room.py`). The style turns on the two things around them: the room in black and white with the person
+in colour (`mono_bg`), and the white flash of the speaker on frames 1–2 and as the first big word lands
+(`open_ghost`). Both use the person mask (`tools/masks.py`).
+
+| cue | edit.json | what it does | sound |
+|---|---|---|---|
+| room line | `{"kind": "room", "at": "say", "words": "we have to follow our **passions**"}` | the `**key**` word huge (Poppins ExtraBold, 0.2 of the height) behind the person, filled with the room behind it tinted blue (`stops`); flies up from chest height in 0.2 s with motion blur (`"from": "left"` / `"right"` slides it in instead), the other words small and white at its corners (words after `\|` go top-right; words after the key word bottom-right). Floats up a little while it is up and leaves as a sideways smear (`"exit": "right"`). Holds until the next room line or the cut | whoosh as it flies, soft thump as it lands, swish as it smears out |
+| swap | `{"kind": "swap", "at": "say", "words": "you have your **robotics**", "y": 0.62}` | one word at a time in front, each replacing the last: plain words outlined (`outline`), the `**key**` word solid and filled | a tick per word, a bubble pop on the key word |
+| ring | `{"kind": "ring", "at": "say", "words": "awesome in **space**", "y": 0.235, "r": 0.4}` | the words land one by one on an ellipse round the person (`r`: its radius in widths, `tilt`: how flat), the far half behind them; once the last word is down it turns at `spin` degrees a second | a whoosh as it turns |
+| card | `{"kind": "card", "card": "search", "text": "how to stop robot nightmares", "cps": 20}` | glass cards that spring in from a blur and shrink out: `search` (types `text` at `cps` from `type_at`, shrinks to fit, then scrolls), `progress` and `capsule` (fill to `to` over `fill` s; capsule is the glossy bar behind the person), `chat` (`title`, the typed prompt `text`, `reply`, `chip`), `name` (`text`, `sub`), `count` (`from` → `to`, `prefix`, `suffix`, `decimals`), `badge`; `"card": "photo", "image": "footage/x.jpg"` floats a picture tilted in 3D (`yaw`, `pitch`). `x`, `y`, `w`, `h` place and size any card | a pop; a shutter for a photo; typing; a bell when a bar fills; a message sound for the reply |
+| ghost / mono | `"fx": [{"kind": "ghost", "at": 2.1}]`, `{"kind": "mono", "at": 0, "until": 9}` | the person white for 2 frames, then draining; the room grey around the person | a glitch on the ghost |
+
+- **Word times.** `"at": "say"` lands each word as it is said (Whisper's word timings). When Whisper misses a word
+  (it heard "but he's dying robotic" for "giant robotic claws"), give the times by hand: `"times": [16.02, 16.32, 16.96]`.
+- **Holding.** A room line with no `until` or `dur` holds from its last word until the next line of its kind or
+  the cut, at least `min_hold` and at most `max_hold` (`room` in styles.json). A cue cut out of the person
+  (`behind`, the default for room lines, rings, the capsule and photos) never outlives its shot: the next shot has
+  someone else in it.
+- **Where things go.** The big words behind the head, the swap words at the hips (`y` 0.6), cards and photos in
+  the half of the frame the person leaves free. Check it frame by frame (`render/<slug>/` and ffmpeg's `tile`): a
+  photo placed where the person stands is hidden behind them, and a ring set too high crosses their face.
+- **Shoot for it.** One locked-off take, the person in the middle with room above the head and to one side; a
+  background with texture (it shows through the big words); every phrase built round one word that can be drawn.
 
 ## How the edit is made
 
@@ -307,6 +343,8 @@ and `python3 studio.py render <slug>`.
 | `steel-story` | archive, 4:5, 23.6 s, on *Twisting* (Kevin MacLeod, CC BY), a steady stretch picked for under the voice; a voice-led story of the footage itself: every shot starts on its phrase (Whisper word timings), key words in red serif at `say:` cues | −14.0 LUFS, the voice 8.1 dB over the music, 194 wpm; listen hears lofi and jazz, tense |
 | `steel-daylife` | daylife, 4:3, 12.0 s, "A day in AMSTERDAM", on *Vicious* (Kevin MacLeod, CC BY), a swung rap beat counted at 161 BPM: the title on the sky behind the church tower, the tower and the windows popping white, the three walkers as white silhouettes before the cut to them, a burst of 3-frame shots into the drop on beat 24, a lyric line, a red-pink-blue flip | −14.3 LUFS; against callum's two reels: average shot 0.57 s (0.66), median shot 0.37 s (0.4), cuts on a hit 44% (35%), the same contrast and warmth; saturation 0.51 (0.44); listen hears trap, energetic |
 
+| `steel-talk` | room, 9:16, 18.1 s, on *Twisting* (Kevin MacLeod, CC BY) 16 dB under: the film's own dialogue (25.1–42.3 s) cut as six shots in sync with it; room lines behind Thom's and Celia's heads, swap words, a ring, two photo cards from the film, a search bar, a shake, the grey room, two white flashes on the open | −14.0 LUFS, LRA 3.5 LU, 1.05 sound hits a second (the channel: −14, 1.1), the voice 15.9 dB over the music; no room benchmark to hold the picture to (the channel's frames are packages) |
+
 The story's voice is a scratch voice (Piper, above) and is not committed; regenerate it from `projects/steel-story/vo.txt`.
 
 ## Files
@@ -318,8 +356,8 @@ tools/plan.py             edit.json → timeline.json            tools/render.py
 tools/footage.py          log the clips                        tools/grade.py    the looks (LUTs)
 tools/music.py            a song's grid                        tools/text.py     the words on screen
 tools/find_music.py       pick, find and keep a track          tools/measure.py  against the library
-tools/dsp.py              the mix's tools (limiter, loudness)
-tools/styles.json         the seven styles                     tools/post.py     covers
+tools/dsp.py              the mix's tools (limiter, loudness)  tools/room.py     the room style's words, ring and cards
+tools/styles.json         the eight styles                     tools/post.py     covers
 tools/find_sfx.py         find, rank and keep a CC0 sound      tools/masks.py    what is in a frame (sky, people, windows)
 assets/fonts, assets/sfx  OFL fonts; CC0 sound effects (CREDITS.md; added.json: sounds kept with find_sfx)
 assets/music              CC0 and CC BY tracks; library.json (beats, drops, fit), fingerprints.json, CREDITS.md

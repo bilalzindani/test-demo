@@ -335,7 +335,9 @@ def plan(slug: str) -> dict:
     else:
         cursor, starts = 0, []
         for sh in shots_in:
-            if sh.get("say"):
+            if isinstance(sh.get("at"), (int, float)):  # a cut set by time: on a cut inside the footage, or a word the ear missed
+                starts.append(float(sh["at"]))
+            elif sh.get("say"):
                 i = find_phrase(words, sh["say"], cursor)
                 if i is None:
                     notes.append(f"phrase not found in the voiceover: “{sh['say']}”")
@@ -387,14 +389,18 @@ def plan(slug: str) -> dict:
         is_drop = drop is not None and abs(a - drop) < 0.03
         before_drop = drop is not None and abs(b - drop) < 0.03 or (stop and abs(b - stop["at"]) < 0.03)
         sp = sh.get("speed")
-        if sp is None and ramps and st.get("ramp_on_drop") and lead == "music":
+        if "sync" in sh:  # one take, in sync with the voice: no ramps, the clip's time is the edit's time + the offset
+            sp = None
+        elif sp is None and ramps and st.get("ramp_on_drop") and lead == "music":
             if is_drop:
                 sp = "ramp-out"
             elif before_drop and dur >= beat * 0.9:
                 sp = "ramp-in"
         curve = speed_curve(sp)
         need = consumed(curve, dur)
-        if "in" in sh:
+        if "sync" in sh:
+            src_in = float(sh["sync"]) + a
+        elif "in" in sh:
             src_in = base + float(sh["in"])
         elif peak is not None and (sp or energy_at(grid, a) == "high"):
             src_in = max(base, min(avail_end - need, peak - need * (0.5 if sp in ("ramp", "ramp-out") else 0.35)))
@@ -631,12 +637,71 @@ def plan(slug: str) -> dict:
             rec["end"] = round(last["end"] if last and not c.get("dur") and "beats" not in c else max(b, times[-1] + 0.5), 4)
         text.append(rec)
 
+    ROOM = ("room", "swap", "ring", "card")
+    rs = st.get("room") or {}
+
+    def snd(key_name: str, t_: float, why: str, align: str | None = None):
+        """The style's sound for one move ("sfx" in styles.json): a key or a list of keys."""
+        keys = st["sfx"].get(key_name)
+        for key in ([keys] if isinstance(keys, str) else keys or []):
+            sfx.append({"key": key, "t": round(t_, 4), "align": align or SFX_ALIGN.get(key, "onset"),
+                        "gain": SFX_GAIN.get(key, -12), "why": why})
+
+    def room_text(c: dict, a: float, b: float, kind: str, explicit_end: bool):
+        """The room style's words and cards (tools/room.py): every word on its syllable, every move with its sound."""
+        rec = {k: v for k, v in c.items() if k not in ("at", "until", "dur", "beats", "every", "kind", "sfx")}
+        rec.update({"kind": kind, "words": c.get("words", ""), "why": "text cue", "start": round(a, 4), "end": round(b, 4)})
+        what = c.get("card", "card") if kind == "card" else kind
+        if "behind" not in c and (rs.get("behind") or {}).get(what):
+            rec["behind"] = rs["behind"][what]
+        plain = [w for w in re.sub(r"[*|]", " ", rec["words"]).split()]
+        if kind != "card" and plain:
+            times = [float(x) for x in c["times"]] if c.get("times") else None  # by hand, when the ear misses words
+            at = c.get("at")
+            if times is None and isinstance(at, str) and (at == "say" or at.startswith("say:")) and words:
+                i = find_phrase(words, " ".join(plain) if at == "say" else at[4:], 0)
+                if i is not None:
+                    times = [words[min(i + j, len(words) - 1)]["s"] for j in range(len(plain))]
+                else:
+                    notes.append(f"{kind} cue: “{' '.join(plain)}” not found in the voice")
+            if times is None:
+                times = [a + j * float(c.get("every", 0.14)) for j in range(len(plain))]
+            rec["times"] = [round(x, 4) for x in times]
+            rec["start"] = round(times[0], 4)
+            if not explicit_end:
+                rec["end"] = None  # set below: until the next line of the same kind or the cut, held at most max_hold
+            rec["last"] = round(times[-1], 4)
+        if kind == "room":
+            toks = rec["words"].replace("|", " ").split()
+            bi = next((j for j, w in enumerate(toks) if w.startswith("**")), None)
+            if bi is not None:
+                land = rec["times"][bi] + 0.2  # the big word's flight (room.FLY)
+                snd("room_fly", land, "the big word flies in", "peak")
+                snd("room_land", land, "the big word lands")
+        elif kind == "swap":
+            for j, ta in enumerate(rec["times"]):
+                snd("swap_key" if rec["words"].split()[j].startswith("**") else "swap", ta, "a word swaps in")
+        elif kind == "ring":
+            snd("ring", rec["times"][-1] + 0.15, "the ring starts to turn", "peak")
+        else:
+            snd(f"card_{what}" if st["sfx"].get(f"card_{what}") else "card", a, f"the {what} card pops in")
+            if what == "search" and c.get("text"):
+                snd("typing", a + float(c.get("type_at", 0.3)), "the search bar types")
+            if what in ("progress", "capsule"):
+                snd("done", a + 0.15 + float(c.get("fill", 1.2)), "it reaches 100%")
+            if what == "chat":
+                snd("reply", a + 0.2 + len(c.get("text", "Edit my raw clip.")) / float(c.get("cps", 30)) + 0.3, "the reply comes")
+        text.append(rec)
+
     for c in spec.get("text", []):
         a = at_of(c.get("at", 0))
         if "beats" in c:
             b = a + c["beats"] * beat
         elif "until" in c:  # e.g. "shot:1": on screen until the next cut, at any tempo
             b = at_of(c["until"])
+            if b <= a:
+                b = a + 2.0
+                notes.append(f"text cue at {a:.2f} s: “until” {c['until']} is not after it; held 2 s")
         elif "dur" in c:
             b = a + c["dur"]
         elif isinstance(c.get("at"), str) and c["at"].startswith("say:") and said(c["at"][4:]):
@@ -645,6 +710,9 @@ def plan(slug: str) -> dict:
             b = a + 1.0
         if c.get("kind", tdef["kind"]) in ("place", "lyric"):
             device_text(c, a, b, c.get("kind", tdef["kind"]))
+            continue
+        if c.get("kind", tdef["kind"]) in ROOM:
+            room_text(c, a, b, c.get("kind", tdef["kind"]), any(k in c for k in ("until", "dur", "beats")))
             continue
         add_words(c["words"], a, b, c.get("kind", tdef["kind"]), c.get("accent", []), c.get("per", "beat"), "text cue", c.get("y"), c.get("size"))
     if spec.get("captions") and words:
@@ -672,6 +740,44 @@ def plan(slug: str) -> dict:
                 ws = re.sub(r"[.,;:]+(\s|$)", r"\1", ws)
             text.append({"start": round(a, 4), "end": round(min(b, g[-1]["e"] + 0.6), 4), "words": ws, "kind": cap["kind"],
                          "accent": [x["w"] for x in g if norm(x["w"]) in acc], "why": "caption"})
+    # room lines without an end hold until the next line of their kind starts (the channel's words never overlap)
+    for kind in ROOM:
+        rows = sorted([x for x in text if x["kind"] == kind and "last" in x], key=lambda x: x["start"])
+        for j, x in enumerate(rows):
+            if x.get("end") is None:
+                nxt = rows[j + 1]["start"] - 0.03 if j + 1 < len(rows) else total
+                lo, hi = x["last"] + float(rs.get("min_hold", 0.45)), x["last"] + float(rs.get("max_hold", 1.6))
+                if x.get("behind"):  # cut out of the person: it may not outlive the shot, however short the read
+                    cut = next((sh_["start"] for sh_ in shots if sh_["start"] > x["last"] + 1e-3), total)
+                    x["end"] = round(min(cut, max(lo, min(nxt, hi, total))), 4)
+                else:
+                    cut = next((sh_["start"] for sh_ in shots if sh_["start"] >= lo), total)
+                    x["end"] = round(max(lo, min(nxt, cut, hi, total)), 4)
+            if kind in ("room", "swap"):
+                snd("room_out", x["end"] - 0.17, "the line smears out", "peak")
+    # effects set by time in the spec: {"kind": "mono" | "ghost" | "shake" | "flash", "at", "dur" | "until"}
+    for f in spec.get("fx", []):
+        a = at_of(f.get("at", 0))
+        b = at_of(f["until"]) if "until" in f else a + float(f.get("dur", {"ghost": 0.12, "shake": 0.4, "flash": 0.2}.get(f["kind"], 1.0)))
+        rec = {k: v for k, v in f.items() if k not in ("at", "until")}
+        rec.update({"at": round(a, 4), "dur": round(max(b - a, 1 / fps), 4), "why": f.get("why", "set in the spec")})
+        rec.setdefault("amp", 0.02)
+        fx.append(rec)
+        if f["kind"] in ("ghost", "shake", "flash"):
+            snd(f["kind"], a, f["kind"])
+    # the room style opens on the person flashing white, twice: on frame one and as the first big word lands
+    if st.get("open_ghost") and voice:
+        first = next((x for x in sorted(text, key=lambda x: x["start"]) if x["kind"] == "room"), None)
+        land = None
+        if first:
+            toks = first["words"].replace("|", " ").split()
+            bi = next((j for j, w in enumerate(toks) if w.startswith("**")), 0)
+            land = first["times"][min(bi, len(first["times"]) - 1)] + 0.2
+        for at_ in [0.0] + ([land] if land is not None and land < 2.0 else []):
+            fx.append({"kind": "ghost", "at": round(at_ + 1 / fps, 4), "dur": 0.13, "amp": 0.0, "why": "the open: the person flashes white"})
+            snd("ghost", at_ + 1 / fps, "the white flash")
+    if st.get("mono_bg") and not any(f["kind"] == "mono" for f in fx):
+        fx.append({"kind": "mono", "at": 0.0, "dur": total, "amp": 0.0, "why": "the room in black and white, the person in colour"})
     # joy: sparkles on the downbeats of the drop
     if st.get("sparkles") and drop is not None:
         for d_ in downbeats:

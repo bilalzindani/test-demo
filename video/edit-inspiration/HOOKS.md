@@ -77,6 +77,17 @@ The same edit was posted the same day as DdHA-AkRkVw and got 38× fewer plays th
 
 Five posts of this story (Dec6qPrN1C3 4.5K, Dejc64CxyUM 502, DegnZBTqc0g 174, DehaV1ER2jt 128, DeebnhJKWNG 120). The "look at your oldest childhood photos" hook beats starting at "They were an absolute powerhouse".
 
+## "ALL OF THIS": four speakers, four brand styles, one prompt
+
+@eightsenses.media · 2 versions · best/worst plays ×36
+
+| plays | reel | date | opening line | caption |
+|---|---|---|---|---|
+| 86K | [DfhhdADEYs_](https://www.instagram.com/reel/DfhhdADEYs_/) | 2026-11-09 | – | Comment EDIT and I’ll send you the link for the skill Four speakers, four styles, one Clau… |
+| 2396 | [Dg3b1PkBUi3](https://www.instagram.com/reel/Dg3b1PkBUi3/) | 2026-12-12 | Here are five skills that turn Claude into your creative editor. | Comment EDIT and I’ll send you the link for the skill Four speakers, four styles, one Clau… |
+
+Same edits as DfsjIgTj8-9 in a grid; 86K against 390K for one speaker full size
+
 ## Dwayne Johnson and $7 (39K)
 
 @founded · 2 versions · best/worst plays ×15
@@ -124,6 +135,17 @@ Five hooks for the same story. "12 days to build a film festival" 26K; "This is 
 
 Re-cut a week later as Dgk1GoqN1iJ (5.6K) opening on "None of them had met".
 
+## "send THIS to your editor": a realtor on a rooftop, the big words behind her head
+
+@eightsenses.media · 2 versions · best/worst plays ×7
+
+| plays | reel | date | opening line | caption |
+|---|---|---|---|---|
+| 63K | [Dguoof_v8GZ](https://www.instagram.com/reel/Dguoof_v8GZ/) | 2026-12-09 | Send this to your editor. | Comment EDIT and I'll send you the link to our skills. "No way Claude animated this." I ga… |
+| 9363 | [Dg2d1_BhzTj](https://www.instagram.com/reel/Dg2d1_BhzTj/) | 2026-12-12 | Send this to your editor. | Comment EDIT and I’ll send you the link for the skill Nobody touched the timeline. Claude … |
+
+The same edit in an iMac package ("i thought Claude couldn't edit. until...", Dg2d1_BhzTj) did 9K against 62K here: the comment-card package wins.
+
 ## Wells Fargo's eight-products fraud (7.8K)
 
 @versionzeromedia · 2 versions · best/worst plays ×5
@@ -134,6 +156,28 @@ Re-cut a week later as Dgk1GoqN1iJ (5.6K) opening on "None of them had met".
 | 1637 | [DejTrdYRsI-](https://www.instagram.com/reel/DejTrdYRsI-/) | 2026-10-16 | This bank accidentally built a massive fraud machine just by picking the wrong number. | Wells Fargo gave its staff one goal: sell every customer eight different products. Checkin… |
 
 Re-posted as DejTrdYRsI- (1.6K).
+
+## "Wait... CLAUDE edited this?": one speaker, a lime brand world built around her chair
+
+@eightsenses.media · 2 versions · best/worst plays ×5
+
+| plays | reel | date | opening line | caption |
+|---|---|---|---|---|
+| 391K | [DfsjIgTj8-9](https://www.instagram.com/reel/DfsjIgTj8-9/) | 2026-11-13 | My name is Hera Rose. | Comment EDIT and I’ll send you the link for the skill Four speakers, four styles, one Clau… |
+| 86K | [DfhhdADEYs_](https://www.instagram.com/reel/DfhhdADEYs_/) | 2026-11-09 | – | Comment EDIT and I’ll send you the link for the skill Four speakers, four styles, one Clau… |
+
+The single-speaker cut with a hater comment ("AI can't do this effect.") and the line "Wait... CLAUDE edited this?" did 390K. The four-speaker grid "ALL OF THIS" (DfhhdADEYs_) did 86K and the third version (Dg3b1PkBUi3) 2K. One face beats a grid.
+
+## "Claude can't edit. It's garbage.": Van Gogh as a collage ("Starry")
+
+@eightsenses.media · 2 versions · best/worst plays ×1
+
+| plays | reel | date | opening line | caption |
+|---|---|---|---|---|
+| 41K | [Dg3bD6Kh0RT](https://www.instagram.com/reel/Dg3bD6Kh0RT/) | 2026-12-12 | Claude has now become insanely good at motion graphics. | Comment EDIT and I'll send you the link to the skill. "Claude can't edit. It's garbage." I… |
+| 28K | [Dg7IM6gBOEw](https://www.instagram.com/reel/Dg7IM6gBOEw/) | 2026-12-14 | Claude has now become insanely good at motion graphics. | Comment EDIT and I'll send you the link to the skill. "People keep telling me Claude edits… |
+
+The comment-card package did 40K; the same film on an iMac under "people keep telling me..." (Dg7IM6gBOEw) did 28K
 
 ## Coca-Cola's bottle is shaped like the wrong plant (270)
 
@@ -146,6 +190,17 @@ Re-posted as DejTrdYRsI- (1.6K).
 | 188 | [DeW0nzwxbtc](https://www.instagram.com/reel/DeW0nzwxbtc/) | 2026-10-11 | Back in 1915, they gave glass companies across America a crazy brief. | In 1915, every soda bottle in America looked the same and copycats were cashing in on it. … |
 
 Three cuts (DeZb5Mjq3-A 270, DegwQbgq0jC 251, DeW0nzwxbtc 188). None found an audience.
+
+## "Editors, are we cooked?": a Vox-style paper collage from a pencil sketch
+
+@eightsenses.media · 2 versions · best/worst plays ×1
+
+| plays | reel | date | opening line | caption |
+|---|---|---|---|---|
+| 94K | [Dgr4uCnBw2I](https://www.instagram.com/reel/Dgr4uCnBw2I/) | 2026-12-08 | Editors, are we cooked? | Comment EDIT and I'll send you the link to the skill. "Editors, are we cooked?" I asked Cl… |
+| 66K | [Dg5ePzrOaXz](https://www.instagram.com/reel/Dg5ePzrOaXz/) | 2026-12-13 | Editors, are we cooked? | Comment EDIT and I'll send you the link to the skill. "Claude can't edit. It's garbage." I… |
+
+"Editors, are we cooked?" did 93K, against 66K for the same film under "Claude can't edit. It's garbage." (Dg5ePzrOaXz)
 
 ## The rise and fall of infomercials (2.3K)
 
