@@ -1,0 +1,153 @@
+{
+ "step_concrete": {
+  "n": 8,
+  "slot": 0.6
+ },
+ "step_hall": {
+  "n": 6,
+  "slot": 0.6
+ },
+ "step_tile": {
+  "n": 8,
+  "slot": 0.6
+ },
+ "step_gravel": {
+  "n": 8,
+  "slot": 0.6
+ },
+ "step_debris": {
+  "n": 8,
+  "slot": 0.6
+ },
+ "step_dirt": {
+  "n": 8,
+  "slot": 0.6
+ },
+ "step_metal": {
+  "n": 6,
+  "slot": 0.6
+ },
+ "step_ladder": {
+  "n": 6,
+  "slot": 0.6
+ },
+ "step_water": {
+  "n": 6,
+  "slot": 0.6
+ },
+ "step_water2": {
+  "n": 3,
+  "slot": 0.6
+ },
+ "step_wood": {
+  "n": 8,
+  "slot": 0.6
+ },
+ "step_glass": {
+  "n": 6,
+  "slot": 0.6
+ },
+ "drips": {
+  "n": 10,
+  "slot": 1.25
+ },
+ "amb_hall": {
+  "loop": true,
+  "len": 70.0
+ },
+ "amb_room": {
+  "loop": true,
+  "len": 60.0
+ },
+ "amb_out": {
+  "loop": true,
+  "len": 75.0
+ },
+ "amb_birds": {
+  "loop": true,
+  "len": 60.0
+ },
+ "amb_sparrows": {
+  "loop": true,
+  "len": 30.0
+ },
+ "wind_trees": {
+  "loop": true,
+  "len": 60.0
+ },
+ "breath_calm": {
+  "loop": true,
+  "len": 15.0
+ },
+ "breath_mid": {
+  "loop": true,
+  "len": 20.0
+ },
+ "breath_run": {
+  "loop": true,
+  "len": 30.0
+ },
+ "breath_heavy": {
+  "loop": true,
+  "len": 28.0
+ },
+ "shower_a": {
+  "loop": true,
+  "len": 28.0
+ },
+ "shower_b": {
+  "loop": true,
+  "len": 40.0
+ },
+ "fire_a": {
+  "loop": true,
+  "len": 16.0
+ },
+ "fire_b": {
+  "loop": true,
+  "len": 40.0
+ },
+ "hum": {
+  "loop": true,
+  "len": 40.0
+ },
+ "bunting": {
+  "loop": true,
+  "len": 24.0
+ },
+ "cloth": {
+  "loop": true,
+  "len": 30.0
+ },
+ "pigeons": {
+  "loop": true,
+  "len": 11.0
+ },
+ "flap1": {
+  "len": 7.4
+ },
+ "flap2": {
+  "len": 4.2
+ },
+ "creak": {
+  "len": 3.1
+ },
+ "squeak": {
+  "len": 6.8
+ },
+ "torch_on": {
+  "len": 0.337
+ },
+ "torch_off": {
+  "len": 0.562
+ },
+ "land": {
+  "len": 0.798
+ },
+ "land2": {
+  "len": 0.455
+ },
+ "glass": {
+  "len": 0.76
+ }
+}

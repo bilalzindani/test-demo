@@ -12,6 +12,9 @@ export class Builder {
     this.batches = new Map();
     this.charts = [];
     this.col = [];        // collision triangles (flat xyz list)
+    this.colMat = [];     // material key per collision triangle (footstep surfaces)
+    this.colSurf = null;  // material used by explicit col* helpers
+    this.ladders = [];    // climbable ladders
     this.decals = [];     // {mat, verts:[...], chart} alpha decals
     this.glass = [];      // window glass quads
     this.lights = [];     // dynamic lights (fire etc.)
@@ -74,6 +77,8 @@ export class Builder {
   }
 
   pushCollision(b, i0) {
+    const mk = b.baseMat || b.mat;
+    for (let i = i0; i < b.idx.length; i += 3) this.colMat.push(mk);
     for (let i = i0; i < b.idx.length; i++) {
       const k = b.idx[i] * 3;
       this.col.push(b.pos[k], b.pos[k + 1], b.pos[k + 2]);
@@ -81,6 +86,16 @@ export class Builder {
   }
 
   o(opts) { return Object.assign({}, this.defaults, opts); }
+
+  // collision-only geometry in the current local frame
+  colTri(a, b, c) { this.colMat.push(this.colSurf || 'wood_raw'); for (const p of [a, b, c]) { _v.copy(p).applyMatrix4(this.M); this.col.push(_v.x, _v.y, _v.z); } }
+  colQuad(a, b, c, d) { this.colTri(a, b, c); this.colTri(a, c, d); }
+  colBox(cx, cy, cz, sx, sy, sz) {
+    const h = [sx / 2, sy / 2, sz / 2];
+    const P = (i) => V3(cx + (i & 1 ? h[0] : -h[0]), cy + (i & 2 ? h[1] : -h[1]), cz + (i & 4 ? h[2] : -h[2]));
+    const f = [[0, 1, 3, 2], [4, 6, 7, 5], [0, 2, 6, 4], [1, 5, 7, 3], [0, 4, 5, 1], [2, 3, 7, 6]];
+    for (const q of f) this.colQuad(P(q[0]), P(q[1]), P(q[2]), P(q[3]));
+  }
 
   // world-space planar UV for a point/normal (meters)
   static worldUV(p, n) {

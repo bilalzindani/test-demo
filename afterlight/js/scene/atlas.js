@@ -7,6 +7,8 @@ export const SIGN_CELLS = [
   ['1m00', 'paint'], ['1m20', 'paint'], ['2m20', 'paint'], ['2m60', 'paint'],
   ['DANGER', 'red'], ['PROPRIÉTÉ DE LA VILLE', 'plaque'], ['HOMMES', 'enamel'], ['DAMES', 'enamel'],
   ['CABINES', 'enamel'], ['GRAND BAIN', 'enamel'], ['PETIT BAIN', 'enamel'], ['TARIFS 1958', 'poster'],
+  ['PRIVÉ', 'enamel'], ['EYECHART', 'chart'], ['SILENCE', 'enamel'], ['EAU NON POTABLE', 'red'],
+  ['3m', 'paint'], ['5m', 'paint'], ['HORAIRES', 'poster'], ['BUREAU', 'enamel'],
 ];
 export const SIGN_GRID = [4, 8]; // cols, rows ; each cell 4:1 aspect
 export function signUV(text) {

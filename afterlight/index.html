@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Afterlight · Piscine des Ormes</title>
+<meta name="description" content="Walk through an abandoned municipal pool at golden hour. Beyond the filter room, the showers are still running.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="viewer">
+  <canvas id="world" tabindex="0" aria-label="Walk through the abandoned Piscine des Ormes"></canvas>
+
+  <div id="loader" role="status">
+    <div class="mark"><i></i><span>AFTERLIGHT</span></div>
+    <div class="track"><div id="progress"></div></div>
+    <p class="meta" id="loading">Opening the pool hall</p>
+  </div>
+
+  <section id="intro" hidden>
+    <div class="card">
+      <p class="kicker">Piscine des Ormes · 1934</p>
+      <h1>Afterlight</h1>
+      <p class="lede">The municipal pool closed in 1996. The roof let the weather in, people moved into the cabins, and the late sun still comes through the south windows every evening. Beyond the filter room, the showers are still running.</p>
+      <label class="field"><span>Starting point</span>
+        <select id="start"></select>
+      </label>
+      <button id="explore" class="primary">Explore</button>
+      <ul class="guide" aria-label="Controls">
+        <li><kbd>WASD</kbd> Move</li><li><kbd>Mouse</kbd> Look</li><li><kbd>Shift</kbd> Run</li><li><kbd>Space</kbd> Jump · climb out</li>
+        <li><kbd>C</kbd> Crouch</li><li><kbd>E</kbd> Ladders</li><li><kbd>F</kbd> Flashlight</li><li><kbd>Esc</kbd> Pause</li>
+      </ul>
+      <p class="note">Headphones recommended. Every sound is a field recording.</p>
+    </div>
+  </section>
+
+  <div id="hint" hidden></div>
+  <div id="crosshair" hidden></div>
+
+  <section id="pause" hidden>
+    <div class="panel">
+      <header><h2>Camera &amp; light</h2><button id="resume" class="primary">Resume</button></header>
+      <div class="rows">
+        <label class="row"><span>Exposure <output id="evOut">0.0 EV</output></span><input id="ev" type="range" min="-2" max="2" step="0.1" value="0"></label>
+        <label class="row"><span>Sharpness <output id="sharpOut">60%</output></span><input id="sharp" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+        <label class="row sel"><span>Quality</span><select id="quality">
+          <option value="0.5">Performance</option><option value="0.67">Smooth</option><option value="0.8" selected>Balanced</option><option value="1">Native</option><option value="1.25">Ultra</option></select></label>
+        <label class="row sel"><span>Anti-aliasing</span><select id="aa"><option value="1">Temporal</option><option value="0">Off</option></select></label>
+        <div class="toggles">
+          <label><input type="checkbox" id="lens" checked> Bodycam lens</label>
+          <label><input type="checkbox" id="body" checked> Body movement</label>
+          <label><input type="checkbox" id="mblur" checked> Motion blur</label>
+          <label><input type="checkbox" id="torch"> Flashlight <kbd>F</kbd></label>
+          <label><input type="checkbox" id="gi" checked> Bounced light <kbd>G</kbd></label>
+          <label><input type="checkbox" id="shafts" checked> Light shafts</label>
+          <label><input type="checkbox" id="ssr" checked> Reflections</label>
+          <label><input type="checkbox" id="ao" checked> Ambient occlusion</label>
+          <label><input type="checkbox" id="sound" checked> Sound</label>
+        </div>
+        <div class="actions">
+          <button id="still">Save still</button>
+          <button id="restart">Starting points</button>
+        </div>
+        <ul class="guide small">
+          <li><kbd>Shift</kbd> Run</li><li><kbd>C</kbd> Crouch</li><li><kbd>Space</kbd> Jump · climb</li><li><kbd>E</kbd> Ladders</li>
+          <li><kbd>F</kbd> Flashlight</li><li><kbd>G</kbd> Bounced light</li><li><kbd>Shift</kbd>+<kbd>F</kbd> Fullscreen</li><li><kbd>Esc</kbd> Pause</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div id="touch" hidden>
+    <div id="stick"><i></i></div>
+    <div class="tbtns">
+      <button data-act="pause" aria-label="Pause">II</button>
+      <button data-act="torch" aria-label="Flashlight">Torch</button>
+      <button data-act="run" aria-label="Sprint">Sprint</button>
+      <button data-act="jump" aria-label="Jump">Jump</button>
+      <button data-act="crouch" aria-label="Crouch">Dip</button>
+      <button data-act="use" aria-label="Ladder">E</button>
+    </div>
+  </div>
+
+  <a id="credits-link" href="CREDITS.md" target="_blank" rel="noopener" hidden>Credits</a>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

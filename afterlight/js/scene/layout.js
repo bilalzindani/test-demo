@@ -31,7 +31,16 @@ export function vaultPoint(phi, inset = 0) {
 // window bays on the south wall
 export const WIN = { w: 3.0, sill: 1.3, spring: 6.3 };
 // rooms behind the north wall (z 11.6 .. 19.6)
-export const NROOMS = { z0: 11.6, z1: 19.6, H: 3.6 };
+export const NROOMS = { z0: 11.6, z1: 19.6, H: 3.6, T: 0.2, ext: 0.35,
+  rooms: [
+    { id: 'filtration', x0: -26, x1: -14, door: -20 },
+    { id: 'douches', x0: -14, x1: -4, door: -10 },
+    { id: 'vestiaires', x0: -4, x1: 6, door: 0 },
+    { id: 'infirmerie', x0: 6, x1: 16, door: 10 },
+    { id: 'bureau', x0: 16, x1: 26.6, door: null },
+  ] };
+// fenced site around the building
+export const SITE = { x0: -36, x1: 66, z0: -27, z1: 28 };
 // vestibule east of the hall, exterior forecourt beyond
 export const VEST = { x0: 26.6, x1: 36, z0: -6, z1: 6, H: 5 };
-export const SUN_DIR = (() => { const v = [-0.60, 0.31, -0.74]; const l = Math.hypot(...v); return v.map(x => x / l); })();
+export const SUN_DIR = (() => { const v = [0.62, 0.30, -0.72]; const l = Math.hypot(...v); return v.map(x => x / l); })();

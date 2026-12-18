@@ -4,13 +4,13 @@ import { SUN_DIR } from '../scene/layout.js';
 export const SKY = {
   sunDir: SUN_DIR,
   sunColor: [1.0, 0.63, 0.33],
-  sunIntensity: 3.4,          // irradiance/pi for a surface facing the sun
+  sunIntensity: 4.6,          // irradiance/pi for a surface facing the sun
   zenith: [0.16, 0.29, 0.58],
   horizon: [1.0, 0.72, 0.48],
-  skyIntensity: 0.62,
+  skyIntensity: 0.42,
   glow: 1.6,                  // forward-scatter glow around the sun
   ground: [0.20, 0.16, 0.11],
-  roofTau: 0.10,              // diffuse transmission of the filthy roof glazing
+  roofTau: 0.035,              // diffuse transmission of the filthy roof glazing
 };
 
 // sky radiance for a unit direction (no sun disk)

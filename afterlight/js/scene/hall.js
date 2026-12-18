@@ -133,7 +133,7 @@ function glassTri(B, a, b, c, rng) {
 function northWall(B, rng, charts) {
   const { x0, x1, z1, H, T } = HALL;
   const o = V3(0, 0, z1), u = V3(-1, 0, 0); // s = -x
-  const doorsX = [-20, -10, 0, 10];
+  const doorsX = [-20, -10, 0, 10, 17.2];
   const doors = doorsX.map(x => ({ s0: -x - 0.8, s1: -x + 0.8, y0: 0, y1: 2.5 }));
   B.floorY = 0;
   // lower tile band between doors
@@ -168,7 +168,7 @@ function northWall(B, rng, charts) {
   }
   B.floorY = 0;
   // signs over doors
-  const names = ['LOCAL TECHNIQUE', 'DOUCHES', 'VESTIAIRES', 'ACCUEIL'];
+  const names = ['LOCAL TECHNIQUE', 'DOUCHES', 'VESTIAIRES', 'INFIRMERIE', 'ACCUEIL'];
   doorsX.forEach((x, i) => B.decal('signs', charts.northLow, V3(x + 0.9, 2.75, z1 - 0.02), V3(-1.8, 0, 0), V3(0, 0.45, 0), signUV(names[i]), { probe: true, offset: 0.01 }));
 }
 
@@ -350,6 +350,7 @@ function ladder(B, x, zw, side, floorY) {
     path.push(V3(x + dx, Math.max(floorY + 0.2, -1.7), zw + into * 0.18));
     B.tube('chrome_rust', path, 0.022, 8);
   }
+  B.ladders.push({ x, z: zw + into * 0.45, y0: floorY, y1: 0, out: [0, -into], top: [x, 0, zw - into * 0.5] });
   for (let y = -0.2; y > Math.max(floorY + 0.3, -1.6); y -= 0.32) B.box('chrome_rust', x, y, zw + into * 0.14, 0.5, 0.035, 0.08, { lm: false, collide: false });
 }
 
@@ -471,7 +472,7 @@ function louverDoor(B, x0, y0, w, h, rng) {
     if (rng.chance(0.07)) continue;
     B.pushTRS(w / 2, yy, 0, 0, 0.6, 0); B.box('wood_peel', 0, 0, 0, w - 0.14, 0.07, 0.012, o); B.pop();
   }
-  B.col.push(...[0, 0, 0, w, 0, 0, w, h, 0, 0, 0, 0, w, h, 0, 0, h, 0].map((v, i) => v));
+  B.colQuad(V3(0, 0, 0), V3(w, 0, 0), V3(w, h, 0), V3(0, h, 0));
 }
 
 // ------------------------------------------------------------------ roof
@@ -566,6 +567,7 @@ function divingTower(B, rng) {
   // ladder at back
   for (const dz of [-0.3, 0.3]) B.tube('rust_paint', [V3(x - 1.25, 0, z + dz), V3(x - 1.25, 6.0, z + dz)], 0.025, 6);
   for (let y = 0.3; y < 5.2; y += 0.3) B.box('rust_paint', x - 1.25, y, z, 0.04, 0.04, 0.6, { lm: false, collide: false });
+  B.ladders.push({ x: x - 1.6, z, y0: 0, y1: 5.3, out: [1, 0], top: [x - 0.6, 5.3, z] });
 }
 
 function lifeguardChair(B, rng, x, z) {

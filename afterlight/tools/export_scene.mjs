@@ -16,7 +16,7 @@ for (const b of B.batches.values()) {
   const mk = b.baseMat || b.mat;
   const M = MATS[mk];
   if (!M) throw new Error('no material ' + mk);
-  if (b.decal || M.special || mk === 'foliage') continue;
+  if (b.decal || M.special || M.alphaTest || mk === 'foliage') continue; // cut-outs would block light as solid sheets
   const emissive = M.emissive === 'roof';
   for (let i = 0; i < b.idx.length; i += 3) {
     const vi = [b.idx[i], b.idx[i + 1], b.idx[i + 2]];
