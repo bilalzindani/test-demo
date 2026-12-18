@@ -162,6 +162,17 @@ export class Player {
       if (!moved) break;
     }
   }
+  // highest support under the body: centre plus a ring (a body cannot drop through a crack)
+  ground(top, bottom) {
+    let best = this.grid.floor(this.pos.x, this.pos.z, top, bottom, this.list2);
+    if (best && best.y > this.pos.y - 0.05) return best;
+    const r = 0.2;
+    for (const [dx, dz] of [[r, 0], [-r, 0], [0, r], [0, -r]]) {
+      const f = this.grid.floor(this.pos.x + dx, this.pos.z + dz, top, bottom, this.list2);
+      if (f && (!best || f.y > best.y + 0.02)) best = f;
+    }
+    return best;
+  }
   nearLadder() {
     for (const L of this.B.ladders) {
       const d = Math.hypot(this.pos.x - L.x, this.pos.z - L.z);
@@ -243,7 +254,7 @@ export class Player {
     this.resolve(0.3, [0.62, Math.max(0.9, H - 0.45), H - 0.3]);
     // ground probe (also climbs steps and follows ramps)
     const stepUp = 0.42;
-    const f = this.grid.floor(this.pos.x, this.pos.z, this.pos.y + stepUp, this.pos.y - (prevGround ? 0.38 : 0.02) + Math.min(0, this.vel.y * dt), this.list2);
+    const f = this.ground(this.pos.y + stepUp, this.pos.y - (prevGround ? 0.38 : 0.02) + Math.min(0, this.vel.y * dt));
     if (f && this.vel.y <= 0.5) {
       if (!prevGround && vy < -2.5) { this.onLand(Math.min(1, -vy / 8), surfaceOf(this.grid.mats[f.k])); this.landKick = Math.min(0.12, -vy * 0.012); }
       this.pos.y = f.y; this.vel.y = 0; this.grounded = true; this.coyote = 0.12;

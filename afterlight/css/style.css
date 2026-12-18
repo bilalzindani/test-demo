@@ -71,3 +71,12 @@ input[type=range] { width: 100%; accent-color: var(--warm); }
   .guide { grid-template-columns: repeat(2, auto); }
   .toggles { grid-template-columns: 1fr; }
 }
+@media (max-height: 620px) {
+  #intro { align-items: center; overflow-y: auto; }
+  #intro .card { gap: 10px; }
+  #intro h1 { font-size: 40px; }
+  .lede { display: none; }
+  .guide { grid-template-columns: repeat(4, auto); gap: 6px 12px; }
+  .note { display: none; }
+}
+@media (max-height: 360px) { .guide { display: none; } }

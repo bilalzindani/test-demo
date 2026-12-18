@@ -44,7 +44,7 @@ function southWall(B, rng, charts) {
   }
   B.quad('tile_wall', V3(s, 0, z0), V3(x1 - s, 0, 0), V3(0, 1.2, 0));
   // breach openings merge into window: irregular hole from 0.25 to sill
-  charts.south = wall(B, 'plaster', o, u, x0, x1, 1.2, H, wins, { thick: T, back: 'facade', reveal: 'plaster_dmg' });
+  charts.south = wall(B, 'plaster', o, u, x0, x1, 1.2, H, wins, { thick: T, back: 'facade', reveal: 'brick' });
   for (const bi of breach) {
     const xc = wins[bi].xc;
     // ragged breach in the tile band: brick rubble edges

@@ -40,13 +40,38 @@ function onWall(B, name, axis, x, y, z, w, h) {
 }
 
 function tent(B, rng, x, y, z, ry) {
+  // two-pole dome tent: rounded square, panels sagging between the crossed poles,
+  // faded olive nylon with a darker door panel facing +x
+  const a = 1.08, b = 1.05, H = 1.22, n = 16;
+  const hgt = (u, v) => {
+    const r = Math.max(Math.abs(u), Math.abs(v)), th = Math.atan2(v, u);
+    const base = H * Math.pow(Math.max(0, 1 - u * u), 0.55) * Math.pow(Math.max(0, 1 - v * v), 0.55);
+    return base * (1 - 0.09 * Math.abs(Math.cos(2 * th)) * r) * (1 + 0.015 * Math.sin(u * 9 + v * 4));
+  };
   B.pushTRS(x, y, z, ry);
-  const g = new THREE.SphereGeometry(1.1, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2); g.scale(1.1, 0.95, 0.85);
-  const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const yy = p.getY(i); p.setY(i, yy - Math.sin(p.getX(i) * 3) * 0.04 * yy); }
-  g.computeVertexNormals();
-  B.geo('fabric_red', g, { lm: false, collide: false, uvScale: 1 });
-  for (const a of [0.6, -0.6]) { const pts = []; for (let i = 0; i <= 10; i++) { const t = i / 10 * Math.PI; pts.push(V3(Math.cos(t) * 1.2 * Math.cos(a), Math.sin(t) * 1.04, Math.cos(t) * 0.9 * Math.sin(a))); } B.tube('black_paint', pts, 0.008, 3); }
-  B.colBox(0, 0.5, 0, 2.2, 1.0, 1.7);
+  const pos = [], nrm = [], uv = [], idx = [], col = [];
+  for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
+    const u = -1 + 2 * i / n, v = -1 + 2 * j / n;
+    pos.push(u * a, hgt(u, v) + 0.01, v * b); uv.push(u * a, v * b);
+    const e = 1e-3, hx = (hgt(u + e, v) - hgt(u - e, v)) / (2 * e * a), hz = (hgt(u, v + e) - hgt(u, v - e)) / (2 * e * b);
+    const L = Math.hypot(hx, 1, hz); nrm.push(-hx / L, 1 / L, -hz / L);
+    const door = u > 0.35 && Math.abs(v) < 0.42 + (1 - u) * 0.1;
+    const dirt = 0.75 + 0.25 * Math.min(1, hgt(u, v) / 0.5);
+    const k = (door ? 0.55 : 1) * dirt;
+    col.push([k, k, k, 0]);
+  }
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const p0 = j * (n + 1) + i; idx.push(p0, p0 + n + 1, p0 + 1, p0 + 1, p0 + n + 1, p0 + n + 2); }
+  B.mesh('nylon', pos, nrm, uv, idx, { lm: false, collide: false, color: (p, i) => col[i] });
+  // poles over the diagonals, guy lines out to pegs
+  for (const sgn of [1, -1]) {
+    const pts = []; for (let i = 0; i <= 14; i++) { const t = -1 + 2 * i / 14; pts.push(V3(t * a, hgt(t * 0.999, sgn * t * 0.999) + 0.03, sgn * t * b)); }
+    B.tube('black_paint', pts, 0.008, 4, { collide: false });
+  }
+  for (const [cx, cz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+    B.tube('fabric', [V3(cx * a * 0.62, H * 0.55, cz * b * 0.62), V3(cx * (a + 0.7), 0.01, cz * (b + 0.7))], 0.003, 3, { collide: false });
+    B.box('steel', cx * (a + 0.7), 0.04, cz * (b + 0.7), 0.012, 0.08, 0.012, P);
+  }
+  B.colBox(0, 0.55, 0, 2.1, 1.1, 2.0);
   B.pop();
 }
 
@@ -112,6 +137,8 @@ export function dressHall(B, rng) {
   B.pop();
   // puddles: deep end flooded in patches, smaller ones up the slope
   for (const [x, z, r, rz] of [[-17.5, -3.6, 3.2, 2.4], [-13.2, 1.8, 2.2, 1.6], [-20, 2.6, 1.0, 1.6], [-9.6, -4.4, 1.8, 1.1], [-5.2, 0.6, 1.4, 1.0], [0.8, -2.8, 1.2, 0.8], [5.4, 2.2, 0.9, 0.7], [9.4, -1.0, 0.8, 1.1]]) puddle(B, rng, x, poolFloorY(x) + 0.012, z, r, rz);
+  // standing water in the shallow end, along the window side (catches the windows in reflection)
+  puddle(B, rng, 8.2, -0.986, -3.4, 3.9, 2.8); puddle(B, rng, 0.6, poolFloorY(-0.6) + 0.01, -2.4, 2.4, 1.6);
   for (const [x, z, r] of [[-15.2, -9.2, 0.9], [-21.8, -8.6, 0.7], [16, -8.8, 1.0], [-10.6, 8.6, 0.8], [13.5, 6.0, 0.6], [19.4, -9.4, 0.7]]) puddle(B, rng, x, 0.012, z, r, r * rng.f(0.6, 1.0));
   // drips from the broken roof into the pool / deck
   for (const [x, z] of [[-17.2, -3.2], [-13.0, 1.6], [-9.0, -4.0], [-15.0, -9.0], [16.2, -8.6], [-10.4, 8.8]]) {
@@ -195,9 +222,9 @@ export function dressHall(B, rng) {
     camp: { pos: [-1.6, 0, 7.4], yaw: -2.5, pitch: -0.1, name: 'Le campement' },
     galerie: { pos: [-12.5, GALLERY.y, 7.4], yaw: 1.2, pitch: -0.08, name: 'La galerie' },
     plongeoir: { pos: [HALL.x0 + 2.6, 5.0, 0], yaw: -Math.PI / 2, pitch: -0.25, name: 'Le plongeoir' },
-    filtration: { pos: [-15.6, 0, 13.0], yaw: 0.9, pitch: 0.0, name: 'Filtration' },
+    filtration: { pos: [-20.0, 0, 12.4], yaw: 2.95, pitch: 0.02, name: 'Filtration' },
     douches: { pos: [-5.0, 0, 13.0], yaw: 2.2, pitch: -0.05, name: 'Les douches' },
-    infirmerie: { pos: [13.6, 0, 14.0], yaw: 1.9, pitch: 0.02, name: 'Infirmerie' },
-    porte: { pos: [47.5, 0, 6.5], yaw: 1.15, pitch: 0.05, name: 'La porte' },
+    infirmerie: { pos: [13.0, 0, 16.6], yaw: 0.5, pitch: 0.03, name: 'Infirmerie' },
+    porte: { pos: [59.2, 0, 3.4], yaw: 1.66, pitch: -0.03, name: 'La porte' },
   };
 }

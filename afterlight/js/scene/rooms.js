@@ -2,7 +2,7 @@
 // filtration plant -> showers -> changing rooms -> infirmary -> office.
 import * as THREE from '../../vendor/three.module.min.js';
 import { V3 } from './builder.js';
-import { wall, openingOutline } from './arch.js';
+import { wall, openingOutline, threshold } from './arch.js';
 import { NROOMS, HALL } from './layout.js';
 import { signUV, grafUV } from './atlas.js';
 import * as PR from './props.js';
@@ -17,6 +17,7 @@ function reveal(B, mat, o, u, op, T, density = 1) {
   const ol = openingOutline(op);
   const pts = op.y0 <= 1e-3 ? [[op.s1, 0], ...ol.slice(2), [op.s0, 0]] : ol.concat([ol[0]]);
   B.strip(mat, pts.map(([s, y]) => toW(s, y)), n.clone().multiplyScalar(-T), { flat: true, density });
+  if (op.y0 <= 1e-3) threshold(B, 'concrete', toW(op.s0, 0.004), u.clone().multiplyScalar(op.s1 - op.s0), n.clone().multiplyScalar(-T));
 }
 
 // one inner face of a room: tiled band + upper wall, door notches + window holes
@@ -62,7 +63,7 @@ export function buildRooms(B, rng, charts) {
   const rooms = R.rooms;
   const specs = {
     filtration: { wallMat: 'concrete', bandMat: 'concrete_dk', band: 1.2, floor: 'conc_floor', ceil: 'concrete_dk' },
-    douches: { wallMat: 'plaster_peel', bandMat: 'tile_white', band: 2.1, floor: 'tile_mosaic', ceil: 'plaster_dark' },
+    douches: { wallMat: 'plaster', bandMat: 'tile_white', band: 2.1, floor: 'tile_floor', ceil: 'plaster_dark' },
     vestiaires: { wallMat: 'plaster_blue', bandMat: 'tile_white', band: 1.5, floor: 'tile_mosaic', ceil: 'plaster' },
     infirmerie: { wallMat: 'plaster_blue', bandMat: 'tile_blue', band: 1.7, floor: 'tile_white', ceil: 'plaster' },
     bureau: { wallMat: 'plaster_peel', bandMat: 'wood_peel', band: 0.9, floor: 'planks', ceil: 'plaster' },
@@ -176,13 +177,24 @@ function furnish(B, rng) {
   PR.hospitalBed(B, rng, 7.4, 0, 17.4, 0); PR.hospitalBed(B, rng, 9.6, 0, 17.4, 0.15);
   PR.curtainScreen(B, rng, 8.5, 0, 15.6, 0.05, 2.0);
   PR.hospitalBed(B, rng, 13.2, 0, 18.2, Math.PI / 2 + 0.2);
+  PR.hospitalBed(B, rng, 12.5, 0, 13.5, 0.06);
   B.box('enamel_white', 15.55, 0.9, 13.0, 0.5, 1.8, 1.0, P); B.pushTRS(15.55, 0, 13.0, 0); B.colBox(0, 0.9, 0, 0.5, 1.8, 1.0); B.pop();
-  B.decal('signs', null, V3(14.65, 1.95, 19.55), V3(0, -1.2, 0), V3(-0.3, 0, 0), signUV('EYECHART'), { probe: true });
-  B.decal('signs', null, V3(15.85, 2.45, 14.6), V3(0, 0, 1.2), V3(0, 0.3, 0), signUV('ACCUEIL'), { probe: true });
-  B.decal('signs', null, V3(9.1, 2.62, 11.65), V3(1.8, 0, 0), V3(0, 0.45, 0), signUV('BASSIN'), { probe: true });
-  PR.desk(B, rng, 12.4, 0, 12.6, Math.PI);
+  B.decal('signs', null, V3(15.86, 2.1, 13.95), V3(0, -1.2, 0), V3(0, 0, 0.3), signUV('EYECHART'), { probe: true });
+  // reception: ACCUEIL over the door to the pool hall, the BASSIN plate hanging beyond it
+  B.decal('signs', null, V3(9.2, 2.58, 11.62), V3(1.6, 0, 0), V3(0, 0.4, 0), signUV('ACCUEIL'), { probe: true });
+  B.box('enamel_white', 10.0, 3.3, 7.0, 1.5, 0.38, 0.025, P);
+  B.decal('signs', null, V3(9.3, 3.13, 7.016), V3(1.4, 0, 0), V3(0, 0.34, 0), signUV('BASSIN'), { probe: true });
+  for (const cx of [9.4, 10.6]) B.tube('steel', [V3(cx, 3.48, 7.0), V3(cx, 3.66, 7.0)], 0.006, 4, { collide: false });
+  // north windows boarded from inside: light leaks through the gaps only
+  for (const wx of [8.5, 13.5]) for (let i = 0; i < 4; i++) {
+    if (i !== (wx === 13.5 ? 1 : 3)) continue;
+    B.pushTRS(wx + rng.f(-0.05, 0.05), 2.42 + i * 0.25, 19.5, 0, 0, rng.f(-0.06, 0.06));
+    B.box('planks', 0, 0, 0, 1.6, 0.17, 0.025, { lm: false, collide: false, density: 1 / 1.6 });
+    B.pop();
+  }
+  PR.desk(B, rng, 7.7, 0, 12.6, Math.PI);
   for (let i = 0; i < 8; i++) PR.paper(B, rng, rng.f(6.5, 15.5), 0, rng.f(12, 19), 0.2);
-  PR.bucket(B, rng, 6.8, 0, 12.3, 'enamel_white');
+  PR.bucket(B, rng, 6.8, 0, 13.8, 'enamel_white');
   // lab coat hanging
   PR.drape(B, rng, 6.25, 1.3, 13.6, Math.PI / 2, 0.55, 1.0, 'enamel_white', (x, z) => -Math.abs(z) * 0.1, 6, 0.02);
   // ---------------- bureau

@@ -81,7 +81,7 @@ async function init() {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const fx = new FX(B, U, rnd);
   pipe.fx = fx; app.fx = fx;
-  if (params.get('dbg')) pipe.mComp.uniforms.uDebug.value = +params.get('dbg');
+  if (params.get('dbg')) { pipe.mComp.uniforms.uDebug.value = +params.get('dbg'); pipe.mSSR.uniforms.uDebug.value = +params.get('dbg'); }
 
   const camera = new THREE.PerspectiveCamera(72, 16 / 9, 0.05, 400);
   camera.rotation.order = 'YXZ';
@@ -275,7 +275,7 @@ async function init() {
       wantStill = false;
       canvas.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `afterlight-${new Date().toISOString().replace(/[:.]/g, '-')}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
     }
-    frames++;
+    frames++; app.frames = frames;
     if (SHOT && frames === (+params.get('shot') || 24)) window.__ready = true;
     requestAnimationFrame(frame);
   };

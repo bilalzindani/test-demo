@@ -15,6 +15,13 @@ export function openingOutline(o, segs = 14) {
 
 // A planar wall: plane origin o, horizontal unit u (normal = u x up).
 // Spans s0..s1 along u and y0..y1. openings: [{s0,s1,y0,y1,arch?,spring?}]
+// walkable floor across the thickness of a wall under a door opening
+export function threshold(B, mat, a, along, ext) {
+  const up = new THREE.Vector3().crossVectors(along, ext).y > 0;
+  if (up) B.quad(mat, a, along, ext, { lm: false, collide: true });
+  else B.quad(mat, a.clone().add(along), along.clone().negate(), ext, { lm: false, collide: true });
+}
+
 // opts.thick -> reveals extruded backwards; opts.top -> custom top edge [[s,y],...] from s1 to s0
 // opts.back -> material for back face (else none); opts.backDensity
 export function wall(B, mat, o, u, s0, s1, y0, y1, openings = [], opts = {}) {
@@ -51,6 +58,7 @@ export function wall(B, mat, o, u, s0, s1, y0, y1, openings = [], opts = {}) {
         // notch: left side up, top, right side down (no sill)
         const arcOrTop = ol.slice(2); // right->left over the top
         pts = [[p.s1, y0], ...arcOrTop, [p.s0, y0]];
+        if (y0 < 0.05) threshold(B, opts.sill || 'concrete', toW(p.s0, y0 + 0.004), u.clone().multiplyScalar(p.s1 - p.s0), ext);
       } else pts = ol.concat([ol[0]]);
       B.strip(rmat, pts.map(([s, y]) => toW(s, y)), ext, { flat: true, density: opts.revealDensity ?? 1, collide: opts.collide ?? true });
     }

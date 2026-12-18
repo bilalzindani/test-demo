@@ -496,7 +496,7 @@ function litterTex() {
     x.strokeStyle = '#4a3420';
     for (let i = 0; i < 12; i++) { x.lineWidth = rng.f(2, 4); const px = ox + rng.f(-200, 200), py = oy + rng.f(-200, 200), a = rng.f(0, 6.28), L = rng.f(30, 90); x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * L, py + Math.sin(a) * L); x.stroke(); }
     if (cell === 3) {
-      for (let i = 0; i < 8; i++) { x.save(); x.translate(ox + rng.f(-180, 180), oy + rng.f(-180, 180)); x.rotate(rng.f(0, 6.28)); x.fillStyle = rng.pick(['#d8d2c0', '#c9c2b0', '#b7c4cc']); x.fillRect(-rng.f(15, 40), -rng.f(10, 30), rng.f(30, 80), rng.f(20, 60)); x.restore(); }
+      for (let i = 0; i < 8; i++) { x.save(); x.translate(ox + rng.f(-180, 180), oy + rng.f(-180, 180)); x.rotate(rng.f(0, 6.28)); x.fillStyle = rng.pick(['#aaa28c', '#9d9480', '#8d979c']); x.fillRect(-rng.f(15, 40), -rng.f(10, 30), rng.f(30, 80), rng.f(20, 60)); x.restore(); }
       for (let i = 0; i < 14; i++) { x.save(); x.translate(ox + rng.f(-200, 200), oy + rng.f(-200, 200)); x.rotate(rng.f(0, 6.28)); x.fillStyle = '#e0dbd0'; x.fillRect(-8, -2.5, 12, 5); x.fillStyle = '#c08a40'; x.fillRect(4, -2.5, 5, 5); x.restore(); }
     }
     x.restore();
@@ -513,7 +513,7 @@ const PROC = {
   '@tile_wall': () => tiles({ nx: 8, ny: 16, cols: [[118, 150, 120], [110, 142, 114], [126, 156, 126], [104, 136, 110]], groutCol: [120, 112, 96], chip: 0.05, seed: 6 }),
   '@tile_white': () => tiles({ nx: 6, cols: [[226, 226, 220], [232, 230, 224], [218, 218, 212]], groutCol: [140, 136, 126], chip: 0.05, seed: 8 }),
   '@tile_blue': () => tiles({ nx: 6, cols: [[96, 140, 170], [90, 134, 164], [104, 148, 176]], groutCol: [150, 150, 140], chip: 0.05, seed: 9 }),
-  '@tile_mosaic': () => tiles({ nx: 24, cols: [[60, 120, 150], [50, 110, 140], [80, 150, 170], [200, 205, 200], [40, 90, 120]], groutCol: [150, 145, 135], chip: 0.02, seed: 10, bevel: 0.12 }),
+  '@tile_mosaic': () => tiles({ nx: 16, cols: [[214, 216, 210], [206, 210, 206], [222, 222, 216], [198, 204, 202], [214, 216, 210], [92, 140, 164], [206, 210, 206], [70, 118, 146]], groutCol: [128, 124, 114], chip: 0.03, seed: 10, bevel: 0.1 }),
   '@coping': () => tiles({ nx: 2, ny: 1, H: 512, W: 1024, cols: [[205, 190, 160], [196, 182, 152]], groutCol: [120, 112, 96], chip: 0.15, seed: 12, rough: 0.6, bevel: 0.02, jitter: 0.08 }),
   '@mural': mural,
   '@roof_glass': roofGlass,

@@ -167,6 +167,8 @@ void main() {
   vec3 R = reflect(-V, N);
   vec3 env = probeE(pA, pD, R) * mix(1.0, 0.6, rough);
   vec3 spec = envBRDF(f0, rough, NoV) * env * mix(0.3, 1.0, uGI);
+  // standing water: a dark mirror. Artistic reflectance floor so puddles read at walking angles.
+  if (uWater > 0.5) spec = max(envBRDF(f0, rough, NoV), vec3(0.08)) * env * 0.7 * mix(0.3, 1.0, uGI);
 
   // ---- direct sun
   float NoL = dot(N, uSunDir);
@@ -203,8 +205,10 @@ void main() {
   if (uDbg == 1) oDirect.rgb = vec3(sunShadow(vWorld, Ng));
   if (uDbg == 2) { vec4 sc = uShadowMat * vec4(vWorld, 1.0); oDirect.rgb = fract(sc.xyz * vec3(20.0, 20.0, 50.0)); }
   if (uDbg == 3) oDirect.rgb = alb;
+  if (uDbg == 4 && uWater > 0.5) oDirect = vec4(4.0, 0.0, 0.0, 1.0);
   oIndirect = vec4(indirect, alpha);
-  float refl = clamp((1.0 - rough) * (1.0 - rough) * 1.2 - 0.1, 0.0, 1.0) * (1.0 - uEmissive);
+  float refl = clamp((1.0 - rough) * (1.0 - rough) * 1.2 - 0.1, 0.0, 0.85) * (1.0 - uEmissive);
+  if (uWater > 0.5) refl = 1.0;
   oNormal = vec4(encodeN(N), rough, refl) ;
   if (uBlend > 0.5) oNormal.a = alpha;
 }`;
@@ -324,7 +328,8 @@ export function createWorld(B, tex, shared) {
       });
       const mat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: FRAG, uniforms, transparent: true, depthWrite: false,
         polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4,
-        blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor });
+        blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+        blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor });
       for (const g of splitBatch(b, 18)) { const m = new THREE.Mesh(g, mat); m.matrixAutoUpdate = false; m.userData.castShadow = false; m.userData.shadowMat = mat; m.renderOrder = 2; group.add(m); meshes.push(m); }
       continue;
     }
@@ -346,7 +351,11 @@ export function createWorld(B, tex, shared) {
       transparent: !!M.blend, depthWrite: !M.blend,
     });
     if (b.decal || M.blend) { mat.polygonOffset = true; mat.polygonOffsetFactor = -1; mat.polygonOffsetUnits = -4; }
-    if (M.blend) { mat.blending = THREE.CustomBlending; mat.blendSrc = THREE.SrcAlphaFactor; mat.blendDst = THREE.OneMinusSrcAlphaFactor; }
+    if (M.blend) {
+      mat.blending = THREE.CustomBlending; mat.blendSrc = THREE.SrcAlphaFactor; mat.blendDst = THREE.OneMinusSrcAlphaFactor;
+      // keep the surface's own reflectivity (G-buffer alpha) under decals
+      mat.blendSrcAlpha = THREE.ZeroFactor; mat.blendDstAlpha = THREE.OneFactor;
+    }
     const shadowMat = new THREE.ShaderMaterial({
       glslVersion: THREE.GLSL3, vertexShader: SHADOW_VERT, fragmentShader: SHADOW_FRAG,
       uniforms: { tAlb: uniforms.tAlb, uAlphaTest: uniforms.uAlphaTest, uScale: uniforms.uScale, uAtlas: uniforms.uAtlas, uSway: uniforms.uSway, uTime: shared.uTime },

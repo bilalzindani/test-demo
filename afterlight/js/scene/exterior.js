@@ -149,13 +149,19 @@ function turnstile(B, x, z) {
 
 // ------------------------------------------------------------------ grounds
 export function buildGrounds(B, rng, charts) {
+  // invisible boundary just inside the site walls (gate gaps included)
+  {
+    const S = SITE, h = 6, m = 0.4;
+    const c = [[S.x0 + m, S.z0 + m], [S.x1 - m, S.z0 + m], [S.x1 - m, S.z1 - m], [S.x0 + m, S.z1 - m]];
+    for (let k = 0; k < 4; k++) { const [ax, az] = c[k], [bx, bz] = c[(k + 1) % 4]; B.colQuad(V3(ax, -1, az), V3(bx, -1, bz), V3(bx, h, bz), V3(ax, h, az)); }
+  }
   const S = SITE;
   B.floorY = 0;
   // ground plane around the building with holes for interiors
   const hall = [[HALL.x0 - HALL.T, HALL.z0 - HALL.T], [HALL.x1 + HALL.T, HALL.z0 - HALL.T], [HALL.x1 + HALL.T, VEST.z0 - 0.35], [VEST.x1 + 0.35, VEST.z0 - 0.35], [VEST.x1 + 0.35, VEST.z1 + 0.35], [HALL.x1 + HALL.T, VEST.z1 + 0.35], [NROOMS.rooms[4].x1 + NROOMS.ext, HALL.z1 + HALL.T], [NROOMS.rooms[4].x1 + NROOMS.ext, NROOMS.z1 + NROOMS.ext], [HALL.x0 - NROOMS.ext, NROOMS.z1 + NROOMS.ext], [HALL.x0 - HALL.T, HALL.z0 - HALL.T]];
   // forecourt asphalt (east), grass/weeds elsewhere
   const fx = VEST.x1 + 0.35;
-  charts.forecourt = B.polygon('asphalt', { o: V3(0, 0, 0), u: V3(1, 0, 0), v: V3(0, 0, -1) }, [[fx, -14], [S.x1, -14], [S.x1, 14], [fx, 14]], [], { density: 0.3 });
+  charts.forecourt = B.polygon('forecourt', { o: V3(0, 0, 0), u: V3(1, 0, 0), v: V3(0, 0, -1) }, [[fx, -14], [S.x1, -14], [S.x1, 14], [fx, 14]], [], { density: 0.3 });
   const ring = [[S.x0, S.z0], [S.x1, S.z0], [S.x1, -14], [fx, -14], [fx, 14], [S.x1, 14], [S.x1, S.z1], [S.x0, S.z1]];
   const holeOutline = hall.slice(0, -1).filter((p, i, a) => true);
   charts.grounds = B.polygon('mud', { o: V3(0, 0, 0), u: V3(1, 0, 0), v: V3(0, 0, -1) }, ring.map(([x, z]) => [x, -z]),
@@ -179,28 +185,81 @@ export function buildGrounds(B, rng, charts) {
   // the low golden sun comes from the south-east: keep the strip in front of the
   // windows to scrub and young trees so the beams reach the hall, tall trees off-axis
   for (let x = -30; x < 30; x += rng.f(3.5, 6.0)) treeAt(x + rng.f(-1, 1), rng.f(-24.5, -18), rng.f(3.2, 4.8));
-  for (const [x, z, h] of [[-33, -16, 13], [-28, -24, 12], [-22, -25.5, 8], [36, -21, 12], [-34, -6, 10], [40, -10, 10], [46, 9, 11], [52, -8, 9], [58, 10, 12], [61, -12, 10], [44, -18, 9], [-31, 0, 11], [-31, 12, 12], [-30, 23, 10], [0, 24, 12], [20, 24.5, 11], [40, 22, 10], [55, 24, 11], [-20, 24, 9], [40, 10, 8]]) treeAt(x, z, h);
-  // backdrop: neighbouring blocks beyond the walls
-  for (const [x, z, w, d, h] of [[-50, -10, 18, 30, 16], [-48, 30, 22, 14, 13], [10, 40, 50, 12, 18], [80, 0, 16, 40, 14], [66, -42, 28, 12, 9], [22, -46, 30, 10, 7], [-20, -42, 30, 12, 17]]) B.box('facade', x, h / 2, z, w, h, d, { density: 0.04, collide: false });
-  // fallen sign, van, pallets, junk in the forecourt
-  bigSign(B, rng, 44.5, 4.2);
-  PR.van(B, rng, 52, 0, -7.5, 0.35);
-  B.decal('graffiti', null, V3(51.2, 0.9, -6.4), V3(2.2, 0, 0.75), V3(0, 1.0, 0), grafUV('VEKS'), { probe: true, offset: 0.0 });
+  for (const [x, z, h] of [[-33, -16, 13], [-28, -24, 12], [-22, -25.5, 8], [36, -21, 12], [-34, -6, 10], [40, -10, 10], [46, 9, 11], [50.5, -11, 10], [58, 10, 12], [61, -12, 10], [44, -18, 9], [-31, 0, 11], [-31, 12, 12], [-30, 23, 10], [0, 24, 12], [20, 24.5, 11], [40, 22, 10], [55, 24, 11], [-20, 24, 9], [40, 10, 8], [55.4, 5.4, 9.5], [42.5, -8.5, 8], [63, 12.5, 9], [64, -16, 11], [47, 12.5, 8]]) treeAt(x, z, h);
+  // backdrop: neighbouring blocks beyond the walls (dark, windowed, mostly screened by trees)
+  for (const [x, z, w, d, h] of [[-50, -10, 18, 30, 16], [-48, 30, 22, 14, 13], [10, 40, 50, 12, 18], [80, 0, 16, 40, 14], [66, -42, 28, 12, 9], [22, -46, 30, 10, 7], [-20, -42, 30, 12, 17]]) {
+    B.box('far_block', x, h / 2, z, w, h, d, { density: 0.04, collide: false });
+    for (let y = 1.6; y < h - 1.5; y += 3.1) {
+      for (let u = -w / 2 + 1.6; u < w / 2 - 1; u += 3.2) for (const s of [-1, 1]) if (rng.chance(0.92)) B.box('plastic_dark', x + u, y + 0.8, z + s * (d / 2 + 0.02), 1.2, 1.6, 0.06, P);
+      for (let u = -d / 2 + 1.6; u < d / 2 - 1; u += 3.2) for (const s of [-1, 1]) if (rng.chance(0.92)) B.box('plastic_dark', x + s * (w / 2 + 0.02), y + 0.8, z + u, 0.06, 1.6, 1.2, P);
+    }
+  }
+  // fallen sign, van, construction fence, bricks, pallets, junk in the forecourt
+  bigSign(B, rng, 54.6, 1.6);
+  PR.van(B, rng, 49.6, 0, -4.6, -1.1);
+  B.decal('graffiti', null, V3(50.83, 0.7, -4.325), V3(-1.0, 0, -1.96), V3(0, 1.0, 0), grafUV('VEKS'), { probe: true, offset: 0.0 });
+  PR.fence(B, rng, V3(52.4, 0, -6.2), V3(55.2, 0, -10.4), 2.0, { sag: 0.12 });
+  PR.fence(B, rng, V3(44.5, 0, -8.6), V3(52.4, 0, -6.2), 2.0, { sag: 0.2 });
+  {
+    const d = V3(2.8, 0, -4.2).normalize(), U = d.clone().multiplyScalar(1.3), Vv = V3(0, 0.325, 0);
+    const c = V3(53.8, 1.3, -8.3).add(V3(-d.z, 0, d.x).multiplyScalar(-0.03));
+    B.decal('signs', null, c.clone().sub(U.clone().multiplyScalar(0.5)).sub(Vv.clone().multiplyScalar(0.5)), U, Vv, signUV('ACCÈS INTERDIT'), { probe: true, offset: 0.0 });
+  }
+  brickStack(B, rng, 55.6, 0, -0.4, 0.3);
+  brickStack(B, rng, 56.4, 0, -1.9, -0.2);
+  PR.pallet(B, rng, 57.2, 0, -0.8, 0.9);
+  for (let i = 0; i < 26; i++) { const a = rng.f(0, 6.28), r = rng.f(0.4, 2.2); looseBrick(B, rng, 55.8 + Math.cos(a) * r, -1.0 + Math.sin(a) * r * 0.8); }
+  for (let i = 0; i < 18; i++) { const a = rng.f(0, 6.28), r = rng.f(0.8, 2.0); looseBrick(B, rng, 54.6 + Math.cos(a) * r, 1.6 + Math.sin(a) * r); }
   for (let i = 0; i < 4; i++) PR.pallet(B, rng, 58 + rng.f(-0.3, 0.3), i * 0.145, 9.5, rng.f(-0.2, 0.2));
   for (let i = 0; i < 3; i++) PR.pallet(B, rng, 60.5, i * 0.145, 7.8, 1.4 + rng.f(-0.2, 0.2));
-  PR.tire(B, rng, 49, 0, 6, true); PR.tire(B, rng, 49.2, 0.2, 6.1, true); PR.tire(B, rng, 55, 0, 2.5, false);
+  PR.tire(B, rng, 49, 0, 6, true); PR.tire(B, rng, 49.2, 0.2, 6.1, true); PR.tire(B, rng, 52.4, 0, 4.4, false);
   PR.shoppingCart(B, rng, 41.5, 0, -4.5, 1.2, true);
   for (let i = 0; i < 10; i++) PR.trashBag(B, rng, 62 + rng.f(-1.5, 1.5), 0, -10 + rng.f(-1.5, 1.5), rng.f(0.25, 0.38));
   // vegetation: weeds + leaf litter everywhere outside, ivy-ish clumps at wall bases
   for (let i = 0; i < 260; i++) {
     const x = rng.f(S.x0 + 1, S.x1 - 1), z = rng.f(S.z0 + 1, S.z1 - 1);
     if (inside(x, z)) continue;
-    if (x > fx && Math.abs(z) < 14 && rng.chance(0.6)) { PR.litter(B, rng, x, 0, z, rng.f(0.4, 0.9)); continue; }
     PR.weeds(B, rng, x, 0, z, rng.f(0.4, 1.0), rng.i(2, 4));
     if (rng.chance(0.5)) PR.litter(B, rng, x + rng.f(-1, 1), 0, z + rng.f(-1, 1), rng.f(0.5, 1.0));
   }
   for (let x = HALL.x0; x < HALL.x1; x += rng.f(0.8, 2.2)) PR.weeds(B, rng, x, 0, HALL.z0 - HALL.T - 0.25, rng.f(0.5, 1.1), 3);
   for (let z = -13; z < 13; z += rng.f(1, 2.4)) PR.weeds(B, rng, fx + 0.3, 0, z, rng.f(0.4, 0.8), 2);
+  // the forecourt has gone feral: clumps along the fence and walls, patches across the yard,
+  // leaf litter everywhere; keep a rough path clear from the gate to the door
+  for (let i = 0; i < 320; i++) {
+    const x = rng.f(fx + 0.5, S.x1 - 0.5), z = rng.f(-13.5, 13.5);
+    const path = Math.abs(z - (x - fx) * 0.02) < 1.3 && rng.chance(0.85);
+    if (rng.chance(0.3)) PR.litter(B, rng, x, 0, z, rng.f(0.5, 1.1));
+    if (path) continue;
+    const edge = Math.min(S.x1 - x, 14 - Math.abs(z), x - fx) < 2.5;
+    if (edge || rng.chance(0.55)) PR.weeds(B, rng, x, 0, z, rng.f(0.45, edge ? 1.3 : 0.95), rng.i(2, 5));
+  }
+  for (let z = -13.5; z < 13.5; z += rng.f(0.6, 1.4)) if (Math.abs(z) > 3.8) PR.weeds(B, rng, S.x1 - 0.5, 0, z, rng.f(0.8, 1.5), 4);
+}
+
+function looseBrick(B, rng, x, z) {
+  B.pushTRS(x, 0.035, z, rng.f(0, 6.28), rng.chance(0.3) ? rng.f(-0.4, 0.4) : 0, rng.chance(0.25) ? Math.PI / 2 : 0);
+  B.box('brick', 0, 0, 0, 0.22, 0.07, 0.105, { lm: false, collide: false, density: 1 / 0.22 });
+  B.pop();
+}
+
+function brickStack(B, rng, x, y, z, ry) {
+  // bricks stacked on a pallet, the top rows half pulled away
+  const h = PR.pallet(B, rng, x, y, z, ry);
+  B.pushTRS(x, y + h, z, ry);
+  for (let row = 0; row < 7; row++) {
+    const alt = row % 2;
+    for (let i = 0; i < 4; i++) for (let k = 0; k < 3; k++) {
+      if (row > 3 && rng.chance(0.25 + row * 0.08)) continue;
+      const bx = alt ? -0.36 + k * 0.36 : -0.39 + i * 0.26, bz = alt ? -0.36 + i * 0.24 : -0.25 + k * 0.25;
+      if (alt && i > 2) continue;
+      B.pushTRS(bx + rng.f(-0.01, 0.01), 0.035 + row * 0.072, bz, (alt ? Math.PI / 2 : 0) + rng.f(-0.04, 0.04));
+      B.box('brick', 0, 0, 0, 0.22, 0.07, 0.105, { lm: false, collide: false, density: 1 / 0.22 });
+      B.pop();
+    }
+  }
+  B.colBox(0, 0.26, 0, 1.2, 0.52, 0.8);
+  B.pop();
 }
 
 function inside(x, z) {
@@ -211,14 +270,15 @@ function inside(x, z) {
 
 function bigSign(B, rng, x, z) {
   // the fallen "PISCINE DES ORMES" sign leaning on rubble
-  B.pushTRS(x, 0.05, z, -1.2, -1.05, 0.12);
+  // lying back on its rubble, face up toward the gate, one corner dug into the ground
+  B.pushTRS(x, 0.86, z, 1.226, -0.66, -0.2);
   B.box('green_metal', 0, 0, -0.06, 3.6, 1.6, 0.1, P);
   B.mesh('bigsign', [-1.75, -0.75, 0, 1.75, -0.75, 0, -1.75, 0.75, 0, 1.75, 0.75, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 0, 1, 1, 1], [0, 1, 3, 0, 3, 2], P);
   B.colBox(0, 0, -0.05, 3.6, 1.6, 0.2);
   B.pop();
   // fix uv for atlas mapping: quad uses (s/3.5, t/3.5); handled by uScale in shader (atlas flag)
-  rubblePile(B, rng, x - 0.6, 0, z - 0.8, 0.9, 0.3);
+  rubblePile(B, rng, x - 0.5, 0, z - 0.2, 1.1, 0.42);
   // posts that held it
-  B.tube('rust', [V3(x + 1.6, 0, z + 1.8), V3(x + 1.7, 2.6, z + 1.9)], 0.06, 6);
-  B.tube('rust', [V3(x - 1.2, 0, z + 2.3), V3(x - 1.1, 1.2, z + 2.2), V3(x - 0.6, 1.0, z + 1.9)], 0.06, 6);
+  B.tube('rust', [V3(x - 1.4, 0, z + 1.6), V3(x - 1.35, 2.6, z + 1.7)], 0.06, 6);
+  B.tube('rust', [V3(x - 1.2, 0, z - 1.9), V3(x - 1.1, 1.2, z - 1.8), V3(x - 0.5, 1.0, z - 1.5)], 0.06, 6);
 }

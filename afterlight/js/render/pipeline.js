@@ -122,7 +122,7 @@ void main() {
 }`;
 
 const SSR = /* glsl */`
-uniform sampler2D tLit, tDepth, tNormal; uniform vec2 uRes; uniform float uFrame, uOn;
+uniform sampler2D tLit, tDepth, tNormal; uniform vec2 uRes; uniform float uFrame, uOn; uniform int uDebug;
 void main() {
   vec4 base = texture(tLit, vUv);
   vec4 nb = texture(tNormal, vUv);
@@ -167,8 +167,11 @@ void main() {
   vec3 refl = texture(tLit, hit).rgb;
   float NoV = max(dot(N, -V), 0.0);
   float F = 0.04 + 0.96 * pow(1.0 - NoV, 5.0);
-  F = mix(F, 0.6, nb.a * 0.0) ;
-  outColor = vec4(base.rgb + refl * F * nb.a * conf, 1.0);
+  // puddles (refl written as 1.0, blended ~0.93) get a mirror-like floor on F and replace the probe env term
+  float water = smoothstep(0.87, 0.92, nb.a);
+  F = mix(F, max(F, 0.4), water);
+  vec3 o = base.rgb * (1.0 - water * conf * F) + refl * F * mix(nb.a, 1.0, water) * conf;
+  outColor = vec4(o, 1.0);
 }`;
 
 const TAA = /* glsl */`
@@ -231,7 +234,7 @@ void main() {
   vec4 s = textureLod(tLum, vec2(0.5), uLod);
   float avg = exp(s.r / max(s.g, 1e-4));
   float prev = texture(tPrev, vec2(0.5)).r;
-  float target = clamp(avg, 0.02, 4.0);
+  float target = clamp(avg, 0.006, 4.0);
   float k = 1.0 - exp(-uDt * (target > prev ? 2.2 : 1.4));
   outColor = vec4(uReset > 0.5 ? target : mix(prev, target, k), 0.0, 0.0, 1.0);
 }`;
@@ -320,6 +323,8 @@ void main() {
   t = mix(t, t * vec3(1.05, 1.0, 0.92), L * 0.4);
   t = mix(vec3(L), t, 1.05);
   t = pow(t, vec3(1.0 / 2.2));
+  // print-like contrast: deeper shadows, denser mids
+  t = mix(t, t * t * (3.0 - 2.0 * t), 0.35);
   // bodycam frame: rounded rect vignette + darkening
   vec2 q = vUv - 0.5; q.x *= uRes.x / uRes.y;
   float vig = 1.0 - smoothstep(0.35, 1.0, length(q * vec2(0.9, 1.1))) * 0.55 * (0.4 + 0.6 * uLens);
@@ -355,10 +360,10 @@ export class Pipeline {
     const U = worldUniforms;
     this.mSSAO = pass(SSAO, { ...C, tDepth: { value: null }, tNormal: { value: null }, uRadius: { value: 0.55 }, uFrame: { value: 0 }, uRes: { value: new THREE.Vector2() } });
     this.mVol = pass(VOL, { ...C, tDepth: { value: null }, tNoise: U.tNoise, tShadow: U.tShadow, uShadowMat: U.uShadowMat, tProbeA: U.tProbeA, uProbeMin: U.uProbeMin, uProbeDims: U.uProbeDims, uProbeStep: U.uProbeStep,
-      uSunDir: U.uSunDir, uSunColor: U.uSunColor, uSunIntensity: U.uSunIntensity, uDensity: { value: 0.0032 }, uFrame: { value: 0 }, uTime: U.uTime, uOn: { value: 1 }, uRes: { value: new THREE.Vector2() } });
+      uSunDir: U.uSunDir, uSunColor: U.uSunColor, uSunIntensity: U.uSunIntensity, uDensity: { value: 0.0022 }, uFrame: { value: 0 }, uTime: U.uTime, uOn: { value: 1 }, uRes: { value: new THREE.Vector2() } });
     this.mComp = pass(COMPOSITE, { ...C, tDirect: { value: null }, tIndirect: { value: null }, tDepth: { value: null }, tAO: { value: null }, tVol: { value: null }, uHalfTexel: { value: new THREE.Vector2() }, uAOOn: { value: 1 }, uDebug: { value: 0 },
       uSunDir: U.uSunDir, uSunColor: U.uSunColor, uSunIntensity: U.uSunIntensity, uZenith: U.uZenith, uHorizon: U.uHorizon, uSkyIntensity: U.uSkyIntensity, uGlow: U.uGlow, uGround: U.uGround });
-    this.mSSR = pass(SSR, { ...C, tLit: { value: null }, tDepth: { value: null }, tNormal: { value: null }, uRes: { value: new THREE.Vector2() }, uFrame: { value: 0 }, uOn: { value: 1 } });
+    this.mSSR = pass(SSR, { ...C, tLit: { value: null }, tDepth: { value: null }, tNormal: { value: null }, uRes: { value: new THREE.Vector2() }, uFrame: { value: 0 }, uOn: { value: 1 }, uDebug: { value: 0 } });
     this.mTAA = pass(TAA, { ...C, tCur: { value: null }, tHist: { value: null }, tDepth: { value: null }, uPrevVP: { value: this.prevVP }, uCurVP: { value: this.curVP }, uTexel: { value: new THREE.Vector2() }, uReset: { value: 1 }, uFeedback: { value: 0.9 } });
     this.mDown = pass(DOWN, { tSrc: { value: null }, uTexel: { value: new THREE.Vector2() }, uFirst: { value: 0 } });
     this.mUp = pass(UP, { tSrc: { value: null }, tPrev: { value: null }, uTexel: { value: new THREE.Vector2() }, uMix: { value: 1 } });
