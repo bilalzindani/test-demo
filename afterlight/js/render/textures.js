@@ -205,7 +205,7 @@ function signs() {
       x.fillStyle = gr; roundRect(x, 12, 12, CW - 24, CH - 24, 12); x.fill();
       x.strokeStyle = '#efece4'; x.lineWidth = 4; roundRect(x, 20, 20, CW - 40, CH - 40, 8); x.stroke();
       x.fillStyle = '#f3f0e8'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      fit('Bebas', 84, CW - 80); x.fillText(text, CW / 2, CH / 2 + 5);
+      fit('"Bebas Neue"', 84, CW - 80); x.fillText(text, CW / 2, CH / 2 + 5);
       // enamel chips with rust
       for (let k = 0; k < 7; k++) {
         const px = rng.chance(0.5) ? rng.f(6, 40) : rng.f(CW - 40, CW - 6), py = rng.f(6, CH - 6);
@@ -219,11 +219,11 @@ function signs() {
       x.fillStyle = '#d4c8a6'; x.fillRect(0, 0, CW, CH);
       x.strokeStyle = '#1e4a3a'; x.lineWidth = 6; x.strokeRect(10, 10, CW - 20, CH - 20);
       x.fillStyle = '#1e4a3a'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      fit('Bebas', 80, CW - 60); x.fillText(text, CW / 2, CH / 2 + 4);
+      fit('"Bebas Neue"', 80, CW - 60); x.fillText(text, CW / 2, CH / 2 + 4);
     } else if (style === 'paint') {
       x.clearRect(0, 0, CW, CH);
       x.fillStyle = '#121416'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.font = '110px Bebas'; x.fillText(text, CW / 2, CH / 2 + 8);
+      x.font = '110px "Bebas Neue"'; x.fillText(text, CW / 2, CH / 2 + 8);
     } else if (style === 'chart') {
       // Monoyer eye chart (French): rows of letters, decreasing size
       x.fillStyle = '#e6e2d6'; x.fillRect(0, 0, CW, CH);
@@ -234,7 +234,7 @@ function signs() {
       x.fillStyle = '#9a3a2a'; x.fillRect(CW - 22, 0, 6, CH);
     } else if (style === 'poster') {
       x.fillStyle = '#d9cda8'; x.fillRect(6, 0, CW - 12, CH);
-      x.fillStyle = '#2b2620'; x.textAlign = 'left'; x.font = '46px Bebas'; x.fillText(text, 22, 50);
+      x.fillStyle = '#2b2620'; x.textAlign = 'left'; x.font = '46px "Bebas Neue"'; x.fillText(text, 22, 50);
       x.font = '16px Oswald'; ['Adultes ........ 0,60 F', 'Enfants ....... 0,30 F', 'Cabine ........ 0,40 F'].forEach((l, k) => x.fillText(l, 22 + 250 * (k > 1), 78 + (k % 2) * 24 + (k > 1 ? -24 : 0)));
     }
     x.restore();
@@ -338,17 +338,17 @@ function graffiti() {
       for (let k = 0; k <= 20; k++) x.lineTo(pw - k * pw / 10, ph - rng.f(0, 14));
       for (let k = 0; k <= 20; k++) x.lineTo(-pw + rng.f(0, 8), ph - k * ph / 10);
       x.fill();
-      x.fillStyle = '#1b1b1b'; x.font = '58px Bebas';
+      x.fillStyle = '#1b1b1b'; x.font = '58px "Bebas Neue"';
       x.fillText(rng.pick(['CONCERT', 'SOIRÉE', 'MANIF', 'EXPO', 'FÊTE']), 0, -55);
       x.font = '22px Oswald'; x.fillText(rng.pick(['SAMEDI 14 JUIN', 'ENTRÉE LIBRE', '21H — TOUTE LA NUIT', 'LA FRICHE']), 0, -10);
       x.fillStyle = 'rgba(0,0,0,0.75)'; x.fillRect(-110, 15, 220, 70);
-      x.fillStyle = bgc; x.font = '30px Bebas'; x.fillText(rng.pick(['NO FUTURE', 'DIY', 'SOUND SYSTEM', 'ZONE LIBRE']), 0, 52);
+      x.fillStyle = bgc; x.font = '30px "Bebas Neue"'; x.fillText(rng.pick(['NO FUTURE', 'DIY', 'SOUND SYSTEM', 'ZONE LIBRE']), 0, 52);
     } else if (style === 'butterfly') {
       x.translate(CW / 2, CH / 2);
       for (const s of [-1, 1]) { x.fillStyle = '#e07b1c'; x.beginPath(); x.ellipse(s * 55, -30, 60, 45, s * 0.5, 0, 7); x.fill(); x.beginPath(); x.ellipse(s * 40, 40, 38, 30, -s * 0.4, 0, 7); x.fill(); x.fillStyle = '#111'; x.beginPath(); x.arc(s * 80, -45, 10, 0, 7); x.fill(); }
       x.fillStyle = '#111'; x.fillRect(-5, -60, 10, 120);
     } else if (style === 'stencil') {
-      x.fillStyle = '#111'; x.font = '70px Bebas'; x.fillText('ICI ON NAGE', CW / 2, CH / 2 - 30); x.font = '46px Bebas'; x.fillText('PLUS', CW / 2, CH / 2 + 40);
+      x.fillStyle = '#111'; x.font = '70px "Bebas Neue"'; x.fillText('ICI ON NAGE', CW / 2, CH / 2 - 30); x.font = '46px "Bebas Neue"'; x.fillText('PLUS', CW / 2, CH / 2 + 40);
     } else if (style === 'x') {
       x.strokeStyle = '#d93a2b'; x.lineWidth = 22; spray(6, '#d93a2b'); x.beginPath(); x.moveTo(150, 40); x.lineTo(360, 220); x.moveTo(360, 40); x.lineTo(150, 220); x.stroke();
     }
@@ -409,9 +409,9 @@ function bigsign() {
   x.fillStyle = '#c9a55a'; x.beginPath(); x.arc(0, 0, 40, Math.PI, 0); x.fill();
   x.restore();
   x.fillStyle = '#d8b766'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.font = '210px Bebas'; x.fillText('PISCINE', W / 2, H * 0.30 - 20);
+  x.font = '210px "Bebas Neue"'; x.fillText('PISCINE', W / 2, H * 0.30 - 20);
   x.strokeStyle = '#c9a55a'; x.lineWidth = 5; x.beginPath(); x.moveTo(120, H * 0.5); x.lineTo(W / 2 - 200, H * 0.5); x.moveTo(W / 2 + 200, H * 0.5); x.lineTo(W - 120, H * 0.5); x.stroke();
-  x.font = '190px Bebas'; x.fillText('DES ORMES', W / 2, H * 0.73);
+  x.font = '190px "Bebas Neue"'; x.fillText('DES ORMES', W / 2, H * 0.73);
   x.font = '44px Oswald'; x.fillText('1934', 160, H * 0.5 - 30); x.fillText('VILLE', W - 160, H * 0.5 - 30);
   // rust blooms, chipped enamel, bird droppings, streaks
   const n = noiseField(350, 150, 40, rng, 5);
@@ -555,7 +555,15 @@ function weatherNoise() {
 }
 
 export async function loadFonts(base) {
-  const list = [['Bebas', 'BebasNeue-Regular.ttf'], ['Permanent Marker', 'PermanentMarker-Regular.ttf'], ['Bungee', 'Bungee-Regular.ttf'], ['Oswald', 'Oswald.ttf']];
+  const list = [['Bebas Neue', 'BebasNeue-Regular.ttf'], ['Permanent Marker', 'PermanentMarker-Regular.ttf'], ['Bungee', 'Bungee-Regular.ttf'], ['Oswald', 'Oswald.ttf']];
+  if (self.AFTERLIGHT_HOSTED) {
+    // hosted build: the same families from Google Fonts
+    const l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bungee&family=Oswald:wght@200..700&family=Permanent+Marker&display=block';
+    await new Promise((res) => { l.onload = l.onerror = res; document.head.appendChild(l); });
+    await Promise.all(list.map(([fam]) => document.fonts.load(`40px "${fam}"`).catch(() => {})));
+    return;
+  }
   await Promise.all(list.map(async ([fam, file]) => { const f = new FontFace(fam, `url(${base}/${file})`); await f.load(); document.fonts.add(f); }));
 }
 

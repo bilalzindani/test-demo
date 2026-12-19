@@ -28,7 +28,10 @@ const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } 
 
 async function loadBake() {
   const bake = await (await fetch('assets/bake/bake.json')).json();
-  const probesBuf = await (await fetch('assets/bake/probes.bin')).arrayBuffer();
+  // hosted builds ship the probe grid as base64 text (see tools/build_artifact.mjs)
+  const probesBuf = self.AFTERLIGHT_HOSTED
+    ? Uint8Array.from(atob(await (await fetch('assets/bake/probes.b64.txt')).text()), c => c.charCodeAt(0)).buffer
+    : await (await fetch('assets/bake/probes.bin')).arrayBuffer();
   const lm = await new Promise((res, rej) => new THREE.TextureLoader().load('assets/bake/lightmap.png', res, undefined, rej));
   lm.flipY = false; lm.colorSpace = THREE.NoColorSpace; lm.generateMipmaps = false;
   lm.minFilter = lm.magFilter = THREE.LinearFilter; lm.needsUpdate = true;
@@ -144,9 +147,18 @@ async function init() {
   $('loader').hidden = true;
   setState(SHOT ? 'shot' : 'intro');
 
-  const lock = () => { if (!touchDevice && canvas.requestPointerLock) { try { const p = canvas.requestPointerLock({ unadjustedMovement: true }); if (p && p.catch) p.catch(() => canvas.requestPointerLock()); } catch (e) { canvas.requestPointerLock(); } } };
+  // pointer lock may be refused (embedded frames): mouse drag still looks around
+  const lockPlain = () => { try { const q = canvas.requestPointerLock(); if (q && q.catch) q.catch(() => {}); } catch (e) { /* refused */ } };
+  const lock = () => { if (!touchDevice && canvas.requestPointerLock) { try { const p = canvas.requestPointerLock({ unadjustedMovement: true }); if (p && p.catch) p.catch(lockPlain); } catch (e) { lockPlain(); } } };
+  // keep the walker's place across a reload of the hosted page
+  const hot = self.claude?.hot; let resumeAt = null;
+  try {
+    hot?.ready?.((d) => { if (d && Array.isArray(d.pos)) { resumeAt = d; if (B.spawns[d.spawn] !== undefined) sel.value = d.spawn; } });
+    hot?.snapshot?.(() => ({ spawn: sel.value, pos: [player.pos.x, player.pos.y, player.pos.z], yaw: player.yaw, pitch: player.pitch }));
+  } catch (e) { /* not hosted */ }
   $('explore').addEventListener('click', async () => {
     spawnAt(sel.value);
+    if (resumeAt) { const [x, y, z] = resumeAt.pos; player.pos.set(x, y, z); player.smoothY = y; player.yaw = +resumeAt.yaw || 0; player.pitch = +resumeAt.pitch || 0; resumeAt = null; }
     setState('play'); lock();
     try { await audio.start(B); applySettings(); } catch (e) { console.warn('audio', e); }
   });
@@ -165,8 +177,70 @@ async function init() {
   const syncToggles = () => { for (const [id, key] of Object.entries(toggles)) $(id).checked = !!S[key]; };
   for (const [id, key] of Object.entries(toggles)) $(id).addEventListener('change', (e) => { S[key] = e.target.checked ? 1 : 0; if (key === 'torch') audio.torch(!!S.torch); applySettings(); persist(); });
   syncToggles();
-  let wantStill = false;
+  let wantStill = false, stillURL = null, stillBlob = null, stillName = '';
   $('still').addEventListener('click', () => { wantStill = true; });
+  // saving a file: a plain download link locally; inside a Claude artifact the
+  // frame may not download, so go through its downloads capability if granted
+  let saver = self.AFTERLIGHT_HOSTED ? null : (blob, name) => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    return Promise.resolve();
+  };
+  if (self.AFTERLIGHT_HOSTED && self.claude && typeof self.claude.use === 'function') {
+    self.claude.use('downloads').then((dl) => {
+      if (!dl) return;
+      saver = (blob, name) => dl.save({ filename: name, data: blob });
+      if (stillBlob) $('stilldl').hidden = false;
+    }).catch(() => {});
+  }
+  $('stilldl').addEventListener('click', () => {
+    if (!saver || !stillBlob) return;
+    $('stillmsg').textContent = '';
+    saver(stillBlob, stillName).then(() => { $('stillmsg').textContent = 'Saved.'; }, (e) => {
+      const code = e && e.code;
+      if (code === 'declined') { $('stillmsg').textContent = ''; return; }
+      if (code === 'rate_limited') { $('stillmsg').textContent = 'Busy, try again in a moment.'; return; }
+      $('stilldl').hidden = true;
+      $('stillmsg').textContent = code === 'host_unavailable' ? 'This app cannot save files; open the page in a browser to save.' : 'Saving is not available here. Right-click or long-press the image to save it.';
+    });
+  });
+  const closeOverlay = (id) => { $(id).hidden = true; };
+  $('stillclose').addEventListener('click', () => closeOverlay('stillview'));
+  $('creditsclose').addEventListener('click', () => closeOverlay('credits'));
+  const showStill = (blob) => {
+    if (!blob) return;
+    if (stillURL) URL.revokeObjectURL(stillURL);
+    stillURL = URL.createObjectURL(blob);
+    stillBlob = blob; stillName = `piscine-des-ormes-${new Date().toISOString().slice(0, 19).replace(/[T:]/g, '-')}.png`;
+    $('stillimg').src = stillURL;
+    $('stilldl').hidden = !saver;
+    $('stillmsg').textContent = saver ? '' : 'Right-click or long-press the image to save it.';
+    $('stillview').hidden = false;
+  };
+  // credits: CREDITS.md rendered in place (tables, headings, links)
+  const esc = (t) => t.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const inline = (t) => esc(t).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (m, a, u) => `<a href="${u}" target="_blank" rel="noopener">${a}</a>`).replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  const mdToHtml = (md) => {
+    const out = []; let rows = null;
+    const flush = () => { if (rows) { const [h, ...b] = rows; out.push('<div class="scroll"><table><thead><tr>' + h.map(c => `<th>${inline(c)}</th>`).join('') + '</tr></thead><tbody>' + b.map(r => '<tr>' + r.map(c => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>'); rows = null; } };
+    for (const line of md.split(/\r?\n/)) {
+      if (/^\s*\|/.test(line)) { const cells = line.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()); if (cells.every(c => /^:?-{2,}:?$/.test(c))) continue; (rows = rows || []).push(cells); continue; }
+      flush();
+      const h = line.match(/^(#{1,4})\s+(.*)$/);
+      if (h) out.push(h[1].length === 1 ? '' : `<h3>${inline(h[2])}</h3>`);
+      else if (line.trim()) out.push(`<p>${inline(line.replace(/^[-*]\s+/, ''))}</p>`);
+    }
+    flush();
+    return out.join('');
+  };
+  $('credits-link').addEventListener('click', async (e) => {
+    e.preventDefault();
+    const body = $('creditsbody');
+    if (!body.childElementCount) {
+      try { body.innerHTML = mdToHtml(await (await fetch('CREDITS.md')).text()); } catch (err) { body.textContent = 'Credits could not be loaded.'; }
+    }
+    $('credits').hidden = false;
+  });
 
   // ------------------------------------------------------------ input
   const keys = new Set();
@@ -179,6 +253,7 @@ async function init() {
   };
   const toggleTorch = () => { S.torch = S.torch ? 0 : 1; audio.torch(!!S.torch); syncToggles(); persist(); };
   window.addEventListener('keydown', (e) => {
+    if (e.code === 'Escape') { for (const id of ['stillview', 'credits']) if (!$(id).hidden) { closeOverlay(id); return; } }
     if (state !== 'play') return;
     if (e.code === 'KeyF' && e.shiftKey) { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); return; }
     keys.add(e.code); updMove();
@@ -187,12 +262,13 @@ async function init() {
     if (e.code === 'KeyE') player.input.use = true;
     if (e.code === 'KeyF') toggleTorch();
     if (e.code === 'KeyG') { S.gi = S.gi ? 0 : 1; syncToggles(); applySettings(); persist(); }
-    if (e.code === 'Escape' && touchDevice) setState('pause');
+    if (e.code === 'Escape' && (touchDevice || document.pointerLockElement !== canvas)) setState('pause');
   });
   window.addEventListener('keyup', (e) => { keys.delete(e.code); updMove(); });
   window.addEventListener('blur', () => { keys.clear(); updMove(); });
   document.addEventListener('mousemove', (e) => {
-    if (state !== 'play' || document.pointerLockElement !== canvas) return;
+    if (state !== 'play') return;
+    if (document.pointerLockElement !== canvas && !(e.buttons & 1)) return;
     player.look(e.movementX * 0.0022, e.movementY * 0.0022);
   });
 
@@ -273,7 +349,7 @@ async function init() {
       pipe.render(scene, camera, dt, sunScreen);
     if (wantStill) {
       wantStill = false;
-      canvas.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `afterlight-${new Date().toISOString().replace(/[:.]/g, '-')}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+      canvas.toBlob(showStill, 'image/png');
     }
     frames++; app.frames = frames;
     if (SHOT && frames === (+params.get('shot') || 24)) window.__ready = true;

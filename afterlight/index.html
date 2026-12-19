@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Afterlight · Piscine des Ormes</title>
+<meta name="claude:search" content="A first-person walk through an abandoned 1930s municipal swimming pool at golden hour, filmed like bodycam footage. Explore the empty pool hall, squatters' camp, gallery cabins, showers, infirmary and the overgrown forecourt with mouse and keyboard or touch. Photoreal lighting with sun shafts, reflections and field-recorded sound; an urban-exploration walking simulator.">
 <meta name="description" content="Walk through an abandoned municipal pool at golden hour. Beyond the filter room, the showers are still running.">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -30,7 +31,7 @@
         <li><kbd>WASD</kbd> Move</li><li><kbd>Mouse</kbd> Look</li><li><kbd>Shift</kbd> Run</li><li><kbd>Space</kbd> Jump · climb out</li>
         <li><kbd>C</kbd> Crouch</li><li><kbd>E</kbd> Ladders</li><li><kbd>F</kbd> Flashlight</li><li><kbd>Esc</kbd> Pause</li>
       </ul>
-      <p class="note">Headphones recommended. Every sound is a field recording.</p>
+      <p class="note">Headphones recommended. Every sound is a field recording.<br>An independent cleanroom rebuild of the Afterlight demo, not affiliated with its author.</p>
     </div>
   </section>
 
@@ -80,6 +81,21 @@
       <button data-act="use" aria-label="Ladder">E</button>
     </div>
   </div>
+
+  <section id="stillview" class="overlay" hidden>
+    <div class="panel wide">
+      <header><h2>Still</h2><button id="stillclose" class="primary">Close</button></header>
+      <img id="stillimg" alt="Frame captured from the walk">
+      <p class="note"><button id="stilldl" hidden>Save PNG</button> <span id="stillmsg">Right-click or long-press the image to save it.</span></p>
+    </div>
+  </section>
+
+  <section id="credits" class="overlay" hidden>
+    <div class="panel wide">
+      <header><h2>Credits</h2><button id="creditsclose" class="primary">Close</button></header>
+      <div id="creditsbody" class="credits"></div>
+    </div>
+  </section>
 
   <a id="credits-link" href="CREDITS.md" target="_blank" rel="noopener" hidden>Credits</a>
 </main>
