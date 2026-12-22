@@ -151,6 +151,7 @@ Bodies come from the MakeHuman base mesh and its CC0 system assets, dressed, pos
 
 | Surface | Author | Link |
 |---|---|---|
+| rough linen (vests and packs, dye removed by `tools/canvas.py`) | colormass, Rico Cilliers | https://polyhaven.com/a/rough_linen |
 | leafy grass | Charlotte Baglioni | https://polyhaven.com/a/leafy_grass |
 | grass path 3 | Rob Tuytel | https://polyhaven.com/a/grass_path_3 |
 | forrest ground 01 | Rob Tuytel | https://polyhaven.com/a/forrest_ground_01 |

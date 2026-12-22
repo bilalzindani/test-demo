@@ -60,8 +60,8 @@ void main() {
   float NoV = max(dot(N, V), 0.02), F = 0.02 + 0.98 * pow(1.0 - NoV, 5.0) * mix(1.0, 0.72, smoothstep(40.0, 600.0, dist));
   // what is under it
   vec2 off = g * vec2(-0.30, 0.30) * vec2(uProj[0][0], uProj[1][1]) * min(1.0, 0.2 + (behind.a - z)) / max(z, 1.0); vec4 rf = textureLod(tLit, uv + off, 0.0); if (rf.a < z) rf = behind;
-  float along = (rf.a - z) * dist / max(z, 0.05); vec3 bed = worldZ(uv + off, min(rf.a, 4000.0)); float depthV = max(0.0, vW.y - bed.y); if (rf.a > 3000.0) { depthV = 30.0; along = 60.0; } vec3 ext = flat_ > 0.5 ? vec3(1.09, 0.48, 0.60) : vec3(0.62, 0.27, 0.30); vec3 T = exp(-along * ext);
-  vec3 A, D; float open = 1.0; vec3 E = vec3(0.383, 0.43, 0.497); if (flat_ > 0.5 || max(abs(vW.x), abs(vW.z)) < 318.0) { probeFetch(vW + vec3(0.0, 0.5, 0.0), A, D); E = probeE(A, D, vec3(0.0, 1.0, 0.0)); open = smoothstep(0.02, 0.35, luma(E)); } E = stormGrade(E) * uAmb;
+  float along = (rf.a - z) * dist / max(z, 0.05); vec3 bed = worldZ(uv + off, min(rf.a, 4000.0)); float depthV = max(0.0, vW.y - bed.y); if (rf.a > 3000.0) { depthV = 30.0; along = 60.0; } float edge = flat_ > 0.5 ? 0.0 : smoothstep(255.0, 312.0, max(abs(vX.x), abs(vX.y))); along = mix(along, 60.0, edge * smoothstep(0.6, 3.0, depthV)); /* the sea bed fades out before the map ends */ vec3 ext = flat_ > 0.5 ? vec3(1.09, 0.48, 0.60) : vec3(0.62, 0.27, 0.30); vec3 T = exp(-along * ext);
+  vec3 A, D; float open = 1.0; vec3 E = vec3(0.383, 0.43, 0.497); if (flat_ > 0.5 || max(abs(vW.x), abs(vW.z)) < 318.0) { probeFetch(vW + vec3(0.0, 0.5, 0.0), A, D); E = probeE(A, D, vec3(0.0, 1.0, 0.0)); open = smoothstep(0.02, 0.35, luma(E)); E = mix(E, vec3(0.383, 0.43, 0.497), edge); open = mix(open, 1.0, edge); } E = stormGrade(E) * uAmb;
   float rnd = ign(gl_FragCoord.xy, uFrame), sh = shadowSoft(vW, vec3(0.0, 1.0, 0.0), uSunDir, rnd); vec3 sun = sunE();
   float thin = smoothstep(-0.1, 0.7, vCrest) * pow(max(dot(-V, uSunDir), 0.0), 3.0); vec3 scat = (flat_ > 0.5 ? vec3(0.034, 0.062, 0.040) : vec3(0.022, 0.060, 0.058)) * (E * 1.1 + sun * uSunDir.y * sh * 0.9) + vec3(0.03, 0.10, 0.075) * sun * thin * sh * 0.5;
   vec3 body = rf.rgb * T + scat * (1.0 - T);

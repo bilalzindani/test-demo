@@ -8,7 +8,7 @@ const WAYS = { sea: 'the sea', fall: 'a fall' };
 
 export class Hud {
   constructor(chart, touch) { this.c = chart; this.touch = touch; this.memo = new Map(); this.hits = []; this.wounds = []; this.pings = []; this.f = 0; this.size(); }
-  size() { const d = this.d = Math.min(2, devicePixelRatio || 1); for (const [n, w, h] of [['mini', this.touch ? 132 : 204, this.touch ? 132 : 204], ['compass', Math.min(440, innerWidth * (this.touch ? 0.34 : 0.44)) | 0, 42], ['cross', 320, 320]]) { const c = $(n); c.width = w * d; c.height = h * d; this[n] = c.getContext('2d'); this[n].W = w; this[n].H = h; } }
+  size() { const d = this.d = Math.min(2, devicePixelRatio || 1); for (const [n, w, h] of [['mini', this.touch ? 104 : 204, this.touch ? 104 : 204], ['compass', Math.min(440, innerWidth * (this.touch ? 0.28 : 0.44)) | 0, 42], ['cross', 320, 320]]) { const c = $(n); c.width = w * d; c.height = h * d; this[n] = c.getContext('2d'); this[n].W = w; this[n].H = h; } }
   set(id, html, key = html) { if (this.memo.get(id) === key) return; this.memo.set(id, key); $(id).innerHTML = html; }
   css(id, cls, on) { const k = id + '.' + cls; if (this.memo.get(k) === on) return; this.memo.set(k, on); $(id).classList.toggle(cls, on); }
   clear() { this.memo.clear(); this.hits.length = this.wounds.length = this.pings.length = 0; $('feed').innerHTML = ''; $('note').className = ''; $('big').className = ''; }

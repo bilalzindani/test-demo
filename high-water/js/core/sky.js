@@ -18,7 +18,7 @@ float cn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
 float cf(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a * cn(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 3.1; a *= 0.5; } return s; }
 vec3 overcast(vec3 d, vec3 c) { if (uCloud.w <= 0.0) return c; float y = max(d.y, 0.0); vec2 p = d.xz / (y + 0.16) * 0.9 + uCloud.xy; float w = cf(p * 0.7 + 9.0), n = cf(p + vec2(w, -w) * 1.5), m = cf(p * 2.3 - uCloud.xy * 0.6 + n * 2.0); float b = smoothstep(0.22, 0.78, n * 0.75 + m * 0.25), hz = exp(-y * 7.0);
   vec3 o = mix(vec3(0.115, 0.135, 0.155), vec3(0.62, 0.66, 0.68), b * b) * (1.0 - 0.3 * y); o = mix(o, vec3(0.60, 0.62, 0.58), hz * 0.55); o += vec3(1.5, 1.8, 2.2) * uCloud.z * (0.25 + b * b * 2.0) * (0.4 + cn(p * 0.35 + 40.0)); return mix(c, o, uCloud.w); }
-vec3 skyRadiance(vec3 d) { vec3 c = textureLod(tSky, skyUV(d), 0.0).rgb; c = pow(c, vec3(${SKY.gamma.toFixed(2)})) * ${SKY.range.toFixed(1)}; return stormGrade(overcast(d, c)); }
+vec3 skyRadiance(vec3 d) { vec2 su = skyUV(d); vec3 c = textureLod(tSky, su, 0.0).rgb; float lo = 1.0 - smoothstep(0.03, 0.12, d.y); if (lo > 0.0) { vec3 a = vec3(0.0); for (int i = -4; i <= 4; i++) a += textureLod(tSky, vec2(su.x + float(i) * 0.011, max(su.y, 0.062)), 0.0).rgb; c = mix(c, a / 9.0, lo); } /* the photograph has hills down there: haze instead */ c = pow(c, vec3(${SKY.gamma.toFixed(2)})) * ${SKY.range.toFixed(1)}; return stormGrade(overcast(d, c)); }
 vec3 sunE() { return uSunColor * uSunIntensity * uStorm.y; }
 `;
 export function skyUniforms(THREE, tex) {

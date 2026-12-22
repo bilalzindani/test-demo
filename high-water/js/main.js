@@ -24,7 +24,7 @@ const set = Object.assign({ tier: guess(), sens: 1, fov: 64, vol: 0.85, toggleAi
 const best = store.get('best', { games: 0, wins: 0, place: 99, kills: 0 });
 
 const G = self.G = { mode: 'load', set }; const snd = G.snd = new Sound();
-const input = G.input = new Input(canvas, set, (k) => act(k)); if (phone) { input.touch = true; body.classList.add('touch'); }
+const input = G.input = new Input(canvas, set, (k) => act(k)); input.who = () => G.S?.player; if (phone) { input.touch = true; body.classList.add('touch'); }
 
 // ---------------- menu
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
@@ -71,7 +71,7 @@ function act(k) {
   if (k === 'touch') { body.classList.add('touch'); G.hud && (G.hud.touch = true, G.hud.size()); if (G.mode === 'play') $('touch').hidden = false; return; } if (G.mode !== 'play') return; if (k === 'unlock') { if (!$('map').open && !$('bag').open && !$('end').open && !G.follow) pause(); return; } if (k === 'pause') { G.paused ? resume() : pause(); return; } if (G.paused) return;
   if (k === 'view') { G.third = !G.third; snd.ui('cloth', 0.2); return; } if (k === 'map' || k === 'bag') { const d = $(k), o = $(k === 'map' ? 'bag' : 'map'); if (o.open) o.close(); if (d.open) shut(d); else { if (k === 'bag' && !G.S.player?.alive) return; open(k); input.drop(); input.unlock(); G.hud.memo.delete('near'); G.hud.memo.delete('mine'); G.hud.memo.delete('worn'); if (k === 'map') G.hud.bigMap({ sim: G.S, me: G.me }); snd.ui(k === 'bag' ? 'zip' : 'cloth', 0.35); } }
 }
-addEventListener('keydown', (e) => { if (G.mode !== 'play') return; if ((e.code === 'KeyM' && $('map').open || ['Tab', 'KeyI'].includes(e.code) && $('bag').open) && !input.k[e.code]) { e.preventDefault(); } if (e.code === 'KeyP' && G.paused && !$('set').open && !$('keys').open) { e.preventDefault(); resume(); } }, true);
+addEventListener('keydown', (e) => { if (G.mode !== 'play') return; if ((e.code === 'KeyM' && $('map').open || ['Tab', 'KeyI'].includes(e.code) && $('bag').open) && !input.k[e.code]) { e.preventDefault(); } if (e.code === 'KeyP' && G.paused && !$('set').open && !$('keys').open) { e.preventDefault(); e.stopImmediatePropagation(); resume(); } }, true);
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 $('bag').addEventListener('click', (e) => { const t = e.target.closest('[data-take]'), s = e.target.closest('[data-shed]'), u = e.target.closest('[data-use]'), p = G.S.player; if (!p?.alive) return; if (t) { const i = G.S.items.find(i => i.id === +t.dataset.take); if (i) p.c.pick = i; } else if (s) p.c.shed = s.dataset.shed; else if (u) { p.c.heal = u.dataset.use; shut('bag'); } });
 
