@@ -3,6 +3,7 @@ import { V3 } from './builder.js';
 import { house, onWall, rail, P } from './kit.js';
 import * as LM from './landmarks.js';
 import { pad, HOLES, HILLS, WOODS, woodland, COASTLINE, HALF } from './island.js';
+import { townUV } from './signs.js';
 import { Rng, vnoise3, smoothstep } from '../core/rng.js';
 import { buildHall } from '../baths/hall.js';
 import { buildRooms } from '../baths/rooms.js';
@@ -49,7 +50,7 @@ export function plots() {
 export function populate(B, T) {
   const gy = (x, z) => T.height(x, z);
   B.floorFn = null; S.forEach((s, i) => { const y = s.pad.y + s.lift; s.y = y; B.floorY = y; B.pushTRS(s.x, y, s.z, s.ry); const n0 = B.nodes.length; s.fn(B, new Rng(1300 + i * 17)); s.nodes = [n0, B.nodes.length]; B.pop(); });
-  baths(B); streets(B, T, gy); harbour(B, T, gy); fields(B, T, gy); wild(B, T, gy);
+  baths(B); streets(B, T, gy); harbour(B, T, gy); boards(B, gy); fields(B, T, gy); wild(B, T, gy);
 }
 function baths(B) {
   (B.auto ||= []).push({ x0: 20.4, z0: 26.8, x1: 80.6, z1: 56.4, y: 13, step: 1.5 });
@@ -72,6 +73,19 @@ function streets(B, T, gy) {
   for (const [row, s, n, x0] of [['n', -1, 5, 134], ['s', 1, 8, 107]]) for (let i = 0; i <= n; i++) { const x = x0 - 2.8 + 5.6 * i, za = 40 + s * 13.95, zb = 40 + s * 21.5, site = S.find(q => q.id === row + Math.min(i, n - 1)), y = site.y; B.floorY = y; const g = Math.min(gy(x, zb), gy(x, za)); B.boxMM('brick_old', x - 0.12, g - 0.6, Math.min(za, zb), x + 0.12, y + 1.65, Math.max(za, zb), { density: 0.4, skip: 'ny' }); B.boxMM('ashlar', x - 0.17, y + 1.65, Math.min(za, zb), x + 0.17, y + 1.73, Math.max(za, zb), P); if (i < n) { const hole = i % 3 !== 1; const g2 = gy(x + 2.8, zb), e = hole ? 3.9 : 5.6; B.boxMM('brick_old', x, g2 - 0.8, zb - 0.12, x + e, y + 1.65, zb + 0.12, { density: 0.4, skip: 'ny' }); if (i % 2 === 0) { B.pushTRS(x + 0.12 + 0.75, y - 0.2, zb - s * 0.95, s > 0 ? Math.PI : 0); B.boxMM('brick_old', -0.72, -0.4, -0.7, 0.72, 2.0, 0.7, { density: 0.4, skip: 'ny' }); B.box('siding', 0, 0.95, 0.71, 0.75, 1.8, 0.04, { ...P, color: [0.3, 0.42, 0.36, 0] }); B.pushTRS(0, 2.06, 0, 0, 0.14); B.box('slate', 0, 0, 0, 1.6, 0.06, 1.65, { density: 0.3 }); B.pop(); B.pop(); } if (i % 3 === 0) B.model(R.pick(['bin', 'tyre', 'box', 'cask']), { x: x + 4.4, y: gy(x + 4.4, zb - s * 1.4) + 0.02, z: zb - s * 1.4, ry: R.f(0, 6) }); B.lootAt(x + 2.6, gy(x + 2.6, zb - s * 2) + 0.05, zb - s * 2, 'house'); } }
   // telegraph poles along the west road and up to the church
   for (const id of ['west', 'church']) { const L = T.roads.find(r => r.id === id).line; let prev = null; for (let i = 8; i < L.length; i += 20) { const a = L[i], b = L[Math.min(i + 1, L.length - 1)], dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz) || 1, x = a[0] - dz / l * 4.4, z = a[2] + dx / l * 4.4, y = gy(x, z), ry = Math.atan2(dx, dz); B.floorY = y; B.tube('wood_raw', [V3(x, y - 0.5, z), V3(x, y + 7.2, z)], (t) => 0.14 - 0.05 * t, 8, { color: [0.55, 0.5, 0.45, 0] }); B.colSurf = 'planks'; B.colBox(x, y + 3, z, 0.26, 7, 0.26); B.colSurf = null; const arm = (yy, k) => V3(x + Math.cos(ry) * k, y + yy, z - Math.sin(ry) * k); B.pushTRS(x, y + 6.7, z, ry); B.box('wood_raw', 0, 0, 0.1, 1.7, 0.11, 0.09, P); for (const k of [-0.75, -0.35, 0.35, 0.75]) B.cylinder('ceramic', k, 0.05, 0.1, 0.03, 0.12, 6, P); B.pop(); const tops = [-0.75, -0.35, 0.35, 0.75].map(k => arm(6.87, k)); if (prev) tops.forEach((t, k) => { const p = prev[k], pts = []; for (let q = 0; q <= 8; q++) { const u = q / 8, m = p.clone().lerp(t, u); m.y -= 4 * u * (1 - u) * 0.75; pts.push(m); } B.tube('dark', pts, 0.012, 3, P); }); prev = tops; } }
+}
+
+// painted names, bills on the walls and finger posts
+function boards(B, gy) {
+  const on = (id, f) => { const s = S.find(q => q.id === id); B.floorY = s.y; B.pushTRS(s.x, s.y, s.z, s.ry); f(s); B.pop(); };
+  const flat = (k, x, y, z, w, h = w / 8, t = 0.05) => { B.box('wood_raw', x, y + h / 2, z + t / 2, w + 0.08, h + 0.08, t, P); B.decal('town', null, V3(x - w / 2, y, z + t), V3(w, 0, 0), V3(0, h, 0), townUV(k), { probe: true }); }, bill = (k, x, z, y = 0.95, w = 0.5) => B.decal('town', null, V3(x - w / 2, y, z), V3(w, 0, 0), V3(0, w * 2, 0), townUV(k), { probe: true, offset: 0.008 });
+  on('pub', () => { flat('bell', 0, 2.44, 4.8, 6.4); bill(1, 0.2, 4.8, 0.95, 0.6); bill(0, 1.2, 4.8, 0.95, 0.6); // the hanging sign
+    B.boxMM('iron', -0.02, 4.66, 4.8, 0.02, 4.70, 6.0, P); B.tube('iron', [V3(0, 4.2, 4.8), V3(0, 4.66, 5.5)], () => 0.014, 6, P); B.boxMM('wood_raw', -0.03, 3.62, 5.02, 0.03, 4.6, 5.98, P); for (const s of [-1, 1]) B.decal('town', null, V3(s * 0.03, 3.65, s > 0 ? 5.95 : 5.05), V3(0, 0, -s * 0.9), V3(0, 0.92, 0), townUV('sign'), { probe: true }); });
+  on('shop', () => { flat('stores', -0.2, 2.46, 4.2, 5.8); }); on('office', () => { flat('office', 0, 2.5, 4.2, 4.8); bill(2, 0.6, 4.2); bill(0, 1.4, 4.2); }); on('market', () => flat('fish', 0, 3.5, 5.05, 6.0)); on('boats', () => flat('boats', 0, 3.9, 6.55, 6.4));
+  for (const [id, k] of [['s2', 0], ['n1', 3], ['n3', 2], ['s5', 0], ['s7', 1], ['cot4', 3], ['keeper', 0]]) on(id, (s) => bill(k, s.hx > 3 ? 0.9 : 0.38, s.hz));
+  const stand = (k, x, z, ry, w) => { B.floorY = gy(x, z); B.pushTRS(x, B.floorY, z, ry); for (const s of [-1, 1]) B.boxMM('wood_raw', s * w * 0.42 - 0.05, -0.4, -0.1, s * w * 0.42 + 0.05, 1.75 + w / 8, 0, P); flat(k, 0, 1.5, 0, w); B.colSurf = 'planks'; B.colBox(0, 1.7, 0, w, 0.5, 0.12); B.colSurf = null; B.pop(); };
+  stand('battery', -171, 156, 0.6, 3.2); stand('quarry', -63, -148, -0.6, 3.2);
+  for (const [x, z, L] of [[129.8, 34.9, [['THE QUAY', 0], ['THE BATHS', Math.PI], ['LIGHTHOUSE', HP]]], [-108, -27, [['THE BATHS', -0.1], ['OLD BATTERY', -HP + 0.2]]], [89, 25, [['THE QUAY', -0.6], ['THE BATHS', Math.PI + 0.5]]]]) { const y = gy(x, z); B.floorY = y; B.tube('wood_raw', [V3(x, y - 0.4, z), V3(x, y + 2.9, z)], () => 0.05, 8, { color: [0.8, 0.8, 0.76, 0] }); L.forEach(([t, a], i) => { B.pushTRS(x, y + 2.72 - i * 0.3, z, a); B.box('white_paint', 0.62, 0, 0, 1.12, 0.25, 0.03, P); B.decal('town', null, V3(0.07, -0.12, 0.015), V3(1.1, 0, 0), V3(0, 0.24, 0), townUV(t), { probe: true }); B.decal('town', null, V3(1.17, -0.12, -0.015), V3(-1.1, 0, 0), V3(0, 0.24, 0), townUV(t), { probe: true }); B.pop(); }); }
 }
 
 function harbour(B, T, gy) {

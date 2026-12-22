@@ -3,9 +3,9 @@ import * as THREE from '../../vendor/three.module.min.js';
 import { Rng } from '../core/rng.js';
 import { MATS } from '../map/materials.js';
 import { canvas, noiseField, roofGlass, grate, chainlink } from './procedural.js';
-import { signs, mural, graffiti, stain, stripe } from './art.js';
+import { signs, town, mural, graffiti, stain, stripe } from './art.js';
 
-const PROC = { '@signs': signs, '@mural': mural, '@graffiti': graffiti, '@stain': stain, '@stripe': stripe, '@roof_glass': roofGlass, '@grate': grate, '@chainlink': chainlink };
+const PROC = { '@signs': signs, '@town': town, '@mural': mural, '@graffiti': graffiti, '@stain': stain, '@stripe': stripe, '@roof_glass': roofGlass, '@grate': grate, '@chainlink': chainlink };
 function texFrom(c, srgb, repeat = true) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t;
 }

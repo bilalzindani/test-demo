@@ -128,6 +128,7 @@ export const MATS = {
   litter:       T('litter', 1, { atlas: true, alphaTest: true, leaf: true, grime: 0, macro: 0.3, streak: 0, albedo: [0.2, 0.13, 0.06] }),
   grate:        T('@grate', 0.5, { alphaTest: true, metal: 0.4, rough: 0.7, grime: 0, macro: 0.3, streak: 0, albedo: [0.05, 0.05, 0.05] }),
   signs:        T('@signs', 1, { atlas: true, alphaTest: true, grime: 0, macro: 0.2, streak: 0.2, albedo: [0.35, 0.35, 0.33] }),
+  town:         T('@town', 1, { atlas: true, alphaTest: true, grime: 0, macro: 0.15, streak: 0.15, albedo: [0.3, 0.3, 0.28] }),
   graffiti:     T('@graffiti', 1, { atlas: true, blend: true, grime: 0, macro: 0, streak: 0, rough: 0.7, albedo: [0.2, 0.2, 0.2] }),
   grime_decal:  T('@stain', 1, { atlas: true, blend: true, grime: 0, macro: 0, streak: 0, rough: 1, albedo: [0.1, 0.1, 0.1] }),
   glass:        T('@none', 1, { special: 'glass', albedo: [0, 0, 0] }),
