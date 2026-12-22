@@ -5,6 +5,8 @@ import { COMMON, GROUND, PROBE, SEA } from './glsl.js';
 import { SKY_GLSL } from '../core/sky.js';
 import { still } from './world.js';
 import { vnoise3, Rng } from '../core/rng.js';
+import { LAYERS, TINT } from './terrain_layers.js';
+export { LAYERS };
 
 const half = (v) => THREE.DataUtils.toHalfFloat(v);
 export function groundTextures(T, woodland) {
@@ -57,10 +59,6 @@ void main() {
   { float d = P.y - seaAt(P.xz), n = n2.r - 0.5, damp = smoothstep(0.7 + n * 0.6, 0.05, d), rn = uStorm.w * smoothstep(0.3, 0.75, luma(irr) / (0.43 * max(uStorm.z, 0.05))), w = max(damp, rn * 0.8); G.alb *= 1.0 - 0.45 * w; G.rough = mix(G.rough, 0.30 + 0.3 * G.h, w * 0.7); float pud = max(rn, damp * 0.6) * smoothstep(0.52, 0.66, n1.b * 0.35 + n2.g * 0.5 + (0.5 - G.h) * 0.9) * smoothstep(0.93, 0.985, Ng.y) * (1.0 - cover); G.rough = mix(G.rough, 0.06, pud); G.n = normalize(mix(G.n, Ng, pud * 0.94)); G.alb *= 1.0 - 0.35 * pud; }
   o0 = vec4(sqrt(clamp(G.alb, 0.0, 0.9)), 0.0); o1 = vec4(encodeN(G.n) * 0.5 + 0.5, G.rough, 1.0); o2 = vec4(irr * cav, 1.0);
 }`;
-
-// layer:           turf  worn  forest earth sand  shingle rock gravel weed road  setts heath
-export const LAYERS = ['g0_turf', 'g1_worn', 'g2_forest', 'g3_earth', 'g4_sand', 'g5_shingle', 'g6_rock', 'g7_gravel', 'g8_weed', 'g9_road', 'g10_setts', 'g11_heath'];
-const TINT = [[0.55, 0.72, 0.6], [0.8, 0.85, 0.75], [0.9, 0.9, 0.85], [0.95, 0.9, 0.85], [1, 0.97, 0.92], [0.95, 0.95, 0.95], [0.9, 0.9, 0.9], [0.85, 0.85, 0.85], [0.8, 0.85, 0.7], [1.25, 1.28, 1.35], [1, 1, 1], [0.65, 0.7, 0.5]];
 
 function chunkGeo(q) { // unit grid with skirts, size q x q cells
   const n = q + 1, P = [], I = []; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) P.push(i / q, 0, j / q); for (let j = 0; j < q; j++) for (let i = 0; i < q; i++) { const a = j * n + i; I.push(a, a + n, a + 1, a + 1, a + n, a + n + 1); }

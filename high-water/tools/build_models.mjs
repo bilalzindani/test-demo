@@ -13,7 +13,11 @@ fs.mkdirSync(out, { recursive: true });
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
 
 const P = (id, tris, tex = 512, o = {}) => ({ id, src: o.src || id, tris, tex, ...o });
-const LIST = [
+const ITEMS = [
+  P('medbox', 2400, 512, { src: 'medical_box' }), P('bandage', 1200, 512, { src: 'medical_tape' }), P('ammo', 2200, 512, { src: 'ammo_box' }), P('lifevest', 3600, 512, { src: 'life_jacket' }), P('grenade', 1800, 512, { src: 'stick_grenade' }), P('machete', 1800, 1024, { src: 'machete' }), P('crowbar', 1400, 512, { src: 'crowbar_01' }),
+  P('hatchet', 1400, 512, { src: 'hatchet' }), P('bat', 1200, 512, { src: 'baseball_bat' }), P('gasmask', 3000, 512, { src: 'old_gas_mask' }), P('glasses', 2600, 512, { src: 'binoculars' }),
+];
+const LIST = process.env.SET === 'items' ? ITEMS : [
   // furniture
   P('bed', 3200, 512, { src: 'GothicBed_01' }), P('rocker', 2400, 512, { src: 'Rockingchair_01' }), P('shelf', 182, 512, { src: 'Shelf_01' }), P('chair_d', 1500, 512, { src: 'dining_chair_02' }), P('table_d', 900, 512, { src: 'dining_table', nodes: /table$/ }),
   P('stove', 2600, 512, { src: 'electric_stove' }), P('sofa', 2700, 1024, { src: 'sofa_02' }), P('settee', 2400, 512, { src: 'sofa_03' }), P('racking', 3000, 512, { src: 'steel_frame_shelves_03' }), P('dresser', 5200, 1024, { src: 'vintage_cabinet_01' }),
