@@ -1,0 +1,601 @@
+{
+ "g0_turf": {
+  "source": "https://polyhaven.com/a/leafy_grass",
+  "license": "CC0",
+  "authors": [
+   "Charlotte Baglioni"
+  ],
+  "size_m": [
+   2.0,
+   2.0
+  ],
+  "albedo": [
+   0.2813,
+   0.2076,
+   0.0935
+  ],
+  "rough": 0.685
+ },
+ "g1_worn": {
+  "source": "https://polyhaven.com/a/grass_path_3",
+  "license": "CC0",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "size_m": [
+   1.0,
+   1.0
+  ],
+  "albedo": [
+   0.1737,
+   0.1387,
+   0.0762
+  ],
+  "rough": 0.891
+ },
+ "g2_forest": {
+  "source": "https://polyhaven.com/a/forrest_ground_01",
+  "license": "CC0",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "size_m": [
+   2.0,
+   2.0
+  ],
+  "albedo": [
+   0.2257,
+   0.1914,
+   0.0942
+  ],
+  "rough": 0.936
+ },
+ "g3_earth": {
+  "source": "https://polyhaven.com/a/brown_mud_dry",
+  "license": "CC0",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "size_m": [
+   1.3,
+   1.3
+  ],
+  "albedo": [
+   0.1611,
+   0.1005,
+   0.0483
+  ],
+  "rough": 0.527
+ },
+ "g4_sand": {
+  "source": "https://polyhaven.com/a/coast_sand_01",
+  "license": "CC0",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "size_m": [
+   15.0,
+   15.0
+  ],
+  "albedo": [
+   0.2199,
+   0.1682,
+   0.106
+  ],
+  "rough": 0.963
+ },
+ "g5_shingle": {
+  "source": "https://polyhaven.com/a/ganges_river_pebbles",
+  "license": "CC0",
+  "authors": [
+   "Amal Kumar"
+  ],
+  "size_m": [
+   2.16,
+   2.16
+  ],
+  "albedo": [
+   0.2087,
+   0.1756,
+   0.1396
+  ],
+  "rough": 0.808
+ },
+ "g6_rock": {
+  "source": "https://polyhaven.com/a/rock_face_04",
+  "license": "CC0",
+  "authors": [
+   "Dimitrios Savva"
+  ],
+  "size_m": [
+   2.0,
+   2.0
+  ],
+  "albedo": [
+   0.0938,
+   0.0661,
+   0.0418
+  ],
+  "rough": 0.958
+ },
+ "g7_gravel": {
+  "source": "https://polyhaven.com/a/gravel_ground_01",
+  "license": "CC0",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "size_m": [
+   3.0,
+   3.0
+  ],
+  "albedo": [
+   0.2751,
+   0.2181,
+   0.1397
+  ],
+  "rough": 0.869
+ },
+ "g8_weed": {
+  "source": "https://polyhaven.com/a/low_tide_rocks",
+  "license": "CC0",
+  "authors": [
+   "Dimitrios Savva"
+  ],
+  "size_m": [
+   2.17,
+   2.17
+  ],
+  "albedo": [
+   0.1415,
+   0.11,
+   0.0726
+  ],
+  "rough": 0.63
+ },
+ "g9_road": {
+  "source": "https://polyhaven.com/a/worn_asphalt",
+  "license": "CC0",
+  "authors": [
+   "Amal Kumar"
+  ],
+  "size_m": [
+   2.0,
+   2.0
+  ],
+  "albedo": [
+   0.0543,
+   0.0357,
+   0.0248
+  ],
+  "rough": 0.875
+ },
+ "g10_setts": {
+  "source": "https://polyhaven.com/a/cobblestone_floor_08",
+  "license": "CC0",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "size_m": [
+   2.0,
+   2.0
+  ],
+  "albedo": [
+   0.2695,
+   0.2457,
+   0.2066
+  ],
+  "rough": 0.578
+ },
+ "g11_heath": {
+  "source": "https://polyhaven.com/a/rocky_terrain_02",
+  "license": "CC0",
+  "authors": [
+   "Amal Kumar"
+  ],
+  "size_m": [
+   90.0,
+   90.0
+  ],
+  "albedo": [
+   0.0804,
+   0.0759,
+   0.013
+  ],
+  "rough": 0.959
+ },
+ "paint": {
+  "source": "https://polyhaven.com/a/peeling_painted_wall",
+  "license": "CC0",
+  "authors": [
+   "Dimitrios Savva"
+  ],
+  "size_m": [
+   1.8,
+   1.8
+  ],
+  "albedo": [
+   0.5598,
+   0.5503,
+   0.5239
+  ],
+  "rough": 0.838
+ },
+ "plaster_dmg": {
+  "source": "https://polyhaven.com/a/damaged_plaster",
+  "license": "CC0",
+  "authors": [
+   "Amal Kumar"
+  ],
+  "size_m": [
+   1.85,
+   1.85
+  ],
+  "albedo": [
+   0.2948,
+   0.2278,
+   0.1729
+  ],
+  "rough": 0.907
+ },
+ "render_old": {
+  "source": "https://polyhaven.com/a/rough_plasterbrick_05",
+  "license": "CC0",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "size_m": [
+   1.5,
+   1.5
+  ],
+  "albedo": [
+   0.2607,
+   0.2206,
+   0.17
+  ],
+  "rough": 0.747
+ },
+ "brick": {
+  "source": "https://polyhaven.com/a/factory_brick",
+  "license": "CC0",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "size_m": [
+   1.5,
+   1.5
+  ],
+  "albedo": [
+   0.2547,
+   0.1627,
+   0.1038
+  ],
+  "rough": 0.821
+ },
+ "brick_old": {
+  "source": "https://polyhaven.com/a/red_brick_plaster_patch_02",
+  "license": "CC0",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "size_m": [
+   1.5,
+   1.5
+  ],
+  "albedo": [
+   0.2191,
+   0.1181,
+   0.0593
+  ],
+  "rough": 0.518
+ },
+ "brick_dark": {
+  "source": "https://polyhaven.com/a/brick_wall_10",
+  "license": "CC0",
+  "authors": [
+   "Dimitrios Savva"
+  ],
+  "size_m": [
+   1.9,
+   1.9
+  ],
+  "albedo": [
+   0.0589,
+   0.0358,
+   0.0276
+  ],
+  "rough": 0.787
+ },
+ "concrete": {
+  "source": "https://polyhaven.com/a/concrete_layers_02",
+  "license": "CC0",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "size_m": [
+   2.0,
+   2.0
+  ],
+  "albedo": [
+   0.2029,
+   0.1924,
+   0.1732
+  ],
+  "rough": 0.822
+ },
+ "conc_floor": {
+  "source": "https://polyhaven.com/a/concrete_floor_damaged_01",
+  "license": "CC0",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "size_m": [
+   5.0,
+   5.0
+  ],
+  "albedo": [
+   0.0776,
+   0.0569,
+   0.0363
+  ],
+  "rough": 0.94
+ },
+ "conc_crack": {
+  "source": "https://polyhaven.com/a/cracked_concrete_02",
+  "license": "CC0",
+  "authors": [
+   "Charlotte Baglioni"
+  ],
+  "size_m": [
+   2.23,
+   2.23
+  ],
+  "albedo": [
+   0.1148,
+   0.0901,
+   0.0664
+  ],
+  "rough": 0.947
+ },
+ "rust": {
+  "source": "https://polyhaven.com/a/rust_coarse_01",
+  "license": "CC0",
+  "authors": [
+   "Dimitrios Savva",
+   "Rico Cilliers"
+  ],
+  "size_m": [
+   2.2,
+   2.2
+  ],
+  "albedo": [
+   0.1241,
+   0.0418,
+   0.0145
+  ],
+  "rough": 0.777
+ },
+ "rust_paint": {
+  "source": "https://polyhaven.com/a/rusty_metal_02",
+  "license": "CC0",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "size_m": [
+   1.0,
+   1.0
+  ],
+  "albedo": [
+   0.3664,
+   0.2555,
+   0.1206
+  ],
+  "rough": 0.423
+ },
+ "green_metal": {
+  "source": "https://polyhaven.com/a/green_metal_rust",
+  "license": "CC0",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "size_m": [
+   1.0,
+   1.0
+  ],
+  "albedo": [
+   0.0466,
+   0.0692,
+   0.0319
+  ],
+  "rough": 0.503
+ },
+ "painted_metal": {
+  "source": "https://polyhaven.com/a/rusty_painted_metal",
+  "license": "CC0",
+  "authors": [
+   "Amal Kumar"
+  ],
+  "size_m": [
+   2.2,
+   2.2
+  ],
+  "albedo": [
+   0.1553,
+   0.0441,
+   0.0245
+  ],
+  "rough": 0.822
+ },
+ "planks": {
+  "source": "https://polyhaven.com/a/weathered_planks",
+  "license": "CC0",
+  "authors": [
+   "Dario Barresi",
+   "Dimitrios Savva"
+  ],
+  "size_m": [
+   2.0,
+   2.0
+  ],
+  "albedo": [
+   0.0778,
+   0.0553,
+   0.042
+  ],
+  "rough": 0.736
+ },
+ "floor": {
+  "source": "https://polyhaven.com/a/plank_flooring_04",
+  "license": "CC0",
+  "authors": [
+   "Dimitrios Savva"
+  ],
+  "size_m": [
+   2.0,
+   2.0
+  ],
+  "albedo": [
+   0.0548,
+   0.0185,
+   0.0087
+  ],
+  "rough": 0.401
+ },
+ "siding": {
+  "source": "https://polyhaven.com/a/weathered_plank_siding",
+  "license": "CC0",
+  "authors": [
+   "Dimitrios Savva"
+  ],
+  "size_m": [
+   1.57,
+   1.57
+  ],
+  "albedo": [
+   0.0698,
+   0.0456,
+   0.031
+  ],
+  "rough": 0.896
+ },
+ "wood_peel": {
+  "source": "https://polyhaven.com/a/wood_peeling_paint_weathered",
+  "license": "CC0",
+  "authors": [
+   "Rob Tuytel",
+   "Dimitrios Savva"
+  ],
+  "size_m": [
+   0.76,
+   0.76
+  ],
+  "albedo": [
+   0.0746,
+   0.0596,
+   0.0438
+  ],
+  "rough": 0.839
+ },
+ "slate": {
+  "source": "https://polyhaven.com/a/roof_slates_03",
+  "license": "CC0",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "size_m": [
+   3.0,
+   3.0
+  ],
+  "albedo": [
+   0.1564,
+   0.1504,
+   0.1326
+  ],
+  "rough": 1.0
+ },
+ "corr": {
+  "source": "https://polyhaven.com/a/worn_corrugated_iron",
+  "license": "CC0",
+  "authors": [
+   "Jenelle van Heerden",
+   "Dimitrios Savva"
+  ],
+  "size_m": [
+   1.8,
+   1.8
+  ],
+  "albedo": [
+   0.1815,
+   0.1768,
+   0.1706
+  ],
+  "rough": 0.617
+ },
+ "stone": {
+  "source": "https://polyhaven.com/a/rock_wall_08",
+  "license": "CC0",
+  "authors": [
+   "Amal Kumar"
+  ],
+  "size_m": [
+   1.8,
+   1.8
+  ],
+  "albedo": [
+   0.0804,
+   0.0681,
+   0.0539
+  ],
+  "rough": 0.839
+ },
+ "ashlar": {
+  "source": "https://polyhaven.com/a/seaworn_sandstone_brick",
+  "license": "CC0",
+  "authors": [
+   "Dimitrios Savva"
+  ],
+  "size_m": [
+   1.69,
+   1.69
+  ],
+  "albedo": [
+   0.24,
+   0.1751,
+   0.112
+  ],
+  "rough": 0.769
+ },
+ "asphalt": {
+  "source": "https://polyhaven.com/a/worn_asphalt",
+  "license": "CC0",
+  "authors": [
+   "Amal Kumar"
+  ],
+  "size_m": [
+   2.0,
+   2.0
+  ],
+  "albedo": [
+   0.0543,
+   0.0357,
+   0.0248
+  ],
+  "rough": 0.875
+ },
+ "fabric": {
+  "source": "https://polyhaven.com/a/dirty_carpet",
+  "license": "CC0",
+  "authors": [
+   "Rohit Seervi"
+  ],
+  "size_m": [
+   0.6,
+   0.6
+  ],
+  "albedo": [
+   0.0306,
+   0.0245,
+   0.016
+  ],
+  "rough": 0.813
+ }
+}
