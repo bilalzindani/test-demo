@@ -18,6 +18,14 @@ export const VERT = /* glsl */`
   #endif
 #else
   in vec2 uvl; in vec4 col4; in float aux;
+  #ifdef RIGID
+    out vec3 vLoc, vLocN;
+    #ifdef USE_INSTANCING
+      in vec4 iTint;
+    #else
+      uniform vec4 uTintI;
+    #endif
+  #endif
 #endif
 uniform float uTime, uSway; uniform vec4 uWind; // x, z, strength
 out vec3 vWorld; out vec3 vNormal; out vec2 vUv; out vec2 vUvl; out vec4 vCol; out float vAux;
@@ -36,6 +44,14 @@ void main() {
   float w = uSway * clamp(lp.y / max(uBoxMin.y + uBoxSize.y, 0.01), 0.0, 1.0); w *= w; float hh = p.y - vAux;
 #else
   vec3 p = position; vNormal = normal; vUv = uv; vUvl = uvl; vCol = col4; vAux = aux; float w = col4.a * uSway; float hh = 0.4;
+  #ifdef RIGID
+    #ifdef USE_INSTANCING
+      mat4 M = modelMatrix * instanceMatrix; vCol.rgb *= iTint.rgb;
+    #else
+      mat4 M = modelMatrix; vCol.rgb *= uTintI.rgb;
+    #endif
+    vLoc = p; vLocN = normal; p = (M * vec4(p, 1.0)).xyz; vNormal = normalize(mat3(M) * normal); vAux = -1e3;
+  #endif
 #endif
   if (uSway > 0.0) { float ph = uTime * (1.1 + uWind.z * 0.8) + p.x * 0.35 + p.z * 0.21; float g = 0.5 + 0.5 * sin(uTime * 0.7 - dot(p.xz, uWind.xy) * 0.12) * sin(uTime * 0.31 + p.z * 0.05);
     p += (vec3(sin(ph) + 0.35 * sin(ph * 2.7 + p.y * 3.0), 0.25 * sin(ph * 1.3 + 1.0), cos(ph * 0.8) + 0.3 * cos(ph * 3.1 + p.y * 2.0)) * 0.035 + vec3(uWind.x, -0.1, uWind.y) * 0.05 * uWind.z * (0.4 + g)) * w * (0.5 + g * uWind.z) * min(hh, 3.5); }
@@ -46,6 +62,9 @@ export const FRAG = /* glsl */`
 precision highp float; precision highp sampler3D;
 layout(location = 0) out vec4 o0; layout(location = 1) out vec4 o1; layout(location = 2) out vec4 o2;
 in vec3 vWorld; in vec3 vNormal; in vec2 vUv; in vec2 vUvl; in vec4 vCol; in float vAux;
+#ifdef RIGID
+in vec3 vLoc, vLocN;
+#endif
 uniform sampler2D tAlb, tNrm, tNoise, tLM, tLMc;
 #ifdef LAYER
 uniform sampler2D tAlb2, tNrm2; uniform vec4 uLayer; uniform vec3 uLayerTint;
@@ -74,7 +93,13 @@ void main() {
   vec3 dp1 = dFdx(vWorld), dp2 = dFdy(vWorld); vec2 du1 = dFdx(uvT), du2 = dFdy(uvT);
   vec3 dp2p = cross(dp2, Ng), dp1p = cross(Ng, dp1); vec3 Tg = dp2p * du1.x + dp1p * du2.x, Bg = dp2p * du1.y + dp1p * du2.y;
   float mm = max(dot(Tg, Tg), dot(Bg, Bg)); float im = mm > 1e-20 ? inversesqrt(mm) : 0.0; Tg *= im; Bg *= im;
-  vec2 w2 = wproj(vWorld, Ng); vec4 n1 = texture(tNoise, w2 * 0.06), n2 = texture(tNoise, w2 * 0.27 + 0.37); float vert = 1.0 - abs(Ng.y), cav = 1.0;
+  
+#ifdef RIGID
+  vec2 w2 = wproj(vLoc, vLocN);
+#else
+  vec2 w2 = wproj(vWorld, Ng);
+#endif
+  vec4 n1 = texture(tNoise, w2 * 0.06), n2 = texture(tNoise, w2 * 0.27 + 0.37); float vert = 1.0 - abs(Ng.y), cav = 1.0;
 #ifdef POM
   if (uPom > 0.0 && viewD < 9.0) {
     vec3 vt = vec3(dot(V, normalize(Tg)), dot(V, normalize(Bg)), max(dot(V, Ng), 0.12)); float depth = uPom * uvS * (1.0 - smoothstep(5.0, 9.0, viewD));

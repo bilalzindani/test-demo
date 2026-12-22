@@ -45,7 +45,7 @@ void main() {
   float ws = 0.0, ao = 0.0; for (int y = 0; y <= 1; y++) for (int x = 0; x <= 1; x++) { vec4 q = texture(tAO, vUv + (vec2(x, y) - 0.5) * uHalf); float w = exp(-abs(q.g - z) / (0.03 + z * 0.02)) + 1e-4; ao += q.r * w; ws += w; } ao = mix(1.0, pow(ao / ws, 1.3), uAO);
   vec3 f0 = mix(vec3(leaf > 0.0 ? 0.022 : 0.04), alb, metal), dif = alb * (1.0 - metal); float NoV = max(dot(N, V), 1e-3), al = max(rough * rough, 0.002), rnd = ign(gl_FragCoord.xy, uFrame); vec3 L = uSunDir, sun = sunE(); float NoL = dot(N, L);
   vec3 aoc = max(vec3(ao), ((ao * (2.0404 * alb - 0.3324) + (-4.7951 * alb + 0.6417)) * ao + (2.7552 * alb + 0.6903)) * ao); vec3 col = dif * irr * aoc;
-  float sh = 0.0; if (NoL > 0.0 || leaf > 0.0) sh = shadowSoft(W, leaf > 0.0 ? N * sign(NoL + 0.001) : N, L, rnd);
+  float sh = 0.0; if (NoL > 0.0 || leaf > 0.0) sh = z < 0.5 ? shadowHand(uEye, L, rnd) : shadowSoft(W, leaf > 0.0 ? N * sign(NoL + 0.001) : N, L, rnd);
   if (sh > 0.0) { vec3 E = sun * sh * mix(1.0, ao, 0.18); float under = seaAt(W.xz) - W.y; if (under > 0.0) E *= exp(-under * vec3(1.9, 0.8, 0.9)) * (0.4 + 2.2 * caustic(W.xz + L.xz * under, uTime * 0.5) * smoothstep(0.0, 0.25, under) + 0.5 * (1.0 - smoothstep(0.0, 0.25, under)));
     if (leaf > 0.0) { float back = max(-NoL, 0.0) * 0.8 + 0.18; col += E * (dif * max(NoL * 0.75 + 0.18, 0.0) + dif * vec3(1.25, 1.2, 0.5) * back * leaf * (0.6 + 1.6 * pow(max(dot(-V, L), 0.0), 3.0))); if (NoL > 0.0) col += E * min(lightSpec(N, V, L, max(al, 0.2), f0), vec3(0.2)) * NoL; }
     else col += E * NoL * (dif + lightSpec(N, V, L, max(sqrt(al * al + 0.00008), 0.004), f0)); }

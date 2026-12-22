@@ -60,6 +60,8 @@ float shadowSoft(vec3 p, vec3 ng, vec3 L, float rnd) {
   if (inBox(s, 0.01 + 0.03 * rnd)) { float o = 0.0; for (int i = 0; i < 8; i++) o += step(s.z - 0.05 / uShI1.y, textureLod(tSh1, s.xy + R * DISK[i] * uShI1.zw * 1.6, 0.0).r); return o / 8.0; }
   return pcfS(p, ng, L, R, 6);
 }
+// the player's own hands: is the spot where they stand in the sun? their body's shadow is left out of this
+float shadowHand(vec3 eye, vec3 L, float rnd) { if (uShOn < 0.5) return 1.0; vec3 s = (uSh1 * vec4(eye + L * 0.6, 1.0)).xyz; float o = 0.0; for (int i = 0; i < 8; i++) o += step(s.z - 0.05 / uShI1.y, textureLod(tSh1, s.xy + DISK[i] * uShI1.zw * 2.0, 0.0).r); return o / 8.0; }
 `;
 
 export const BRDF = /* glsl */`
