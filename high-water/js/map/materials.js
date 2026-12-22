@@ -67,6 +67,10 @@ export const MATS = {
   wood_peel:    T('wood_peel', 0.76, { tint: [1.3, 1.35, 1.35], grime: 0.2 }),
   door_green:   T('paint', 0.9, { tint: [0.13, 0.215, 0.165], layer: over('wood_peel', 0.76, 0.36, [1.5, 1.5, 1.5]), rough: 0.75, grime: 0.5 }),
   door_ox:      T('paint', 0.9, { tint: [0.30, 0.060, 0.046], layer: over('wood_peel', 0.76, 0.36, [1.5, 1.5, 1.5]), rough: 0.7, grime: 0.5 }),
+  door_paint:   T('paint', 0.9, { tint: [1, 1, 1], layer: over('wood_peel', 0.76, 0.33, [1.5, 1.5, 1.5]), rough: 0.72, grime: 0.35 }),
+  boarding:     T('siding', 0.9, { tint: [1.5, 1.5, 1.5], grime: 0.35, streak: 0.4, macro: 0.4 }),
+  silver_cloth: T('fabric', 1.6, { tint: fb(0.40, 0.41, 0.42), rough: 0.62, grime: 0, streak: 0.5, macro: 0.4, nrm: 0.5 }),
+  silk:         T('fabric', 0.8, { tint: fb(0.62, 0.60, 0.53), rough: 0.8, grime: 0, streak: 0, macro: 0.3, nrm: 0.3 }),
   wood_raw:     T('planks', 2.0, { tint: [2.6, 2.4, 2.2], grime: 0.2 }),
   fabric:       T('fabric', 0.6, { tint: [3.4, 3.4, 3.6], grime: 0, streak: 0 }),
   fabric_red:   T('fabric', 0.6, { tint: fb(0.20, 0.028, 0.022), grime: 0, streak: 0 }),
@@ -130,7 +134,7 @@ export const MATS = {
 };
 
 // thin things seen from both sides
-export const TWO_SIDED = new Set(['fabric', 'fabric_red', 'fabric_blue', 'stripe', 'green_metal', 'white_paint', 'roof_glass', 'ivy', 'litter', 'grass', 'grate', 'chainlink', 'paper', 'cardboard', 'canvas']);
+export const TWO_SIDED = new Set(['fabric', 'fabric_red', 'fabric_blue', 'stripe', 'green_metal', 'white_paint', 'roof_glass', 'ivy', 'litter', 'grass', 'grate', 'chainlink', 'paper', 'cardboard', 'canvas', 'silk']);
 
 // linear mean reflectance used by the baker. means: assets/tex/materials.json
 export function meanAlbedo(key, means) {
