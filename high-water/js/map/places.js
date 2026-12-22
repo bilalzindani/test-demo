@@ -52,6 +52,7 @@ export function populate(B, T) {
   baths(B); streets(B, T, gy); harbour(B, T, gy); fields(B, T, gy); wild(B, T, gy);
 }
 function baths(B) {
+  (B.auto ||= []).push({ x0: 20.4, z0: 26.8, x1: 80.6, z1: 56.4, y: 13, step: 1.5 });
   const y = 13; B.floorY = y; B.pushTRS(BATHS.x, y, BATHS.z, BATHS.ry); const keep = B.floorFn; B.floorFn = (p) => p.y < y - 0.05 ? y - 1.2 : y; const C = buildHall(B, new Rng(1934)); buildRooms(B, new Rng(1958), C); buildVestibule(B, new Rng(1971), C); dressHall(B, new Rng(2003)); B.floorFn = keep;
   for (const [x, yy, z, k] of [[-16, 0.02, -8.8, 'mil'], [-4, 0.02, 9, 'house'], [14, 0.02, -8.9, 'mil'], [20, 0.02, 0, 'med'], [-24, 0.02, 0, 'mil'], [4, -0.98, -3, 'mil'], [-18, 4.02, 7.4, 'mil'], [2, 4.02, 7.4, 'mil'], [18, 4.02, 7.4, 'house'], [-20, 0.02, 15, 'mil'], [-9, 0.02, 16, 'house'], [1, 0.02, 16, 'house'], [11, 0.02, 16, 'med'], [21, 0.02, 15, 'mil'], [31, 0.02, 3.6, 'house'], [30, 0.02, -3.8, 'house']]) B.lootAt(x, yy, z, k);
   B.room(-26, -2.6, -11, 26, 13, 11, { kind: 'pool', big: 1 }); B.room(-26, 0, 11.6, 26, 3.6, 19.6, { kind: 'tile' }); B.room(26.6, 0, -6, 36, 5, 6, { kind: 'tile' }); B.pop();

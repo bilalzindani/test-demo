@@ -116,13 +116,13 @@ export function house(B, rng, o = {}) {
     if (sides.s) f([x1, z1], [x0, z1], sides.s.map(p => ({ ...p, s0: x1 - p.b, s1: x1 - p.a }))); if (sides.n) f([x0, z0], [x1, z0], sides.n.map(p => ({ ...p, s0: p.a - x0, s1: p.b - x0 }))); if (sides.w) f([x0, z1], [x0, z0], sides.w.map(p => ({ ...p, s0: z1 - p.b, s1: z1 - p.a }))); if (sides.e) f([x1, z0], [x1, z1], sides.e.map(p => ({ ...p, s0: p.a - z0, s1: p.b - z0 }))); };
   const L = (ops, hi) => ops.filter(p => (p.y0 >= SH - 0.3) === hi).map(p => ({ a: p.s0 - W / 2, b: p.s1 - W / 2, y0: p.y0, y1: p.y1 })), Bk = (ops, hi) => ops.filter(p => (p.y0 >= SH - 0.3) === hi).map(p => ({ a: W / 2 - p.s1, b: W / 2 - p.s0, y0: p.y0, y1: p.y1 }));
   const C1 = SH - 0.25, dk = { a: xr - 1.35, b: xr - 0.5, y0: 0, y1: 2.02 }; const pt = 0.1;
-  const st0 = 2.75, run = 3.15, sTop = st0 - run; // stairs: foot at z = st0, top at sTop
+  const st0 = 2.75, run = 3.15, sTop = st0 - run, HO = 2.42; // stairs: foot at z = st0, top at sTop
   inner(xl, zp + pt, xr, zf, 0, C1, papG, { s: L(front, false), e: [], w: [], n: [dk, { a: xl, b: sx + 0.02, y0: 0, y1: C1 - 0.001 }] }); // front room
   inner(xl, zb, xr, zp, 0, C1, o.shop ? papG : [0.86, 0.84, 0.76, 0.35], { n: Bk(back, false), e: [], w: [], s: [dk, { a: xl, b: sx + 0.02, y0: 0, y1: C1 - 0.001 }] }, 'plaster');
   onWall(B, [xl, zp + pt / 2], [xr, zp + pt / 2], 0, () => 0);
   { const s0 = dk.a, s1 = dk.b; for (const [q, w] of [[s0, 0.04], [s1, 0.04]]) B.boxMM('white_paint', q - 0.03, 0, zp - 0.015, q + 0.03, 2.02, zp + pt + 0.015, P); B.boxMM('white_paint', s0 - 0.03, 2.0, zp - 0.015, s1 + 0.03, 2.07, zp + pt + 0.015, P); }
   floorPoly(B, o.floor || 'floor', xl, zb, xr, zf, 0, [], { color: [0.75, 0.75, 0.78, 0] });
-  const hole = [xl, sTop - 0.02, sx, 2.05]; const c1 = st > 1 ? [hole] : [];
+  const hole = [xl, sTop - 0.02, sx, HO]; const c1 = st > 1 ? [hole] : [];
   ceilPoly(B, 'plaster', xl, zb, xr, zf, C1, c1); if (st > 1) { floorPoly(B, 'floor', xl, zb, xr, zf, SH, c1, { color: [0.7, 0.68, 0.7, 0] }); holeEdge(B, 'white_paint', hole, C1, SH); ceilPoly(B, 'plaster', xl, zb, xr, zf, H - 0.12, []); }
   B.colSurf = null;
   // ---- stairs
@@ -132,7 +132,7 @@ export function house(B, rng, o = {}) {
     B.pushTRS(sx, 0, 0); { const pts = [[-st0, 0], [-sTop, 0], [-sTop, SH - 0.28], [-st0 + 0.05, 0.02]]; // boarded side under the stairs, facing the room
       B.polygon('siding_in', { o: V3(0, 0, 0), u: V3(0, 0, -1), v: Y }, pts, [], { density: 0.8, collide: true }); } B.pop();
     { const n = 12; const c = { ...P, color: [...trim, 0] }; for (let i = 0; i < 8; i++) { const t = i / 13; B.box('white_paint', sx - 0.02, SH * (i + 1) / 13 + 0.43, st0 - run * (i + 0.5) / 13, 0.03, 0.86, 0.03, c); } B.tube('wood_raw', [V3(sx - 0.02, 0.98, st0 - 0.06), V3(sx - 0.02, SH * 8 / 13 + 0.92, st0 - run * 7.8 / 13)], 0.03, 6, P); B.box('white_paint', sx - 0.02, 0.52, st0 + 0.02, 0.09, 1.04, 0.09, c); }
-    rail(B, [[sx, SH, 2.05], [sx, SH, sTop + 0.02]], 0.9, 'white_paint', { tint: trim, hand: 'wood_raw' }); rail(B, [[xl, SH, 2.05], [sx, SH, 2.05]], 0.9, 'white_paint', { tint: trim, hand: 'wood_raw' });
+    rail(B, [[sx, SH, HO], [sx, SH, sTop + 0.02]], 0.9, 'white_paint', { tint: trim, hand: 'wood_raw' }); rail(B, [[xl, SH, HO], [sx, SH, HO]], 0.9, 'white_paint', { tint: trim, hand: 'wood_raw' });
     const du = { a: xl + 0.95, b: xl + 1.8, y0: SH, y1: SH + 2.02 }, F = (ops) => ops.map(p => ({ ...p }));
     const upper = (x0, z0, x1, z1, c, sides) => { B.pushTRS(0, SH, 0); const sh = (a) => a && a.map(p => ({ ...p, y0: p.y0 - SH, y1: p.y1 - SH })); inner(x0, z0, x1, z1, 0, H - SH - 0.12, c, { n: sh(sides.n), s: sh(sides.s), e: sh(sides.e), w: sh(sides.w) }); B.pop(); };
     upper(xl, zu + pt, xr, zf, papU, { s: L(front, true), n: [du], e: sideW.length && !o.partyR ? sideW.map(p => ({ a: D / 2 - p.s1, b: D / 2 - p.s0, y0: p.y0, y1: p.y1 })) : [], w: [] }); upper(xl, zb, xr, zu, papB, { n: Bk(back, true), s: [du], e: [], w: [] });

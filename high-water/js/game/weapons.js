@@ -19,8 +19,8 @@ export const CARRY = 70;
 export function itemName(k) { return GUNS[k]?.name || MELEE[k]?.name || USE[k]?.name || THROW[k]?.name || GEAR[k]?.name || (AMMO[k] ? k + ' rounds' : k); }
 // what lies where: weights by the kind of place
 const T = {
-  house: [['pistol', 9], ['m1911', 9], ['smg', 9], ['shotgun', 9], ['akm', 3], ['l1a1', 2], ['rifle', 1.2], ['bandage', 15], ['medbox', 4], ['vest1', 7], ['helmet1', 5], ['pack1', 6], ['grenade', 3], ['smoke', 3], ['crowbar', 3], ['hatchet', 3], ['bat', 3], ['ammo', 14]],
-  mil: [['pistol', 3], ['m1911', 4], ['smg', 11], ['shotgun', 5], ['akm', 12], ['l1a1', 10], ['rifle', 6], ['bandage', 9], ['medbox', 6], ['vest1', 5], ['vest2', 7], ['helmet1', 9], ['pack1', 4], ['grenade', 8], ['smoke', 4], ['machete', 2], ['ammo', 14]],
+  house: [['pistol', 10], ['m1911', 11], ['smg', 13], ['shotgun', 12], ['akm', 6], ['l1a1', 3.5], ['rifle', 2.5], ['bandage', 15], ['medbox', 4], ['vest1', 7], ['helmet1', 5], ['pack1', 6], ['grenade', 3], ['smoke', 3], ['crowbar', 3], ['hatchet', 3], ['bat', 3], ['ammo', 14]],
+  mil: [['pistol', 3], ['m1911', 4], ['smg', 13], ['shotgun', 6], ['akm', 16], ['l1a1', 13], ['rifle', 9], ['bandage', 9], ['medbox', 6], ['vest1', 5], ['vest2', 7], ['helmet1', 9], ['pack1', 4], ['grenade', 8], ['smoke', 4], ['machete', 2], ['ammo', 14]],
   med: [['bandage', 40], ['medbox', 28], ['vest1', 5], ['pack1', 8], ['pistol', 6], ['ammo', 6]],
 };
 export function rollLoot(kind, rng) { const L = T[kind] || T.house, s = L.reduce((a, b) => a + b[1], 0); let r = rng.next() * s; for (const [k, w] of L) if ((r -= w) <= 0) { if (k === 'ammo') { const a = rng.pick(['9mm', '9mm', '.45', '12 bore', '7.62', '7.62', '.303']); return { k: a, n: AMMO[a].box }; } return { k, n: k === 'bandage' ? rng.i(1, 3) : 1 }; } return { k: 'bandage', n: 1 }; }

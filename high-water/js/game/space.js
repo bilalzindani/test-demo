@@ -1,5 +1,7 @@
 // Where things can be: walls, floors, ground, tree trunks, doors, glass and the sea.
 // No drawing code here: the same file runs the match in the page and in Node.
+import { BATHS } from '../map/places.js';
+import { POOL, WATER_Y } from '../baths/layout.js';
 import { HALF, SETUP } from '../map/island.js';
 
 const C = 2, W = 330, NC = W * 2 / C, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -11,6 +13,7 @@ const LAYER_S = [S.grass, S.dirt, S.dirt, S.dirt, S.sand, S.gravel, S.stone, S.g
 
 export class Space {
   constructor(T, B, trees = B.trees) {
+    this.ladders = (B.ladders || []).map(l => ({ x: BATHS.x - l.x, z: BATHS.z - l.z, y0: 13 + l.y0, y1: 13 + l.y1, out: [-l.out[0], -l.out[1]], top: [BATHS.x - l.top[0], 13 + l.top[1], BATHS.z - l.top[2]] })); this.bath = { x0: BATHS.x - POOL.x1, x1: BATHS.x - POOL.x0, z0: BATHS.z - POOL.z1, z1: BATHS.z - POOL.z0, y: 13 + WATER_Y };
     this.T = T; const t = this.t = new Float32Array(B.col), n = this.n = t.length / 9; this.mat = new Uint8Array(n); const memo = new Map(); for (let k = 0; k < n; k++) { const m = B.colMat[k]; let v = memo.get(m); if (v === undefined) memo.set(m, v = surfOf(m)); this.mat[k] = v; }
     this.nrm = new Float32Array(n * 3); this.ylo = new Float32Array(n); this.yhi = new Float32Array(n); const cnt = new Uint32Array(NC * NC + 1), box = (k, f) => { const o = 9 * k, ax = Math.min(t[o], t[o + 3], t[o + 6]), bx = Math.max(t[o], t[o + 3], t[o + 6]), az = Math.min(t[o + 2], t[o + 5], t[o + 8]), bz = Math.max(t[o + 2], t[o + 5], t[o + 8]); const i1 = clamp((bx + W) / C | 0, 0, NC - 1), j1 = clamp((bz + W) / C | 0, 0, NC - 1); for (let j = clamp((az + W) / C | 0, 0, NC - 1); j <= j1; j++) for (let i = clamp((ax + W) / C | 0, 0, NC - 1); i <= i1; i++) f(j * NC + i); };
     for (let k = 0; k < n; k++) { const o = 9 * k, ux = t[o + 3] - t[o], uy = t[o + 4] - t[o + 1], uz = t[o + 5] - t[o + 2], vx = t[o + 6] - t[o], vy = t[o + 7] - t[o + 1], vz = t[o + 8] - t[o + 2]; let a = uy * vz - uz * vy, b = uz * vx - ux * vz, c = ux * vy - uy * vx; const l = Math.hypot(a, b, c) || 1; this.nrm[3 * k] = a / l; this.nrm[3 * k + 1] = b / l; this.nrm[3 * k + 2] = c / l; this.ylo[k] = Math.min(t[o + 1], t[o + 4], t[o + 7]); this.yhi[k] = Math.max(t[o + 1], t[o + 4], t[o + 7]); box(k, q => cnt[q + 1]++); }
@@ -25,7 +28,7 @@ export class Space {
   tc(x, z) { return clamp((z + 332) / 8 | 0, 0, 82) * 83 + clamp((x + 332) / 8 | 0, 0, 82); }
   dk(x, z) { return Math.floor(z / 4) * 1000 + Math.floor(x / 4); }
   near(x, z, r, f) { for (let j = Math.floor((z - r) / 4); j <= (z + r) / 4; j++) for (let i = Math.floor((x - r) / 4); i <= (x + r) / 4; i++) { const c = this.dcell.get(j * 1000 + i); if (c) f(c); } }
-  seaAt(x, z) { const q = this.sea; return q.level + (q.wx * x + q.wz * z) * SETUP; }
+  seaAt(x, z) { const q = this.sea, w = q.level + (q.wx * x + q.wz * z) * SETUP, b = this.bath; return w < b.y && x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1 ? b.y : w; }
   ground(x, z) { return this.T.height(x, z); }
   layer(x, z) { const T = this.T, i = clamp(Math.round(x + HALF), 0, 640), j = clamp(Math.round(z + HALF), 0, 640), p = 4 * (j * 641 + i), s = T.splat; const g = T.grass[j * 641 + i]; if (g > 110) return S.grass; return LAYER_S[s[p + 1] > 110 ? s[p] : s[p + 3] > 127 ? s[p + 2] >> 4 : s[p + 2] & 15]; }
   query(x0, z0, x1, z1, out) { out.length = 0; const f = ++this.fr, i0 = clamp((x0 + W) / C | 0, 0, NC - 1), i1 = clamp((x1 + W) / C | 0, 0, NC - 1), j0 = clamp((z0 + W) / C | 0, 0, NC - 1), j1 = clamp((z1 + W) / C | 0, 0, NC - 1); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const q = j * NC + i; for (let k = this.start[q]; k < this.start[q + 1]; k++) { const m = this.idx[k]; if (this.stamp[m] !== f) { this.stamp[m] = f; out.push(m); } } } return out; }
