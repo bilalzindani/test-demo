@@ -62,6 +62,13 @@ export class Sim {
     else { const bag = kd === 'ammo' ? s.ammo : kd === 'use' ? s.use : s.thr, unit = kd === 'ammo' ? weightOf(k, 10 / AMMO[k].box) : weightOf(k), room = Math.floor((s.cap() - s.load()) / unit + 1e-6), n = Math.min(i.n, room); if (n <= 0) { this.ev('full', { s }); return false; } bag[k] = (bag[k] || 0) + n; i.n -= n; if (i.n > 0) { this.ev('pick', { s, k, n }); return true; } }
     i.dead = true; this.ev('pick', { s, k, n: i.n || 1 }); return true;
   }
+  // put something down: k is an item, or 0 / 1 for the gun in that slot
+  shed(s, k) {
+    const at = () => this.beside([s.p[0] + Math.sin(s.yaw) * 0.7, s.p[1], s.p[2] - Math.cos(s.yaw) * 0.7], 0.12, this.rng); let n = 1, o; if (k === 'gun0' || k === 'gun1') { const j = k === 'gun1' ? 1 : 0, g = s.guns[j]; if (!g) return; s.guns[j] = null; o = { mag: g.mag }; k = g.k; if (s.slot === j) { s.act = null; s.slot = s.guns[1 - j] ? 1 - j : 2; } }
+    else if (GEAR[k]) { const q = GEAR[k].slot; if (s[q]?.k !== k) return; o = { dur: s[q].dur }; s[q] = null; } else if (MELEE[k]) { if (s.melee !== k) return; s.melee = 'fists'; } else { const bag = AMMO[k] ? s.ammo : USE[k] ? s.use : s.thr, have = bag[k] || 0; if (!have) return; n = AMMO[k] ? Math.min(have, AMMO[k].box) : 1; bag[k] = have - n; if (s.held === k && !bag[k]) this.select(s, s.guns[0] ? 0 : s.guns[1] ? 1 : 2); } this.drop(k, n, at(), s.yaw, o); this.ev('shed', { s, k, n });
+  }
+  // everything lying within reach, nearest first
+  around(s, r = 2.4) { const L = []; for (const i of this.items) { if (i.dead) continue; const d = Math.hypot(i.p[0] - s.p[0], i.p[2] - s.p[2]); if (d < r && Math.abs(i.p[1] - s.p[1] - 0.6) < 1.5 && (d < 0.9 || this.sp.clear(s.p[0], s.p[1] + 1.2, s.p[2], i.p[0], i.p[1] + 0.15, i.p[2], false))) L.push([d, i]); } return L.sort((a, b) => a[0] - b[0]).map(q => q[1]); }
   tidy() { this.items = this.items.filter(i => !i.dead); }
 
   // ---------------- one step
@@ -119,6 +126,7 @@ export class Sim {
     const c = s.c; if (s.mode !== 'foot') { s.ads = 0; s.trig = c.fire; if (s.act && s.act.k !== 'vault' && s.act.k !== 'use') s.act = null; if (!(s.mode === 'swim' && s.act)) return; } const g = s.gun, G_ = g && GUNS[g.k]; if (c.swap >= 0) { this.select(s, c.swap); c.swap = -1; }
     if (c.use) { c.use = false; if (!c.pick) { const f = this.focus(s); if (f.item) this.take(s, f.item); else if (f.door) { const o = this.sp.toggleDoor(f.door, s.p[0], s.p[2]); this.ev('door', { d: f.door, open: o }); this.noise(s, s.p[0], s.p[2], 16, 0); } } }
     if (c.pick) { this.take(s, c.pick); c.pick = null; }
+    if (c.shed) { this.shed(s, c.shed); c.shed = null; }
     if (c.heal && (!s.act || s.act.k === 'bolt')) { const k = c.heal; if ((s.use[k] || 0) > 0 && s.hp < USE[k].cap) { s.act = { k: 'use', t: 0, T: USE[k].t, item: k }; this.ev('use', { s, k }); } c.heal = ''; } c.heal = '';
     const aiming = c.ads && G_ && s.sprint < 0.45 && (!s.act || s.act.k === 'bolt') && s.ground; s.ads = clamp(s.ads + (aiming ? dt / G_.ads : -dt / 0.18));
     const a = s.act; if (a && a.k !== 'vault' && a.k !== 'climb') { a.t += dt; if (a.k === 'reload') { const S = GUNS[g?.k]; if (!g) s.act = null; else { if (!a.done && a.t > a.T * 0.68) { a.done = 1; const n = Math.min(S.mag + (a.tac && S.cls !== 'Shotgun' && !S.bolt ? 1 : 0) - g.mag, s.ammo[S.ammo] || 0); g.mag += n; s.ammo[S.ammo] -= n; } if (c.fire && !s.trig && g.mag > 0 && a.t < a.T * 0.3) s.act = null; } }

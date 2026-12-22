@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>High Water</title>
+<meta name="claude:search" content="High Water is a realistic first-person and third-person battle royale you play in the browser against 31 computer-controlled opponents. You drop from an airship onto a storm-lashed island, find weapons and armour, and fight to be the last one alive while the sea rises instead of a shrinking circle. Dark petrol, map-paper and signal-red look with a live 3D island. Also: shooter, survival game, last man standing, bots, offline.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body class="menu loading">
+<canvas id="view" tabindex="-1"></canvas>
+
+<div id="hud" hidden>
+  <canvas id="compass"></canvas>
+  <div id="score"><p><b id="alive">32</b> alive</p><p><b id="kills">0</b> <span id="killw">kills</span></p></div>
+  <ol id="feed"></ol>
+  <div id="corner"><canvas id="mini"></canvas><div id="tide"><b id="tleft">2:00</b><span id="tword">until the sea rises</span><strong id="there"></strong></div></div>
+  <svg id="arc"><polyline points=""/><circle r="5"/></svg>
+  <canvas id="cross"></canvas>
+  <div id="prompt"></div>
+  <div id="note"></div>
+  <div id="big"><h2></h2><p></p></div>
+  <div id="vitals"><div id="doing"><span></span><i></i></div><p id="cold"></p><div id="hp"><i></i><b>100</b></div><div id="stam"><i></i></div></div>
+  <div id="kit"></div>
+  <div id="arms"></div>
+  <div id="spec"><p></p><div><button id="specprev">Previous</button><button id="specnext">Next</button><button id="specend">Leave</button></div></div>
+  <p id="fps"></p>
+</div>
+
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button data-k="fire" class="big">Fire</button><button data-k="fire2" class="big left">Fire</button><button data-k="ads">Aim</button><button data-k="jump">Jump</button><button data-k="crouch">Crouch</button><button data-k="reload">Reload</button><button data-k="use" class="use">Take</button><button data-k="heal">Heal</button><button data-k="swap">Swap</button><button data-k="bag">Bag</button><button data-k="map">Map</button><button data-k="view">View</button><button data-k="pause">Pause</button>
+</div>
+
+<main id="menu">
+  <section id="panel">
+    <h1>High Water</h1>
+    <p id="pitch">32 people drop onto the island. The storm keeps lifting the sea. Be the last one above it.</p>
+    <div class="row"><span id="wl">Play as</span><div class="pickr"><button id="prev" aria-label="Previous person">‹</button><output id="who">Keel</output><button id="next" aria-label="Next person">›</button></div></div>
+    <div class="row"><span id="sl">Opponents</span><div class="seg" id="skill" role="radiogroup" aria-labelledby="sl"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="hard">Hard</button></div></div>
+    <button id="drop"><i></i><span>Loading the island</span></button>
+    <div class="row two"><button id="bset">Settings</button><button id="bkeys">Controls</button></div>
+    <p id="best"></p>
+  </section>
+</main>
+
+<dialog id="map"><canvas></canvas><div class="side"><h2>The island</h2><p id="mapline"></p><ul><li class="k1">Sea now</li><li class="k2">Under water after the next rise</li><li class="k3">You</li></ul><p id="mapwind"></p><button class="close">Close map</button></div></dialog>
+<dialog id="bag"><section><h2>On the ground</h2><div id="near"></div></section><section><h2>Carrying <span id="load"></span></h2><div id="mine"></div></section><section><h2>Weapons and armour</h2><div id="worn"></div></section><button class="close">Close</button></dialog>
+<dialog id="pause"><h2>Paused</h2><button id="resume" class="go">Back to the fight</button><button id="pset">Settings</button><button id="pkeys">Controls</button><button id="quit">Give up and leave</button></dialog>
+<dialog id="set"><h2>Settings</h2><div id="opts"></div><button class="close">Done</button></dialog>
+<dialog id="keys"><h2>Controls</h2><div id="klist"></div><button class="close">Done</button></dialog>
+<dialog id="end"><p id="eplace"></p><h2 id="ehead"></h2><p id="ehow"></p><dl id="estat"></dl><div class="row two"><button id="again" class="go">Drop in again</button><button id="watch">Watch the rest</button></div><button id="home">Main menu</button></dialog>
+<div id="fade"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
