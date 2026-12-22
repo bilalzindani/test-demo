@@ -6,7 +6,7 @@ button { font: 700 17px/1 var(--t); color: var(--paper); background: rgba(244, 2
 button:hover { background: rgba(244, 237, 219, .24); } button:focus-visible, input:focus-visible { outline: 3px solid var(--foam); outline-offset: 2px; }
 .go, #drop { background: var(--red); } .go:hover, #drop:hover { background: #ea4a3c; }
 h1, h2 { font-family: var(--h); font-weight: 400; line-height: .92; }
-#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: 0; background: var(--ink) url(../assets/ui/title.webp) 70% 50% / cover; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: 0; transition: opacity 1s; } .menu { background: var(--ink) url(../assets/ui/title.webp) 70% 50% / cover; } .waiting #view { opacity: 0; }
 #fade { position: fixed; inset: 0; background: #060e10; opacity: 0; pointer-events: none; transition: opacity .45s; } #fade.on { opacity: 1; }
 
 /* menu */
@@ -27,6 +27,7 @@ h1 { font-size: clamp(76px, 15vh, 132px); color: var(--paper); margin-bottom: 2p
 dialog { position: fixed; inset: 0; margin: auto; border: 0; padding: 28px; background: rgba(12, 30, 35, .96); color: var(--paper); max-width: calc(100vw - 24px); max-height: calc(100% - 24px); overflow: auto; touch-action: pan-y; } dialog::backdrop { background: rgba(4, 12, 14, .5); }
 dialog h2 { font-size: 46px; margin-bottom: 14px; }
 #pause[open], #set[open], #keys[open], #end[open] { display: flex; flex-direction: column; gap: 10px; width: 420px; } #keys[open] { width: 620px; } #end[open] { width: 520px; }
+#set details { margin-top: 14px; font-size: 14px; max-width: 34em; } #set summary { cursor: pointer; min-height: 32px; font-size: 16px; } #set details p { color: var(--foam); padding-bottom: 8px; }
 #opts { display: grid; gap: 12px; } #opts label { display: grid; grid-template-columns: 9.5em 1fr 3.2em; align-items: center; gap: 12px; min-height: 40px; } #opts output { text-align: right; } #opts p { font-size: 14px; color: var(--foam); }
 input[type=range] { width: 100%; accent-color: var(--red); height: 28px; } input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--red); } #opts .seg { width: auto; grid-column: 2 / 4; } #opts .seg button { font-size: 15px; min-height: 38px; }
 #klist { columns: 2; column-gap: 28px; } #klist p { display: flex; justify-content: space-between; gap: 12px; break-inside: avoid; padding: 5px 0; border-bottom: 1px solid rgba(244, 237, 219, .14); } #klist b { text-align: right; } @media (max-width: 560px) { #klist { columns: 1; } }

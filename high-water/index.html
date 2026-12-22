@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/game.css">
 </head>
-<body class="menu loading">
+<body class="menu loading waiting">
 <canvas id="view" tabindex="-1"></canvas>
 
 <div id="hud" hidden>
@@ -48,7 +48,7 @@
 <dialog id="map"><canvas></canvas><div class="side"><h2>The island</h2><p id="mapline"></p><ul><li class="k1">Sea now</li><li class="k2">Under water after the next rise</li><li class="k3">You</li><li class="k4">Supply crate</li></ul><p id="mapwind"></p><button class="close">Close map</button></div></dialog>
 <dialog id="bag"><section><h2>On the ground</h2><div id="near"></div></section><section><h2>Carrying <span id="load"></span></h2><div id="mine"></div></section><section><h2>Weapons and armour</h2><div id="worn"></div></section><button class="close">Close</button></dialog>
 <dialog id="pause"><h2>Paused</h2><button id="resume" class="go">Back to the fight</button><button id="pset">Settings</button><button id="pkeys">Controls</button><button id="quit">Give up and leave</button></dialog>
-<dialog id="set"><h2>Settings</h2><div id="opts"></div><button class="close">Done</button></dialog>
+<dialog id="set"><h2>Settings</h2><div id="opts"></div><details><summary>Credits</summary><p>Clothes and gun models by Elvaerwyn, JALdMIC, Mindfront and punkduck, from the MakeHuman community (CC BY), refitted for this game. Movement from the 100STYLE data set by Ian Mason, Sebastian Starke and Taku Komura (CC BY 4.0). Props, surfaces and sky from Poly Haven, sounds from Freesound (CC0). Built with three.js. The full list is in CREDITS.md.</p></details><button class="close">Done</button></dialog>
 <dialog id="keys"><h2>Controls</h2><div id="klist"></div><button class="close">Done</button></dialog>
 <dialog id="end"><p id="eplace"></p><h2 id="ehead"></h2><p id="ehow"></p><dl id="estat"></dl><div class="row two"><button id="again" class="go">Drop in again</button><button id="watch">Watch the rest</button></div><button id="home">Main menu</button></dialog>
 <div id="fade"></div>
