@@ -119,7 +119,7 @@ const v2 = () => new THREE.Vector2(), depthTex = (w, h, type = THREE.UnsignedInt
 export class Pipeline {
   constructor(renderer, U, scenes) {
     this.r = renderer; this.U = U; this.sc = scenes; renderer.autoClear = false; renderer.info.autoReset = false; this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); this.quad.frustumCulled = false; this.fs = new THREE.Scene(); this.fs.add(this.quad); this.frame = 0; this.time = 0;
-    this.s = { ev: 0, mb: 0.6, ao: 1, shafts: 1, ssr: 1, sharp: 0.55, bloom: 0.045, grain: 0.8, taa: 1, debug: 0, sh0: 2048, sh1: 2048 }; this.fxs = { hurt: 0, scope: 0, aim: 0, drown: 0 }; this.prevVP = new THREE.Matrix4(); this.curVP = new THREE.Matrix4(); this.reset = this.resetExpo = true;
+    this.s = { ev: 0.24, mb: 0.6, ao: 1, shafts: 1, ssr: 1, sharp: 0.55, bloom: 0.045, grain: 0.8, taa: 1, debug: 0, sh0: 2048, sh1: 2048 }; this.fxs = { hurt: 0, scope: 0, aim: 0, drown: 0 }; this.prevVP = new THREE.Matrix4(); this.curVP = new THREE.Matrix4(); this.reset = this.resetExpo = true;
     const C = this.camU = val({ uInvProj: new THREE.Matrix4(), uCamWorld: new THREE.Matrix4(), uView: new THREE.Matrix4(), uProj: new THREE.Matrix4() }), mk = (src, u) => pass(src, { ...U, ...C, ...val(u) });
     this.fwdU = val({ tLit: null, tZ: null, uRes: v2(), uSSR: 1 });
     this.mAO = mk(GTAO, { tDepth: null, tN: null, uRadius: 0.9, uRes: v2() }); this.mAOB = mk(AOBLUR, { tSrc: null, uTexel: v2() }); this.mLight = mk(LIGHT, { t0: null, t1: null, t2: null, tDepth: null, tAO: null, uHalf: v2(), uAO: 1 }); this.mDebug = mk(DEBUG, { t0: null, t1: null, t2: null, tAO: null, uMode: 0 });

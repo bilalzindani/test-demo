@@ -25,6 +25,9 @@ export class Space {
     this.dcell = new Map(); const put = (o, k) => { const q = this.dk(o.p[0], o.p[2]); let c = this.dcell.get(q); if (!c) this.dcell.set(q, c = { d: [], p: [] }); c[k].push(o); }; this.doors.forEach(d => put(d, 'd')); this.panes.forEach(p => put(p, 'p'));
     this.sea = { level: 0, wx: 1, wz: 0 };
   }
+  // a round post put up during the match (a supply crate), and taking them all away again
+  post(x, y, z, r, h) { this.own ??= this.trees.length; const i = this.trees.length; this.trees.push({ x, z, y, r, h, cy: y + 0.4, cr: 0.05 }); for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const c = this.tcell[this.tc(x + a * 1.5, z + b * 1.5)]; if (!c.includes(i)) c.push(i); } }
+  unpost() { if (this.own === undefined || this.trees.length === this.own) return; this.trees.length = this.own; for (let c = 0; c < this.tcell.length; c++) if (this.tcell[c].some(i => i >= this.own)) this.tcell[c] = this.tcell[c].filter(i => i < this.own); }
   tc(x, z) { return clamp((z + 332) / 8 | 0, 0, 82) * 83 + clamp((x + 332) / 8 | 0, 0, 82); }
   dk(x, z) { return Math.floor(z / 4) * 1000 + Math.floor(x / 4); }
   near(x, z, r, f) { for (let j = Math.floor((z - r) / 4); j <= (z + r) / 4; j++) for (let i = Math.floor((x - r) / 4); i <= (x + r) / 4; i++) { const c = this.dcell.get(j * 1000 + i); if (c) f(c); } }

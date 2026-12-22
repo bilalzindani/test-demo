@@ -31,7 +31,7 @@ export class Soldier {
 export class Sim {
   constructor({ world, space, nav, seed = 1, bots = 31, skill = 'normal', person = 0, name = 'You', spectate = false }) {
     this.T = world.T; this.B = world.B; this.sites = world.SITES; this.sp = space; this.nav = nav; this.rng = new Rng(seed); this.t = 0; this.events = []; this.bullets = []; this.nades = []; this.clouds = []; this.items = []; this.iid = 1; this.over = false; this.skill = SKILL[skill]; this.noises = []; this.frame = 0;
-    for (const d of space.doors) { d.want = d.a = d.open ? d.open * 1.9 : 0; } for (const p of space.panes) p.broken = false;
+    space.unpost(); this.crates = []; for (const d of space.doors) { d.want = d.a = d.open ? d.open * 1.9 : 0; } for (const p of space.panes) p.broken = false;
     // the hill that stays dry the longest, and a wind that keeps it so
     { const r = this.rng, L = HILLS.filter(h => h.h > 20); const top = (h, w) => h.h - SETUP * (w[0] * h.x + w[1] * h.z); let h, w; for (let k = 0; k < 60; k++) { h = r.pick(L); const l = Math.hypot(h.x, h.z) || 1, a = Math.atan2(-h.z / l, -h.x / l) + r.f(-0.7, 0.7); w = [Math.cos(a), Math.sin(a)]; if (L.every(o => o === h || top(o, w) < top(h, w) - 0.8)) break; } this.hill = h; this.wind = w; space.sea.wx = w[0]; space.sea.wz = w[1]; space.sea.level = 0; this.tide = { stage: 0, rising: false, left: STAGES[0].wait + 40, level: 0, from: 0, to: 0, next: STAGES[0].to }; }
     this.ship = (() => { const a = this.rng.f(0, 6.283), r = 380, off = this.rng.f(-60, 60), dx = Math.cos(a), dz = Math.sin(a); return { x: -dx * r - dz * off, z: -dz * r + dx * off, y: 175, dx, dz, v: 27, len: 2 * r }; })();
@@ -69,18 +69,27 @@ export class Sim {
   }
   // everything lying within reach, nearest first
   around(s, r = 2.4) { const L = []; for (const i of this.items) { if (i.dead) continue; const d = Math.hypot(i.p[0] - s.p[0], i.p[2] - s.p[2]); if (d < r && Math.abs(i.p[1] - s.p[1] - 0.6) < 1.5 && (d < 0.9 || this.sp.clear(s.p[0], s.p[1] + 1.2, s.p[2], i.p[0], i.p[1] + 0.15, i.p[2], false))) L.push([d, i]); } return L.sort((a, b) => a[0] - b[0]).map(q => q[1]); }
+  // the airship comes back with a crate for somewhere that will stay dry a good while
+  supply() {
+    const r = this.rng, h = this.hill; let best = null, bs = -1e9; for (let k = 0; k < 90; k++) { const x = h.x + r.f(-150, 150), z = h.z + r.f(-150, 150); if (Math.hypot(x, z) > 260 || this.nav.inside(x, z) || !this.nav.free(x, z)) continue; const d = this.dry(x, z, undefined, 1); if (d < 2) continue; const y = this.sp.ground(x, z), flat = Math.abs(this.sp.ground(x + 1.5, z) - y) + Math.abs(this.sp.ground(x, z + 1.5) - y); if (flat > 0.9 || this.sp.floor(x, z, 90) > y + 0.3) continue; const sc = r.f(0, 10) - flat * 6 - Math.abs(Math.hypot(x - h.x, z - h.z) - 60) * 0.05; if (sc > bs) { bs = sc; best = { x, z }; } }
+    if (!best) return; const a = r.f(0, 6.283), dx = Math.cos(a), dz = Math.sin(a), S = this.ship; Object.assign(S, { x: best.x - dx * 460, z: best.z - dz * 460, y: 128, dx, dz, v: 25, load: best }); this.ev('supply', { x: best.x, z: best.z });
+  }
+  landed(c) {
+    const r = this.rng, sp = this.sp; c.y = c.to; c.land = true; c.t = 0; sp.post(c.x, c.y - 0.3, c.z, 0.66, 1.5); this.ev('crateland', { c }); const L = [r.next() < 0.6 ? 'rifle' : 'l1a1', 'vest2', 'helmet1', 'medbox', 'medbox', 'grenade', r.next() < 0.5 ? 'smoke' : 'pack1'], g = L[0], am = GUNS[g].ammo; L.splice(1, 0, am, am); L.forEach((k, i) => { const a = c.ry + i * 6.283 / L.length, d = 1.15 + (i % 2) * 0.25, x = c.x + Math.cos(a) * d, z = c.z + Math.sin(a) * d; this.drop(k, AMMO[k] ? AMMO[k].box : 1, [x, sp.floor(x, z, c.y + 0.8) + 0.01, z], r.f(0, 6.28), { crate: true }); });
+  }
   tidy() { this.items = this.items.filter(i => !i.dead); }
 
   // ---------------- one step
   step(dt) {
-    this.t += dt; this.frame++; const sp = this.sp; this.tick_tide(dt); sp.tickDoors(dt); if ((this.frame & 255) === 0) this.tidy(); { const S = this.ship; S.x += S.dx * S.v * dt; S.z += S.dz * S.v * dt; }
+    this.t += dt; this.frame++; const sp = this.sp; this.tick_tide(dt); sp.tickDoors(dt); if ((this.frame & 255) === 0) this.tidy(); { const S = this.ship; S.x += S.dx * S.v * dt; S.z += S.dz * S.v * dt; if (S.load && (S.x - S.load.x) * S.dx + (S.z - S.load.z) * S.dz > 0) { const c = { id: this.crates.length, x: S.load.x, z: S.load.z, y: S.y - 6, to: this.sp.floor(S.load.x, S.load.z, 90), v: 3, t: 0, open: 0, land: false, ry: this.rng.f(0, 6.28) }; S.load = null; this.crates.push(c); this.ev('crate', { c }); } }
+    for (const c of this.crates) { c.t += dt; if (c.land) continue; c.open = Math.min(1, c.open + dt * 0.9); c.v += (lerp(26, 6.2, c.open) - c.v) * Math.min(1, dt * 2.5); c.y -= c.v * dt; if (c.y <= c.to) this.landed(c); }
     for (const s of this.soldiers) { s.q[0] = s.p[0]; s.q[1] = s.p[1]; s.q[2] = s.p[2]; if (!s.alive) { s.deathT += dt; this.fallDead(s, dt); continue; } if (s.brain) s.brain.think(dt); this.move(s, dt); if (s.alive) this.hands(s, dt); }
     this.fly(dt); this.lob(dt); for (const c of this.clouds) c.t += dt; this.clouds = this.clouds.filter(c => c.t < c.T);
   }
   tick_tide(dt) {
     const q = this.tide, S = STAGES[q.stage]; if (!S) return; q.left -= dt;
     if (!q.rising) { q.next = S.to; if (q.left < 10 && q.left + dt >= 10) this.ev('siren', { stage: q.stage }); if (q.left <= 0) { q.rising = true; q.left = S.rise; q.from = q.level; this.ev('tide', { stage: q.stage }); } }
-    else { const u = clamp(1 - q.left / S.rise); q.level = lerp(q.from, S.to, u * u * (3 - 2 * u)); if (q.left <= 0) { q.level = S.to; q.stage++; q.rising = false; q.left = STAGES[q.stage]?.wait ?? 0; } } this.sp.sea.level = q.level;
+    else { const u = clamp(1 - q.left / S.rise); q.level = lerp(q.from, S.to, u * u * (3 - 2 * u)); if (q.left <= 0) { q.level = S.to; q.stage++; q.rising = false; q.left = STAGES[q.stage]?.wait ?? 0; if (q.stage === 1 || q.stage === 3) this.supply(); } } this.sp.sea.level = q.level;
   }
   // how far a spot will stand above the water once the coming rise is done
   dry(x, z, y = this.sp.ground(x, z), ahead = 0) { const q = STAGES[Math.min(STAGES.length - 1, this.tide.stage + ahead)].to; return y - q - (this.wind[0] * x + this.wind[1] * z) * SETUP; }

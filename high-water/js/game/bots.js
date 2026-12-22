@@ -63,6 +63,7 @@ export class Brain {
     const s = this.s, S = this.sim, r = this.r; const time = S.tide.left;
     if ((S.alive <= 6 || S.tide.stage >= 3) && this.armed() && s.hp > 55 && r.next() < 0.55) { // few left: go looking for them
       const L = S.soldiers.filter(o => o.alive && o !== s && o.mode !== 'ship'), o = L.length && r.pick(L); if (o) { const x = o.p[0] + r.f(-26, 26), z = o.p[2] + r.f(-26, 26); if (S.dry(x, z) > 0.8 && this.go(x, S.sp.ground(x, z), z, 'hunt')) { this.state = 'hunt'; return; } } }
+    for (const q of S.crates) if (q.land && q.t < 90 && !(this.saw ||= new Set()).has(q.id)) { this.saw.add(q.id); const d = H(q.x - s.p[0], q.z - s.p[2]); if (d < 170 && s.hp > 45 && r.next() < 0.5 * this.brave && S.dry(q.x, q.z, q.y) > 0.8 && this.go(q.x + r.f(-2, 2), q.y, q.z + r.f(-2, 2), 'hunt')) { this.state = 'hunt'; return; } }
     let best = null, bs = 0; const R = this.armed() ? 60 : 110; for (const i of S.items) { if (i.dead || this.skip.get(i.id) > S.t) continue; const d = H(i.p[0] - s.p[0], i.p[2] - s.p[2]) + Math.abs(i.p[1] - s.p[1]) * 3; if (d > R) continue; if (S.dry(i.p[0], i.p[2], i.p[1]) < 0.5 && time < 25 || S.sp.seaAt(i.p[0], i.p[2]) > i.p[1] - 0.2) continue; const w = S.want(s, i); if (w <= 0) continue; const sc = w * 10 / (7 + d); if (sc > bs) { bs = sc; best = i; } }
     if (best && bs > 0.45 && (this.go(...best.p, 'item'))) { this.item = best; this.state = 'loot'; return; } if (best) this.skip.set(best.id, S.t + 30);
     // someone was shooting over there: go and see, or get up high and wait

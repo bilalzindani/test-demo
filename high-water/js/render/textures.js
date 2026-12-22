@@ -39,12 +39,12 @@ export async function loadFonts(base) {
 let resizeTo = 1; export const setTextureScale = (s) => { resizeTo = s; };
 export async function bitmap(url, flip = false, size = 0) {
   const r = await fetch(url); if (!r.ok) throw new Error('missing ' + url); const blob = await r.blob(), o = { premultiplyAlpha: 'none', colorSpaceConversion: 'none', imageOrientation: flip ? 'flipY' : 'from-image' };
-  let bmp = await createImageBitmap(blob, o); const w = size || (resizeTo < 1 && bmp.width > 256 ? Math.round(bmp.width * resizeTo) : bmp.width);
+  let bmp = await createImageBitmap(blob, o); const w = size < 0 ? bmp.width : size || (resizeTo < 1 && bmp.width > 256 ? Math.round(bmp.width * resizeTo) : bmp.width);
   if (w !== bmp.width) { const h = Math.round(bmp.height * w / bmp.width); bmp.close(); bmp = await createImageBitmap(blob, { ...o, resizeWidth: w, resizeHeight: h, resizeQuality: 'high' }); }
   return bmp;
 }
-export async function bitmapTexture(url, srgb, flip) {
-  const bmp = await bitmap(url, flip), t = new THREE.Texture(bmp); t.flipY = false; t.premultiplyAlpha = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+export async function bitmapTexture(url, srgb, flip, full = false) {
+  const bmp = await bitmap(url, flip, full ? -1 : 0), t = new THREE.Texture(bmp); t.flipY = false; t.premultiplyAlpha = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
   t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; t.onUpdate = () => { bmp.close(); t.onUpdate = null; }; return t;
 }
 export async function pool(jobs, n) { let i = 0; await Promise.all([...Array(n)].map(async () => { while (i < jobs.length) await jobs[i++](); })); }

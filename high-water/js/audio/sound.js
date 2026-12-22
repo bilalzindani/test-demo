@@ -102,6 +102,7 @@ export class Sound {
       case 'armour': this.play('metal', P(1.4), { g: 0.7, i: 0, max: 60 }); break;
       case 'hurt': if (e.z === 'cold' || e.d < 4) break; { const w = WOMEN.has(e.s.person); if (this.t - (e.s._cry || -9) > 0.55 && e.s.hp > 0) { e.s._cry = this.t; this.play(w ? 'painf' : 'painm', P(1.5), { g: own ? 0.5 : 0.75, ref: 2.4, max: 60, rate: this.pitch(e.s) }); } } break;
       case 'kill': { const w = WOMEN.has(e.s.person); if (e.z !== 'head') this.play(w ? 'dief' : 'diem', P(1.3), { g: own ? 0.55 : 0.85, ref: 2.8, max: 70, rate: this.pitch(e.s) }); this.soon(sim, 0.55, () => this.play('fall', [e.s.p[0], e.s.p[1] + 0.1, e.s.p[2]], { g: 0.7, ref: 2.4, max: 45, i: pick([0, 2]) })); if (e.by === me && me) this.play('bell', null, { g: 0.10, wet: 0, bus: 'ui', rate: 1.9, i: 0 }); break; }
+      case 'supply': this.long('horn', 0.5, { lp: mix(4200, 1200, this.env.inn), dir: [0.2, -0.9], wet: 0.2 }); break; case 'crate': this.play('chute', [e.c.x, e.c.y, e.c.z], { g: 1.6 }); break; case 'crateland': this.play('fall', [e.c.x, e.c.y, e.c.z], { g: 2.2 }); this.play('wood', [e.c.x, e.c.y, e.c.z], { g: 2 }); break;
       case 'siren': this.long('siren', 0.55, { lp: mix(5200, 1500, this.env.inn), wet: 0.2, dir: [0.5, -0.86] }); break; case 'tide': this.long('horn', 0.35, { lp: mix(2600, 900, this.env.inn), dir: [0.9, 0.3], wet: 0.2 }); break;
       case 'end': this.soon(sim, 1.2, () => this.play('bell', null, { g: 0.6, i: 1, bus: 'ui' })); break;
     }
