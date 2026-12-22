@@ -45,7 +45,7 @@ export function doorFit(B, op, T, o = {}) {
 // wall a -> b with its windows and doors. returns the door ids in order
 export function walls(B, a, b, y0, y1, ops, o) {
   return onWall(B, a, b, 0, (L) => {
-    const top = o.top && o.top(L); wall(B, o.mat, V3(0, 0, 0), X, 0, L, y0, y1, ops, { thick: o.T ?? 0.26, reveal: o.reveal || o.back || o.mat, back: o.back, backDensity: o.backDensity ?? 0.8, density: o.density ?? 0.8, color: o.color || [1, 1, 1, 0], uvWorld: false, ...(top ? { top } : {}) });
+    const top = typeof o.top === 'function' ? o.top(L) : o.top; wall(B, o.mat, V3(0, 0, 0), X, 0, L, y0, y1, ops, { thick: o.T ?? 0.26, reveal: o.reveal || o.back || o.mat, back: o.back, backDensity: o.backDensity ?? 0.8, density: o.density ?? 0.8, color: o.color || [1, 1, 1, 0], uvWorld: false, ...(top ? { top } : {}) });
     return ops.map(op => { if (op.win) { windowFit(B, op, o.T ?? 0.26, { ...o.win, ...op.win }); return -1; } if (op.door) return doorFit(B, op, o.T ?? 0.26, op.door); return -1; });
   });
 }

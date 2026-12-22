@@ -22,7 +22,7 @@ export const HILLS = [
 ];
 // places shown on the map
 export const PLACES = [
-  ['Marrow Street', 150, 40], ['The Baths', 62, 46], ['Quay', 214, 44], ['Tern Beach', 96, 214], ['Chalets', 66, 196], ['Holt Wood', -10, -78], ['Camp', -96, 214], ['Boatyard', 214, 118], ['Allotments', 60, -30],
+  ['Marrow Street', 150, 40], ['The Baths', 52, 44], ['Quay', 214, 44], ['Tern Beach', 96, 214], ['Chalets', 66, 196], ['Holt Wood', -10, -78], ['Camp', -96, 214], ['Boatyard', 214, 118], ['Allotments', 60, -30],
 ];
 
 // ---- roads: points, half width, layer (9 asphalt, 7 gravel, 3 earth, 10 setts)
@@ -30,6 +30,7 @@ export const ROADS = [
   { id: 'marrow', w: 3.6, layer: 9, pts: [[199, 40], [180, 40], [150, 40], [120, 40], [98, 40]] },
   { id: 'west', w: 2.6, layer: 9, pts: [[98, 40], [92, 28], [84, 12], [60, 4], [24, -2], [-20, -4], [-60, -10], [-92, -20], [-112, -22]] },
   { id: 'quay', w: 4.6, layer: 10, pts: [[199, -14], [197, 10], [197, 40], [197, 70], [201, 96], [212, 116]] },
+  { id: 'baths', w: 2.2, layer: 9, pts: [[60, 4], [40, 12], [24, 24], [14, 38], [12, 48]] },
   { id: 'church', w: 2.4, layer: 9, pts: [[126, 40], [126, 20], [124, -4], [118, -40], [108, -70], [104, -94]] },
   { id: 'light', w: 1.9, layer: 7, pts: [[112, -96], [132, -128], [150, -160], [172, -190], [196, -214], [206, -222]] },
   { id: 'fort', w: 2.2, layer: 7, pts: [[-112, -22], [-124, 8], [-132, 50], [-140, 96], [-158, 134], [-176, 158]] },
@@ -119,8 +120,10 @@ export function buildTerrain() {
       const k = j * N + i; H[k] += (p.y - H[k]) * (1 - smoothstep(0.8, p.soft, d)); if (p.layer >= 0) paint(i, j, p.layer, smoothstep(1.2, -0.6, d + (vnoise3(i * 0.7, 1, j * 0.7) - 0.5) * 1.6)); if (d < 0.4) T.grass[k] = 1;
     }
   }
+  for (const h of HOLES) for (let j = Math.ceil(h.z0 + HALF); j <= h.z1 + HALF; j++) for (let i = Math.ceil(h.x0 + HALF); i <= h.x1 + HALF; i++) H[j * N + i] = Math.min(H[j * N + i], h.y);
   return T;
 }
+export const HOLES = [];                                // cellars and pools: the ground is lowered under them
 
 // what covers the ground: up to two layers per sample. splat = [road/plot layer, its weight, natural layer A | B<<4, mix A->B]
 export function paintGround(T) {

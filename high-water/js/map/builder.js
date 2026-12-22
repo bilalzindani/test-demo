@@ -253,6 +253,7 @@ export class Builder {
   // ---------- tube along a path (probe lit by default) ----------
   tube(mat, path, r, seg = 6, opts = {}) {
     opts = this.o(Object.assign({ lm: false, collide: false }, opts));
+    path = path.filter((p, i) => !i || p.distanceToSquared(path[i - 1]) > 1e-10); if (path.length < 2) return;
     const b = this.batch(mat, opts.lm);
     const v0 = b.pos.length / 3;
     const col = opts.color;
