@@ -27,6 +27,9 @@ export const VERT = /* glsl */`
     #endif
   #endif
 #endif
+#ifdef FPV
+  uniform float uVm;
+#endif
 uniform float uTime, uSway; uniform vec4 uWind; // x, z, strength
 out vec3 vWorld; out vec3 vNormal; out vec2 vUv; out vec2 vUvl; out vec4 vCol; out float vAux;
 void main() {
@@ -56,6 +59,9 @@ void main() {
   if (uSway > 0.0) { float ph = uTime * (1.1 + uWind.z * 0.8) + p.x * 0.35 + p.z * 0.21; float g = 0.5 + 0.5 * sin(uTime * 0.7 - dot(p.xz, uWind.xy) * 0.12) * sin(uTime * 0.31 + p.z * 0.05);
     p += (vec3(sin(ph) + 0.35 * sin(ph * 2.7 + p.y * 3.0), 0.25 * sin(ph * 1.3 + 1.0), cos(ph * 0.8) + 0.3 * cos(ph * 3.1 + p.y * 2.0)) * 0.035 + vec3(uWind.x, -0.1, uWind.y) * 0.05 * uWind.z * (0.4 + g)) * w * (0.5 + g * uWind.z) * min(hh, 3.5); }
   vWorld = p; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
+#ifdef FPV
+  gl_Position.xy *= uVm; gl_Position.z = gl_Position.w * 0.7928 - 0.071; // own depth range: always in front of the world, and nothing is cut off until 4 cm from the eye
+#endif
 }`;
 
 export const FRAG = /* glsl */`
@@ -125,6 +131,9 @@ void main() {
   vec3 alb = A.rgb * uTint * vCol.rgb; vec2 tn = (Pk.rg * 2.0 - 1.0) * uNrmK; float rough = clamp(Pk.b * uRough, 0.04, 1.0), metal = uMetal, trans = 0.0;
 #ifdef MODEL
   tn.y = -tn.y; metal = max(0.0, Pk.a * 2.0 - 1.0);
+  #ifdef SKIN
+  alb = mix(mix(vec3(luma(alb)), alb, 0.7) * 0.62, alb, smoothstep(0.16, 0.30, Pk.b)); // eyes sit in the shade of their lids
+  #endif
   #ifdef GUN
   cav *= A.a;
   #endif

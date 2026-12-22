@@ -64,6 +64,11 @@ export class Pose {
     const H = this.b.hand[k], m = this.b.arm[k], u = k ? 11 : 7, { G, P } = this, q = Q.frame(H.F, H.S, F, S), w = V.sub(point, Q.rot(q, H.palm)); const d = V.sub(w, P[u]), L = V.len(d), R = (m.a + m.b) * 0.985; if (L > R) P[u] = V.mad(P[u], d, min(give, L - R) / L); // the shoulder gives a little
     this.limb(u, m, w, pole); const rel = Q.mul(Q.inv(G[u + 1]), q), tw = Q.twist(rel, m.r2, 0.55); G[u + 1] = Q.mul(G[u + 1], tw); G[u + 2] = q; return q;
   }
+  // the player's own arm: only the forearm shows, so it is laid behind the hand and the shoulder follows
+  own(k, point, F, S, sh, along, pole) {
+    const H = this.b.hand[k], m = this.b.arm[k], u = k ? 11 : 7, { G, P } = this, q = Q.frame(H.F, H.S, F, S), w = V.sub(point, Q.rot(q, H.palm)), nat = V.sub(w, sh), L = V.len(nat), nd = V.norm(nat), al = clamp((m.b * m.b - m.a * m.a + L * L) / (2 * L), 0, m.b), h = sqrt(max(0, m.b * m.b - al * al)), pp = V.norm(V.mad(pole, nd, -V.dot(pole, nd))), En = V.add(w, V.add(V.mul(nd, -al), V.mul(pp, h))), dn = V.norm(V.sub(w, En)), d2 = V.norm(V.mix(dn, V.norm([F[0], max(F[1], 0) * 0.5 + 0.22, F[2]]), along)), E = V.mad(w, d2, -m.b), d1 = V.norm(V.sub(E, sh)); let hx = V.cross(d1, d2); if (V.len(hx) < 0.05) hx = V.cross(pp, d2); hx = V.norm(hx);
+    P[u] = V.mad(E, d1, -m.a); P[u + 1] = E; P[u + 2] = w; G[u] = Q.frame(m.r1, m.h, d1, hx); G[u + 1] = Q.frame(m.r2, m.h, d2, hx); const rel = Q.mul(Q.inv(G[u + 1]), q); G[u + 1] = Q.mul(G[u + 1], Q.twist(rel, m.r2, 0.7)); G[u + 2] = q; return q;
+  }
   // close the fingers. c: [index, middle, ring, pinky] curl 0..1.6, thumb: [in, bend]
   fingers(k, c, thumb = [0.5, 0.5]) {
     const f = k ? 37 : 22, H = this.b.hand[k], T = this.b.thumb[k], a = H.curl, L = this.L, put = (b, q) => L.set(q, 4 * b); for (let i = 0; i < 4; i++) { const g = c[i], sp = (i - 1.2) * -0.05 * (1 - min(1, g)); put(f + 3 + 3 * i, Q.mul(Q.ax(H.N[0], H.N[1], H.N[2], k ? -sp : sp), Q.ax(a[0], a[1], a[2], g * 0.95))); put(f + 4 + 3 * i, Q.ax(a[0], a[1], a[2], g * 1.15)); put(f + 5 + 3 * i, Q.ax(a[0], a[1], a[2], g * 0.75)); }

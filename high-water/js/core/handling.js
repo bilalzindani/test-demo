@@ -4,9 +4,9 @@ import { V, Q, clamp, mix, smooth } from './rig.js';
 const n = V.norm, S2 = Math.SQRT1_2;
 // hands: point the palm lies on, F where the fingers point, S where the thumb side points
 export function grips(g, k) { // g: entry of guns.json
-  const rake = g.hold === 'stock' ? 0.62 : k === 'smg' ? 0.05 : 0.28, F = n([-0.10, -Math.sin(rake), -Math.cos(rake)]), S = [0, Math.cos(rake), -Math.sin(rake)], R = { p: [g.grip[0] + 0.012, g.grip[1], g.grip[2] + 0.012], F, S, c: g.hold === 'stock' ? [0.42, 1.0, 1.05, 1.05] : [0.38, 1.05, 1.1, 1.12], t: [0.55, 0.45] };
-  let L; if (g.hold === 'pistol') L = { p: [-0.028, g.grip[1] - 0.012, g.grip[2] - 0.022], F: n([0.62, -0.30, -0.72]), S: n([-0.05, 0.95, -0.35]), c: [0.85, 0.95, 1.0, 1.05], t: [0.35, 0.25] };
-  else if (g.hold === 'mag') L = { p: [-0.016, -0.105, g.left[2]], F: n([0.42, 0.10, -0.90]), S: n([0.02, 0.98, 0.12]), c: [0.95, 1.0, 1.05, 1.1], t: [0.5, 0.4] };
+  const rake = g.hold === 'stock' ? 0.62 : k === 'smg' ? 0.05 : 0.28, F = n([-0.10, -Math.sin(rake), -Math.cos(rake)]), S = [0, Math.cos(rake), -Math.sin(rake)], R = { p: [g.grip[0] + 0.012, g.grip[1], g.grip[2] + 0.012], F, S, c: g.hold === 'stock' ? [0.42, 1.0, 1.05, 1.05] : g.hold === 'pistol' ? [0.40, 1.22, 1.28, 1.34] : [0.38, 1.05, 1.1, 1.12], t: g.hold === 'pistol' ? [0.35, 0.25] : [0.55, 0.45] };
+  let L; if (g.hold === 'pistol') L = { p: [-0.040, g.grip[1] - 0.016, g.grip[2] - 0.030], F: n([0.50, -0.34, -0.80]), S: n([-0.12, 0.93, -0.36]), c: [0.80, 0.90, 0.95, 1.0], t: [0.15, 0.10] };
+  else if (g.hold === 'mag') L = { p: [-0.008, 0.004, -0.205], F: n([0.72, 0.16, -0.62]), S: n([-0.62, 0.05, -0.72]), c: [0.75, 0.82, 0.86, 0.9], t: [0.55, 0.35] };
   else L = { p: [-0.006, g.left[1] - 0.030, g.left[2]], F: n([0.72, 0.16, -0.62]), S: n([-0.62, 0.05, -0.72]), c: [0.75, 0.82, 0.86, 0.9], t: [0.55, 0.35] };
   return { R, L };
 }
