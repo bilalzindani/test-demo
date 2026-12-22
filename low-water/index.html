@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Low Water</title>
+<meta name="claude:search" content="Low Water: a first-person walk through the abandoned Marrow Street Baths, a 1931 public swimming pool, in late sun. Explore the arched pool hall with water still standing in the deep end, a camp by a burning drum, the spectators' gallery, filter room, showers, changing rooms, first aid room, ticket hall and an overgrown forecourt, with mouse and keyboard or touch. Photorealistic real-time 3D with scanned models, baked global illumination, light shafts, reflections, rippling water and field-recorded sound; an urban-exploration walking simulator.">
+<meta name="description" content="Walk through an abandoned 1931 swimming baths in late sun. There is still water in the deep end.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="viewer">
+  <canvas id="world" tabindex="0" aria-label="Walk through the abandoned Marrow Street Baths"></canvas>
+
+  <div id="loader" role="status">
+    <div class="mark"><span>Low Water</span></div>
+    <div class="track"><div id="progress"></div></div>
+    <p class="meta" id="loading">Unlocking the side door</p>
+  </div>
+
+  <section id="intro" hidden>
+    <div class="card">
+      <h1>Low Water</h1>
+      <p class="kicker">Marrow Street Baths, opened 1931</p>
+      <p class="lede">The last swim was in 1994. Since then the roof has come in, a sycamore has seeded itself in the shallow end, and someone keeps a fire going by the changing rooms. The deep end never quite drained.</p>
+      <label class="field"><span>Start at</span>
+        <select id="start"></select>
+      </label>
+      <button id="explore" class="primary">Go in</button>
+      <ul class="guide keys" aria-label="Controls">
+        <li><kbd>WASD</kbd> Move</li><li><kbd>Mouse</kbd> Look</li><li><kbd>Shift</kbd> Run</li><li><kbd>Space</kbd> Jump, climb out</li>
+        <li><kbd>C</kbd> Crouch</li><li><kbd>E</kbd> Ladders</li><li><kbd>F</kbd> Flashlight</li><li><kbd>Esc</kbd> Pause</li>
+      </ul>
+      <ul class="guide fingers" aria-label="Controls">
+        <li>Left stick to walk</li><li>Drag anywhere to look</li><li>E near a ladder to climb</li><li>II for settings</li>
+      </ul>
+      <p class="note">Best with headphones. Every sound is a real recording.</p>
+    </div>
+  </section>
+
+  <div id="hint" hidden></div>
+  <div id="crosshair" hidden></div>
+
+  <section id="pause" hidden>
+    <div class="panel">
+      <header><h2>Camera &amp; light</h2><button id="resume" class="primary">Resume</button></header>
+      <div class="rows">
+        <label class="row"><span>Exposure <output id="evOut">0.0 EV</output></span><input id="ev" type="range" min="-2" max="2" step="0.1" value="0"></label>
+        <label class="row"><span>Sharpness <output id="sharpOut">60%</output></span><input id="sharp" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+        <label class="row sel"><span>Resolution</span><select id="scale">
+          <option value="0">Automatic</option><option value="0.5">50%</option><option value="0.67">67%</option><option value="0.8">80%</option><option value="1">100%</option><option value="1.25">125%</option></select></label>
+        <label class="row sel"><span>Detail <small id="detailnote" hidden>applies after a reload</small></span><select id="detail"><option value="high">High</option><option value="low">Low</option></select></label>
+        <label class="row sel"><span>Anti-aliasing</span><select id="aa"><option value="1">Temporal</option><option value="0">Off</option></select></label>
+        <div class="toggles">
+          <label><input type="checkbox" id="lens" checked> Camera lens</label>
+          <label><input type="checkbox" id="body" checked> Body movement</label>
+          <label><input type="checkbox" id="mblur" checked> Motion blur</label>
+          <label><input type="checkbox" id="torch"> Flashlight <kbd>F</kbd></label>
+          <label><input type="checkbox" id="gi" checked> Bounced light <kbd>G</kbd></label>
+          <label><input type="checkbox" id="shafts" checked> Light shafts</label>
+          <label><input type="checkbox" id="ssr" checked> Reflections</label>
+          <label><input type="checkbox" id="ao" checked> Contact shadows</label>
+          <label><input type="checkbox" id="sound" checked> Sound</label>
+        </div>
+        <div class="actions">
+          <button id="still">Save still</button>
+          <button id="restart">Start somewhere else</button>
+        </div>
+        <ul class="guide small">
+          <li><kbd>Shift</kbd> Run</li><li><kbd>C</kbd> Crouch</li><li><kbd>Space</kbd> Jump · climb</li><li><kbd>E</kbd> Ladders</li>
+          <li><kbd>F</kbd> Flashlight</li><li><kbd>G</kbd> Bounced light</li><li><kbd>Shift</kbd>+<kbd>F</kbd> Fullscreen</li><li><kbd>Esc</kbd> Pause</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div id="touch" hidden>
+    <div id="stick"><i></i></div>
+    <div class="tbtns">
+      <button data-act="pause" aria-label="Pause">II</button>
+      <button data-act="torch" aria-label="Flashlight">Torch</button>
+      <button data-act="run" aria-label="Sprint">Sprint</button>
+      <button data-act="jump" aria-label="Jump">Jump</button>
+      <button data-act="crouch" aria-label="Crouch">Dip</button>
+      <button data-act="use" aria-label="Ladder">E</button>
+    </div>
+  </div>
+
+  <section id="stillview" class="overlay" hidden>
+    <div class="panel wide">
+      <header><h2>Still</h2><button id="stillclose" class="primary">Close</button></header>
+      <img id="stillimg" alt="Frame captured from the walk">
+      <p class="note"><button id="stilldl" hidden>Save PNG</button> <span id="stillmsg">Right-click or long-press the image to save it.</span></p>
+    </div>
+  </section>
+
+  <section id="credits" class="overlay" hidden>
+    <div class="panel wide">
+      <header><h2>Credits</h2><button id="creditsclose" class="primary">Close</button></header>
+      <div id="creditsbody" class="credits"></div>
+    </div>
+  </section>
+
+  <a id="credits-link" href="CREDITS.md" target="_blank" rel="noopener" hidden>Credits</a>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
