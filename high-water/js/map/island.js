@@ -3,7 +3,7 @@
 import { clamp, smoothstep, vnoise3 } from '../core/rng.js';
 
 export const N = 641, HALF = 320;                       // height samples, one per metre
-export const SUN_DIR = (() => { const e = 21 * Math.PI / 180, b = 238 * Math.PI / 180; return [Math.sin(b) * Math.cos(e), Math.sin(e), -Math.cos(b) * Math.cos(e)]; })(); // late sun in the west-south-west
+export const SUN_DIR = (() => { const e = 18 * Math.PI / 180, b = 238 * Math.PI / 180; return [Math.sin(b) * Math.cos(e), Math.sin(e), -Math.cos(b) * Math.cos(e)]; })(); // late sun in the west-south-west
 
 // coastline, clockwise from the north: x, z, how cliffy (0 beach .. 1 cliff)
 const COAST = [[-40, -262, 0.9], [30, -250, 0.6], [92, -238, 0.5], [150, -256, 0.8], [203, -266, 1], [240, -240, 1], [231, -196, 1], [194, -152, 0.6], [206, -98, 0.35], [231, -52, 0.3], [226, -14, 0.1], [207, 14, 0.05], [204, 44, 0.05], [208, 78, 0.05], [230, 102, 0.15], [238, 134, 0.4], [206, 182, 0.2], [152, 220, 0], [82, 237, 0], [12, 231, 0.05], [-48, 250, 0.4], [-108, 268, 0.8], [-170, 262, 1], [-226, 228, 1], [-256, 172, 1], [-238, 112, 0.8], [-206, 62, 0.2], [-226, 10, 0.3], [-250, -48, 0.7], [-240, -108, 0.8], [-202, -166, 0.6], [-164, -216, 0.7], [-108, -248, 1]];

@@ -1,0 +1,211 @@
+// The surface shader: every wall, prop, person and gun goes through it and lands in the G-buffer.
+//   o0 sqrt(albedo) | metal 0..0.5, or 0.5 + leaf translucency / 2     o1 octahedral normal, roughness     o2 indirect light x cavity (or glow / albedo)
+import { COMMON, PROBE, GROUND, SEA } from './glsl.js';
+import { SKY_GLSL } from '../core/sky.js';
+import { BATHS } from '../map/places.js';
+
+export const VERT = /* glsl */`
+#ifdef MODEL
+  uniform vec3 uBoxMin, uBoxSize; uniform vec4 uUvr;
+  #ifdef USE_INSTANCING
+    in vec4 iTint;
+  #else
+    uniform vec4 uTintI;
+  #endif
+  #ifdef SKIN
+    in vec4 bi, bw; uniform highp sampler2D tBones; uniform float uRow;
+    mat4 bone(float i) { int x = int(i) * 3, y = int(uRow); vec4 a = texelFetch(tBones, ivec2(x, y), 0), b = texelFetch(tBones, ivec2(x + 1, y), 0), c = texelFetch(tBones, ivec2(x + 2, y), 0); return mat4(a.x, b.x, c.x, 0.0, a.y, b.y, c.y, 0.0, a.z, b.z, c.z, 0.0, a.w, b.w, c.w, 1.0); }
+  #endif
+#else
+  in vec2 uvl; in vec4 col4; in float aux;
+#endif
+uniform float uTime, uSway; uniform vec4 uWind; // x, z, strength
+out vec3 vWorld; out vec3 vNormal; out vec2 vUv; out vec2 vUvl; out vec4 vCol; out float vAux;
+void main() {
+#ifdef MODEL
+  vec3 lp = uBoxMin + position.xyz * uBoxSize;
+  #ifdef SKIN
+    vec4 w4 = bw / max(dot(bw, vec4(1.0)), 1e-4); mat4 M = bone(bi.x) * w4.x + bone(bi.y) * w4.y + bone(bi.z) * w4.z + bone(bi.w) * w4.w; vec4 tint = uTintI;
+  #elif defined(USE_INSTANCING)
+    mat4 M = modelMatrix * instanceMatrix; vec4 tint = iTint;
+  #else
+    mat4 M = modelMatrix; vec4 tint = uTintI;
+  #endif
+  vec3 p = (M * vec4(lp, 1.0)).xyz; vNormal = normalize(mat3(M) * normal.xyz);
+  vUv = mix(uUvr.xy, uUvr.zw, uv); vUvl = vec2(0.0); vCol = vec4(tint.rgb, clamp(length(normal.xyz) * 2.0 - 1.0, 0.0, 1.0)); vAux = M[3].y;
+  float w = uSway * clamp(lp.y / max(uBoxMin.y + uBoxSize.y, 0.01), 0.0, 1.0); w *= w; float hh = p.y - vAux;
+#else
+  vec3 p = position; vNormal = normal; vUv = uv; vUvl = uvl; vCol = col4; vAux = aux; float w = col4.a * uSway; float hh = 0.4;
+#endif
+  if (uSway > 0.0) { float ph = uTime * (1.1 + uWind.z * 0.8) + p.x * 0.35 + p.z * 0.21; float g = 0.5 + 0.5 * sin(uTime * 0.7 - dot(p.xz, uWind.xy) * 0.12) * sin(uTime * 0.31 + p.z * 0.05);
+    p += (vec3(sin(ph) + 0.35 * sin(ph * 2.7 + p.y * 3.0), 0.25 * sin(ph * 1.3 + 1.0), cos(ph * 0.8) + 0.3 * cos(ph * 3.1 + p.y * 2.0)) * 0.035 + vec3(uWind.x, -0.1, uWind.y) * 0.05 * uWind.z * (0.4 + g)) * w * (0.5 + g * uWind.z) * min(hh, 3.5); }
+  vWorld = p; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
+}`;
+
+export const FRAG = /* glsl */`
+precision highp float; precision highp sampler3D;
+layout(location = 0) out vec4 o0; layout(location = 1) out vec4 o1; layout(location = 2) out vec4 o2;
+in vec3 vWorld; in vec3 vNormal; in vec2 vUv; in vec2 vUvl; in vec4 vCol; in float vAux;
+uniform sampler2D tAlb, tNrm, tNoise, tLM, tLMc;
+#ifdef LAYER
+uniform sampler2D tAlb2, tNrm2; uniform vec4 uLayer; uniform vec3 uLayerTint;
+#endif
+#ifdef TILE
+uniform vec4 uTile, uTileB; uniform vec3 uTileC1, uTileC2, uTileC3, uGrout; uniform vec4 uAccent;
+#endif
+uniform float uScale; uniform vec3 uTint; uniform float uRough, uMetal, uGrime, uMoss, uStreak, uMacro, uWet, uPom, uNrmK, uFrame, uRoofTau, uAmb; uniform vec3 uEye;
+${SKY_GLSL}
+${COMMON}
+${GROUND}
+${PROBE}
+${SEA}
+vec2 wproj(vec3 p, vec3 n) { vec3 a = abs(n); return a.y > max(a.x, a.z) ? p.xz : (a.x > a.z ? vec2(p.z, p.y) : p.xy); }
+void main() {
+  vec3 Ng = normalize(vNormal);
+#if defined(TWOSIDED) && !defined(CROWN)
+  if (!gl_FrontFacing) Ng = -Ng;
+#endif
+  vec3 V = normalize(uEye - vWorld); float viewD = length(uEye - vWorld);
+#if defined(ATLAS) || defined(MODEL)
+  vec2 uvT = vUv; float uvS = 1.0;
+#else
+  vec2 uvT = vUv / uScale; float uvS = 1.0 / uScale;
+#endif
+  vec3 dp1 = dFdx(vWorld), dp2 = dFdy(vWorld); vec2 du1 = dFdx(uvT), du2 = dFdy(uvT);
+  vec3 dp2p = cross(dp2, Ng), dp1p = cross(Ng, dp1); vec3 Tg = dp2p * du1.x + dp1p * du2.x, Bg = dp2p * du1.y + dp1p * du2.y;
+  float mm = max(dot(Tg, Tg), dot(Bg, Bg)); float im = mm > 1e-20 ? inversesqrt(mm) : 0.0; Tg *= im; Bg *= im;
+  vec2 w2 = wproj(vWorld, Ng); vec4 n1 = texture(tNoise, w2 * 0.06), n2 = texture(tNoise, w2 * 0.27 + 0.37); float vert = 1.0 - abs(Ng.y), cav = 1.0;
+#ifdef POM
+  if (uPom > 0.0 && viewD < 9.0) {
+    vec3 vt = vec3(dot(V, normalize(Tg)), dot(V, normalize(Bg)), max(dot(V, Ng), 0.12)); float depth = uPom * uvS * (1.0 - smoothstep(5.0, 9.0, viewD));
+    vec2 stepv = -vt.xy / vt.z * depth; const int NS = 12; float jit = ign(gl_FragCoord.xy, uFrame), prevH = 0.0, prevZ = 0.0; vec2 uvc = uvT, best = uvT;
+    for (int i = 0; i <= NS; i++) { float z = (float(i) + jit) / float(NS); vec2 q = uvT + stepv * z; float h = 1.0 - (textureGrad(tAlb, q, du1, du2).a - 0.157) * 1.186; if (h <= z) { float a = prevH - prevZ, b = z - h; best = mix(uvc, q, a / max(a + b, 1e-4)); break; } prevH = h; prevZ = z; uvc = q; best = q; }
+    uvT = best;
+  }
+  vec4 A = textureGrad(tAlb, uvT, du1, du2), Pk = textureGrad(tNrm, uvT, du1, du2);
+#else
+  vec4 A = texture(tAlb, uvT), Pk = texture(tNrm, uvT);
+#endif
+  float alpha = 1.0;
+#ifdef CUTOUT
+  { vec2 ts = vec2(textureSize(tAlb, 0)); vec2 dx = du1 * ts, dy = du2 * ts; float lod = max(0.0, 0.5 * log2(max(dot(dx, dx), dot(dy, dy)))); A.a *= 1.0 + lod * 0.25; }
+  #ifdef CROWN
+  A.a *= smoothstep(0.08, 0.34, abs(dot(normalize(cross(dp1, dp2)), V)) + 0.22 * (ign(gl_FragCoord.yx, uFrame) - 0.5)); // cards seen edge-on would smear into streaks
+  #endif
+  if (A.a < 0.42 + 0.16 * (ign(gl_FragCoord.xy, uFrame) - 0.5)) discard;
+#endif
+#ifdef BLEND
+  alpha = A.a; if (alpha < 0.01) discard;
+#endif
+  vec3 alb = A.rgb * uTint * vCol.rgb; vec2 tn = (Pk.rg * 2.0 - 1.0) * uNrmK; float rough = clamp(Pk.b * uRough, 0.04, 1.0), metal = uMetal, trans = 0.0;
+#ifdef MODEL
+  tn.y = -tn.y; metal = max(0.0, Pk.a * 2.0 - 1.0);
+  #ifdef GUN
+  cav *= A.a;
+  #endif
+#endif
+#ifdef LEAF
+  metal = 0.0; trans = 0.75; alb = mix(vec3(luma(alb)), alb, 0.70);
+  #ifdef THICK
+  trans = 0.3;
+  #endif
+  #if defined(CROWN) && defined(MODEL)
+  alb *= 0.65 + 0.35 * vCol.a; cav *= 0.45 + 0.55 * vCol.a;
+  #endif
+#endif
+#ifdef TILE
+  { // glazed tiles laid one by one: every tile has its own tone and tilt, some have dropped off
+    vec2 sz = uTile.xy, q = vUv / sz; if (uTile.w > 0.5) q.x += 0.5 * mod(floor(q.y), 2.0);
+    vec2 id = floor(q), fr = fract(q), dm = min(fr, 1.0 - fr) * sz; float e = min(dm.x, dm.y), fw = max(length(dFdx(vUv)), length(dFdy(vUv))) * 0.75 + 1e-5, g = uTile.z; vec3 h3 = hash32(id + 17.0), h4 = hash32(id * 1.7 + 91.0);
+    float far = smoothstep(0.25, 0.9, fw / min(sz.x, sz.y)); float grout = 1.0 - smoothstep(g * 0.5 - fw, g * 0.5 + fw, e), cover = clamp(g * (sz.x + sz.y) / (sz.x * sz.y), 0.0, 1.0); grout = mix(grout, cover, far);
+    vec3 col = mix(uTileC1, uTileC2, h3.x * h3.x) * (0.93 + 0.14 * h3.y); float ly = vWorld.y - 13.0; if (uAccent.y > uAccent.x && ly > uAccent.x && ly < uAccent.y) col = uTileC3 * (0.85 + 0.3 * h3.y);
+    if (uTileB.w > 0.5) { vec2 c = (id + 0.5) * sz; float wx = ${BATHS.x}.0 - c.x, wz = ${BATHS.z}.0 - c.y; float lz = mod(wz + 7.0, 2.3) - 1.15; float line = step(abs(lz), 0.13) * step(-19.6, wx) * step(wx, 10.4), cr = step(abs(lz), 0.55) * (step(abs(wx + 19.5), 0.13) + step(abs(wx - 10.3), 0.13)); if (line + cr > 0.5) col = uTileC3 * (0.8 + 0.4 * h3.y); }
+    float ca = h4.x * 3.14159; vec2 cd = (fr - 0.5) * sz; float cr = abs(dot(cd, vec2(cos(ca), sin(ca))) + (h4.y - 0.5) * sz.x * 0.4 + (texture(tNoise, vUv * 1.7).a - 0.5) * 0.02), crack = step(h4.z, 0.045) * (1.0 - smoothstep(0.0004, 0.0010 + fw, cr)) * (1.0 - far);
+    float cl = texture(tNoise, (id * sz) * 0.09 + 0.11).r * 0.65 + texture(tNoise, (id * sz) * 0.5).g * 0.35, miss = step(1.0 - uTileB.x, cl * 0.8 + h4.y * 0.22 + vCol.a * 0.35), tl_ = 1.0 - grout, dirt = clamp(0.35 + 0.9 * (n1.g * 0.6 + n2.r * 0.55 - 0.45), 0.0, 1.0);
+    vec3 grc = uGrout * (0.55 + 0.6 * n2.r), cT = mix(col * mix(1.0, 0.72, dirt), grc, grout); cT = mix(cT, cT * 0.5, crack);
+    float edgeB = (1.0 - smoothstep(0.0, 0.003 + fw, e - g * 0.5)) * tl_ * (1.0 - far); vec2 bev = (dm.x < dm.y ? vec2(sign(fr.x - 0.5), 0.0) : vec2(0.0, sign(fr.y - 0.5))) * edgeB * 0.6, tilt = (h3.yz - 0.5) * uTileB.z * (1.0 - far);
+    float wav = (texture(tNoise, vUv * 3.1 + h3.xy).a - 0.5) * 0.05; vec2 tnT = (tilt + wav) * tl_ + bev + tn * 0.35 * grout; float rT = mix(uTileB.y + 0.35 * dirt * dirt + 0.05 * h3.z, 0.9, max(grout, crack));
+  #ifdef LAYER
+    vec4 A2 = texture(tAlb2, vUv / uLayer.x), P2 = texture(tNrm2, vUv / uLayer.x); vec3 cM = A2.rgb * uLayerTint * (0.75 + 0.5 * n2.g) * (0.55 + 0.45 * smoothstep(0.0, 0.012, e)); vec2 tnM = (P2.rg * 2.0 - 1.0) * 1.2; float rM = 0.92;
+  #else
+    vec3 cM = grc; vec2 tnM = tn; float rM = 0.9;
+  #endif
+    miss *= 1.0 - far * 0.5; alb = mix(cT, cM, miss) * vCol.rgb; tn = mix(tnT, tnM, miss); rough = mix(rT, rM, miss); cav *= 1.0 - 0.45 * miss * (1.0 - smoothstep(0.0, 0.02, e)) - 0.35 * grout * tl_;
+  }
+#elif defined(LAYER)
+  { // paint or render flaking off to what is underneath
+    vec2 uv2 = vUv / uLayer.x; vec4 A2 = texture(tAlb2, uv2), P2 = texture(tNrm2, uv2);
+    float wear = n1.r * 0.62 + n2.g * 0.30 + texture(tNoise, w2 * 1.1).g * 0.16 + (A2.a - A.a) * uLayer.w + vCol.a * 0.5, m = smoothstep(1.0 - uLayer.y - uLayer.z, 1.0 - uLayer.y + uLayer.z, wear), edge = m * (1.0 - m) * 4.0;
+    alb = mix(alb, A2.rgb * uLayerTint * mix(vec3(1.0), vCol.rgb, 0.25), m); tn = mix(tn, (P2.rg * 2.0 - 1.0) * 1.1, m); rough = mix(rough, P2.b, m); alb *= 1.0 - 0.42 * edge; cav *= 1.0 - 0.3 * edge;
+  }
+#endif
+  float tl = dot(tn, tn); if (tl > 0.9) { tn *= sqrt(0.9 / tl); tl = 0.9; }
+  vec3 N = im > 0.0 ? normalize(Tg * tn.x + Bg * tn.y + Ng * sqrt(1.0 - tl)) : Ng;
+#ifdef BRUSHCOL
+  alb = vCol.rgb;
+#endif
+  // ---- weathering, only where it would really collect
+  float h = vWorld.y - vAux; alb *= 1.0 + (n1.r - 0.5) * 0.55 * uMacro + (n2.g - 0.5) * 0.22 * uMacro;
+  float grime = uGrime * (1.0 - smoothstep(0.0, 0.10 + 0.55 * n2.r, h)) * vert; grime += uGrime * 0.45 * smoothstep(0.5, 0.8, n1.g) * (1.0 - vert); alb *= mix(vec3(1.0), vec3(0.48, 0.45, 0.40), clamp(grime, 0.0, 1.0));
+  float st = texture(tNoise, vec2(w2.x * 0.31, w2.y * 0.010 + n1.r * 0.05)).b, streak = uStreak * vert * smoothstep(0.62, 0.98, st) * (0.35 + 0.65 * n2.g); alb *= mix(vec3(1.0), vec3(0.62, 0.56, 0.47), clamp(streak, 0.0, 1.0));
+  float moss = clamp(uMoss * smoothstep(0.55, 0.74, n1.g * 0.7 + n2.r * 0.45) * (0.35 + 0.65 * max(Ng.y, 0.0) + 0.7 * (1.0 - smoothstep(0.0, 0.7, h))), 0.0, 0.9); alb = mix(alb, vec3(0.048, 0.058, 0.018) * (0.6 + 0.9 * n2.a), moss);
+  rough = mix(rough, 0.95, clamp(grime * 0.6 + moss, 0.0, 1.0));
+  if (uWet > 0.0) { float w = smoothstep(0.50, 0.70, n1.g * 0.55 + texture(tNoise, w2 * 0.13 + 0.7).r * 0.5 + (0.5 - Pk.b) * 0.1) * step(0.75, Ng.y) * uWet, pud = smoothstep(0.55, 0.85, w); alb *= 1.0 - 0.45 * w; rough = mix(rough, 0.22, w * 0.7); rough = mix(rough, 0.03, pud); N = normalize(mix(N, Ng, max(w * 0.4, pud * 0.985))); metal *= 1.0 - pud; }
+#ifdef TILE
+  { vec3 lp = vec3(${BATHS.x}.0 - vWorld.x, vWorld.y - 13.0, ${BATHS.z}.0 - vWorld.z); if (lp.y < 0.02 && lp.x > -21.5 && lp.x < 12.5 && lp.z > -7.5 && lp.z < 5.2) { // the old pool keeps its own tide marks
+    float n = n2.r - 0.5, d = lp.y + 1.16, l1 = exp(-pow((d - 0.03 - n * 0.02) / 0.05, 2.0)), l2 = exp(-pow((d - 0.42 - n * 0.05) / 0.035, 2.0)), slime = smoothstep(0.42 + n * 0.3, -0.10, d);
+    alb = mix(alb, alb * vec3(0.42, 0.44, 0.30) + vec3(0.004, 0.006, 0.001), slime * 0.85); alb = mix(alb, vec3(0.045, 0.045, 0.022), l1 * 0.8 * vert); alb = mix(alb, vec3(0.30, 0.27, 0.20), l2 * 0.45 * vert);
+    float silt = smoothstep(0.0, -0.01, d) * max(Ng.y, 0.0) * smoothstep(0.25, 0.65, n1.r * 0.6 + n2.r * 0.5 + (-1.0 - lp.y) * 0.12); alb = mix(alb, vec3(0.055, 0.048, 0.026) * (0.7 + 0.6 * n2.a), silt * 0.8); } }
+#endif
+  // ---- indirect light
+  vec3 pA, pD, irr; probeFetch(vWorld + Ng * 0.3 + V * min(0.05, viewD * 0.1), pA, pD);
+#ifdef LM
+  vec3 lm = texture(tLM, vUvl).rgb; lm *= lm * 4.0 * texture(tLMc, vUvl).rgb; irr = lm * clamp(probeE(pA, pD, N) / max(probeE(pA, pD, Ng), vec3(1e-4)), 0.4, 1.9);
+#else
+  irr = probeE(pA, pD, N);
+  #ifdef LEAF
+  irr = mix(irr, pA, 0.5);
+  #endif
+#endif
+  irr = stormGrade(irr) * uAmb;
+  // ---- the sea and the rain
+  { float d = vWorld.y - seaAt(vWorld.xz), n = n2.r - 0.5; float damp = smoothstep(0.55 + n * 0.5, 0.05, d); float open = smoothstep(0.30, 0.75, luma(irr) / (0.43 * max(uStorm.z, 0.05))); float rn = uStorm.w * open * (0.35 + 0.65 * max(Ng.y, 0.0));
+    #if !defined(LEAF) && !defined(GUN)
+    float w = max(damp, rn * 0.85); alb *= 1.0 - 0.42 * w * (1.0 - metal); rough = mix(rough, min(rough, 0.24), w * 0.75);
+    float pud = rn * step(0.93, Ng.y) * smoothstep(0.50, 0.62, n1.g * 0.6 + n2.g * 0.45); rough = mix(rough, 0.05, pud); N = normalize(mix(N, Ng, pud * 0.95));
+    #endif
+  }
+  alb = clamp(alb, 0.0, 0.92);
+#ifdef CROWN
+  rough = 0.9;
+#endif
+  { vec3 dn = fwidth(N); rough = sqrt(clamp(rough * rough + min(dot(dn, dn) * 0.35, 0.22), 0.0, 1.0)); }
+  irr *= cav;
+#ifdef ROOFGLASS
+  { float cs = max(0.0, dot(normalize(vec3(0.0, 1.0, 0.0) + Ng * -0.3), uSunDir)); irr = uRoofTau * A.rgb * 3.2 * (vec3(0.33, 0.43, 0.575) * uStorm.z + sunE() * cs * 0.6) * (0.55 + 0.9 * vCol.a) * (0.6 + 0.8 * n2.r); alb = vec3(0.5); rough = 0.25; }
+#endif
+#ifdef EMISSIVE
+  irr = A.rgb * vCol.rgb * EMISSIVE; alb = vec3(0.9);
+#endif
+  o0 = vec4(sqrt(alb), trans > 0.0 ? 0.5 + 0.5 * trans : metal * 0.498); o1 = vec4(encodeN(N) * 0.5 + 0.5, rough, 1.0); o2 = vec4(irr, 1.0);
+#ifdef BLEND
+  o0.a = alpha; o1.a = alpha; o2.a = alpha;
+#endif
+}`;
+
+// depth only
+export const SHADOW_FRAG = /* glsl */`
+precision highp float; in vec3 vWorld; in vec3 vNormal; in vec2 vUv; in vec2 vUvl; in vec4 vCol; in float vAux; uniform sampler2D tAlb; uniform float uScale;
+void main() {
+#ifdef CUTOUT
+  #if defined(ATLAS) || defined(MODEL)
+  if (texture(tAlb, vUv).a < 0.45) discard;
+  #else
+  if (texture(tAlb, vUv / uScale).a < 0.45) discard;
+  #endif
+#endif
+}`;
+
+// old window glass: premultiplied, drawn over the lit picture
+export const GLASS_VERT = /* glsl */`in vec4 iA, iB; out vec3 vW; out vec3 vN; out vec2 vQ; out float vDirt; // iA: position, yaw  iB: w, h, dirt, state
+void main() { float c = cos(iA.w), s = sin(iA.w); vec2 q = position.xy * iB.xy; vec3 p = iA.xyz + vec3(c * q.x, q.y, -s * q.x); vW = p; vN = vec3(s, 0.0, c); vQ = position.xy + 0.5; vDirt = iB.z; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }`;
