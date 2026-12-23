@@ -64,6 +64,12 @@ float shadowSoft(vec3 p, vec3 ng, vec3 L, float rnd) {
 float shadowHand(vec3 eye, vec3 L, float rnd) { if (uShOn < 0.5) return 1.0; vec3 s = (uSh1 * vec4(eye + L * 0.6, 1.0)).xyz; float o = 0.0; for (int i = 0; i < 8; i++) o += step(s.z - 0.05 / uShI1.y, textureLod(tSh1, s.xy + DISK[i] * uShI1.zw * 2.0, 0.0).r); return o / 8.0; }
 `;
 
+// broken cloud passing in front of the sun: soft patches of shade that travel with the wind. uDrift: metres travelled x, z, strength
+export const CLOUDS = /* glsl */`
+uniform vec4 uDrift;
+float cloudSun(vec3 p) { vec2 q = p.xz - uSunDir.xz / max(uSunDir.y, 0.1) * p.y - uDrift.xy; float n = textureLod(tNoise, q * 0.00125, 0.0).r * 0.62 + textureLod(tNoise, q * 0.0041 + 0.37, 0.0).g * 0.30 + textureLod(tNoise, q * 0.013, 0.0).g * 0.08; return 1.0 - uDrift.z * smoothstep(0.50, 0.60, n); }
+`;
+
 export const BRDF = /* glsl */`
 float D_GGX(float NoH, float a) { float a2 = a * a; float d = NoH * NoH * (a2 - 1.0) + 1.0; return a2 / (3.14159265 * d * d); }
 float V_Smith(float NoV, float NoL, float a) { float k = a * 0.5; return 0.25 / ((NoV * (1.0 - k) + k) * (NoL * (1.0 - k) + k)); }

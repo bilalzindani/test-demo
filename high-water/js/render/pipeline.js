@@ -1,7 +1,7 @@
 // One frame:  sun shadows -> G-buffer -> ambient occlusion -> light + sky + haze -> sea, glass, smoke -> sun shafts -> anti-aliasing -> bloom, exposure, film curve
 // In the lit picture alpha carries the distance along the view axis.
 import * as THREE from '../../vendor/three.module.min.js';
-import { COMMON, GROUND, PROBE, SHADOW, BRDF, ENV, ENV_ROWS, ENV_T, AIR, SEA, f } from './glsl.js';
+import { COMMON, GROUND, PROBE, SHADOW, BRDF, ENV, ENV_ROWS, ENV_T, AIR, SEA, f, CLOUDS } from './glsl.js';
 import { SKY_GLSL, SKY } from '../core/sky.js';
 import { CAM } from './sea.js';
 
@@ -29,7 +29,7 @@ void main() { vec4 c = texture(tSrc, vUv); float s = c.r * 1.5, w = 1.5; for (in
 
 export const NL = 10; // moving lights: muzzle flashes, fires, explosions
 const LIGHT = /* glsl */`
-uniform sampler2D t0, t1, t2, tAO, tNoise; uniform highp sampler2D tDepth; uniform vec2 uHalf; uniform float uFrame, uTime, uAO; uniform vec3 uEye; uniform vec4 uLP[${NL}]; uniform vec3 uLC[${NL}]; uniform int uLN;
+uniform sampler2D t0, t1, t2, tAO, tNoise; uniform highp sampler2D tDepth; uniform vec2 uHalf; uniform float uFrame, uTime, uAO, uContact, uVmL; uniform vec3 uEye; uniform vec4 uLP[${NL}]; uniform vec3 uLC[${NL}]; uniform int uLN;
 ${SKY_GLSL}
 ${GROUND}
 ${SEA}
@@ -37,17 +37,29 @@ ${SHADOW}
 ${BRDF}
 ${ENV}
 ${AIR}
+${CLOUDS}
+// the last few centimetres of every shadow, which no shadow map can hold: walk towards the sun through the picture itself.
+// hands and gun live in a depth range of their own; gunW gives back their true distance
+float gunW(float z1) { return 0.071 / max(0.12 / z1 - 0.2072, 1e-3); }
+float contact(vec2 uv, float z, vec3 N, vec3 L, float rnd) {
+  bool fp = z < 0.5; float k = fp ? uVmL : 1.0, z0 = fp ? gunW(z) : z, len = fp ? 0.20 : min(0.09 + z * 0.030, 1.3), th = fp ? 0.045 : 0.05 + z * 0.018, bias = fp ? 0.0035 : 0.006 + z * 0.0028; const int NS = 12; vec3 l = mat3(uView) * L, n = mat3(uView) * N, r = viewRay(uv), p = vec3(r.xy * z0 / k, -z0) + n * bias;
+  for (int i = 0; i < NS; i++) { float t = (float(i) + 0.25 + 0.75 * rnd) / float(NS); vec3 q = p + l * len * t * t; if (q.z > -0.05) break; vec2 u = (vec2(uProj[0][0], uProj[1][1]) * q.xy + uProj[2].xy * q.z) * k / -q.z * 0.5 + 0.5; if (u.x < 0.0 || u.y < 0.0 || u.x > 1.0 || u.y > 1.0) break; float s = -viewPos(u, textureLod(tDepth, u, 0.0).r).z; if (fp != (s < 0.5)) continue; if (fp) s = gunW(s); float e = -q.z - s; if (e > bias && e < th) return smoothstep(0.55, 1.0, t); }
+  return 1.0;
+}
 float caustic(vec2 p, float t) { vec2 q = mod(p * 2.4, 6.2831853) - 250.0, i = q; float c = 1.0; for (int n = 0; n < 4; n++) { float tt = t * (1.0 - 3.5 / float(n + 1)); i = q + vec2(cos(tt - i.x) + sin(tt + i.y), sin(tt - i.y) + cos(tt + i.x)); c += 1.0 / length(vec2(q.x / (sin(i.x + tt) / 0.005), q.y / (cos(i.y + tt) / 0.005))); } c = 1.17 - pow(c / 4.0, 1.4); return pow(abs(c), 8.0); }
 void main() {
   float d = texture(tDepth, vUv).r; vec3 dir = normalize((uCamWorld * vec4(viewRay(vUv), 0.0)).xyz);
-  if (d >= 1.0) { vec3 c = skyRadiance(vec3(dir.x, max(dir.y, 0.0), dir.z)); float mu = dot(dir, uSunDir); c += uSunColor * uStorm.y * (smoothstep(0.99996, 0.999985, mu) * 500.0 + pow(max(mu, 0.0), 1500.0) * 3.0); float hz = exp(-max(dir.y, 0.0) * mix(26.0, 9.0, uStorm.x)); c = mix(c, fogCol(dir), hz * mix(0.55, 0.92, uStorm.x)); outColor = vec4(c, ${f(FAR_Z)}); return; }
+  if (d >= 1.0) { vec3 c = skyRadiance(vec3(dir.x, max(dir.y, 0.0), dir.z)); float mu = dot(dir, uSunDir); c += uSunColor * uStorm.y * cloudSun(uEye) * (smoothstep(0.99996, 0.999985, mu) * 500.0 + pow(max(mu, 0.0), 1500.0) * 3.0); float hz = exp(-max(dir.y, 0.0) * mix(26.0, 9.0, uStorm.x)); c = mix(c, fogCol(dir), hz * mix(0.55, 0.92, uStorm.x)); outColor = vec4(c, ${f(FAR_Z)}); return; }
   float z = -viewPos(vUv, d).z; vec3 W = worldZ(vUv, z), V = normalize(uEye - W); float dist = length(uEye - W); vec4 a0 = texture(t0, vUv), a1 = texture(t1, vUv); vec3 alb = a0.rgb * a0.rgb, irr = texture(t2, vUv).rgb, N = decodeN(a1.xy * 2.0 - 1.0); float rough = a1.z, leaf = a0.a > 0.499 ? (a0.a - 0.5) * 2.0 : 0.0, metal = a0.a > 0.499 ? 0.0 : a0.a * 2.0;
   float ws = 0.0, ao = 0.0; for (int y = 0; y <= 1; y++) for (int x = 0; x <= 1; x++) { vec4 q = texture(tAO, vUv + (vec2(x, y) - 0.5) * uHalf); float w = exp(-abs(q.g - z) / (0.03 + z * 0.02)) + 1e-4; ao += q.r * w; ws += w; } ao = mix(1.0, pow(ao / ws, 1.3), uAO);
-  vec3 f0 = mix(vec3(leaf > 0.0 ? 0.022 : 0.04), alb, metal), dif = alb * (1.0 - metal); float NoV = max(dot(N, V), 1e-3), al = max(rough * rough, 0.002), rnd = ign(gl_FragCoord.xy, uFrame); vec3 L = uSunDir, sun = sunE(); float NoL = dot(N, L);
+  vec3 f0 = mix(vec3(leaf > 0.0 ? 0.022 : 0.04), alb, metal), dif = alb * (1.0 - metal); float NoV = max(dot(N, V), 1e-3), al = max(rough * rough, 0.002), rnd = ign(gl_FragCoord.xy, uFrame); vec3 L = uSunDir, sun = sunE() * cloudSun(W); float NoL = dot(N, L); bool skin = a1.a > 0.2 && a1.a < 0.5, cloth = a1.a > 0.5 && a1.a < 0.8;
   vec3 aoc = max(vec3(ao), ((ao * (2.0404 * alb - 0.3324) + (-4.7951 * alb + 0.6417)) * ao + (2.7552 * alb + 0.6903)) * ao); vec3 col = dif * irr * aoc;
-  float sh = 0.0; if (NoL > 0.0 || leaf > 0.0) sh = z < 0.5 ? shadowHand(uEye, L, rnd) : shadowSoft(W, leaf > 0.0 ? N * sign(NoL + 0.001) : N, L, rnd);
+  if (cloth) col += irr * (alb * 0.5 + 0.02) * pow(1.0 - NoV, 3.0) * ao * 0.8; /* fuzz */
+  float sh = 0.0; if (NoL > (skin ? -0.3 : 0.0) || leaf > 0.0) { sh = z < 0.5 ? shadowHand(uEye, L, rnd) : shadowSoft(W, leaf > 0.0 || NoL < 0.0 ? N * sign(NoL + 0.001) : N, L, rnd); if (uContact > 0.5 && sh > 0.0 && z < 45.0) sh *= mix(contact(vUv, z, leaf > 0.0 ? N * 0.2 : N, L, rnd), 1.0, smoothstep(28.0, 45.0, z)); }
   if (sh > 0.0) { vec3 E = sun * sh * mix(1.0, ao, 0.18); float under = seaAt(W.xz) - W.y; if (under > 0.0) E *= exp(-under * vec3(1.9, 0.8, 0.9)) * (0.4 + 2.2 * caustic(W.xz + L.xz * under, uTime * 0.5) * smoothstep(0.0, 0.25, under) + 0.5 * (1.0 - smoothstep(0.0, 0.25, under)));
     if (leaf > 0.0) { float back = max(-NoL, 0.0) * 0.8 + 0.18; col += E * (dif * max(NoL * 0.75 + 0.18, 0.0) + dif * vec3(1.25, 1.2, 0.5) * back * leaf * (0.6 + 1.6 * pow(max(dot(-V, L), 0.0), 3.0))); if (NoL > 0.0) col += E * min(lightSpec(N, V, L, max(al, 0.2), f0), vec3(0.2)) * NoL; }
+    else if (skin) { // light goes in, wanders and comes out redder: soft edges to every shadow
+      vec3 w = vec3(0.30, 0.12, 0.07), dl = clamp((NoL + w) / (1.0 + w), 0.0, 1.0); dl *= mix(dl, vec3(1.0), 0.55); vec3 E1 = E / sh * pow(vec3(sh), vec3(0.62, 0.92, 1.0)); col += E1 * dif * dl; if (NoL > 0.0) col += E * NoL * (0.62 * lightSpec(N, V, L, max(al, 0.02), vec3(0.028)) + 0.38 * lightSpec(N, V, L, max(al * 0.42, 0.012), vec3(0.028))); }
     else col += E * NoL * (dif + lightSpec(N, V, L, max(sqrt(al * al + 0.00008), 0.004), f0)); }
   // sky and surroundings mirrored in the surface, dimmed where little light arrives
   { vec3 R = reflect(-V, N), F = envBRDF(f0, rough, NoV); float li = luma(irr), le = 0.43 * max(uStorm.z, 0.03), occ = clamp(li / le, 0.0, 1.6), so = clamp(pow(NoV + ao, exp2(-16.0 * rough - 1.0)) - 1.0 + ao, 0.0, 1.0); vec3 up = envLook(normalize(vec3(R.x, max(R.y, 0.02), R.z)), rough), dn = irr * 0.45; vec3 env = mix(up, dn, smoothstep(0.08, -0.25, R.y)); env = mix(irr * 0.8, env, smoothstep(0.22, 0.85, occ)); col += env * F * so * min(occ, 1.0) * clamp(1.0 + 1.4 * dot(R, N), 0.0, 1.0); }
@@ -61,9 +73,10 @@ const VOL = /* glsl */`
 uniform sampler2D tLit, tNoise; uniform float uFrame, uTime; uniform vec3 uEye;
 ${SKY_GLSL}
 ${SHADOW}
+${CLOUDS}
 float hg(float c, float g) { float g2 = g * g; return (1.0 - g2) / (12.566 * pow(1.0 + g2 - 2.0 * g * c, 1.5)); }
 void main() { float z = abs(textureLod(tLit, vUv, 0.0).a); vec3 r = worldZ(vUv, min(z, 260.0)) - uEye; float L = length(r); vec3 d = r / L; L = min(L, 220.0); const int NS = 14; float j = ign(gl_FragCoord.xy, uFrame), acc = 0.0, pt = 0.0; float ph = mix(hg(dot(d, uSunDir), 0.70), 0.05, 0.25);
-  for (int i = 0; i < NS; i++) { float t = (float(i) + j) / float(NS); t = t * t * L; vec3 p = uEye + d * t; float n = texture(tNoise, p.xz * 0.013 + vec2(uTime * 0.012, 0.0) + p.y * 0.02).r; acc += shadowStatic(p) * (0.5 + n) * exp(-max(p.y, 0.0) * 0.045) * (t - pt); pt = t; } outColor = vec4(vec3(acc * ph), z); }`;
+  for (int i = 0; i < NS; i++) { float t = (float(i) + j) / float(NS); t = t * t * L; vec3 p = uEye + d * t; float n = texture(tNoise, p.xz * 0.013 + vec2(uTime * 0.012, 0.0) + p.y * 0.02).r; acc += shadowStatic(p) * (0.5 + n) * exp(-max(p.y, 0.0) * 0.045) * (t - pt); pt = t; } outColor = vec4(vec3(acc * ph * cloudSun(uEye)), z); }`;
 const FOG = /* glsl */`uniform sampler2D tLit, tVol; uniform vec2 uHalf; uniform float uK;
 ${SKY_GLSL}
 void main() { vec4 c = textureLod(tLit, vUv, 0.0); float sg = sign(c.a); c.a = abs(c.a); float v = 0.0, ws = 0.0; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec4 a = texture(tVol, vUv + vec2(x, y) * uHalf); float w = exp(-abs(min(a.a, 400.0) - min(c.a, 400.0)) / (0.2 + min(c.a, 400.0) * 0.08)) * (x == 0 && y == 0 ? 2.0 : 1.0) + 1e-4; v += a.r * w; ws += w; } outColor = vec4(c.rgb + (c.a < 0.5 ? 0.0 : uK) * v / ws * sunE(), c.a * sg); }`;
@@ -119,10 +132,10 @@ const v2 = () => new THREE.Vector2(), depthTex = (w, h, type = THREE.UnsignedInt
 export class Pipeline {
   constructor(renderer, U, scenes) {
     this.r = renderer; this.U = U; this.sc = scenes; renderer.autoClear = false; renderer.info.autoReset = false; this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); this.quad.frustumCulled = false; this.fs = new THREE.Scene(); this.fs.add(this.quad); this.frame = 0; this.time = 0;
-    this.s = { ev: 0.24, mb: 0.6, ao: 1, shafts: 1, ssr: 1, sharp: 0.55, bloom: 0.045, grain: 0.8, taa: 1, debug: 0, sh0: 2048, sh1: 2048 }; this.fxs = { hurt: 0, scope: 0, aim: 0, drown: 0 }; this.prevVP = new THREE.Matrix4(); this.curVP = new THREE.Matrix4(); this.reset = this.resetExpo = true;
+    this.s = { ev: 0.24, mb: 0.6, ao: 1, contact: 1, shafts: 1, ssr: 1, sharp: 0.55, bloom: 0.045, grain: 0.8, taa: 1, debug: 0, sh0: 2048, sh1: 2048 }; this.fxs = { hurt: 0, scope: 0, aim: 0, drown: 0 }; this.prevVP = new THREE.Matrix4(); this.curVP = new THREE.Matrix4(); this.reset = this.resetExpo = true;
     const C = this.camU = val({ uInvProj: new THREE.Matrix4(), uCamWorld: new THREE.Matrix4(), uView: new THREE.Matrix4(), uProj: new THREE.Matrix4() }), mk = (src, u) => pass(src, { ...U, ...C, ...val(u) });
     this.fwdU = val({ tLit: null, tZ: null, uRes: v2(), uSSR: 1 });
-    this.mAO = mk(GTAO, { tDepth: null, tN: null, uRadius: 0.9, uRes: v2() }); this.mAOB = mk(AOBLUR, { tSrc: null, uTexel: v2() }); this.mLight = mk(LIGHT, { t0: null, t1: null, t2: null, tDepth: null, tAO: null, uHalf: v2(), uAO: 1 }); this.mDebug = mk(DEBUG, { t0: null, t1: null, t2: null, tAO: null, uMode: 0 });
+    this.mAO = mk(GTAO, { tDepth: null, tN: null, uRadius: 0.9, uRes: v2() }); this.mAOB = mk(AOBLUR, { tSrc: null, uTexel: v2() }); this.mLight = mk(LIGHT, { t0: null, t1: null, t2: null, tDepth: null, tAO: null, uHalf: v2(), uAO: 1, uContact: 1 }); this.mDebug = mk(DEBUG, { t0: null, t1: null, t2: null, tAO: null, uMode: 0 });
     this.mVol = mk(VOL, { tLit: null }); this.mFog = mk(FOG, { tLit: null, tVol: null, uHalf: v2(), uK: 0.012 }); this.mTAA = mk(TAA, { tCur: null, tHist: null, uPrevVP: this.prevVP, uCurVP: this.curVP, uTexel: v2(), uReset: 1, uFeedback: 0.91 }); this.mDown = mk(DOWN, { tSrc: null, uTexel: v2(), uFirst: 0 }); this.mUp = mk(UP, { tSrc: null, tPrev: null, uTexel: v2(), uMix: 0.6 }); this.mLum = mk(LUM, { tSrc: null }); this.mAdapt = mk(ADAPT, { tLum: null, tPrev: null, uDt: 0.016, uLod: 0, uReset: 1 }); this.mCopy = mk(COPY, { tSrc: null });
     this.mFinal = mk(FINAL, { tHDR: null, tBloom: null, tExpo: null, tZ: null, uPrevVP: this.prevVP, uCurVP: this.curVP, uRes: v2(), uEV: 0, uMB: 1, uSharp: 0.5, uBloomI: 0.05, uGrain: 1, uHurt: 0, uScope: 0, uAim: 0, uDrown: 0, uSunS: new THREE.Vector3(), uSunVis: 0 });
     this.lumRT = rt(128, 128, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); const ex = () => rt(1, 1, { type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); this.expo = [ex(), ex()]; this.expoI = 0; const hal = (i, b) => { let q = 1, r = 0; while (i > 0) { q /= b; r += q * (i % b); i = Math.floor(i / b); } return r; }; this.halton = []; for (let i = 1; i <= 16; i++) this.halton.push([hal(i, 2) - 0.5, hal(i, 3) - 0.5]); this.size = v2(); this.planes = new THREE.Frustum();
@@ -165,7 +178,7 @@ export class Pipeline {
     r.setRenderTarget(this.gbuf); r.clear(true, true, false); r.render(this.sc.main, camera); const depth = this.gbuf.depthTexture, tx = this.gbuf.textures, hw = this.ao.width, hh = this.ao.height;
     if (S.ao) { this.set(this.mAO, { tDepth: depth, tN: tx[1], uRes: [hw, hh] }); this.draw(this.mAO, this.ao2); this.set(this.mAOB, { tSrc: this.ao2.texture, uTexel: [1 / hw, 1 / hh] }); this.draw(this.mAOB, this.ao); } else { r.setRenderTarget(this.ao); r.setClearColor(0xffffff, 1); r.clear(); r.setClearColor(0, 0); }
     if (S.debug) { this.set(this.mDebug, { t0: tx[0], t1: tx[1], t2: tx[2], tAO: this.ao.texture, uMode: S.debug }); this.draw(this.mDebug, null); return; }
-    this.set(this.mLight, { t0: tx[0], t1: tx[1], t2: tx[2], tDepth: depth, tAO: this.ao.texture, uHalf: [1 / hw, 1 / hh], uAO: S.ao }); this.draw(this.mLight, this.litA);
+    this.set(this.mLight, { t0: tx[0], t1: tx[1], t2: tx[2], tDepth: depth, tAO: this.ao.texture, uHalf: [1 / hw, 1 / hh], uAO: S.ao, uContact: S.contact }); this.draw(this.mLight, this.litA);
     // water, glass, smoke
     this.set(this.mCopy, { tSrc: this.litA.texture }); this.draw(this.mCopy, this.fwd); this.fwdU.tLit.value = this.litA.texture; this.fwdU.uRes.value.set(W, H); this.fwdU.uSSR.value = S.ssr; r.setRenderTarget(this.fwd); r.render(this.sc.sea, camera); r.render(this.sc.fwd, camera); let lit = this.litB;
     if (S.shafts && U.uStorm.value.y > 0.05) { this.set(this.mVol, { tLit: lit.texture }); this.draw(this.mVol, this.vol); this.set(this.mFog, { tLit: lit.texture, tVol: this.vol.texture, uHalf: [1 / this.vol.width, 1 / this.vol.height] }); this.draw(this.mFog, this.litA); lit = this.litA; }

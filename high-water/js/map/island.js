@@ -138,8 +138,8 @@ export function paintGround(T) {
     { const q = Math.hypot(x + 58, (z + 196) * 1.12); if (q < 50 && y < 24 && sl < 0.9) { a = 3; b = 7; m = smoothstep(-0.2, 0.3, n + n2 * 0.6); } }
     const p = k * 4; S[p + 2] = a | (b << 4); S[p + 3] = Math.round(clamp(m) * 255);
     // how much grass grows: 0 none .. 255 thick
-    const cover = (l) => ({ 0: 1, 11: 0.95, 2: 0.35, 3: 0.12, 1: 0.45 })[l] ?? 0;
-    let g = cover(a) * (1 - m) + cover(b) * m; g *= 1 - S[p + 1] / 255; if (G[k]) g = 0; g *= smoothstep(0.95, 0.6, sl) * smoothstep(1.7, 2.9, y + n2 * 0.5) * (1 - 0.6 * wood); G[k] = Math.round(clamp(g * (0.62 + 0.5 * smoothstep(-0.35, 0.35, n))) * 255);
+    const cover = (l) => ({ 0: 1, 11: 0.95, 2: 0.62, 3: 0.12, 1: 0.45 })[l] ?? 0;
+    let g = cover(a) * (1 - m) + cover(b) * m; g *= 1 - S[p + 1] / 255; if (G[k]) g = 0; g *= smoothstep(0.95, 0.6, sl) * smoothstep(1.7, 2.9, y + n2 * 0.5) * (1 - 0.38 * wood); G[k] = Math.round(clamp(g * (0.62 + 0.5 * smoothstep(-0.35, 0.35, n))) * 255);
   }
 }
 // woods: soft-edged ellipses  x, z, rx, rz

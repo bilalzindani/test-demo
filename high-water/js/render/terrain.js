@@ -53,8 +53,10 @@ void main() {
   float h00 = hAt(i), h10 = hAt(i + ivec2(1, 0)), h01 = hAt(i + ivec2(0, 1)), h11 = hAt(i + ivec2(1, 1)), hm0 = hAt(i + ivec2(-1, 0)), hm1 = hAt(i + ivec2(-1, 1)), h20 = hAt(i + ivec2(2, 0)), h21 = hAt(i + ivec2(2, 1)), h0m = hAt(i + ivec2(0, -1)), h1m = hAt(i + ivec2(1, -1)), h02 = hAt(i + ivec2(0, 2)), h12 = hAt(i + ivec2(1, 2));
   vec2 g00 = vec2(h10 - hm0, h01 - h0m), g10 = vec2(h20 - h00, h11 - h1m), g01 = vec2(h11 - hm1, h02 - h00), g11 = vec2(h21 - h01, h12 - h10); vec2 g = mix(mix(g00, g10, t.x), mix(g01, g11, t.x), t.y) * 0.5; vec3 Ng = normalize(vec3(-g.x, 1.0, -g.y));
   float rnd = ign(gl_FragCoord.xy, uFrame); Gnd G = groundAt(P, Ng, dist, rnd); vec4 n1 = texture(tNoise, P.xz * 0.021), n2 = texture(tNoise, P.xz * 0.13 + 0.3), geo = texture(tGeo, geoUV(P.xz));
-  G.alb *= 0.72 + 0.56 * n1.r; float gr = geo.y, far = smoothstep(uGrassR * 0.55, uGrassR * 1.15, dist); vec3 sw = swardCol(P.xz, n1, n2); float cover = clamp(gr * 1.35, 0.0, 1.0);
-  G.alb = mix(G.alb, sw * (0.8 + 0.5 * G.h), cover * mix(0.55, 0.88, far)); G.n = normalize(mix(G.n, Ng, cover * 0.4)); float cav = mix(1.0, 0.45 + 0.55 * G.h, 0.75) * (1.0 - 0.38 * cover * (1.0 - far)); G.rough = mix(G.rough, 0.96, cover * 0.7);
+  G.alb *= 0.72 + 0.56 * n1.r; float gr = geo.y, far = smoothstep(uGrassR * 0.55, uGrassR * 1.15, dist); vec3 sw = swardCol(P.xz, n1, n2); float cover = clamp(gr * 1.35, 0.0, 1.0), tuss = 1.0;
+  { vec4 f1 = texture(tNoise, P.xz * 0.47), f2 = texture(tNoise, P.xz * 1.73 + 0.2); float e = 0.35, k1 = f1.g * 0.6 + f2.g * 0.4, kx = texture(tNoise, (P.xz + vec2(e, 0.0)) * 0.47).g * 0.6 + texture(tNoise, (P.xz + vec2(e, 0.0)) * 1.73 + 0.2).g * 0.4, kz = texture(tNoise, (P.xz + vec2(0.0, e)) * 0.47).g * 0.6 + texture(tNoise, (P.xz + vec2(0.0, e)) * 1.73 + 0.2).g * 0.4;
+    float mid = smoothstep(9.0, 30.0, dist) * cover; sw *= mix(1.0, 0.42 + 1.16 * smoothstep(0.24, 0.74, k1), 0.35 + 0.65 * mid); G.n = normalize(G.n + vec3(k1 - kx, 0.0, k1 - kz) * 2.6 * mid); tuss = mix(1.0, 0.62 + 0.55 * k1, mid); }
+  G.alb = mix(G.alb, sw * (0.8 + 0.5 * G.h), cover * mix(mix(0.30, 0.62, smoothstep(3.0, 12.0, dist)), 0.90, far)); G.alb *= 1.0 - 0.38 * cover * (1.0 - smoothstep(4.0, 14.0, dist)); // between the stems it is dark G.n = normalize(mix(G.n, Ng, cover * 0.25)); float cav = tuss * mix(1.0, 0.45 + 0.55 * G.h, 0.75) * (1.0 - 0.38 * cover * (1.0 - far)); G.rough = mix(G.rough, 0.96, cover * 0.7);
   vec3 lm = texture(tTLM, geoUV(P.xz)).rgb; vec3 irr = lm * (0.72 + 0.28 * clamp(dot(G.n, Ng) * 1.2 - 0.2 + (G.n.y - Ng.y) * 0.8, 0.0, 1.3)); irr = stormGrade(irr) * uAmb;
   { float d = P.y - seaAt(P.xz), n = n2.r - 0.5, damp = smoothstep(0.7 + n * 0.6, 0.05, d), rn = uStorm.w * smoothstep(0.3, 0.75, luma(irr) / (0.43 * max(uStorm.z, 0.05))), w = max(damp, rn * 0.8); G.alb *= 1.0 - 0.45 * w; G.rough = mix(G.rough, 0.30 + 0.3 * G.h, w * 0.7); float pud = max(rn, damp * 0.6) * smoothstep(0.52, 0.66, n1.b * 0.35 + n2.g * 0.5 + (0.5 - G.h) * 0.9) * smoothstep(0.93, 0.985, Ng.y) * (1.0 - cover); G.rough = mix(G.rough, 0.06, pud); G.n = normalize(mix(G.n, Ng, pud * 0.94)); G.alb *= 1.0 - 0.35 * pud; }
   o0 = vec4(sqrt(clamp(G.alb, 0.0, 0.9)), 0.0); o1 = vec4(encodeN(G.n) * 0.5 + 0.5, G.rough, 1.0); o2 = vec4(irr * cav, 1.0);
@@ -79,20 +81,20 @@ export class TerrainView {
 
 // ---- grass: tufts of curved blades that wrap round the player, placed and bent on the graphics card
 const GRASS_VERT = /* glsl */`
-in vec4 iP; uniform vec3 uEye; uniform float uTime, uSize, uFrame, uFadeIn, uFadeOut, uWidth; uniform vec4 uWind; uniform sampler2D tNoise, tTLM; uniform vec4 uPush[6]; out vec3 vN; out vec3 vCol; out vec3 vIrr; out float vT;
+in vec4 iP; uniform vec3 uEye; uniform float uTime, uSize, uFrame, uFadeIn, uFadeOut, uWidth; uniform vec4 uWind, uDrift; uniform sampler2D tNoise, tTLM; uniform vec4 uPush[6]; out vec3 vN; out vec3 vCol; out vec3 vIrr; out float vT;
 ${GROUND}
 ${SEA}
 void main() {
   vec2 o = (iP.xy - 0.5) * uSize; vec2 xz = o + floor((uEye.xz - o) / uSize + 0.5) * uSize; float dist = distance(xz, uEye.xz); vec4 geo = textureLod(tGeo, geoUV(xz), 0.0); float dens = geo.y; vec4 n1 = textureLod(tNoise, xz * 0.021, 0.0), n2 = textureLod(tNoise, xz * 0.13 + 0.3, 0.0);
   float keep = smoothstep(uFadeOut, uFadeOut * 0.72, dist) * smoothstep(uFadeIn * 0.72, uFadeIn, dist + 0.01); float y = groundH(xz);
   if (iP.z > dens * keep || y < seaAt(xz) - 0.35 || max(abs(xz.x), abs(xz.y)) > 316.0) { gl_Position = vec4(0.0, 0.0, 2.0, 1.0); return; }
-  float t = position.y, sd = fract(iP.w * 91.7 + position.z * 7.7), a = 6.2831853 * fract(iP.w * 13.13 + position.z * 0.381966), tall = (0.13 + 0.42 * n2.g * n2.g + 0.30 * smoothstep(0.52, 0.75, n1.g)) * (0.55 + 0.75 * sd) * (0.55 + 0.6 * dens) * (0.75 + 0.25 * keep);
+  float t = position.y, sd = fract(iP.w * 91.7 + position.z * 7.7), a = 6.2831853 * fract(iP.w * 13.13 + position.z * 0.381966), tus = textureLod(tNoise, xz * 0.61 + 0.7, 0.0).g, tall = (0.10 + 0.40 * n2.g * n2.g + 0.30 * smoothstep(0.52, 0.75, n1.g)) * (0.40 + 0.95 * sd) * (0.55 + 0.6 * dens) * (0.75 + 0.25 * keep) * (0.55 + 0.95 * smoothstep(0.30, 0.68, tus)); bool stalk = position.z < 0.5 && fract(iP.w * 57.3) < 0.20 && n1.g > 0.40; if (stalk) tall = tall * 1.25 + 0.17;
   vec2 dir = vec2(cos(a), sin(a)), side = vec2(-dir.y, dir.x); vec2 root = (vec2(fract(sd * 37.1), fract(sd * 71.3)) - 0.5) * 0.24 * uWidth; float lean = 0.18 + 0.75 * fract(sd * 5.7);
-  float gust = 0.45 + 0.55 * sin(uTime * (1.3 + uWind.z * 0.5) - dot(xz, uWind.xy) * 0.28 + n1.r * 9.0) * sin(uTime * 0.47 + xz.y * 0.07) + 0.18 * sin(uTime * 5.3 + sd * 40.0 + xz.x); vec2 bend = dir * lean * tall * 0.55 + uWind.xy * (0.05 + 0.30 * uWind.z) * gust * tall * 1.5;
+  float wave = textureLod(tNoise, (xz - uDrift.xy * 0.8) * 0.0105, 0.0).g, roll = smoothstep(0.36, 0.66, wave); float gust = 0.12 + 1.05 * roll + 0.16 * sin(uTime * (2.1 + 1.6 * sd) + sd * 40.0 + xz.x * 1.3) * (0.4 + roll) + 0.05 * sin(uTime * 7.3 + sd * 90.0); vec2 bend = dir * lean * tall * 0.55 + uWind.xy * (0.05 + 0.30 * uWind.z) * gust * tall * 1.5;
   for (int i = 0; i < 6; i++) { vec2 d = xz - uPush[i].xy; float l = length(d); bend += d / max(l, 0.05) * uPush[i].w * smoothstep(uPush[i].z, 0.0, l) * tall * 1.2; }
-  float w = position.x * 0.0085 * uWidth * (1.0 - 0.80 * t * t) * (0.8 + 0.6 * sd); vec3 p = vec3(xz.x + root.x, y - 0.03, xz.y + root.y) + vec3(bend.x * t * t, tall * t * (1.0 - 0.28 * t * length(bend) / max(tall, 0.05)), bend.y * t * t) + vec3(side.x, 0.0, side.y) * w;
+  float w = position.x * 0.0052 * uWidth * (stalk ? 0.42 + 1.5 * smoothstep(0.62, 0.80, t) * (1.0 - 0.5 * t) : (1.0 - 0.82 * t * t) * (0.75 + 0.6 * sd)); vec3 p = vec3(xz.x + root.x, y - 0.03, xz.y + root.y) + vec3(bend.x * t * t, tall * t * (1.0 - 0.28 * t * length(bend) / max(tall, 0.05)), bend.y * t * t) + vec3(side.x, 0.0, side.y) * w;
   vec3 nb = normalize(vec3(-bend.x * t * 1.2 - side.y * position.x * 0.0, 0.9, -bend.y * t * 1.2) + vec3(dir.x, 0.0, dir.y) * 0.55); vN = nb; vT = t; float dry = smoothstep(0.35, 0.85, n1.g * 0.9 + n2.r * 0.5 - 0.25 + (sd - 0.5) * 0.35);
-  vCol = mix(vec3(0.055, 0.082, 0.018), vec3(0.175, 0.142, 0.052), dry) * (0.75 + 0.5 * n1.r) * (0.55 + 0.75 * t) * (0.85 + 0.3 * fract(sd * 11.0)); vIrr = textureLod(tTLM, geoUV(xz), 0.0).rgb * (0.38 + 0.62 * t); gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
+  vCol = mix(vec3(0.055, 0.082, 0.018), vec3(0.175, 0.142, 0.052), dry) * (0.75 + 0.5 * n1.r) * (0.50 + 0.80 * t) * (0.80 + 0.4 * fract(sd * 11.0)) * (1.0 + 0.30 * (roll - 0.35) * t); if (stalk) vCol = mix(vCol, vec3(0.235, 0.180, 0.090) * (0.7 + 0.5 * fract(sd * 17.0)), smoothstep(0.35, 0.8, t)); vIrr = textureLod(tTLM, geoUV(xz), 0.0).rgb * (0.38 + 0.62 * t); gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
 }`;
 const GRASS_FRAG = /* glsl */`
 precision highp float; layout(location = 0) out vec4 o0; layout(location = 1) out vec4 o1; layout(location = 2) out vec4 o2; in vec3 vN; in vec3 vCol; in vec3 vIrr; in float vT; uniform float uAmb;
@@ -103,11 +105,16 @@ export class Grass {
   constructor(shared, scene) {
     this.rings = []; const mk = (count, blades, seg, size, fin, fout, width) => {
       const P = [], I = []; for (let b = 0; b < blades; b++) { const o = P.length / 3; for (let k = 0; k <= seg; k++) { const t = k / seg; if (k === seg) P.push(0, 1, b); else P.push(-1, t, b, 1, t, b); } for (let k = 0; k < seg; k++) { const a = o + 2 * k; if (k === seg - 1) I.push(a, a + 1, a + 2); else I.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); } }
-      const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); g.setIndex(I); const r = new Rng(31 + count), A = new Float32Array(count * 4); for (let i = 0; i < count; i++) A.set([r.next(), r.next(), r.next(), r.next()], 4 * i); g.setAttribute('iP', new THREE.InstancedBufferAttribute(A, 4)); g.instanceCount = count;
-      const mat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: GRASS_VERT, fragmentShader: GRASS_FRAG, side: THREE.DoubleSide, uniforms: { ...shared, uSize: { value: size }, uFadeIn: { value: fin }, uFadeOut: { value: fout }, uWidth: { value: width } } }); const m = still(new THREE.Mesh(g, mat)); m.renderOrder = 0.4; scene.add(m); this.rings.push({ m, g, count }); };
-    mk(15000, 6, 4, 26, 0.001, 13, 1.0); mk(26000, 4, 2, 72, 11, 36, 2.1); mk(24000, 3, 1, 150, 33, 75, 4.2);
+      // the tufts are kept in squares, so that those out of sight cost nothing
+      const pos = new THREE.BufferAttribute(new Float32Array(P), 3), ix = new THREE.BufferAttribute(new Uint16Array(I), 1), r = new Rng(31 + count), C = 9, cell = Array.from({ length: C * C }, () => []); for (let i = 0; i < count; i++) { const q = [r.next(), r.next(), r.next(), r.next()]; cell[Math.floor(q[1] * C) * C + Math.floor(q[0] * C)].push(...q); }
+      const mat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: GRASS_VERT, fragmentShader: GRASS_FRAG, side: THREE.DoubleSide, uniforms: { ...shared, uSize: { value: size }, uFadeIn: { value: fin }, uFadeOut: { value: fout }, uWidth: { value: width } } });
+      const cells = cell.map((A, c) => { const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', pos); g.setIndex(ix); g.setAttribute('iP', new THREE.InstancedBufferAttribute(new Float32Array(A), 4)); g.instanceCount = A.length / 4; const m = still(new THREE.Mesh(g, mat)); m.renderOrder = 0.4; scene.add(m); return { m, g, n: A.length / 4, x: ((c % C + 0.5) / C - 0.5) * size, z: ((Math.floor(c / C) + 0.5) / C - 0.5) * size }; }); this.rings.push({ cells, size, fin, fout, r: size / C + 0.9, on: true }); };
+    mk(30000, 7, 4, 17, 0.001, 8.5, 1.0); mk(44000, 5, 2, 52, 6.5, 26, 1.9); mk(38000, 4, 1, 156, 22, 78, 5.0);
   }
-  set(k) { this.rings.forEach((r, i) => { r.g.instanceCount = Math.floor(r.count * k); r.m.visible = k > 0.01 && (k > 0.3 || i < 2); }); }
+  set(k) { this.rings.forEach((r, i) => { r.on = k > 0.01 && (k > 0.3 || i < 2); for (const c of r.cells) c.g.instanceCount = Math.floor(c.n * k); }); }
+  cull(fr, eye, T) {
+    const s = this._s ||= new THREE.Sphere(); for (const R of this.rings) for (const c of R.cells) { let see = false; if (R.on) { const S = R.size, x0 = c.x + Math.floor((eye.x - c.x) / S + 0.5) * S, z0 = c.z + Math.floor((eye.z - c.z) / S + 0.5) * S; for (let k = 0; k < 9 && !see; k++) { const x = x0 + (k % 3 - 1) * S, z = z0 + (Math.floor(k / 3) - 1) * S, d = Math.hypot(x - eye.x, z - eye.z); if (d > R.fout + R.r || d + R.r < R.fin * 0.7 || Math.abs(x) > 318 || Math.abs(z) > 318) continue; s.center.set(x, T.height(x, z) + 0.2, z); see = true; for (let p = 0; p < 6; p++) if (fr[p].distanceToPoint(s.center) < -R.r) { see = false; break; } } } c.m.visible = see; }
+  }
 }
 
 // ferns, nettles, tall grass, flowers: scattered by a fixed rule in 8 m squares, only near the player

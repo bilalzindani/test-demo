@@ -78,6 +78,9 @@ uniform sampler2D tAlb2, tNrm2; uniform vec4 uLayer; uniform vec3 uLayerTint;
 #ifdef TILE
 uniform vec4 uTile, uTileB; uniform vec3 uTileC1, uTileC2, uTileC3, uGrout; uniform vec4 uAccent;
 #endif
+#ifdef SKIN
+uniform vec4 uSkin[3];
+#endif
 uniform float uScale; uniform vec3 uTint; uniform float uRough, uMetal, uGrime, uMoss, uStreak, uMacro, uWet, uPom, uNrmK, uFrame, uRoofTau, uAmb; uniform vec3 uEye;
 ${SKY_GLSL}
 ${COMMON}
@@ -130,12 +133,20 @@ void main() {
 #endif
   vec3 alb = A.rgb * uTint * vCol.rgb; vec2 tn = (Pk.rg * 2.0 - 1.0) * uNrmK; float rough = clamp(Pk.b * uRough, 0.04, 1.0), metal = uMetal, trans = 0.0;
 #ifdef MODEL
+  float kind = 1.0;
+#endif
+ 
+#ifdef MODEL
   tn.y = -tn.y; metal = max(0.0, Pk.a * 2.0 - 1.0);
   #ifdef SKIN
   alb = mix(mix(vec3(luma(alb)), alb, 0.7) * 0.62, alb, smoothstep(0.16, 0.30, Pk.b)); // eyes sit in the shade of their lids
+  { bool sk = false; for (int i = 0; i < 3; i++) sk = sk || all(greaterThan(vUv, uSkin[i].xy)) && all(lessThan(vUv, uSkin[i].zw)); float near = 1.0 - smoothstep(1.2, 5.0, viewD); vec4 m1 = texture(tNoise, vUv * 5.0), m2 = texture(tNoise, vUv * 19.0), m3 = texture(tNoise, vUv * 61.0);
+    if (sk) { // blood under it, pores in it, a day's dirt on it
+      kind = 0.3333; float dirt = smoothstep(0.42, 0.80, m1.g * 0.65 + m1.r * 0.35 + (m2.g - 0.5) * 0.25); alb = mix(alb, alb * vec3(1.10, 0.84, 0.76), smoothstep(0.40, 0.66, m1.r) * 0.5); alb *= mix(vec3(0.90, 0.86, 0.80), vec3(1.0), m2.r) * 0.92; alb = mix(alb, alb * vec3(0.62, 0.54, 0.47), dirt * 0.60); tn += ((m3.rg - 0.5) * 0.55 + (m2.rg - 0.5) * 0.28) * near; rough = clamp(0.50 + (m2.r - 0.5) * 0.30 + dirt * 0.2, 0.3, 0.8); }
+    else if (Pk.b > 0.30) { kind = 0.6667; tn += (m3.rg - 0.5) * 0.40 * near; alb *= 0.88 + 0.24 * m2.g; } }
   #endif
   #ifdef GUN
-  cav *= A.a;
+  cav *= A.a; { vec4 s1 = texture(tNoise, vUv * vec2(3.0, 41.0)), s2 = texture(tNoise, vUv * 23.0), s3 = texture(tNoise, vUv * 4.0); float smear = s3.g * 0.6 + s2.r * 0.4; rough = clamp(rough * (0.72 + 0.55 * smear) + 0.10 * smoothstep(0.62, 0.8, s1.g), 0.05, 1.0); alb *= 0.90 + 0.2 * s2.g; tn += (s2.rg - 0.5) * 0.10; } // oil, fingers and years
   #endif
 #endif
 #ifdef LEAF
@@ -221,7 +232,13 @@ void main() {
 #ifdef EMISSIVE
   irr = A.rgb * vCol.rgb * EMISSIVE; alb = vec3(0.9);
 #endif
-  o0 = vec4(sqrt(alb), trans > 0.0 ? 0.5 + 0.5 * trans : metal * 0.498); o1 = vec4(encodeN(N) * 0.5 + 0.5, rough, 1.0); o2 = vec4(irr, 1.0);
+  o0 = vec4(sqrt(alb), trans > 0.0 ? 0.5 + 0.5 * trans : metal * 0.498); o1 = vec4(encodeN(N) * 0.5 + 0.5, rough,
+#ifdef MODEL
+    kind
+#else
+    1.0
+#endif
+  ); o2 = vec4(irr, 1.0);
 #ifdef BLEND
   o0.a = alpha; o1.a = alpha; o2.a = alpha;
 #endif
