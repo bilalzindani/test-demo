@@ -10,7 +10,7 @@ const D2R = Math.PI / 180, G = 9.81, lerp = (a, b, t) => a + (b - a) * t;
 export const STAGES = [ // seconds to wait, seconds to rise, level reached (m above the sea at the start)
   { wait: 80, rise: 30, to: 3.4 }, { wait: 62, rise: 30, to: 6.8 }, { wait: 56, rise: 28, to: 10.6 }, { wait: 50, rise: 28, to: 14.4 }, { wait: 44, rise: 26, to: 18.2 }, { wait: 38, rise: 26, to: 22.0 }, { wait: 30, rise: 90, to: 38 }];
 const VALUE = { pistol: 1, m1911: 1.2, smg: 3, shotgun: 2.6, akm: 5, l1a1: 5.2, rifle: 4.4 };
-export const PEOPLE = ['keel', 'marl', 'harrow', 'rook', 'sorrel', 'petra', 'tamsin', 'wren'];
+export const PEOPLE = ['keel', 'marl', 'harrow', 'rook', 'sorrel', 'petra', 'tamsin', 'wren', 'dorn', 'calder', 'bram', 'ines'], WOMEN = new Set([5, 6, 7, 11]);
 const NAMES = ['Ansel', 'Brock', 'Cass', 'Dunmore', 'Edda', 'Fitch', 'Greaves', 'Holt', 'Isolde', 'Jory', 'Kestrel', 'Lomax', 'Maude', 'Nye', 'Osric', 'Pike', 'Quill', 'Ravenna', 'Silas', 'Thorne', 'Una', 'Voss', 'Wick', 'Yarrow', 'Zeb', 'Bramwell', 'Corin', 'Hester', 'Lark', 'Merrow', 'Tolland', 'Brannock', 'Ferris', 'Gully', 'Ines', 'Rudd'];
 export const STAND = 1.64, CROUCH = 1.06;
 
@@ -36,7 +36,8 @@ export class Sim {
     { const r = this.rng, L = HILLS.filter(h => h.h > 20); const top = (h, w) => h.h - SETUP * (w[0] * h.x + w[1] * h.z); let h, w; for (let k = 0; k < 60; k++) { h = r.pick(L); const l = Math.hypot(h.x, h.z) || 1, a = Math.atan2(-h.z / l, -h.x / l) + r.f(-0.7, 0.7); w = [Math.cos(a), Math.sin(a)]; if (L.every(o => o === h || top(o, w) < top(h, w) - 0.8)) break; } this.hill = h; this.wind = w; space.sea.wx = w[0]; space.sea.wz = w[1]; space.sea.level = 0; this.tide = { stage: 0, rising: false, left: STAGES[0].wait + 40, level: 0, from: 0, to: 0, next: STAGES[0].to }; }
     this.ship = (() => { const a = this.rng.f(0, 6.283), r = 380, off = this.rng.f(-60, 60), dx = Math.cos(a), dz = Math.sin(a); return { x: -dx * r - dz * off, z: -dz * r + dx * off, y: 175, dx, dz, v: 27, len: 2 * r }; })();
     const names = NAMES.slice(); for (let i = names.length - 1; i > 0; i--) { const j = this.rng.i(0, i);[names[i], names[j]] = [names[j], names[i]]; }
-    this.soldiers = []; for (let i = 0; i <= bots; i++) { const bot = i > 0 || spectate, s = new Soldier(i, bot ? names[i % names.length] : name, bot ? this.rng.i(0, 7) : person); if (bot) s.brain = new Brain(this, s, this.rng.f(0.8, 1.2)); this.soldiers.push(s); } this.player = spectate ? null : this.soldiers[0]; this.alive = this.soldiers.length;
+    const bag = PEOPLE.map((_, i) => i); for (let i = bag.length - 1; i > 0; i--) { const j = this.rng.i(0, i);[bag[i], bag[j]] = [bag[j], bag[i]]; } // everybody turns up before anybody does twice
+    this.soldiers = []; for (let i = 0; i <= bots; i++) { const bot = i > 0 || spectate, s = new Soldier(i, bot ? names[i % names.length] : name, bot ? bag[i % bag.length] : person); if (bot) s.brain = new Brain(this, s, this.rng.f(0.8, 1.2)); this.soldiers.push(s); } this.player = spectate ? null : this.soldiers[0]; this.alive = this.soldiers.length;
     this.spawnLoot(); for (const s of this.soldiers) if (s.brain) s.brain.pickDrop();
   }
   ev(t, o) { this.events.push({ t, ...o }); }
@@ -182,7 +183,7 @@ export class Sim {
 
   hurt(s, dmg, z, by, k, dir = null, dist = 0) {
     if (!s.alive || this.over && s === this.player) return; let m = 1; if (z === 'head') { m = 2.35; if (s.helmet) { const c = GEAR[s.helmet.k].cut; m *= 1 - c; s.helmet.dur -= dmg * 0.6; if (s.helmet.dur <= 0) { s.helmet = null; this.ev('armour', { s, k: 'helmet' }); } } } else if (z === 'chest') { if (s.vest) { m *= 1 - GEAR[s.vest.k].cut; s.vest.dur -= dmg * 0.5; if (s.vest.dur <= 0) { s.vest = null; this.ev('armour', { s, k: 'vest' }); } } } else if (z === 'legs') m = 0.62;
-    const d = Math.min(s.hp, dmg * m); s.hp -= d; if (z !== 'cold') s.hurtT = 0; if (by && by !== s) { by.st.dmg += d; if (z !== 'cold') { by.st.hits++; if (z === 'head') by.st.heads++; s.assist = by; } if (s.brain && by.p && z !== 'cold') s.brain.struck(by); } this.ev('hurt', { s, by, d, z, dir, k }); if (s.hp <= 0.01) this.die(s, by, k, z, dir, dist);
+    const d = Math.min(s.hp, dmg * m); s.hp -= d; if (z !== 'cold') { s.hurtT = 0; s.hit = { z, dir, d, n: (s.hit?.n || 0) + 1 }; } if (by && by !== s) { by.st.dmg += d; if (z !== 'cold') { by.st.hits++; if (z === 'head') by.st.heads++; s.assist = by; } if (s.brain && by.p && z !== 'cold') s.brain.struck(by); } this.ev('hurt', { s, by, d, z, dir, k }); if (s.hp <= 0.01) this.die(s, by, k, z, dir, dist);
   }
   die(s, by, k, z, dir, dist) {
     s.hp = 0; s.alive = false; s.deathT = 0; s.act = null; s.ads = 0; s.dz = z; s.ddir = dir; s.dk = k; s.st.place = this.alive--; s.st.t = this.t; if (by && by !== s) { by.st.kills++; by.st.long = Math.max(by.st.long, dist); } this.ev('kill', { s, by: by && by !== s ? by : null, k, z, dist, left: this.alive });

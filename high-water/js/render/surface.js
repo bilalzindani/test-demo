@@ -14,6 +14,12 @@ export const VERT = /* glsl */`
   #endif
   #ifdef SKIN
     in vec4 bi, bw; uniform highp sampler2D tBones; uniform float uRow;
+    #ifndef CANVAS
+    uniform vec4 uHat; uniform vec3 uHatR; // a helmet, and how much room is in it
+    #endif
+    #ifdef FACE
+    in vec4 k0, k1, k2, k3, k4, k5, k6, k7; uniform float uFaceK[8]; // eight ways a face can move
+    #endif
     mat4 bone(float i) { int x = int(i) * 3, y = int(uRow); vec4 a = texelFetch(tBones, ivec2(x, y), 0), b = texelFetch(tBones, ivec2(x + 1, y), 0), c = texelFetch(tBones, ivec2(x + 2, y), 0); return mat4(a.x, b.x, c.x, 0.0, a.y, b.y, c.y, 0.0, a.z, b.z, c.z, 0.0, a.w, b.w, c.w, 1.0); }
   #endif
 #else
@@ -35,6 +41,12 @@ out vec3 vWorld; out vec3 vNormal; out vec2 vUv; out vec2 vUvl; out vec4 vCol; o
 void main() {
 #ifdef MODEL
   vec3 lp = uBoxMin + position.xyz * uBoxSize;
+  #ifdef FACE
+    { vec4 a = texelFetch(tBones, ivec2(162, int(uRow)), 0), b = texelFetch(tBones, ivec2(163, int(uRow)), 0); lp += k0.xyz * (uFaceK[0] * a.x) + k1.xyz * (uFaceK[1] * a.y) + k2.xyz * (uFaceK[2] * a.z) + k3.xyz * (uFaceK[3] * a.w) + k4.xyz * (uFaceK[4] * b.x) + k5.xyz * (uFaceK[5] * b.y) + k6.xyz * (uFaceK[6] * b.z) + k7.xyz * (uFaceK[7] * b.w); }
+  #endif
+  #if defined(SKIN) && !defined(CANVAS)
+    if (uHat.w > 0.5) { vec3 q = (lp - uHat.xyz) / uHatR; float r = length(q); if (q.y > -0.25 && r > 1.0 && r < 3.0) lp = uHat.xyz + q / mix(r, 1.0, smoothstep(0.0, -0.25, q.y)) * uHatR; }
+  #endif
   #ifdef SKIN
     vec4 w4 = bw / max(dot(bw, vec4(1.0)), 1e-4); mat4 M = bone(bi.x) * w4.x + bone(bi.y) * w4.y + bone(bi.z) * w4.z + bone(bi.w) * w4.w; vec4 tint = uTintI;
   #elif defined(USE_INSTANCING)
@@ -78,9 +90,6 @@ uniform sampler2D tAlb2, tNrm2; uniform vec4 uLayer; uniform vec3 uLayerTint;
 #ifdef TILE
 uniform vec4 uTile, uTileB; uniform vec3 uTileC1, uTileC2, uTileC3, uGrout; uniform vec4 uAccent;
 #endif
-#ifdef SKIN
-uniform vec4 uSkin[3];
-#endif
 uniform float uScale; uniform vec3 uTint; uniform float uRough, uMetal, uGrime, uMoss, uStreak, uMacro, uWet, uPom, uNrmK, uFrame, uRoofTau, uAmb; uniform vec3 uEye;
 ${SKY_GLSL}
 ${COMMON}
@@ -101,7 +110,11 @@ void main() {
 #endif
   vec3 dp1 = dFdx(vWorld), dp2 = dFdy(vWorld); vec2 du1 = dFdx(uvT), du2 = dFdy(uvT);
   vec3 dp2p = cross(dp2, Ng), dp1p = cross(Ng, dp1); vec3 Tg = dp2p * du1.x + dp1p * du2.x, Bg = dp2p * du1.y + dp1p * du2.y;
+#ifdef SKIN
+  float im = 1.0; Tg *= inversesqrt(max(dot(Tg, Tg), 1e-20)); Bg *= inversesqrt(max(dot(Bg, Bg), 1e-20)); // the picture is packed at uneven scales
+#else
   float mm = max(dot(Tg, Tg), dot(Bg, Bg)); float im = mm > 1e-20 ? inversesqrt(mm) : 0.0; Tg *= im; Bg *= im;
+#endif
   
 #ifdef RIGID
   vec2 w2 = wproj(vLoc, vLocN);
@@ -139,15 +152,19 @@ void main() {
 #ifdef MODEL
   tn.y = -tn.y; metal = max(0.0, Pk.a * 2.0 - 1.0);
   #ifdef SKIN
-  alb = mix(mix(vec3(luma(alb)), alb, 0.7) * 0.62, alb, smoothstep(0.16, 0.30, Pk.b)); // eyes sit in the shade of their lids
-  { bool sk = false; for (int i = 0; i < 3; i++) sk = sk || all(greaterThan(vUv, uSkin[i].xy)) && all(lessThan(vUv, uSkin[i].zw)); float near = 1.0 - smoothstep(1.2, 5.0, viewD); vec4 m1 = texture(tNoise, vUv * 5.0), m2 = texture(tNoise, vUv * 19.0), m3 = texture(tNoise, vUv * 61.0);
-    if (sk) { // blood under it, pores in it, a day's dirt on it
-      kind = 0.3333; float dirt = smoothstep(0.42, 0.80, m1.g * 0.65 + m1.r * 0.35 + (m2.g - 0.5) * 0.25); alb = mix(alb, alb * vec3(1.10, 0.84, 0.76), smoothstep(0.40, 0.66, m1.r) * 0.5); alb *= mix(vec3(0.90, 0.86, 0.80), vec3(1.0), m2.r) * 0.92; alb = mix(alb, alb * vec3(0.62, 0.54, 0.47), dirt * 0.60); tn += ((m3.rg - 0.5) * 0.55 + (m2.rg - 0.5) * 0.28) * near; rough = clamp(0.50 + (m2.r - 0.5) * 0.30 + dirt * 0.2, 0.3, 0.8); }
+  { float near = 1.0 - smoothstep(1.2, 5.0, viewD);
 #ifdef CANVAS
-    else { // heavy cotton that has been worn, wetted and dried: creases, faded ridges, dirt where it folds
+    { // heavy cotton that has been worn, wetted and dried: creases, faded ridges, dirt where it folds
       kind = 0.6667; vec4 c1 = texture(tNoise, vUv * 0.33 + 0.21), c2 = texture(tNoise, vUv * 1.15), c3 = texture(tNoise, vUv * 4.3); float fold = c1.g * 0.55 + c2.g * 0.45, soil = smoothstep(0.42, 0.70, c1.r * 0.55 + c2.r * 0.45); alb *= 0.66 + 0.68 * smoothstep(0.25, 0.75, fold); alb = mix(alb, alb * vec3(0.55, 0.50, 0.43), soil * 0.75); alb *= 0.86 + 0.28 * c3.g; tn += ((c2.rg - 0.5) * 1.15 + (c1.rg - 0.5) * 0.7 + (c3.rg - 0.5) * 0.55); cav *= 0.72 + 0.40 * smoothstep(0.28, 0.6, fold); rough = clamp(0.80 + 0.2 * (c2.g - 0.5), 0.0, 1.0); }
 #else
-    else if (Pk.b > 0.30) { kind = 0.6667; tn += (m3.rg - 0.5) * 0.40 * near; alb *= 0.88 + 0.24 * m2.g; }
+    // the picture itself says what each spot is: 0.1 mouth, 0.2 eye, 0.3 hair, 0.4 skin, 0.5 cloth and up to 1 metal
+    float what = Pk.a, l0 = luma(A.rgb); vec4 m1 = texture(tNoise, vUv * 5.0), m3 = texture(tNoise, vUv * 47.0), m4 = texture(tNoise, vUv * 131.0);
+    if (what > 0.45) { kind = metal > 0.3 ? 1.0 : 0.6667; tn += ((m4.rg - 0.5) * 0.30 + (m3.rg - 0.5) * 0.22) * near; alb *= 0.90 + 0.20 * m1.g; }
+    else { alb = A.rgb;
+      if (what > 0.25) { float hair = clamp((0.39 - what) / 0.07, 0.0, 1.0); kind = hair > 0.5 ? 0.0 : 0.3333; // pores and a day outdoors on the skin; strands catch the light one by one
+        vec3 sk = alb * mix(vec3(1.0), vec3(0.80, 0.74, 0.68), smoothstep(0.45, 0.80, m1.g * 0.65 + m1.r * 0.35) * 0.45); alb = mix(sk, alb * 0.92, hair); tn += ((m4.rg - 0.5) * 0.34 + (m3.rg - 0.5) * 0.16) * near * (1.0 - hair); rough = clamp(rough + (m3.r - 0.5) * 0.18 * (1.0 - hair) + (l0 - 0.1) * -0.5 * hair, 0.25, 0.85); }
+      else if (what > 0.15) { alb = pow(alb, vec3(1.12)) * 0.86; tn = vec2(0.0); }
+      else alb *= 0.55; }
 #endif
   }
   #endif

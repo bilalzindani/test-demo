@@ -1,7 +1,7 @@
 // The skeleton: rotations as flat quaternions, gait clips, arms that reach for things, hands that close round them.
 // Model space: the person stands on the origin and faces +z, their left is +x.
-export const PAR = [-1, 0, 1, 2, 3, 4, 3, 6, 7, 8, 3, 10, 11, 12, 0, 14, 15, 16, 0, 18, 19, 20, 9, 22, 23, 9, 25, 26, 9, 28, 29, 9, 31, 32, 9, 34, 35, 13, 37, 38, 13, 40, 41, 13, 43, 44, 13, 46, 47, 13, 49, 50], NB = 52;
-export const B = { pelvis: 0, sp1: 1, sp2: 2, sp3: 3, neck: 4, head: 5, clL: 6, uaL: 7, laL: 8, haL: 9, clR: 10, uaR: 11, laR: 12, haR: 13, thL: 14, caL: 15, foL: 16, baL: 17, thR: 18, caR: 19, foR: 20, baR: 21, fL: 22, fR: 37 };
+export const PAR = [-1, 0, 1, 2, 3, 4, 3, 6, 7, 8, 3, 10, 11, 12, 0, 14, 15, 16, 0, 18, 19, 20, 9, 22, 23, 9, 25, 26, 9, 28, 29, 9, 31, 32, 9, 34, 35, 13, 37, 38, 13, 40, 41, 13, 43, 44, 13, 46, 47, 13, 49, 50, 5, 5], NB = 54, FACE = NB * 3, TW = FACE + 2; // two eyes at the end; a row of the bone table: 3 texels a bone, then eight face weights
+export const B = { pelvis: 0, sp1: 1, sp2: 2, sp3: 3, neck: 4, head: 5, clL: 6, uaL: 7, laL: 8, haL: 9, clR: 10, uaR: 11, laR: 12, haR: 13, thL: 14, caL: 15, foL: 16, baL: 17, thR: 18, caR: 19, foR: 20, baR: 21, fL: 22, fR: 37, eyL: 52, eyR: 53 };
 const { sin, cos, sqrt, abs, min, max, PI, acos, atan2, hypot } = Math;
 export const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t, smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
 // ---- quaternions [x, y, z, w]
@@ -29,15 +29,15 @@ export class Build {
   }
 }
 
-// ---- gait clips
+// ---- motion capture: walks, runs, limps, idles.  A gait holds c.m strides of 32 pictures each; every stride starts with the left foot furthest forward
 export class Clips {
-  constructor(json) { const u = Uint8Array.from(atob(json.data), c => c.charCodeAt(0)), d = this.d = new Int16Array(u.buffer); this.c = json.clips; this.leg = json.leg; // mean pose of the legs, for lengthening the stride
-    for (const c of Object.values(this.c)) { c.i = c.o / 2; c.spd = hypot(...c.v); c.mean = [14, 15, 16, 17, 18, 19, 20, 21].map(b => { const m = [0, 0, 0, 0]; let r = null; for (let f = 0; f < c.n; f++) { const k = c.i + (f * 22 + b) * 4, q = [d[k], d[k + 1], d[k + 2], d[k + 3]]; r ||= q; const s = q[0] * r[0] + q[1] * r[1] + q[2] * r[2] + q[3] * r[3] < 0 ? -1 : 1; for (let j = 0; j < 4; j++) m[j] += q[j] * s; } const l = hypot(...m); return m.map(v => v / l); }); } }
-  // adds clip `name` at phase u (0..1) with weight w to the accumulator. amp lengthens the stride
+  constructor(json, buf) { const d = this.d = new Int16Array(buf); this.c = json.clips; this.leg = json.leg; // mean pose of the legs, for shortening or lengthening the stride
+    for (const c of Object.values(this.c)) { c.i = c.o / 2; c.spd = hypot(...c.v); if (!c.m) continue; c.mean = [14, 15, 16, 17, 18, 19, 20, 21].map(b => { const m = [0, 0, 0, 0]; let r = null; for (let f = 0; f < c.n; f++) { const k = c.i + (f * 22 + b) * 4, q = [d[k], d[k + 1], d[k + 2], d[k + 3]]; r ||= q; const s = q[0] * r[0] + q[1] * r[1] + q[2] * r[2] + q[3] * r[3] < 0 ? -1 : 1; for (let j = 0; j < 4; j++) m[j] += q[j] * s; } const l = hypot(...m); return m.map(v => v / l); }); } }
+  // adds clip `name` with weight w to the accumulator. u: strides for a gait, seconds for an idle. amp lengthens the stride
   add(A, name, u, w, amp = 1) {
-    if (w < 0.002) return; const c = this.c[name], d = this.d; u -= Math.floor(u); const x = u * c.n, f0 = Math.floor(x) % c.n, f1 = (f0 + 1) % c.n, t = x - Math.floor(x), a = A.q; if (!A.w) a.fill(0); A.w += w;
+    if (w < 0.002) return; const c = this.c[name], d = this.d; u /= c.m || c.dur; u -= Math.floor(u); const x = u * c.n, f0 = Math.floor(x) % c.n, f1 = (f0 + 1) % c.n, t = x - Math.floor(x), a = A.q; if (!A.w) a.fill(0); A.w += w;
     const q = this._q ||= [0, 0, 0, 1]; for (let b = 0; b < 22; b++) { const k0 = c.i + (f0 * 22 + b) * 4, k1 = c.i + (f1 * 22 + b) * 4, s = d[k0] * d[k1] + d[k0 + 1] * d[k1 + 1] + d[k0 + 2] * d[k1 + 2] + d[k0 + 3] * d[k1 + 3] < 0 ? -t : t; let X = d[k0] * (1 - t) + d[k1] * s, Y = d[k0 + 1] * (1 - t) + d[k1 + 1] * s, Z = d[k0 + 2] * (1 - t) + d[k1 + 2] * s, W = d[k0 + 3] * (1 - t) + d[k1 + 3] * s, l = 1 / sqrt(X * X + Y * Y + Z * Z + W * W); X *= l; Y *= l; Z *= l; W *= l;
-      if (amp !== 1 && b >= 14 && (b === 14 || b === 15 || b === 18 || b === 19)) { const m = c.mean[b - 14], k = b === 14 || b === 18 ? amp : 1 + (amp - 1) * 0.35; q[0] = X; q[1] = Y; q[2] = Z; q[3] = W; const r = Q.mul(Q.inv(m), q); if (r[3] < 0) { r[0] = -r[0]; r[1] = -r[1]; r[2] = -r[2]; r[3] = -r[3]; } const h = hypot(r[0], r[1], r[2]), g = 2 * atan2(h, r[3]) * k; if (h > 1e-6) { const z = Q.mul(m, Q.ax(r[0] / h, r[1] / h, r[2] / h, g)); X = z[0]; Y = z[1]; Z = z[2]; W = z[3]; } }
+      if (amp !== 1 && c.mean && (b === 14 || b === 15 || b === 18 || b === 19)) { const m = c.mean[b - 14], k = b === 14 || b === 18 ? amp : 1 + (amp - 1) * 0.35; q[0] = X; q[1] = Y; q[2] = Z; q[3] = W; const r = Q.mul(Q.inv(m), q); if (r[3] < 0) { r[0] = -r[0]; r[1] = -r[1]; r[2] = -r[2]; r[3] = -r[3]; } const h = hypot(r[0], r[1], r[2]), g = 2 * atan2(h, r[3]) * k; if (h > 1e-6) { const z = Q.mul(m, Q.ax(r[0] / h, r[1] / h, r[2] / h, g)); X = z[0]; Y = z[1]; Z = z[2]; W = z[3]; } }
       const i = 4 * b, g = a[i] * X + a[i + 1] * Y + a[i + 2] * Z + a[i + 3] * W < 0 ? -w : w; a[i] += X * g; a[i + 1] += Y * g; a[i + 2] += Z * g; a[i + 3] += W * g; }
     const h0 = c.i + c.n * 88 + f0 * 3, h1 = c.i + c.n * 88 + f1 * 3; for (let j = 0; j < 3; j++) A.h[j] += w * (d[h0 + j] * (1 - t) + d[h1 + j] * t) / 10000;
   }
@@ -53,6 +53,8 @@ export class Pose {
   set(b, q) { this.L.set(q, 4 * b); }
   // forward kinematics for a range of bones; `turn[b]`, if given, is an extra rotation in model space
   fk(a, b, turn) { const { G, P } = this, O = this.b.O; for (let i = a; i <= b; i++) { const p = PAR[i]; if (p < 0) continue; Q.mul(G[p], this.loc(i), G[i]); if (turn && turn[i]) Q.mul(turn[i], G[i].slice(), G[i]); Q.rot(G[p], O[i], P[i]); P[i][0] += P[p][0]; P[i][1] += P[p][1]; P[i][2] += P[p][2]; } }
+  // where the eyes look, against the head: yaw to the right, pitch up
+  eyes(yaw, pitch) { const { G, P } = this, O = this.b.O, q = Q.mul(Q.ry(-yaw), Q.rx(-pitch)); for (const b of [52, 53]) { Q.mul(G[5], q, G[b]); const p = Q.rot(G[5], O[b]); P[b][0] = P[5][0] + p[0]; P[b][1] = P[5][1] + p[1]; P[b][2] = P[5][2] + p[2]; } }
   // two bones to a target. k: 0 left, 1 right. pole: which way the elbow or knee points
   limb(root, m, target, pole, end) {
     const { G, P } = this, S = P[root]; let d = V.sub(target, S), L = V.len(d); const R = (m.a + m.b) * 0.997; let T = target; if (L > R) { T = V.mad(S, d, R / L); d = V.sub(T, S); L = R; } L = max(L, abs(m.a - m.b) + 0.02); const n = V.norm(d), al = clamp((m.a * m.a - m.b * m.b + L * L) / (2 * L), -m.a, m.a), h = sqrt(max(0, m.a * m.a - al * al)), pp = V.norm(V.mad(pole, n, -V.dot(pole, n))), E = V.add(S, V.add(V.mul(n, al), V.mul(pp, h))), d1 = V.norm(V.sub(E, S)), d2 = V.norm(V.sub(T, E)); let hx = V.cross(d1, d2); if (V.len(hx) < 1e-3) hx = V.cross(pp, n); hx = V.norm(hx);

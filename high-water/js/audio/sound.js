@@ -1,6 +1,7 @@
 // Every sound in the game is a recording from Freesound (CC0), cut by tools/cut_sounds.py.
 // Nothing is synthesised here: WebAudio only plays, places, filters and mixes the recordings.
 import { SU, SURF } from '../game/space.js';
+import { WOMEN } from '../game/sim.js';
 import { GUNS } from '../game/weapons.js';
 import { woodland } from '../map/island.js';
 import { BATHS } from '../map/places.js';
@@ -12,7 +13,7 @@ const HIT = { concrete: 'concrete', tile: 'concrete', stone: 'concrete', wood: '
 const WANDER = { storm: [15, 27, 4], wind_trees: [14, 26, 4], grasswind: [12, 24, 4], sea: [15, 26, 4], surf: [14, 24, 3], amb_hall: [16, 30, 4], rain: [6, 10, 1.6], roof: [8, 15, 2], rush: [6, 11, 1.5], flap: [3.6, 6.5, 0.8] };
 // a bird is one call from one place: [how loud, near, far, height]
 const BIRD = { gull: [0.62, 35, 110, 24], mew: [0.42, 45, 130, 20], crow: [0.5, 45, 130, 12], song: [0.34, 16, 42, 5] };
-const LOUD = { pistol: 0.62, m1911: 0.68, smg: 0.6, shotgun: 0.95, akm: 0.85, l1a1: 0.92, rifle: 1.0 }, WOMEN = new Set([5, 6, 7]);
+const LOUD = { pistol: 0.62, m1911: 0.68, smg: 0.6, shotgun: 0.95, akm: 0.85, l1a1: 0.92, rifle: 1.0 };
 // [seconds after the start of loading (as a share of the time), clip]
 const LOADS = { pistol: [[.10, 'pisout'], [.52, 'pisin'], [.84, 'slide', 1]], m1911: [[.10, 'pisout'], [.52, 'pisin'], [.84, 'slide', 1]], smg: [[.10, 'smgout'], [.48, 'smgin'], [.84, 'smgbolt', 1]], akm: [[.10, 'magout'], [.50, 'magin'], [.80, 'charge', 1]], l1a1: [[.10, 'magout'], [.50, 'magin'], [.80, 'charge', 1]], shotgun: [[.08, 'sgopen'], [.34, 'shellcase'], [.46, 'shell'], [.62, 'shell'], [.84, 'sgclose']], rifle: [[.06, 'magout'], [.44, 'magin'], [.72, 'bolt', 1]] };
 
