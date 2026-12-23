@@ -6,46 +6,55 @@ High Water is an original game: the island, the town, the signs, the rules, the 
 
 | What | Author | Licence | Link |
 |---|---|---|---|
-| 100STYLE motion capture (walking, running and crouching) | Ian Mason, Sebastian Starke, Taku Komura | CC BY 4.0, changed: cut into loops and moved to this game's skeleton | https://www.ianxmason.com/100style/ |
-| ladieshoodiedown1 (MakeHuman community asset `elvs_hooded_sweat_jacket1`) | Elvaerwyn | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/1450 |
-| mens elv jeans2slf (MakeHuman community asset `elvs_jeans_straight_leg`) | Elvaerwyn | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/1802 |
-| elvs male mechanics coverall1a (MakeHuman community asset `elvs_male_coveralls_1`) | Elvaerwyn | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/2698 |
-| elvs male flat cap1 (MakeHuman community asset `elvs_male_flat_cap1`) | Elvaerwyn | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/1814 |
-| mens shirt untuck elvbhp1f (MakeHuman community asset `elvs_male_shirt_untucked_bd1`) | Elvaerwyn | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/1800 |
+| 100STYLE motion capture (sidesteps, walking back, the ready stance and crouching) | Ian Mason, Sebastian Starke, Taku Komura | CC BY 4.0, changed: cut into loops and moved to this game's skeleton | https://www.ianxmason.com/100style/ |
 | AKM (MakeHuman community asset `jaldmic_akm_base`) | JALdMIC | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/2921 |
 | L1A1 (MakeHuman community asset `jaldmic_l1a1`) | JALdMIC | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/2986 |
 | Colt M1911A1 (MakeHuman community asset `jaldmic_m1911a1`) | JALdMIC | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/3004 |
-| Fishing Hat 01 (MakeHuman community asset `mindfront_fishing_hat_01`) | Mindfront | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/337 |
-| Knitted Hat 01 (MakeHuman community asset `mindfront_knitted_hat_01`) | Mindfront | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/745 |
-| Knitted Sweater 01 (MakeHuman community asset `mindfront_knitted_sweater_01`) | Mindfront | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/660 |
-| F Lusekofta (MakeHuman community asset `mindfront_lusekofta`) | Mindfront | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/1527 |
-| M Trousers 01 (MakeHuman community asset `mindfront_male_trousers_1`) | Mindfront | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/746 |
-| M Trousers 02 (MakeHuman community asset `mindfront_male_trousers_2`) | Mindfront | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/1497 |
-| Patrol Cap (MakeHuman community asset `mindfront_patrol_cap`) | Mindfront | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/841 |
-| Shoes Biker Boots female (MakeHuman community asset `mindfront_shoes_biker_boots_female`) | Mindfront | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/623 |
-| Shoes Biker Boots male (MakeHuman community asset `mindfront_shoes_biker_boots_male`) | Mindfront | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/624 |
-| Tightjeans (MakeHuman community asset `punkduck_female_tight_jeans`) | punkduck | CC BY 3.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/391 |
-| male-classic-jeans (MakeHuman community asset `punkduck_male_classic_jeans`) | punkduck | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/1655 |
-| MedievalBoots (MakeHuman community asset `punkduck_medieval_boots`) | punkduck | CC BY 4.0, changed: refitted, recoloured, simplified | http://www.makehumancommunity.org/node/1381 |
 
 The three guns (AKM, L1A1, Colt M1911A1) are listed as CC BY in the library's own record and in its `equipment02_cc-by` pack. The header inside the model files names AGPL3 instead, which looks like the export tool's default line; this project relies on the library's record.
 
 The typefaces League Gothic (The League of Moveable Type), Cabin Condensed (Impallari Type), Bebas Neue (Dharma Type), Josefin Sans (Santiago Orozco), Oswald (Vernon Adams) and Permanent Marker (Font Diner, Apache 2.0) are used under the SIL Open Font License 1.1 unless stated.
 
-## People and clothes: MakeHuman, CC0
+## People and movement: Microsoft Rocketbox, MIT
 
-Bodies come from the MakeHuman base mesh and its CC0 system assets, dressed, posed and packed by `tools/people.py`.
+The twelve islanders, their clothes, their face shapes and most of their movement (walks, runs, limps and idles, for men and for women) come from the Microsoft Rocketbox Avatar Library, https://github.com/microsoft/Microsoft-Rocketbox. Changed for this game: moved to its skeleton, cut to eight face shapes and three levels of detail, retextured in places, given new shoes in three cases, and cut into loops by `tools/people.py` and `tools/anims.py`. The names are this game's own.
 
-| Item | Author | Pack |
-|---|---|---|
-| bob01 | makehuman_system | makehuman_system_assets_cc0 |
-| cargo pants | Cortu | pants01_cc0 |
-| ponytail01 | makehuman_system | makehuman_system_assets_cc0 |
-| short01 | makehuman_system | makehuman_system_assets_cc0 |
-| short02 | makehuman_system | makehuman_system_assets_cc0 |
-| short03 | makehuman_system | makehuman_system_assets_cc0 |
-| short04 | makehuman_system | makehuman_system_assets_cc0 |
-| Sweater Fisherman | MargaretToigo | shirts01_cc0 |
+| In the game | Avatar |
+|---|---|
+| Keel | Male_Adult_05 |
+| Marl | Male_Adult_12 |
+| Harrow | Male_Adult_07 |
+| Rook | Male_Adult_04 |
+| Sorrel | Delivery_Male_01 |
+| Petra | Female_Adult_04 |
+| Tamsin | Female_Adult_07 |
+| Wren | Female_Adult_09 |
+| Dorn | Male_Adult_14 |
+| Calder | Male_Adult_20 |
+| Bram | Wood_Male_01 |
+| Ines | Female_Adult_14 |
+
+> MIT License
+>
+> Copyright (c) 2020 Microsoft
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all
+> copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+> SOFTWARE.
 
 ## Scanned models: Poly Haven, CC0
 
