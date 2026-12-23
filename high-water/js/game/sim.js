@@ -116,7 +116,7 @@ export class Sim {
     let wx = sin * mz + cos * mx, wz = -cos * mz + sin * mx; if (s.ground && !sw) { const h1 = sp.ground(p[0] + wx * 0.6, p[2] + wz * 0.6) - sp.ground(p[0], p[2]); if (sp.fk === -1 && h1 > 0.12) sp_ *= clamp(1 - (h1 / 0.6 - 0.2) * 0.55, 0.35, 1); }
     const acc = 1 - Math.exp(-dt * (sw ? 2.5 : s.ground ? 11 : 1.3)); v[0] += (wx * sp_ - v[0]) * acc; v[2] += (wz * sp_ - v[2]) * acc; const want = Math.hypot(v[0], v[2]);
     if (c.jump && !sw) { if (s.ground && !use) { if (!this.vault(s, sin, cos) && s.crouch < 0.5) { v[1] = 4.35; s.ground = false; this.ev('jump', { s }); } } c.jump = false; } else if (c.jump && sw) { this.vault(s, sin, cos, 1); c.jump = false; }
-    if (c.slide) { c.slide = false; if (!s.slide && !sw && s.ground && s.sprint > 0.6 && !use && s.stamina > 0.15 && s.speed > 4.4 && deep < 0.35) { const l = Math.hypot(v[0], v[2]); s.slide = { t: 0, x: v[0] / l, z: v[2] / l, v: Math.min(8, l * 1.28), n: 0 }; s.stamina -= 0.13; if (s.act && s.act.k !== 'bolt' && s.act.k !== 'reload') s.act = null; this.ev('slide', { s, surf: s.surf }); } }
+    if (c.slide) { c.slide = false; if (!s.slide && !sw && s.ground && s.sprint > 0.6 && !use && s.stamina > 0.15 && s.speed > 4.4 && deep < 0.35) { const l = Math.hypot(v[0], v[2]); s.slide = { t: 0, x: v[0] / l, z: v[2] / l, v: Math.min(8, l * 1.28), n: 0 }; s.stamina -= 0.13; s.slid = true; if (s.act && s.act.k !== 'bolt' && s.act.k !== 'reload') s.act = null; this.ev('slide', { s, surf: s.surf }); } }
     if (s.slide) this.skid(s, dt, v, sin, cos, sw, deep);
     p[0] += v[0] * dt; p[2] += v[2] * dt; p[0] = clamp(p[0], -318, 318); p[2] = clamp(p[2], -318, 318);
     // shoulders, chest and head against the walls
@@ -193,7 +193,7 @@ export class Sim {
   smash(g, dx, dz) { if (g.broken) return; g.broken = true; this.ev('glass', { g, dx, dz }); }
 
   hurt(s, dmg, z, by, k, dir = null, dist = 0) {
-    if (!s.alive || this.over && s === this.player) return; let m = 1; s.had = s.helmet; if (z === 'head') { m = 2.35; if (s.helmet) { const c = GEAR[s.helmet.k].cut; m *= 1 - c; s.helmet.dur -= dmg * 0.6; if (s.helmet.dur <= 0) { s.helmet = null; this.ev('armour', { s, k: 'helmet' }); } } } else if (z === 'chest') { if (s.vest) { m *= 1 - GEAR[s.vest.k].cut; s.vest.dur -= dmg * 0.5; if (s.vest.dur <= 0) { s.vest = null; this.ev('armour', { s, k: 'vest' }); } } } else if (z === 'legs') m = 0.62;
+    if (!s.alive || this.over) return; let m = 1; s.had = s.helmet; if (z === 'head') { m = 2.35; if (s.helmet) { const c = GEAR[s.helmet.k].cut; m *= 1 - c; s.helmet.dur -= dmg * 0.6; if (s.helmet.dur <= 0) { s.helmet = null; this.ev('armour', { s, k: 'helmet' }); } } } else if (z === 'chest') { if (s.vest) { m *= 1 - GEAR[s.vest.k].cut; s.vest.dur -= dmg * 0.5; if (s.vest.dur <= 0) { s.vest = null; this.ev('armour', { s, k: 'vest' }); } } } else if (z === 'legs') m = 0.62;
     const d = Math.min(s.hp, dmg * m); s.hp -= d; if (z !== 'cold') { s.hurtT = 0; s.hit = { z, dir, d, n: (s.hit?.n || 0) + 1 }; } if (by && by !== s) { by.st.dmg += d; if (z !== 'cold') { by.st.hits++; if (z === 'head') by.st.heads++; s.assist = by; } if (s.brain && by.p && z !== 'cold') s.brain.struck(by); } this.ev('hurt', { s, by, d, z, dir, k }); if (s.hp <= 0.01) this.die(s, by, k, z, dir, dist);
   }
   die(s, by, k, z, dir, dist) {
