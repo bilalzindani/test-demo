@@ -357,6 +357,22 @@ Every sound in the game is a recording from one of these files, cut and levelled
 | 788342 | xkeril | https://freesound.org/s/788342/ |
 | 330639 | leonelmail | https://freesound.org/s/330639/ |
 | 144046 | gchase | https://freesound.org/s/144046/ |
+| 538016 | Canardo55 | https://freesound.org/s/538016/ |
+| 538015 | Canardo55 | https://freesound.org/s/538015/ |
+| 744592 | genghisattenborough | https://freesound.org/s/744592/ |
+| 798340 | AlienXXX | https://freesound.org/s/798340/ |
+| 738675 | mycompasstv | https://freesound.org/s/738675/ |
+| 75162 | nigelcoop | https://freesound.org/s/75162/ |
+| 56234 | Q.K. | https://freesound.org/s/56234/ |
+| 519591 | Nivatius | https://freesound.org/s/519591/ |
+| 512781 | iwanPlays | https://freesound.org/s/512781/ |
+| 671058 | Andrew.soundscape | https://freesound.org/s/671058/ |
+| 423701 | straget | https://freesound.org/s/423701/ |
+| 853671 | hoshisato | https://freesound.org/s/853671/ |
+| 204239 | timsc | https://freesound.org/s/204239/ |
+| 215853 | felix.blume | https://freesound.org/s/215853/ |
+| 206030 | Yuval | https://freesound.org/s/206030/ |
+| 331167 | Adielees9 | https://freesound.org/s/331167/ |
 
 ## Code
 
