@@ -48,13 +48,14 @@ const vec2 DISK[16] = vec2[](vec2(-0.942, -0.399), vec2(0.945, -0.768), vec2(-0.
 bool inBox(vec3 s, float m) { return s.x > m && s.y > m && s.x < 1.0 - m && s.y < 1.0 - m && s.z < 1.0; }
 float pcfS(vec3 p, vec3 ng, vec3 L, mat2 R, int n) { vec3 q = p + ng * uShIS.x * (1.0 + 2.5 * (1.0 - abs(dot(ng, L)))); vec3 s = (uShS * vec4(q, 1.0)).xyz; if (!inBox(s, 0.0005)) return 1.0; float s1 = 0.0; for (int i = 0; i < n; i++) s1 += step(s.z - 0.12 / uShIS.y, textureLod(tShS, s.xy + R * DISK[i] * uShIS.zw * 1.5, 0.0).r); return s1 / float(n); }
 float shadowStatic(vec3 p) { vec3 s = (uShS * vec4(p, 1.0)).xyz; return inBox(s, 0.0005) ? step(s.z - 0.25 / uShIS.y, textureLod(tShS, s.xy, 0.0).r) : 1.0; }
-// penumbrae widen with the distance from whatever casts the shadow
+// penumbrae widen with the distance from whatever casts the shadow; shMin: never sharper than this (m)
+float shMin = 0.0;
 float shadowSoft(vec3 p, vec3 ng, vec3 L, float rnd) {
   if (uShOn < 0.5) return 1.0; float a = rnd * 6.2831853; mat2 R = mat2(cos(a), sin(a), -sin(a), cos(a)); float sl = 1.0 - abs(dot(ng, L));
   vec3 q = p + ng * uShI0.x * (1.4 + 2.6 * sl); vec3 s = (uSh0 * vec4(q, 1.0)).xyz;
   if (inBox(s, 0.02 + 0.03 * rnd)) {
     float bias = 0.014 / uShI0.y, zb = 0.0, nb = 0.0; float inv = uShI0.z / uShI0.x; for (int i = 0; i < 6; i++) { float d = textureLod(tSh0, s.xy + R * DISK[i * 2] * 0.13 * inv, 0.0).r; if (d < s.z - bias) { zb += d; nb += 1.0; } }
-    if (nb < 0.5) return 1.0; float dist = max(0.0, (s.z - zb / nb) * uShI0.y); float rad = clamp(dist * 0.011, uShI0.x * 0.9, 0.20) * inv; float o = 0.0; for (int i = 0; i < 10; i++) o += step(s.z - bias, textureLod(tSh0, s.xy + R * DISK[i] * rad, 0.0).r); return o / 10.0;
+    if (nb < 0.5) return 1.0; float dist = max(0.0, (s.z - zb / nb) * uShI0.y); float rad = clamp(dist * 0.011, max(uShI0.x * 0.9, shMin), 0.20) * inv; float o = 0.0; for (int i = 0; i < 10; i++) o += step(s.z - bias, textureLod(tSh0, s.xy + R * DISK[i] * rad, 0.0).r); return o / 10.0;
   }
   q = p + ng * uShI1.x * (1.4 + 2.6 * sl); s = (uSh1 * vec4(q, 1.0)).xyz;
   if (inBox(s, 0.01 + 0.03 * rnd)) { float o = 0.0; for (int i = 0; i < 8; i++) o += step(s.z - 0.05 / uShI1.y, textureLod(tSh1, s.xy + R * DISK[i] * uShI1.zw * 1.6, 0.0).r); return o / 8.0; }

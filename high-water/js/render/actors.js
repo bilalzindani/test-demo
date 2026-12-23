@@ -57,7 +57,7 @@ export class Actors {
       if (moved || !a.wrote) { a.pup.write(this.bones, a.row * STR); this.bones.set(a.pup.life.f, a.row * STR + FACE * 4); a.wrote = true; this.dirty = true; if (!a.pup.gun.k && s.alive) a.gunM = null; }
       // ---- which meshes
       const lod = dz < 9 * (1 / S.lod) && near++ < 6 ? 0 : dz < 30 / S.lod ? 1 : 2, L = a.p.lods, hat = s.helmet ? [...a.p.helm.c, 1] : NOHAT; const put = (m, l, v, n = l.t) => { m.visible = v; if (!v) return; if (m.geometry !== l.g) m.geometry = l.g; m.userData.L = l; m.userData.count = n; m.geometry.setDrawRange(0, Infinity); }; const show = seen && !self; put(a.body, L[lod], show); a.body.material = lod ? a.p.mat : a.p.face; a.body.userData.hat = a.sb[0].userData.hat = a.sb[1].userData.hat = hat; if (s.vest) a.vest.userData.tint = DYE[s.vest.k]; put(a.vest, L[lod < 1 ? 3 : 4], show && !!s.vest); put(a.pack, L[lod < 1 ? 5 : 6], show && !!s.pack);
-      for (const k of [0, 1]) { put(a.sb[k], L[k ? 2 : self || dz < 9 ? 1 : 2], k ? shade && !self : d < 15); put(a.sp[k], L[6], (k ? shade && !self : d < 15) && !!s.pack); } if (a.helmet) a.helmet.set(s.alive || a.rag ? s.helmet : null, show, shade && !self, d < 15, a.pup, lod);
+      for (const k of [0, 1]) { put(a.sb[k], L[k ? 2 : dz < 4 && !self ? 0 : self || dz < 9 ? 1 : 2], k ? shade && !self : d < 15); put(a.sp[k], L[6], (k ? shade && !self : d < 15) && !!s.pack); } if (a.helmet) a.helmet.set(s.alive || a.rag ? s.helmet : null, show, shade && !self, d < 15, a.pup, lod);
       this.gunFor(a, show, d < 15, shade && !self, dz, self);
     }
     if (this.dirty) { this.tB.needsUpdate = true; this.dirty = false; }

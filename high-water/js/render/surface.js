@@ -162,9 +162,9 @@ void main() {
     if (what > 0.45) { kind = metal > 0.3 ? 1.0 : 0.6667; tn += ((m4.rg - 0.5) * 0.30 + (m3.rg - 0.5) * 0.22) * near; alb *= 0.90 + 0.20 * m1.g; }
     else { alb = A.rgb;
       if (what > 0.25) { float hair = clamp((0.39 - what) / 0.07, 0.0, 1.0); kind = hair > 0.5 ? 0.0 : 0.3333; // pores and a day outdoors on the skin; strands catch the light one by one
-        vec3 sk = alb * mix(vec3(1.0), vec3(0.80, 0.74, 0.68), smoothstep(0.45, 0.80, m1.g * 0.65 + m1.r * 0.35) * 0.45); alb = mix(sk, alb * 0.92, hair); tn += ((m4.rg - 0.5) * 0.34 + (m3.rg - 0.5) * 0.16) * near * (1.0 - hair); rough = clamp(rough + (m3.r - 0.5) * 0.18 * (1.0 - hair) + (l0 - 0.1) * -0.5 * hair, 0.25, 0.85); }
-      else if (what > 0.15) { alb = pow(alb, vec3(1.12)) * 0.86; tn = vec2(0.0); }
-      else alb *= 0.55; }
+        vec3 sk = alb * mix(vec3(1.0), vec3(0.80, 0.74, 0.68), smoothstep(0.45, 0.80, m1.g * 0.65 + m1.r * 0.35) * 0.24); alb = mix(sk, alb * 0.92, hair); tn += ((m4.rg - 0.5) * 0.34 + (m3.rg - 0.5) * 0.16) * near * (1.0 - hair); rough = clamp(rough + (m3.r - 0.5) * 0.18 * (1.0 - hair) + (l0 - 0.1) * -0.5 * hair, 0.25, 0.85); }
+      else if (what > 0.15) { alb = pow(alb, vec3(1.12)) * 0.90; tn = vec2(0.0); rough = 0.055; }
+      else { alb *= 0.45; rough = 0.55; cav *= 0.45; kind = 0.3333; } }
 #endif
   }
   #endif
