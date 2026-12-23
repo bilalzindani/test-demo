@@ -4,6 +4,7 @@ import { COMMON, GROUND, SEA, PROBE, SHADOW, ENV, AIR, f, CLOUDS } from './glsl.
 import { SKY_GLSL } from '../core/sky.js';
 import { still } from './world.js';
 import { BATHS } from '../map/places.js';
+import { WAKE, wakeTarget } from './wake.js';
 
 export const CAM = /* glsl */`
 uniform mat4 uInvProj, uCamWorld, uView, uProj;
@@ -53,11 +54,13 @@ ${ENV}
 ${AIR}
 ${SSR}
 ${WAVES}
+${WAKE}
 void main() {
+  vec2 hull = vec2(0.0); vec3 wk = vec3(0.0); if (uWave.w < 0.5) { hull = hulls(vW); if (hull.x > 0.5) discard; wk = wakeAt(vX); }
   vec2 uv = gl_FragCoord.xy / uRes; vec3 vd = uEye - vW; float dist = length(vd); vec3 V = vd / dist; float z = -(uView * vec4(vW, 1.0)).z; vec4 behind = textureLod(tLit, uv, 0.0); float flat_ = uWave.w;
   vec2 s; waves(vX, vAmp, dist * 0.004, s); vec2 wd = uWave.xy; float str = flat_ > 0.5 ? 0.05 : 0.30 + 0.55 * uWave.z; mat2 M = mat2(wd.x, -wd.y, wd.y, wd.x);
   vec2 q = M * vX; vec2 a = texture(tWave, q * 0.071 - vec2(uTime * 0.045, 0.0)).rg * 2.0 - 1.0, b = texture(tWave, q * 0.23 + vec2(-uTime * 0.11, 0.31)).rg * 2.0 - 1.0, c = texture(tWave, q.yx * 0.9 + vec2(0.17, -uTime * 0.21)).rg * 2.0 - 1.0;
-  float ff = 1.0 / (1.0 + dist * 0.006); vec2 dt = (a * 0.30 + b * 0.24 * ff + c * 0.16 * ff * ff) * str; dt = vec2(dot(dt, vec2(wd.x, -wd.y)), dot(dt, vec2(wd.y, wd.x))); vec2 g = s + dt; g *= mix(1.0, 0.45, smoothstep(150.0, 1500.0, dist)); vec3 N = normalize(vec3(-g.x, 1.0, -g.y)); if (dot(N, V) < 0.02) N = normalize(N + V * (0.05 - dot(N, V)));
+  float ff = 1.0 / (1.0 + dist * 0.006); vec2 dt = (a * 0.30 + b * 0.24 * ff + c * 0.16 * ff * ff) * str; dt = vec2(dot(dt, vec2(wd.x, -wd.y)), dot(dt, vec2(wd.y, wd.x))); vec2 g = s + dt * (1.0 - 0.5 * min(1.0, length(wk.gb) * 2.0)) + wk.gb; g *= mix(1.0, 0.45, smoothstep(150.0, 1500.0, dist)); vec3 N = normalize(vec3(-g.x, 1.0, -g.y)); if (dot(N, V) < 0.02) N = normalize(N + V * (0.05 - dot(N, V)));
   float NoV = max(dot(N, V), 0.02), F = 0.02 + 0.98 * pow(1.0 - NoV, 5.0) * mix(1.0, 0.72, smoothstep(40.0, 600.0, dist));
   // what is under it
   vec2 off = g * vec2(-0.30, 0.30) * vec2(uProj[0][0], uProj[1][1]) * min(1.0, 0.2 + (behind.a - z)) / max(z, 1.0); vec4 rf = textureLod(tLit, uv + off, 0.0); if (rf.a < z) rf = behind;
@@ -75,16 +78,16 @@ void main() {
     vec4 n1 = texture(tNoise, vX * 0.06), n2 = texture(tNoise, vX * 0.33 + n1.ra * 0.1); float web = texture(tWave, vX * 0.12 + g * 0.05 + n1.rg * 0.12).a, web2 = texture(tWave, vX * 0.37 - n1.gr * 0.1 + vec2(uTime * 0.01)).a; float d0 = depthV;
     float run = 0.5 + 0.5 * sin(uTime * 0.55 + n1.r * 9.0 + dot(vX, vec2(0.05, 0.07))); float shore = smoothstep(0.16 + 0.75 * run, 0.0, d0) * (0.35 + 0.65 * n2.g) + smoothstep(1.6, 0.2, d0) * 0.55 * smoothstep(0.35, 0.8, web * 0.7 + web2 * 0.5);
     float cap = smoothstep(0.34, 0.80, vCrest / max(vAmp, 0.15) * 0.75 + (n1.g - 0.5) * 1.1 + (n2.r - 0.5) * 0.5) * smoothstep(0.35, 0.95, uWave.z) * (0.35 + 0.65 * max(web, web2)) * smoothstep(700.0, 60.0, dist); float trail = smoothstep(0.55, 0.8, n1.g) * smoothstep(0.5, 0.95, web2 * 0.55 + web * 0.55) * 0.35 * uWave.z * smoothstep(250.0, 20.0, dist);
-    float fo = clamp(shore + cap + trail, 0.0, 1.0); fo *= 0.55 + 0.45 * smoothstep(0.2, 0.7, n2.a + web2 * 0.4); vec3 fc = vec3(0.62, 0.65, 0.64) * (E + sun * sh * max(dot(N, uSunDir), 0.0) * 0.8); col = mix(col, fc, fo * 0.9); col = mix(col, behind.rgb, smoothstep(0.03, 0.0, depthV) * step(behind.a - z, 0.6));
+    float churn = max(wk.r * (0.55 + 0.75 * max(web, web2)), hull.y * (0.45 + 0.75 * n2.g)), fo = clamp(shore + cap + trail + churn, 0.0, 1.0); fo *= 0.55 + 0.45 * smoothstep(0.2, 0.7, n2.a + web2 * 0.4); vec3 fc = vec3(0.62, 0.65, 0.64) * (E + sun * sh * max(dot(N, uSunDir), 0.0) * 0.8); col = mix(col, fc, fo * 0.9); col = mix(col, behind.rgb, smoothstep(0.03, 0.0, depthV) * step(behind.a - z, 0.6));
   } else { float n = texture(tNoise, vX * 0.11 + g * 0.2).r * 0.6 + texture(tNoise, vX * 0.7 + g * 0.4).g * 0.4, film = smoothstep(0.54, 0.74, n) * (0.65 + 0.35 * texture(tNoise, vX * 4.0).a); col = mix(col, mix(vec3(0.17, 0.15, 0.09), vec3(0.10, 0.12, 0.05), n) * (E + sun * uSunDir.y * sh), clamp(film * 0.5, 0.0, 0.8)); col = mix(col, behind.rgb, smoothstep(0.015, 0.0, depthV) * step(behind.a - z, 0.4)); }
   float ft = fogT(uEye, -V, dist); col = col * ft + fogCol(-V) * (1.0 - ft); outColor = vec4(col, z);
 }`;
 export class Sea {
   constructor(shared, camU, scene, extra) {
-    const RINGS = 128, SEG = 176, P = [], I = []; for (let r = 0; r <= RINGS; r++) { const R = r === 0 ? 0 : 0.35 * (Math.exp(r / RINGS * 9.35) - 1) + r * 0.09; for (let s = 0; s < SEG; s++) { const a = (s + (r & 1) * 0.5) / SEG * 2 * Math.PI; P.push(Math.cos(a) * R, 0, Math.sin(a) * R); } }
+    this.wk = wakeTarget(); const RINGS = 128, SEG = 176, P = [], I = []; for (let r = 0; r <= RINGS; r++) { const R = r === 0 ? 0 : 0.35 * (Math.exp(r / RINGS * 9.35) - 1) + r * 0.09; for (let s = 0; s < SEG; s++) { const a = (s + (r & 1) * 0.5) / SEG * 2 * Math.PI; P.push(Math.cos(a) * R, 0, Math.sin(a) * R); } }
     for (let r = 0; r < RINGS; r++) for (let s = 0; s < SEG; s++) { const a = r * SEG + s, b = r * SEG + (s + 1) % SEG, c = a + SEG, d = b + SEG; if (r & 1) I.push(a, d, c, a, b, d); else I.push(a, b, c, b, d, c); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); g.setIndex(I); this.wave = { value: new THREE.Vector4(1, 0, 0.4, 0) };
-    const mk = (geo, w) => { const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide, uniforms: { ...shared, ...camU, ...extra, uWave: w } }), q = still(new THREE.Mesh(geo, m)); scene.add(q); return q; }; this.mesh = mk(g, this.wave);
+    const mk = (geo, w) => { const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide, uniforms: { ...shared, ...camU, ...extra, uWave: w, tWake: { value: this.wk.rt.texture }, uWk: this.wk.wk, uBoatI: this.wk.I, uBoatV: this.wk.V, uBoatN: this.wk.n } }), q = still(new THREE.Mesh(geo, m)); scene.add(q); return q; }; this.mesh = mk(g, this.wave);
     const y = 13 - 1.16, bx = BATHS.x, bz = BATHS.z, pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(new Float32Array([bx - 3.2, y, bz - 4.5, bx + 21, y, bz - 4.5, bx - 3.2, y, bz + 7, bx + 21, y, bz + 7]), 3)); pg.setIndex([0, 2, 1, 1, 2, 3]); this.pool = mk(pg, { value: new THREE.Vector4(1, 0, 0, 1) }); this.pool.renderOrder = 1;
   }
 }

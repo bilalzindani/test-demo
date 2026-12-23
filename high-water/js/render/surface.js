@@ -32,6 +32,9 @@ export const VERT = /* glsl */`
   in vec2 uvl; in vec4 col4; in float aux;
   #ifdef RIGID
     out vec3 vLoc, vLocN;
+    #ifdef BOAT
+    out vec4 vPaint;
+    #endif
     #ifdef USE_INSTANCING
       in vec4 iTint;
     #else
@@ -78,7 +81,12 @@ void main() {
   vec3 p = position; vNormal = normal; vUv = uv; vUvl = uvl; vCol = col4; vAux = aux; float w = col4.a * uSway; float hh = 0.4;
   #ifdef RIGID
     #ifdef USE_INSTANCING
-      mat4 M = modelMatrix * instanceMatrix; vCol.rgb *= iTint.rgb;
+      mat4 M = modelMatrix * instanceMatrix;
+      #ifdef BOAT
+      vPaint = iTint;
+      #else
+      vCol.rgb *= iTint.rgb;
+      #endif
       #ifdef HELM
       vCol.a += 10.0 * iTint.a;
       #endif
@@ -102,6 +110,9 @@ layout(location = 0) out vec4 o0; layout(location = 1) out vec4 o1; layout(locat
 in vec3 vWorld; in vec3 vNormal; in vec2 vUv; in vec2 vUvl; in vec4 vCol; in float vAux;
 #ifdef RIGID
 in vec3 vLoc, vLocN;
+#endif
+#ifdef BOAT
+in vec4 vPaint;
 #endif
 #ifdef HAIR
 in vec4 vHair; in vec3 vRest, vRestN; uniform float uCurl, uSoak;
@@ -137,6 +148,29 @@ void main() {
       hCol = mix(hCol * (1.0 - 0.45 * smoothstep(0.22, 0.05, d)), vec3(0.125, 0.105, 0.066) * (0.75 + 0.5 * t3.r), hNet); hCol = mix(hCol, rag * (0.70 + 0.60 * rr.b), hRag); hH += (max(hNet * 0.0013, hRag * (0.0016 + 0.0007 * rr.g))) * fine; hChip *= (1.0 - hNet) * (1.0 - hRag); }
     if (hPart > 1.5) { hCol = hPart > 2.5 ? vec3(0.115, 0.066, 0.034) * (0.6 + 0.8 * t2.g) : vec3(0.045, 0.047, 0.034); hChip = 0.0; }
     vec3 dx = dFdx(vWorld), dy = dFdy(vWorld), r1 = cross(dy, Ng), r2 = cross(Ng, dx); float det = dot(dx, r1); vec3 gr = sign(det) * (dFdx(hH) * r1 + dFdy(hH) * r2); Ng = normalize(abs(det) * Ng - clamp(length(gr), 0.0, abs(det) * 0.9) * normalize(gr + 1e-12)); Ng = normalize(Ng + dent * vec3(0.16, 0.16, 0.07)); }
+#endif
+#ifdef BOAT
+  // painted timber. uv.x counts boards and says where across one we are, uv.y is metres along it
+  float bRough, bMetal = 0.0, bCav = 1.0, bH = 0.0; vec3 bCol; vec2 bTn = vec2(0.0); { float part = floor(vCol.a + 0.5), sd = vPaint.a * 17.0, fine = 1.0 - smoothstep(2.0, 12.0, viewD), id = floor(vUv.x), fx = fract(vUv.x); vec3 L = vLoc; vec2 g = vec2(L.z + L.x * 0.37, L.y * 1.3 + L.x * 0.8); vec4 t1 = texture(tNoise, g * 0.55 + sd), t2 = texture(tNoise, g * 2.3 + sd), t3 = texture(tNoise, g * 13.0); float grain = texture(tNoise, vec2(vUv.y * 0.35 + id * 0.37, fx * 1.7 + id * 0.61)).g, streak = texture(tNoise, vec2(vUv.y * 0.9 + id * 0.7, fx * 7.0 + id * 0.13)).a;
+    vec2 k = vec2(0.0945, 0.42), pu = vec2(0.0605 + (mod(id * 4.0 + floor(vPaint.a * 9.0), 9.0) + 0.075) * 0.1114, vUv.y * k.y + fract(id * 0.377 + vPaint.a)) + vec2(fx * k.x, 0.0), px = dFdx(vUv) * k, py = dFdy(vUv) * k; vec4 wd = textureGrad(tAlb, pu, px, py), wn = textureGrad(tNrm, pu, px, py); float lw = luma(wd.rgb);
+    if (part < 3.5) { // timber: 0 hull, 1 top strake and rails, 2 inside, 3 bare wood
+      vec3 wood = mix(vec3(0.200, 0.158, 0.112), vec3(0.150, 0.140, 0.124), t1.g) * (0.35 + 9.0 * lw) * (0.8 + 0.4 * grain); wood = min(wood, vec3(0.36, 0.31, 0.25)); bTn = (wn.rg * 2.0 - 1.0) * vec2(0.8, 0.8); bRough = 0.82; bCav = 0.72 + 0.28 * smoothstep(0.02, 0.09, min(fx, 1.0 - fx) + 0.03);
+      if (part < 2.5) { vec3 cream = vec3(0.440, 0.400, 0.310), pc = part < 0.5 ? vPaint.rgb : part < 1.5 ? mix(cream, vPaint.rgb * 0.5 + 0.02, step(0.62, fract(vPaint.a * 5.3))) : mix(vec3(0.300, 0.300, 0.260), vPaint.rgb * 1.2 + 0.03, step(0.55, fract(vPaint.a * 3.7)));
+        float low = part < 0.5 ? smoothstep(0.200, 0.188, L.y + (t2.g - 0.5) * 0.004) : 0.0; pc = mix(pc, vec3(0.105, 0.030, 0.022), low); pc *= (0.80 + 0.40 * t1.r) * (0.93 + 0.14 * t3.g); pc = mix(pc, vec3(luma(pc)) * 1.25 + 0.012, 0.16 + 0.22 * smoothstep(0.4, 0.75, t1.b * 0.5 + t2.r * 0.5)); // chalked by the sun
+        float rim = smoothstep(0.11, 0.0, min(fx, 1.0 - fx)) * 0.10, rub = part > 0.5 && part < 1.5 ? 0.17 : part > 1.5 ? 0.07 + 0.10 * smoothstep(0.25, 0.10, L.y) : 0.10 * smoothstep(0.10, -0.02, L.y) + 0.13 * smoothstep(-1.5, -2.2, L.z), flake = texture(tNoise, vec2(vUv.y * 0.62 + id * 0.43 + sd, fx * 0.55 + id * 0.29)).g, fleck = texture(tNoise, vec2(vUv.y * 4.6 + id * 0.7, fx * 1.9 + id * 0.17)).g, wear = flake * 0.44 + fleck * 0.22 + t1.g * 0.16 + streak * 0.14 + lw * 0.9 + rim + rub, m = smoothstep(0.735, 0.752, wear), lift = smoothstep(0.700, 0.735, wear) * (1.0 - m);
+        float cr = smoothstep(0.030, 0.0, abs(streak - 0.5)) * smoothstep(0.45, 0.7, t2.g) * fine; pc *= 1.0 - 0.45 * cr; pc = mix(pc, pc * 1.25 + 0.01, lift); bCol = mix(pc, wood, m); bTn *= mix(0.30, 1.0, m); bRough = mix(0.44 + 0.20 * t2.g + 0.15 * cr, 0.85, m); bCav *= 1.0 - 0.25 * lift; bH = (1.0 - m) * 0.0006 * fine;
+        if (part < 0.5) { float scr = smoothstep(0.80, 0.87, texture(tNoise, vec2(L.z * 0.33 + L.y * 0.5, L.y * 9.0 + L.z * 0.7) + sd).r) * smoothstep(0.45, 0.65, t1.g); bCol = mix(bCol, vec3(0.30, 0.27, 0.22), scr * 0.5); float weed = smoothstep(0.23, 0.17, L.y + (t2.r - 0.5) * 0.07) * (0.45 + 0.55 * t2.g); bCol = mix(bCol, vec3(0.040, 0.046, 0.020), weed * 0.62); float scum = exp(-pow((L.y - 0.222 - (t2.g - 0.5) * 0.02) / 0.014, 2.0)); bCol = mix(bCol, vec3(0.185, 0.165, 0.110), scum * 0.42); float barn = smoothstep(0.70, 0.78, t3.g * 0.6 + t2.b * 0.35 + 0.12) * smoothstep(0.16, 0.08, L.y); bCol = mix(bCol, vec3(0.33, 0.31, 0.27), barn * 0.8); bRough = mix(bRough, 0.55, weed); } // the tide line
+        if (part > 0.5) bCol *= 0.90 + 0.10 * t3.r; }
+      else { bCol = wood * vec3(1.05, 1.0, 0.92) * 1.15; float oil = smoothstep(0.5, 0.7, t1.b * 0.4 + t2.g * 0.6); bRough = mix(0.80, 0.50, oil); bCol *= 1.0 - 0.28 * oil; }
+      if (part > 1.5) { float deep = smoothstep(0.24, 0.05, L.y); bCol *= mix(vec3(1.0), vec3(0.42, 0.37, 0.30), deep * (0.55 + 0.45 * t2.g)); bRough = mix(bRough, 0.32, deep * smoothstep(0.35, 0.6, t1.g)); bCav *= mix(1.0, 0.55, smoothstep(0.42, 0.04, L.y)); } // the bilge
+      float nail = smoothstep(0.0042, 0.0028, length(vec2((fract(vUv.y / 0.225 + id * 0.31) - 0.5) * 0.225, (fx - 0.90) * 0.11))) * step(part, 2.5) * fine; bCol = mix(bCol, vec3(0.115, 0.062, 0.038), nail * 0.8); float bleed = smoothstep(0.012, 0.0, abs((fract(vUv.y / 0.225 + id * 0.31) - 0.5) * 0.225)) * step(fx, 0.90) * smoothstep(0.2, 0.9, fx) * step(part, 0.5) * smoothstep(0.5, 0.7, t1.r); bCol = mix(bCol, vec3(0.13, 0.055, 0.028), bleed * 0.35); }
+    else if (part < 4.5) { bCol = vec3(0.022) * (0.8 + 0.5 * t2.g) + vec3(0.02, 0.018, 0.014) * smoothstep(0.5, 0.75, t1.g); bRough = 0.68 + 0.2 * t2.r; bTn = (t3.rg - 0.5) * 0.12; }
+    else if (part < 5.5) { // the motor's cover: enamel with a stripe, scuffed and stained by its own exhaust
+      vec3 c = vPaint.rgb * 1.15 + 0.01; float y = L.y - 0.335, band = smoothstep(0.003, 0.0, abs(y - 0.012) - 0.026), line = smoothstep(0.002, 0.0, abs(y + 0.034) - 0.005); c = mix(c, vec3(0.50, 0.48, 0.43), max(band, line) * smoothstep(0.32, 0.42, t2.r + 0.1)); float lid = smoothstep(0.0035, 0.0015, abs(y + 0.074)); float ch = smoothstep(0.70, 0.73, t2.r * 0.5 + t3.g * 0.35 + 0.20 * smoothstep(0.10, 0.165, abs(y)) + 0.10 * t1.g); c *= 0.85 + 0.3 * t1.g; bCol = mix(c, vec3(0.32, 0.32, 0.31), ch); bCol *= 1.0 - 0.8 * lid; bMetal = 0.0; bRough = mix(0.24 + 0.22 * t2.g, 0.45, ch); bMetal = ch * 0.7; float soot = smoothstep(0.10, 0.30, L.z) * smoothstep(0.03, -0.12, y); bCol *= 1.0 - 0.55 * soot * (0.5 + 0.5 * t2.g); bRough = mix(bRough, 0.7, soot * 0.6); bH = -lid * 0.001 * fine; }
+    else if (part < 6.5) { float ru = smoothstep(0.56, 0.72, t2.r * 0.55 + t1.g * 0.35 + t3.g * 0.18); bCol = mix(vec3(0.34, 0.35, 0.35) * (0.7 + 0.5 * t2.g), vec3(0.155, 0.068, 0.034) * (0.6 + 0.9 * t3.r), ru); bMetal = 0.85 * (1.0 - ru); bRough = mix(0.42 + 0.18 * t2.g, 0.88, ru); }
+    else if (part < 7.5) { float a = vUv.x * 6.2831853 + vUv.y * 190.0, tw = 0.5 + 0.5 * sin(a * 3.0); tw = mix(0.6, tw, fine); bCol = vec3(0.265, 0.215, 0.140) * (0.45 + 0.65 * tw) * (0.7 + 0.6 * t2.g); bCav = 0.55 + 0.45 * tw; bRough = 0.92; bH = tw * 0.0016 * fine; }
+    else { float rib = 0.5 + 0.5 * cos(L.z * 0.0), ru = smoothstep(0.62, 0.70, t2.r * 0.5 + t3.g * 0.25 + t1.g * 0.25 + 0.10 * smoothstep(0.07, 0.10, abs(L.y - 0.262))); bCol = mix(vec3(0.330, 0.036, 0.022) * (0.75 + 0.45 * t1.g) * rib, vec3(0.115, 0.058, 0.034), ru); bRough = mix(0.36 + 0.2 * t2.g, 0.85, ru); }
+    bCol *= vCol.rgb; if (bH != 0.0 || fine > 0.0) { vec3 dx = dFdx(vWorld), dy = dFdy(vWorld), r1 = cross(dy, Ng), r2 = cross(Ng, dx); float det = dot(dx, r1); vec3 gr = sign(det) * (dFdx(bH) * r1 + dFdy(bH) * r2); Ng = normalize(abs(det) * Ng - clamp(length(gr), 0.0, abs(det) * 0.8) * normalize(gr + 1e-12)); } }
 #endif
 #ifdef HAIR
   // single hairs: a dot in every cell of a fine grid on the head, thinner and rarer from layer to layer
@@ -190,6 +224,9 @@ void main() {
   alpha = A.a; if (alpha < 0.01) discard;
 #endif
   vec3 alb = A.rgb * uTint * vCol.rgb; vec2 tn = (Pk.rg * 2.0 - 1.0) * uNrmK; float rough = clamp(Pk.b * uRough, 0.04, 1.0), metal = uMetal, trans = 0.0;
+#ifdef BOAT
+  alb = bCol; rough = bRough; metal = bMetal; tn = bTn; cav *= bCav;
+#endif
 #if defined(MODEL) || defined(HELM)
   float kind = 1.0;
 #endif

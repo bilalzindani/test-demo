@@ -3,6 +3,7 @@ import * as THREE from '../../vendor/three.module.min.js';
 import { Build, Clips, Pose, Q, V, TW, FACE, clamp, mix, smooth } from '../core/rig.js';
 import { Puppet, Ragdoll } from '../core/puppet.js';
 import { grips, working } from '../core/handling.js';
+import { HULL } from '../game/boats.js';
 import { fetchPacked, decodeModels } from '../map/models.js';
 import { bitmapTexture, pool } from './textures.js';
 import { surface, shadowMat, PLAIN, still, modelGeometry, modelMaterial } from './world.js';
@@ -56,7 +57,7 @@ export class Actors {
   update(dt, al, cam, planes, fp = null) {
     const eye = cam.position, zoom = Math.max(1, 60 / cam.fov), S = this.view.tier, sph = this._s ||= new THREE.Sphere(), P = this._p ||= [0, 0, 0]; this.flash = null; let near = 0;
     for (const a of this.list) {
-      const s = a.s, hide = s.mode === 'ship'; const self = s === fp; if (hide) { if (a.on) { for (const m of a.all) m.visible = false; if (a.helmet) a.helmet.hide(); a.on = false; } continue; } a.on = true; a.acc += dt; P[0] = mix(s.q[0], s.p[0], al); P[1] = mix(s.q[1], s.p[1], al); P[2] = mix(s.q[2], s.p[2], al); sph.center.set(P[0], P[1] + 0.9, P[2]); sph.radius = 1.7; const d = sph.center.distanceTo(eye), dz = d / zoom, seen = planes.every(q => q.distanceToPoint(sph.center) > -sph.radius); const shade = d < 48;
+      const s = a.s, hide = s.mode === 'ship'; const self = s === fp; if (hide) { if (a.on) { for (const m of a.all) m.visible = false; if (a.helmet) a.helmet.hide(); a.on = false; } continue; } a.on = true; a.acc += dt; P[0] = mix(s.q[0], s.p[0], al); P[1] = mix(s.q[1], s.p[1], al); P[2] = mix(s.q[2], s.p[2], al); if (s.boat?.view && !s.hop) { const w = s.boat.view, r = Q.rot(w.q, HULL.seat); P[0] = w.x + r[0]; P[1] = w.y + r[1]; P[2] = w.z + r[2]; } sph.center.set(P[0], P[1] + 0.9, P[2]); sph.radius = 1.7; const d = sph.center.distanceTo(eye), dz = d / zoom, seen = planes.every(q => q.distanceToPoint(sph.center) > -sph.radius); const shade = d < 48;
       const every = self || dz < 25 && seen ? 1 : seen ? dz < 70 ? 2 : 3 : shade ? 4 : 12; a.cnt = (a.cnt || 0) + 1; const near_ = dz < 26; let moved = false;
       if (!s.alive) { if (!a.rag) { a.pup.root = [...P]; a.rag = new Ragdoll(a.pup, s, this.space); a.rag.pose(); } if (!a.rag.asleep) { a.rag.step(dt); if (near_) a.pup.life.gone(dt); if (a.cnt % every === 0 || a.rag.asleep) { a.rag.pose(); moved = true; } } }
       else if (a.cnt % every === 0) { const p = s.p; s.p = P; a.pup.update(s, Math.min(a.acc, 0.1), { space: near_ ? this.space : null, at: self || !this.gaze ? null : this.gaze, glad: this.gladly === s ? 1 : 0 }); s.p = p; a.acc = 0; moved = true; } else { a.pup.root[0] = P[0]; a.pup.root[1] = P[1]; a.pup.root[2] = P[2]; moved = seen; }
@@ -75,7 +76,7 @@ export class Actors {
     else off('body', 'mag', 'bolt', 'barrels', 'sh', 'sh1');
     // the other long gun rides on the back
     let other = null; if (s.alive) for (let i = 0; i < 2; i++) if (s.guns[i] && (i !== s.slot || !k) && GUNS[s.guns[i].k].cls !== 'Pistol') other = s.guns[i].k; if (other && show && dz < 60) { const l = this.gun[other].lods[dz < 12 ? 1 : 2], ch = a.pup.pose.G[3], c = a.pup.pose.P[3], q = Q.mul(ch, Q.mul(Q.rz(0.55), Q.mul(Q.rx(-Math.PI / 2), Q.rz(Math.PI / 2)))); a.pup.matrix(q, V.add(c, Q.rot(ch, [0.02, 0.0, s.pack ? -0.30 : s.vest ? -0.20 : -0.165])), G.back.matrixWorld.elements); G.back.geometry = l.geo; G.back.material = l.mat; G.back.visible = true; } else G.back.visible = false;
-    const T = !k && s.alive && this.tool[s.held]; if (T && show && a.pup.hand.up && s.mode === 'foot' && !(s.act?.k === 'throw' && s.act.out)) { this.toolMatrix(s.held, a.pup, G.tool.matrixWorld); G.tool.geometry = T.parts[0].g; G.tool.material = T.parts[0].mat; G.tool.visible = true; } else if (!k) G.tool.visible = false; else if (!(s.act && dz < 25)) G.tool.visible = false;
+    const T = !k && s.alive && this.tool[s.held]; if (T && show && a.pup.hand.up && (s.mode === 'foot' || s.mode === 'boat') && !(s.act?.k === 'throw' && s.act.out)) { this.toolMatrix(s.held, a.pup, G.tool.matrixWorld); G.tool.geometry = T.parts[0].g; G.tool.material = T.parts[0].mat; G.tool.visible = true; } else if (!k) G.tool.visible = false; else if (!(s.act && dz < 25)) G.tool.visible = false;
   }
   // the handle lies along the palm, the head beyond the thumb
   toolFrame(k, up, fw, at) { const md = this.tool[k].md, sz = md.max.map((v, i) => v - md.min[i]), ax = sz.indexOf(Math.max(...sz)), L = sz[ax], A = [0, 0, 0]; A[ax] = 1; const B_ = [0, 0, 0], w = [0, 1, 2].filter(i => i !== ax).sort((a, b) => sz[b] - sz[a])[0]; B_[w] = 1; const fl = k === 'machete' || k === 'bat' ? 1 : 1, q = Q.frame(A, B_, V.mul(up, fl), fw), c = md.max.map((v, i) => (v + md.min[i]) / 2); c[ax] = md.min[ax] + L * (k === 'grenade' || k === 'smoke' ? 0.26 : 0.16); return { q, p: V.sub(at, Q.rot(q, c)) }; }
