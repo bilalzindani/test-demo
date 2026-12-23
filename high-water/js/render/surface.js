@@ -18,7 +18,13 @@ export const VERT = /* glsl */`
     uniform vec4 uHat; uniform vec3 uHatR; // a helmet, and how much room is in it
     #endif
     #ifdef FACE
-    in vec4 k0, k1, k2, k3, k4, k5, k6, k7; uniform float uFaceK[8]; // eight ways a face can move
+    #ifndef HAIR
+    in vec4 k0, k1, k2, k3;
+    #endif
+    in vec4 k4, k5, k6, k7; uniform float uFaceK[8]; // eight ways a face can move
+    #endif
+    #ifdef HAIR
+    in vec4 hl, hn, hg, hc; uniform float uShell, uLean, uCurl, uHairL, uSoak; out vec4 vHair; out vec3 vRest, vRestN; // one layer of a coat of hair: length, thickness, lie and colour at every point
     #endif
     mat4 bone(float i) { int x = int(i) * 3, y = int(uRow); vec4 a = texelFetch(tBones, ivec2(x, y), 0), b = texelFetch(tBones, ivec2(x + 1, y), 0), c = texelFetch(tBones, ivec2(x + 2, y), 0); return mat4(a.x, b.x, c.x, 0.0, a.y, b.y, c.y, 0.0, a.z, b.z, c.z, 0.0, a.w, b.w, c.w, 1.0); }
   #endif
@@ -42,10 +48,18 @@ void main() {
 #ifdef MODEL
   vec3 lp = uBoxMin + position.xyz * uBoxSize;
   #ifdef FACE
-    { vec4 a = texelFetch(tBones, ivec2(162, int(uRow)), 0), b = texelFetch(tBones, ivec2(163, int(uRow)), 0); lp += k0.xyz * (uFaceK[0] * a.x) + k1.xyz * (uFaceK[1] * a.y) + k2.xyz * (uFaceK[2] * a.z) + k3.xyz * (uFaceK[3] * a.w) + k4.xyz * (uFaceK[4] * b.x) + k5.xyz * (uFaceK[5] * b.y) + k6.xyz * (uFaceK[6] * b.z) + k7.xyz * (uFaceK[7] * b.w); }
+    { vec4 a = texelFetch(tBones, ivec2(162, int(uRow)), 0), b = texelFetch(tBones, ivec2(163, int(uRow)), 0); 
+    #ifndef HAIR
+      lp += k0.xyz * (uFaceK[0] * a.x) + k1.xyz * (uFaceK[1] * a.y) + k2.xyz * (uFaceK[2] * a.z) + k3.xyz * (uFaceK[3] * a.w);
+    #endif
+      lp += k4.xyz * (uFaceK[4] * b.x) + k5.xyz * (uFaceK[5] * b.y) + k6.xyz * (uFaceK[6] * b.z) + k7.xyz * (uFaceK[7] * b.w); }
   #endif
   #if defined(SKIN) && !defined(CANVAS)
-    if (uHat.w > 0.5) { vec3 q = (lp - uHat.xyz) / uHatR; float r = length(q); if (q.y > -0.25 && r > 1.0 && r < 3.0) lp = uHat.xyz + q / mix(r, 1.0, smoothstep(0.0, -0.25, q.y)) * uHatR; }
+    if (uHat.w > 0.5) { vec3 q = (lp - uHat.xyz) / uHatR; float r = length(q); if (q.y > -0.62 && r > 1.0 && r < 3.0) lp = uHat.xyz + q / mix(r, 1.0, smoothstep(-0.36, -0.62, q.y)) * uHatR; }
+  #endif
+  #ifdef HAIR
+    { float t = 1.0 - float(gl_InstanceID) / uShell, press = 1.0; vRest = uBoxMin + position.xyz * uBoxSize; vRestN = normal.xyz; if (uHat.w > 0.5) press = smoothstep(-0.20, -0.75, (vRest.y - uHat.y) / uHatR.y) * 0.92 + 0.08;
+      float L = hl.w * uHairL * press * (1.0 - 0.72 * uSoak * (1.0 - hg.w)), k = min(uLean, 1.0) * (0.75 + 0.25 * uSoak); lp += (normal.xyz * t * (1.0 - 0.45 * k * t) + hg.xyz * uLean * 0.7 * t * t) * L; vHair = vec4(t, hn.w, hg.w, hc.w); }
   #endif
   #ifdef SKIN
     vec4 w4 = bw / max(dot(bw, vec4(1.0)), 1e-4); mat4 M = bone(bi.x) * w4.x + bone(bi.y) * w4.y + bone(bi.z) * w4.z + bone(bi.w) * w4.w; vec4 tint = uTintI;
@@ -56,12 +70,18 @@ void main() {
   #endif
   vec3 p = (M * vec4(lp, 1.0)).xyz; vNormal = normalize(mat3(M) * normal.xyz);
   vUv = mix(uUvr.xy, uUvr.zw, uv); vUvl = vec2(0.0); vCol = vec4(tint.rgb, clamp(length(normal.xyz) * 2.0 - 1.0, 0.0, 1.0)); vAux = M[3].y;
+  #ifdef HAIR
+    vCol = vec4(pow(hc.rgb, vec3(2.2)), 1.0);
+  #endif
   float w = uSway * clamp(lp.y / max(uBoxMin.y + uBoxSize.y, 0.01), 0.0, 1.0); w *= w; float hh = p.y - vAux;
 #else
   vec3 p = position; vNormal = normal; vUv = uv; vUvl = uvl; vCol = col4; vAux = aux; float w = col4.a * uSway; float hh = 0.4;
   #ifdef RIGID
     #ifdef USE_INSTANCING
       mat4 M = modelMatrix * instanceMatrix; vCol.rgb *= iTint.rgb;
+      #ifdef HELM
+      vCol.a += 10.0 * iTint.a;
+      #endif
     #else
       mat4 M = modelMatrix; vCol.rgb *= uTintI.rgb;
     #endif
@@ -83,6 +103,9 @@ in vec3 vWorld; in vec3 vNormal; in vec2 vUv; in vec2 vUvl; in vec4 vCol; in flo
 #ifdef RIGID
 in vec3 vLoc, vLocN;
 #endif
+#ifdef HAIR
+in vec4 vHair; in vec3 vRest, vRestN; uniform float uCurl, uSoak;
+#endif
 uniform sampler2D tAlb, tNrm, tNoise, tLM, tLMc;
 #ifdef LAYER
 uniform sampler2D tAlb2, tNrm2; uniform vec4 uLayer; uniform vec3 uLayerTint;
@@ -103,6 +126,25 @@ void main() {
   if (!gl_FrontFacing) Ng = -Ng;
 #endif
   vec3 V = normalize(uEye - vWorld); float viewD = length(uEye - vWorld);
+#ifdef HELM
+  // olive paint with sand in it, worn to the steel where hands and door frames have been; some wear a net with rags tied in
+  float hPart = mod(vCol.a + 0.5, 10.0) - 0.5, hCov = floor((vCol.a + 0.5) / 10.0), hH = 0.0, hNet = 0.0, hRag = 0.0, hChip = 0.0; vec3 hCol; { vec3 h = vLoc; float fine = 1.0 - smoothstep(1.5, 9.0, viewD), sd = dot(vCol.rgb, vec3(7.1, 3.3, 5.7)); vec2 g = normalize(h.xz * vec2(1.19, 1.0) + 1e-6) * 0.150 * acos(clamp((h.y + 0.045) / 0.159, -1.0, 1.0)); vec4 t1 = texture(tNoise, g * 2.6 + sd), t2 = texture(tNoise, g * 11.0 + sd), t3 = texture(tNoise, g * 47.0); float outer = step(hPart, 1.5), edge = hPart > 0.5 ? 1.0 : smoothstep(0.012, 0.0, h.y - (-0.049 + 0.045 * smoothstep(0.30, 0.96, normalize(h.xz * vec2(1.19, 1.0)).y)));
+    hCol = vec3(0.079, 0.080, 0.052) * vCol.rgb * (0.62 + 0.76 * t1.g) * (0.84 + 0.32 * t2.b) * (0.88 + 0.24 * t3.r); hCol = mix(hCol, vec3(0.115, 0.100, 0.074), 0.30 * smoothstep(0.50, 0.70, t2.g * 0.6 + t1.b * 0.4)); // dust hH = (t3.g - 0.5) * 0.0005 * fine; vec3 dent = vec3(t1.rg - 0.5, t2.g - 0.5);
+    hChip = outer * smoothstep(0.66, 0.72, t2.r * 0.62 + t3.b * 0.34 + (edge - 1.0) * 0.16 + (t1.r - 0.5) * 0.20); float scr = outer * smoothstep(0.80, 0.86, texture(tNoise, vec2(g.x * 1.1 + g.y * 0.3, g.y * 26.0 - g.x * 7.0) + sd).r) * smoothstep(0.52, 0.66, t1.g); hChip = max(hChip, scr * 0.7);
+    if (hCov > 1.5 && hCov < 2.5 && hPart < 0.5) { float b = smoothstep(0.0012, 0.0, abs(h.y - 0.020) - 0.0075) * smoothstep(0.30, 0.42, t2.g + 0.12); hCol = mix(hCol, vec3(0.46, 0.43, 0.36) * (0.7 + 0.5 * t1.g), b); }
+    if (hCov > 0.5 && hCov < 1.5 && hPart < 1.5) { vec2 w = g + (t1.rg - 0.5) * 0.010, c = vec2(w.x + w.y, w.x - w.y) / 0.021, f = abs(fract(c) - 0.5), id = floor(c + 0.5); float aa = clamp(length(vec2(length(dFdx(c)), length(dFdy(c)))) * 0.7, 0.02, 0.5), d = 0.5 - max(f.x, f.y), cord = smoothstep(0.055 + aa * 0.7, 0.045, d) / (1.0 + aa * 1.5), knot = smoothstep(0.16, 0.10, length(0.5 - f)); hNet = max(cord, knot * (1.0 - aa));
+      vec3 r = hash32(floor(c) + 17.0 + sd); vec2 q = (r.z > 0.5 ? c.yx : c) , e = fract(q) - 0.5; vec4 rr = texture(tNoise, vec2(q.x * 0.045, q.y * 0.40) + r.xy); hRag = step(0.80, r.x + (t1.g - 0.5) * 0.4) * smoothstep(0.40, 0.30, abs(e.x) + (rr.g - 0.5) * 0.35) * smoothstep(0.62, 0.40, abs(e.y) + (rr.r - 0.5) * 0.5); vec3 rag = r.y < 0.4 ? vec3(0.150, 0.118, 0.070) : r.y < 0.75 ? vec3(0.070, 0.082, 0.044) : vec3(0.092, 0.060, 0.036);
+      hCol = mix(hCol * (1.0 - 0.45 * smoothstep(0.22, 0.05, d)), vec3(0.125, 0.105, 0.066) * (0.75 + 0.5 * t3.r), hNet); hCol = mix(hCol, rag * (0.70 + 0.60 * rr.b), hRag); hH += (max(hNet * 0.0013, hRag * (0.0016 + 0.0007 * rr.g))) * fine; hChip *= (1.0 - hNet) * (1.0 - hRag); }
+    if (hPart > 1.5) { hCol = hPart > 2.5 ? vec3(0.115, 0.066, 0.034) * (0.6 + 0.8 * t2.g) : vec3(0.045, 0.047, 0.034); hChip = 0.0; }
+    vec3 dx = dFdx(vWorld), dy = dFdy(vWorld), r1 = cross(dy, Ng), r2 = cross(Ng, dx); float det = dot(dx, r1); vec3 gr = sign(det) * (dFdx(hH) * r1 + dFdy(hH) * r2); Ng = normalize(abs(det) * Ng - clamp(length(gr), 0.0, abs(det) * 0.9) * normalize(gr + 1e-12)); Ng = normalize(Ng + dent * vec3(0.16, 0.16, 0.07)); }
+#endif
+#ifdef HAIR
+  // single hairs: a dot in every cell of a fine grid on the head, thinner and rarer from layer to layer
+  float hT = vHair.x, hShade; vec3 hRnd; { vec3 rn = normalize(vRestN); float px = max(length(dFdx(vRest)), length(dFdy(vRest))), cell = mix(0.00082, 0.0019, uCurl) * mix(1.0, 0.75, vHair.z); cell *= exp2(ceil(max(0.0, log2(px / cell * 0.75))));
+    vec3 c = vRest / cell + 40.0, i = floor(c); hRnd = hash33(i); vec3 clump = hash33(floor(vRest / (cell * 5.0) + 40.0)); vec3 d = c - i - 0.5 - (hRnd - 0.5) * 0.45; d += uCurl * 0.42 * vec3(cos(hT * 7.0 + hRnd.x * 6.28), sin(hT * 6.0 + hRnd.y * 6.28), sin(hT * 7.0 + hRnd.x * 6.28)) * hT; d -= rn * dot(d, rn);
+    vec4 pic = texture(tNrm, vUv); float own = step(0.995, vHair.w), dens = mix(vHair.y, vHair.y * smoothstep(0.42, 0.33, pic.a) * smoothstep(0.2, 0.28, pic.a), own); if (vHair.z > 0.5) dens = vHair.y;
+    float reach = mix(0.40, 1.0, hRnd.z) * mix(0.72, 1.0, clump.x); if (hRnd.y * 0.96 > dens || hT > reach || dot(d, d) > mix(0.36, 0.05, hT / reach)) discard; hShade = mix(mix(0.95, 0.36, dens), 1.14, smoothstep(0.0, 0.85, hT)) * (0.72 + 0.56 * hRnd.x) * (0.86 + 0.28 * clump.y); Ng = normalize(Ng + (hRnd - 0.5) * mix(0.55, 0.9, uCurl) + (clump - 0.5) * 0.35); }
+#endif
 #if defined(ATLAS) || defined(MODEL)
   vec2 uvT = vUv; float uvS = 1.0;
 #else
@@ -133,6 +175,9 @@ void main() {
 #else
   vec4 A = texture(tAlb, uvT), Pk = texture(tNrm, uvT);
 #endif
+#ifdef HAIR
+  { float own = step(0.995, vHair.w) * (1.0 - vHair.z); A = vec4(mix(vCol.rgb, A.rgb * 0.6 + vCol.rgb * 0.4, own), 1.0); Pk = vec4(0.5, 0.5, 0.52, 0.3); }
+#endif
   float alpha = 1.0;
 #ifdef CUTOUT
   { vec2 ts = vec2(textureSize(tAlb, 0)); vec2 dx = du1 * ts, dy = du2 * ts; float lod = max(0.0, 0.5 * log2(max(dot(dx, dx), dot(dy, dy)))); A.a *= 1.0 + lod * 0.25; }
@@ -145,8 +190,11 @@ void main() {
   alpha = A.a; if (alpha < 0.01) discard;
 #endif
   vec3 alb = A.rgb * uTint * vCol.rgb; vec2 tn = (Pk.rg * 2.0 - 1.0) * uNrmK; float rough = clamp(Pk.b * uRough, 0.04, 1.0), metal = uMetal, trans = 0.0;
-#ifdef MODEL
+#if defined(MODEL) || defined(HELM)
   float kind = 1.0;
+#endif
+#ifdef HELM
+  { float cl = max(hNet, hRag); vec3 steel = mix(vec3(0.115, 0.062, 0.034), vec3(0.33, 0.32, 0.30), smoothstep(0.55, 0.95, hChip)); alb = mix(hCol, steel, hChip); metal = smoothstep(0.55, 0.95, hChip) * 0.9; rough = mix(mix(0.66, 0.92, cl), 0.42, metal); tn = vec2(0.0); if (hPart > 1.5) { rough = 0.85; cav *= hPart > 2.5 ? 0.5 : 0.3; } if (cl > 0.5 || hPart > 2.5) kind = 0.6667; }
 #endif
  
 #ifdef MODEL
@@ -156,6 +204,8 @@ void main() {
 #ifdef CANVAS
     { // heavy cotton that has been worn, wetted and dried: creases, faded ridges, dirt where it folds
       kind = 0.6667; vec4 c1 = texture(tNoise, vUv * 0.33 + 0.21), c2 = texture(tNoise, vUv * 1.15), c3 = texture(tNoise, vUv * 4.3); float fold = c1.g * 0.55 + c2.g * 0.45, soil = smoothstep(0.42, 0.70, c1.r * 0.55 + c2.r * 0.45); alb *= 0.66 + 0.68 * smoothstep(0.25, 0.75, fold); alb = mix(alb, alb * vec3(0.55, 0.50, 0.43), soil * 0.75); alb *= 0.86 + 0.28 * c3.g; tn += ((c2.rg - 0.5) * 1.15 + (c1.rg - 0.5) * 0.7 + (c3.rg - 0.5) * 0.55); cav *= 0.72 + 0.40 * smoothstep(0.28, 0.6, fold); rough = clamp(0.80 + 0.2 * (c2.g - 0.5), 0.0, 1.0); }
+#elif defined(HAIR)
+    { alb = A.rgb * hShade * (1.0 - 0.45 * uSoak); kind = vHair.z > 0.5 ? 0.6667 : 0.0; rough = mix(vHair.z > 0.5 ? 0.9 : 0.5, 0.25, uSoak); tn = vec2(0.0); cav *= mix(0.45, 1.0, hT); }
 #else
     // the picture itself says what each spot is: 0.1 mouth, 0.2 eye, 0.3 hair, 0.4 skin, 0.5 cloth and up to 1 metal
     float what = Pk.a, l0 = luma(A.rgb); vec4 m1 = texture(tNoise, vUv * 5.0), m3 = texture(tNoise, vUv * 47.0), m4 = texture(tNoise, vUv * 131.0);
@@ -256,7 +306,7 @@ void main() {
   irr = A.rgb * vCol.rgb * EMISSIVE; alb = vec3(0.9);
 #endif
   o0 = vec4(sqrt(alb), trans > 0.0 ? 0.5 + 0.5 * trans : metal * 0.498); o1 = vec4(encodeN(N) * 0.5 + 0.5, rough,
-#ifdef MODEL
+#if defined(MODEL) || defined(HELM)
     kind
 #else
     1.0
