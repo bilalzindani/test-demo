@@ -22,7 +22,7 @@ def peaks(f, k, L, gap, hp=60):
     return r
 dur = lambda f: len(load(f)) / SR
 def onset(f, hp=60): x = np.abs(load(f, 1, f'highpass=f={hp}')[:, 0]); return max(0, int(np.argmax(x > .12 * x.max())) / SR - .02)  # where the first real sound begins
-C = {'crack': [cut(f'{WAT}/crack.mp3', onset(f'{WAT}/crack.mp3'), min(2.6, dur(f'{WAT}/crack.mp3') - onset(f'{WAT}/crack.mp3') - .02), fo=.6)], 'engstart': [cut(f'{WAT}/idle.mp3', 5.4, 2.9, .05, .9)], 'slap': peaks(f'{WAT}/slap.mp3', 5, 1.0, 1.0), 'lap': peaks(f'{ENG}/lap.mp3', 6, 1.6, 2.0), 'shutter': [cut(f'{WAT}/shutter.mp3', onset(f'{WAT}/shutter.mp3'), min(1.6, dur(f'{WAT}/shutter.mp3') - onset(f'{WAT}/shutter.mp3') - .02), fo=.3, hp=80)], 'ramp': [cut(f'{WAT}/ramp.mp3', 0, min(4.1, dur(f'{WAT}/ramp.mp3') - .02), .02, .8, hp=25)]}
+C = {'planks': [cut(f'{WAT}/crack.mp3', onset(f'{WAT}/crack.mp3'), min(2.6, dur(f'{WAT}/crack.mp3') - onset(f'{WAT}/crack.mp3') - .02), fo=.6)], 'engstart': [cut(f'{WAT}/idle.mp3', 5.4, 2.9, .05, .9)], 'slap': peaks(f'{WAT}/slap.mp3', 5, 1.0, 1.0), 'lap': peaks(f'{ENG}/lap.mp3', 6, 1.6, 2.0), 'shutter': [cut(f'{WAT}/shutter.mp3', onset(f'{WAT}/shutter.mp3'), min(1.6, dur(f'{WAT}/shutter.mp3') - onset(f'{WAT}/shutter.mp3') - .02), fo=.3, hp=80)], 'ramp': [cut(f'{WAT}/ramp.mp3', 0, min(4.1, dur(f'{WAT}/ramp.mp3') - .02), .02, .8, hp=25)]}
 parts, at, GAP = [np.zeros(int(.15 * SR), np.float32)], int(.15 * SR), int(.05 * SR)
 for k, vs in C.items():
     L = []

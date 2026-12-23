@@ -13,7 +13,7 @@ export const VERT = /* glsl */`
     uniform vec4 uTintI;
   #endif
   #ifdef SKIN
-    in vec4 bi, bw; uniform highp sampler2D tBones; uniform float uRow;
+    in vec4 bi, bw; uniform highp sampler2D tBones; uniform highp float uRow; out vec3 vRs;
     #ifndef CANVAS
     uniform vec4 uHat; uniform vec3 uHatR; // a helmet, and how much room is in it
     #endif
@@ -65,7 +65,7 @@ void main() {
       float L = hl.w * uHairL * press * (1.0 - 0.72 * uSoak * (1.0 - hg.w)), k = min(uLean, 1.0) * (0.75 + 0.25 * uSoak); lp += (normal.xyz * t * (1.0 - 0.45 * k * t) + hg.xyz * uLean * 0.7 * t * t) * L; vHair = vec4(t, hn.w, hg.w, hc.w); }
   #endif
   #ifdef SKIN
-    vec4 w4 = bw / max(dot(bw, vec4(1.0)), 1e-4); mat4 M = bone(bi.x) * w4.x + bone(bi.y) * w4.y + bone(bi.z) * w4.z + bone(bi.w) * w4.w; vec4 tint = uTintI;
+    vRs = lp; vec4 w4 = bw / max(dot(bw, vec4(1.0)), 1e-4); mat4 M = bone(bi.x) * w4.x + bone(bi.y) * w4.y + bone(bi.z) * w4.z + bone(bi.w) * w4.w; vec4 tint = uTintI;
   #elif defined(USE_INSTANCING)
     mat4 M = modelMatrix * instanceMatrix; vec4 tint = iTint;
   #else
@@ -113,6 +113,9 @@ in vec3 vLoc, vLocN;
 #endif
 #ifdef BOAT
 in vec4 vPaint;
+#endif
+#ifdef SKIN
+in vec3 vRs; uniform highp sampler2D tBones; uniform highp float uRow;
 #endif
 #ifdef HAIR
 in vec4 vHair; in vec3 vRest, vRestN; uniform float uCurl, uSoak;
@@ -324,7 +327,24 @@ void main() {
 #endif
   irr = stormGrade(irr) * uAmb;
   // ---- the sea and the rain
-  { float d = vWorld.y - seaAt(vWorld.xz), n = n2.r - 0.5; float damp = smoothstep(0.55 + n * 0.5, 0.05, d); float open = smoothstep(0.30, 0.75, luma(irr) / (0.43 * max(uStorm.z, 0.05))); float rn = uStorm.w * open * (0.35 + 0.65 * max(Ng.y, 0.0));
+#ifdef SKIN
+  { // what a body has been through: soaked up to where it stood in the sea, and stained where it was hit
+    vec4 st = texelFetch(tBones, ivec2(164, int(uRow)), 0); vec2 sq = vRs.xy * 2.1 + vRs.z * 1.7; vec4 b1 = texture(tNoise, sq * 0.55), b2 = texture(tNoise, sq * 2.7);
+    #ifndef HAIR
+    float soak = max(st.x * smoothstep(0.10, -0.06, vRs.y - st.y + (b1.g - 0.5) * 0.22), st.z * (0.55 + 0.45 * b1.r)), dirt = st.w * smoothstep(0.62, 0.06, vRs.y + (b1.r - 0.5) * 0.5 + (b2.g - 0.5) * 0.2); alb = mix(alb, vec3(0.105, 0.078, 0.050) * (0.7 + 0.6 * b2.r), dirt * 0.72); rough = mix(rough, 0.9, dirt * 0.8);
+    bool skin = kind < 0.5; alb *= 1.0 - (skin ? 0.10 : 0.46) * soak; rough = mix(rough, skin ? 0.26 : 0.62, soak * (skin ? 0.9 : 0.8)); if (skin) N = normalize(N + (texture(tNoise, vUv * 31.0).rgb - 0.5) * 0.28 * soak * (1.0 - smoothstep(1.0, 5.0, viewD)));
+    #endif
+    for (int i = 0; i < 3; i++) { vec4 wd = texelFetch(tBones, ivec2(165 + i, int(uRow)), 0); if (wd.w < 0.004) continue; vec3 q = vRs - wd.xyz; float run = texture(tNoise, vec2(vRs.x * 5.3 + vRs.z * 3.1, vRs.y * 0.35)).g; q.y = q.y > 0.0 ? q.y * 1.25 : q.y * mix(0.85, 0.34, smoothstep(0.50, 0.72, run)); float r = length(q) + (b1.r - 0.5) * 0.09 + (b2.g - 0.5) * 0.07 + (b2.r - 0.5) * 0.03, m = smoothstep(wd.w, wd.w * 0.55, r), core = smoothstep(wd.w * 0.85, wd.w * 0.15, r); alb = mix(alb, mix(alb * vec3(0.30, 0.085, 0.070) + vec3(0.010, 0.0008, 0.0006), vec3(0.026, 0.0022, 0.0016), core), m * 0.95); rough = mix(rough, mix(0.62, 0.36, core), m * 0.8); metal *= 1.0 - m; }
+  }
+#endif
+  { float d = vWorld.y - seaAt(vWorld.xz), n = n2.r - 0.5; float damp = smoothstep(0.55 + n * 0.5, 0.05, d);
+  #ifdef SKIN
+    damp = 0.0;
+  #endif
+  #ifdef BOAT
+    damp *= step(vCol.a, 0.5);
+  #endif
+    float open = smoothstep(0.30, 0.75, luma(irr) / (0.43 * max(uStorm.z, 0.05))); float rn = uStorm.w * open * (0.35 + 0.65 * max(Ng.y, 0.0));
     #if !defined(LEAF) && !defined(GUN)
     float w = max(damp, rn * 0.85); alb *= 1.0 - 0.42 * w * (1.0 - metal); rough = mix(rough, min(rough, 0.24), w * 0.75);
     float pud = rn * step(0.93, Ng.y) * smoothstep(0.50, 0.62, n1.g * 0.6 + n2.g * 0.45); rough = mix(rough, 0.05, pud); N = normalize(mix(N, Ng, pud * 0.95));

@@ -53,7 +53,7 @@ function options() {
 // ---------------- loading
 const TICKS = 268; let ticks = 0; const tick = () => { ticks++; const u = 0.94 * Math.min(1, ticks / TICKS); $('drop').firstElementChild.style.width = u * 100 + '%'; };
 async function load() {
-  menu(); const base = './assets', V = G.V = new View(canvas); const sound = snd.load(base + '/sfx', tick); await V.load(base, set.tier, tick, q.get('light') !== '0'); G.tier = set.tier; G.A = await new Actors().load(base, V, tick); const W = V.world; G.space = new Space(W.T, W.B); G.nav = new Nav(G.space, W.B); G.H = new Things(V, G.A, G.space); G.X = new FX(V, G.A, G.space); G.X.eye = V.camera.position; G.B = new BoatView(V); G.L = new Lamps(V, G.X, W.B.lamps); G.F = new Birds(V, G.space); G.M = new Motes(V); snd.flock = (k, eye, far) => G.F.near(k, eye, far); G.chart = new Chart(W); G.hud = new Hud(G.chart, input.touch); await sound; if (self.DEV) console.log('ticks', ticks);
+  menu(); const base = './assets', V = G.V = new View(canvas); const sound = snd.load(base + '/sfx', tick); await V.load(base, set.tier, tick, q.get('light') !== '0'); G.tier = set.tier; G.A = await new Actors().load(base, V, tick); const W = V.world; G.space = new Space(W.T, W.B); G.nav = new Nav(G.space, W.B); G.H = new Things(V, G.A, G.space); G.X = new FX(V, G.A, G.space); G.X.eye = V.camera.position; G.B = new BoatView(V); G.X.rings = (x, z, k, f) => G.B.ring(x, z, k, f); G.L = new Lamps(V, G.X, W.B.lamps); G.F = new Birds(V, G.space); G.M = new Motes(V); snd.flock = (k, eye, far) => G.F.near(k, eye, far); G.chart = new Chart(W); G.hud = new Hud(G.chart, input.touch); await sound; if (self.DEV) console.log('ticks', ticks);
   G.q = 1; resize(); G.third = set.third; lobby(); G.mode = 'menu'; const w0 = performance.now(); if (q.get('warm') !== '0') try { const n = await V.warm((u) => { G.wm = (G.wm || 0) + u; $('drop').firstElementChild.style.width = 94 + 5 * Math.min(1, G.wm) + '%'; }, G.A.stock()); if (self.DEV) console.log('warm', n, performance.now() - w0 | 0); } catch (e) { console.warn('warm', e); } body.classList.remove('loading'); $('drop').lastElementChild.textContent = 'Drop in'; $('drop').firstElementChild.style.width = 0; last = performance.now(); requestAnimationFrame(frame); G.ready = true;
 }
 function resize() { const V = G.V; if (!V?.pipe) return; const dpr = Math.min(devicePixelRatio || 1, input.touch ? 1.25 : 1.5); V.tier.scale = TIERS[G.tier].scale * G.q; V.size(innerWidth, innerHeight, +q.get('dpr') || dpr); G.hud?.size(); }
@@ -104,7 +104,7 @@ function sight(me, al, dt) {
   const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), f = [sy * cp, Math.sin(pitch), -cy * cp]; C.shy += ((first ? 0 : 1) - C.shy) * (1 - Math.exp(-dt * 14)); let roll = 0;
   if (first) {
     const l = me.lean * 0.34, spd = me.ground ? Math.min(6.5, me.speed || 0) : 0; C.bob += dt * (me.sprint > 0.35 ? 10.6 : 3.2 + spd * 1.55) * (spd > 0.3 ? 1 : 0); const am = clamp(spd / 5) * (1 - 0.8 * ads); if (me.landT2 !== me.lv0) { me.landT2 = me.lv0; } C.dip += (-C.dip * 9) * dt; const land = me.ground && !C.g && C.vy < -3 ? Math.min(0.16, -C.vy * 0.016) : 0; C.dip = Math.max(C.dip, land); C.g = me.ground; C.vy = me.v[1]; if (B) { const u = QT.rot(B.q, [0, 1, 0]); roll += (u[0] * cy + u[2] * sy) * -0.45 * (1 - 0.6 * ads); }
-    px += cy * l + cy * Math.sin(C.bob) * 0.012 * am; pz += sy * l + sy * Math.sin(C.bob) * 0.012 * am; py += -Math.abs(me.lean) * 0.06 + Math.sin(C.bob * 2) * 0.020 * am - C.dip; roll = -me.lean * 0.11 - Math.sin(C.bob) * 0.0025 * am; const W = sp.seaAt(px, pz); if (py < W + 0.14) py = W + 0.14; cam.position.set(px, py, pz);
+    px += cy * l + cy * Math.sin(C.bob) * 0.012 * am; pz += sy * l + sy * Math.sin(C.bob) * 0.012 * am; py += -Math.abs(me.lean) * 0.06 + Math.sin(C.bob * 2) * 0.020 * am - C.dip; roll += -me.lean * 0.11 - Math.sin(C.bob) * 0.0025 * am; const W = sp.seaAt(px, pz); if (py < W + 0.14) py = W + 0.14; cam.position.set(px, py, pz);
   } else {
     let tx = cy * side - f[0] * back, ty = up - f[1] * back, tz = sy * side - f[2] * back, L = Math.hypot(tx, ty, tz); if (me.mode !== 'ship') { const d = [tx / L, ty / L, tz / L], q = sp.ray(px, py, pz, d[0], d[1], d[2], L + 0.25); let t = 1; if (q && q.kind !== 3) t = clamp((q.t - 0.22) / L, 0.05, 1); C.k = t < C.k ? t : C.k + (t - C.k) * (1 - Math.exp(-dt * 6)); tx *= C.k; ty *= C.k; tz *= C.k; } cam.position.set(px + tx, py + ty, pz + tz); const g = Math.max(sp.ground(cam.position.x, cam.position.z) + 0.2, sp.seaAt(cam.position.x, cam.position.z) + 0.25); if (cam.position.y < g) cam.position.y = g;
   }
@@ -147,7 +147,7 @@ function hud(me, view, dt) {
 }
 function happen() {
   const S = G.S, me = G.follow || S.player; if (!S.events.length) return; const ev = S.events; S.events = []; for (const e of ev) {
-    if (e.t === 'kill') e.s.killer = e.by; if (e.t === 'glass') G.H.smash(e.g.i); G.X.on(e, G.V.pipe && Th_first() ? me : null); G.hud.event(e, S, me); if (snd.on) { snd.me ||= me; snd.event(e, S); }
+    if (e.t === 'kill') e.s.killer = e.by; if (e.t === 'glass') G.H.smash(e.g.i); G.X.on(e, G.V.pipe && Th_first() ? me : null); if (e.t === 'flesh') G.A.wound(e.o, e.x, e.y, e.z); G.hud.event(e, S, me); if (snd.on) { snd.me ||= me; snd.event(e, S); }
   }
 }
 const Th_first = () => G.H.fp;

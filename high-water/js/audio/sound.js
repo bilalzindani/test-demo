@@ -14,6 +14,8 @@ const WANDER = { storm: [15, 27, 4], wind_trees: [14, 26, 4], grasswind: [12, 24
 // a bird is one call from one place: [how loud, near, far, height]
 const BIRD = { gull: [0.62, 35, 110, 24], mew: [0.42, 45, 130, 20], crow: [0.5, 45, 130, 12], song: [0.34, 16, 42, 5] };
 const LOUD = { pistol: 0.62, m1911: 0.68, smg: 0.6, shotgun: 0.95, akm: 0.85, l1a1: 0.92, rifle: 1.0 };
+// the takes an outboard is mixed from, and the water along the hull
+const MOTOR = { eng_idle: 0, eng_low: 1, eng_high: 2, bow: 3 };
 // [seconds after the start of loading (as a share of the time), clip]
 const LOADS = { pistol: [[.10, 'pisout'], [.52, 'pisin'], [.84, 'slide', 1]], m1911: [[.10, 'pisout'], [.52, 'pisin'], [.84, 'slide', 1]], smg: [[.10, 'smgout'], [.48, 'smgin'], [.84, 'smgbolt', 1]], akm: [[.10, 'magout'], [.50, 'magin'], [.80, 'charge', 1]], l1a1: [[.10, 'magout'], [.50, 'magin'], [.80, 'charge', 1]], shotgun: [[.08, 'sgopen'], [.34, 'shellcase'], [.46, 'shell'], [.62, 'shell'], [.84, 'sgclose']], rifle: [[.06, 'magout'], [.44, 'magin'], [.72, 'bolt', 1]] };
 
@@ -57,7 +59,7 @@ export class Sound {
 
   // ---- beds that never stop, only fade
   bed(n) {
-    const m = this.meta.loops[n]; if (!m || !m[1] || this.beds[n]) return; const C = this.ctx, g = C.createGain(), f = C.createBiquadFilter(); let s = null, pan = null; g.gain.value = 0; f.type = 'lowpass'; f.frequency.value = 20000; f.connect(g);
+    const m = this.meta.loops[n]; if (!m || !m[1] || this.beds[n] || n in MOTOR) return; const C = this.ctx, g = C.createGain(), f = C.createBiquadFilter(); let s = null, pan = null; g.gain.value = 0; f.type = 'lowpass'; f.frequency.value = 20000; f.connect(g);
     if (!WANDER[n]) { s = C.createBufferSource(); s.buffer = this.buf[n]; s.loop = true; if (m[0]) { s.loopStart = m[0]; s.loopEnd = m[0] + m[1]; } s.connect(f); s.start(0, m[0] + Math.random() * m[1] * 0.9); }
     if (n === 'ship' || n === 'hiss') { pan = C.createPanner(); pan.panningModel = 'HRTF'; pan.rolloffFactor = 0; g.connect(pan); pan.connect(this.bus.world); } else g.connect(this.bus.amb); this.beds[n] = { s, g, f, pan, v: 0, next: 0, been: [] };
   }
@@ -74,6 +76,19 @@ export class Sound {
   }
   level(n, v, tc = 0.4, lp = 0, rate = 0) { const b = this.beds[n]; if (!b) return; const t = this.ctx.currentTime; if (Math.abs(v - b.v) > 0.003 || v === 0 && b.v) { b.v = v; b.g.gain.setTargetAtTime(v, t, tc); } if (lp) b.f.frequency.setTargetAtTime(lp, t, 0.25); if (rate) b.s.playbackRate.setTargetAtTime(rate, t, 0.2); }
 
+  // every running outboard near by is three recordings of one, idling, slow and fast, that melt into each other with the throttle
+  motors(dt, sim, me) {
+    const C = this.ctx, t = C.currentTime, e = this.eye, M = this.mot ||= new Map(), E = this.env, L = sim.boats?.list || []; for (const b of L) {
+      const d = Math.hypot(b.x - e[0], b.y - e[1], b.z - e[2]), v = Math.abs(b.v), run = b.who && b.on > 0.75 && !b.gone && !b.sunk; let m = M.get(b); if (!m) { if (d > 260 || !run && !(v > 1 && d < 60) || M.size > 4 || !this.buf.eng_high) continue; m = { s: [], g: [], out: C.createGain(), f: C.createBiquadFilter(), p: C.createPanner(), r: 0.2, k: 0 }; m.out.gain.value = 0; m.f.type = 'lowpass'; m.f.frequency.value = 20000; m.p.panningModel = 'HRTF'; m.p.distanceModel = 'linear'; m.p.rolloffFactor = 0; for (const n in MOTOR) { const q = this.meta.loops[n], s = C.createBufferSource(), g = C.createGain(); s.buffer = this.buf[n]; s.loop = true; s.loopStart = q[0]; s.loopEnd = q[0] + q[1]; g.gain.value = 0; s.connect(g); g.connect(m.f); s.start(0, q[0] + Math.random() * q[1] * 0.9); m.s.push(s); m.g.push(g); } m.f.connect(m.out); m.out.connect(m.p); m.p.connect(this.bus.world); const w = C.createGain(); w.gain.value = 0.12; m.out.connect(w); w.connect(this.wet); M.set(b, m); }
+      const own = me && me.boat === b, thr = Math.abs(b.thr), load = clamp(Math.max(thr * 0.55, v / 10.5) + 0.12 * thr * (b.dry > 0.3 ? 2 : 1)), K = 1 - Math.exp(-dt * (load > m.r ? 2.6 : 3.4)); m.r += ((run ? load : 0) - m.r) * K; m.k += ((run ? 1 : 0) - m.k) * (1 - Math.exp(-dt * (run ? 5 : 7))); const r = m.r, w = 0.012 * Math.sin(this.t * 2.1 + b.id) + 0.02 * (b.vy || 0), i = 1 - sm(0.10, 0.34, r), h = sm(0.42, 0.86, r), l = Math.sqrt(Math.max(0, 1 - i * i - h * h)), G = [i * 0.62 * m.k, l * 0.80 * m.k, h * 0.95 * m.k, (own ? 0.60 : 0.42) * sm(0.8, 8, v) * (b.dry < 0.7 ? 1 : 0)], R = [0.94 + 0.5 * r + w, 0.80 + 0.52 * r + w, 0.74 + 0.36 * r + w, 0.86 + 0.02 * v]; for (let j = 0; j < 4; j++) { m.g[j].gain.setTargetAtTime(G[j], t, 0.06); m.s[j].playbackRate.setTargetAtTime(R[j], t, 0.08); }
+      this.put(m.p, [b.x - Math.sin(b.yaw) * 2, b.y + 0.4, b.z + Math.cos(b.yaw) * 2]); const hid = own || d < 4 ? 0 : (m.hid = (m.hid || 0) + ((sim.frame % 12 === b.id % 12 ? (m.h1 = this.hidden([b.x, b.y + 0.8, b.z])) : m.h1 || 0) - (m.hid || 0)) * (1 - Math.exp(-dt * 6))); m.out.gain.setTargetAtTime((own ? 0.52 : 1.0) * Math.pow(6 / (6 + Math.max(0, d - 4)), 0.95) * (1 - 0.4 * hid) * (d > 250 ? 0 : 1), t, 0.08); m.f.frequency.setTargetAtTime(Math.min(own ? 9500 : 20000, mix(20000 / (1 + (d / 60) ** 1.4), 1500, hid)) * (1 - 0.75 * E.inn), t, 0.12);
+      if (!run && m.k < 0.01 && (v < 0.6 || d > 60) || d > 280 || b.gone) { m.out.gain.setTargetAtTime(0, t, 0.05); for (const s of m.s) s.stop(t + 0.4); setTimeout(() => m.p.disconnect(), 700); M.delete(b); }
+    }
+    // small waves knock against the planks; at speed the hull claps on them
+    for (const b of L) { if (b.gone || b.sunk || b.dry > 0.9) continue; const d = Math.hypot(b.x - e[0], b.z - e[2]); if (d > 26 || (b.lapT = (b.lapT ?? rnd(0, 2)) - dt) > 0) continue; const v = Math.abs(b.v); if (v > 4) { b.lapT = rnd(0.35, 1.5) * 9 / v; this.play('slap', b.at(rnd(-0.4, 0.4), 0.1, -1.2), { g: rnd(0.18, 0.5) * v / 10, ref: 4, max: 60, rate: rnd(0.85, 1.12) }); } else { b.lapT = rnd(1.6, 4.6); this.play('lap', b.at(rnd(0, 1) < 0.5 ? 0.8 : -0.8, 0.1, rnd(-1.4, 1.4)), { g: rnd(0.16, 0.34) * (1 + 0.8 * (this.sim?.boats.wave.a || 0)), ref: 2.2, max: 28, rate: rnd(0.85, 1.12) }); } }
+  }
+  hush() { if (this.mot) { for (const m of this.mot.values()) { for (const s of m.s) try { s.stop(); } catch {} m.p.disconnect(); } this.mot.clear(); } }
+
   // where are we: how closed in, how large the room, how near the water and the woods
   look(dt) {
     const S = this.space, e = this.eye, E = this.env, r = this._r ||= { up: 0, acc: [], k: 0 }; const n = 14, k = r.k++ % n; let v = 1; if (k < 6) { const a = k * 1.047 + 0.3, h = S.ray(e[0], e[1], e[2], Math.cos(a) * 0.55, 0.83, Math.sin(a) * 0.55, 26); r.acc[k] = h && h.kind !== 3 ? h.t : 40; } else { const a = (k - 6) * 0.785 + 0.2, h = S.ray(e[0], e[1], e[2], Math.cos(a), 0.03, Math.sin(a), 30); r.acc[k] = h && h.kind !== 3 ? h.t : 40; }
@@ -88,7 +103,7 @@ export class Sound {
     const E = this.env, air = me && (me.mode === 'fall' || me.mode === 'chute' || me.mode === 'ship') ? 1 : 0, out = 1 - 0.86 * E.inn, st = w.storm, hi = clamp((e[1] - 12) / 26), LP = mix(20000, 850, E.inn), V = me?.v || [0, 0, 0], sp = Math.hypot(V[0], V[1], V[2]);
     const gu = 0.8 + 0.13 * Math.sin(this.t * 0.31) + 0.12 * Math.sin(this.t * 0.173 + 2) + 0.08 * Math.sin(this.t * 0.71 + 1), open = (1 - E.wood) * (1 - 0.7 * E.sea); // the wind comes and goes
     this.level('storm', (0.07 + 0.85 * st * st + 0.16 * hi) * out * (air ? 0.7 : 1) * mix(gu, 1, st), 0.5, LP); this.level('wind_trees', (0.07 + 0.62 * E.wood) * (0.35 + st) * out * (air ? 0.1 : 1) * gu, 0.8, LP); this.level('grasswind', 0.34 * open * (0.5 + 0.6 * st) * out * (air ? 0 : 1) * gu, 0.8, LP); this.level('sea', (0.16 + 0.22 * st) * out * (1 - hi * 0.6), 0.8, LP); this.level('surf', 0.52 * E.sea * out, 0.8, LP); this.level('amb_hall', 0.7 * E.baths, 0.8); this.level('rain', 0.75 * w.rain * (1 - 0.9 * E.inn), 0.8, LP); this.level('roof', 0.8 * w.rain * E.inn, 0.8);
-    this.wander(t); this.birds(dt, st, air);
+    this.wander(t); this.birds(dt, st, air); this.motors(dt, sim, me);
     this.level('rush', me?.mode === 'fall' ? clamp(sp / 45) * 0.95 : me?.mode === 'chute' ? 0.12 : 0, 0.25, mix(500, 9000, clamp(sp / 45))); this.level('flap', me?.mode === 'chute' ? 0.55 : 0, 0.3);
     const S = sim.ship, sd = Math.hypot(S.x - e[0], S.y - e[1], S.z - e[2]), sb = this.beds.ship; if (sb) { this.put(sb.pan, [S.x, S.y, S.z]); this.level('ship', me?.mode === 'ship' ? 0.6 : 1.1 * 30 / (30 + sd) * (sd > 500 ? 0 : 1), 0.4, 9000 / (1 + sd / 90), 0.92 + 0.06 * clamp((S.x - e[0]) * -S.dx + (S.z - e[2]) * -S.dz, -100, 100) / 100); }
     let hb = 0; const h = this.beds.hiss; if (h) { let best = 60, at = null; for (const c of sim.clouds) { const d = Math.hypot(c.x - e[0], c.y - e[1], c.z - e[2]); if (d < best && c.t < c.T * 0.7) { best = d; at = c; } } if (at) { this.put(h.pan, [at.x, at.y, at.z]); hb = 0.7 * 2.5 / (2.5 + best); } this.level('hiss', hb, 0.4); }
@@ -130,6 +145,12 @@ export class Sound {
       case 'armour': this.play('metal', P(1.4), { g: 0.7, i: 0, max: 60 }); break;
       case 'hurt': if (e.z === 'cold' || e.d < 4) break; { const w = WOMEN.has(e.s.person); if (this.t - (e.s._cry || -9) > 0.55 && e.s.hp > 0) { e.s._cry = this.t; this.play(w ? 'painf' : 'painm', P(1.5), { g: own ? 0.5 : 0.75, ref: 2.4, max: 60, rate: this.pitch(e.s) }); } } break;
       case 'kill': { const w = WOMEN.has(e.s.person); if (e.z !== 'head') this.play(w ? 'dief' : 'diem', P(1.3), { g: own ? 0.55 : 0.85, ref: 2.8, max: 70, rate: this.pitch(e.s) }); this.soon(sim, 0.55, () => this.play('fall', [e.s.p[0], e.s.p[1] + 0.1, e.s.p[2]], { g: 0.7, ref: 2.4, max: 45, i: pick([0, 2]) })); if (e.by === me && me) this.play('bell', null, { g: 0.10, wet: 0, bus: 'ui', rate: 1.9, i: 0 }); break; }
+      case 'board': this.play('st_wood', P(0.1), { g: own ? 0.6 : 0.7, max: 45 }); this.play('cloth', P(0.8), { g: 0.3, max: 20 }); this.soon(sim, 0.5, () => this.play('engstart', [e.b.x, e.b.y + 0.5, e.b.z], { g: own ? 0.55 : 0.9, ref: 5, max: 200, rate: rnd(0.96, 1.04) }), () => e.b.who === e.s); break;
+      case 'leave': this.play('st_wood', P(0.1), { g: 0.6, max: 40 }); break;
+      case 'hull': this.play('wood', v3, { g: 0.85, ref: 2.8, max: 120 }); break;
+      case 'bump': if (e.soft) { this.play('fall', v3, { g: 0.9, ref: 3, max: 60 }); break; } this.play('wood', v3, { g: clamp(e.v / 6, 0.25, 1), ref: 4, max: 110, rate: 0.75 }); if (e.v > 4.5) this.play('planks', v3, { g: clamp((e.v - 3) / 8, 0.1, 0.7), ref: 4, max: 110 }); break;
+      case 'slam': this.play('slap', [e.b.x, e.b.y + 0.2, e.b.z], { g: clamp(e.v / 3, 0.3, 1.1), ref: 4, max: 90, rate: rnd(0.75, 0.95) }); break;
+      case 'sink': this.play('planks', v3, { g: 1, ref: 5, max: 160 }); this.play('splash', v3, { g: 0.9, ref: 5, max: 120, at: 0.25 }); break;
       case 'supply': this.long('horn', 0.5, { lp: mix(4200, 1200, this.env.inn), dir: [0.2, -0.9], wet: 0.2 }); break; case 'crate': this.play('chute', [e.c.x, e.c.y, e.c.z], { g: 1.6 }); break; case 'crateland': this.play('fall', [e.c.x, e.c.y, e.c.z], { g: 2.2 }); this.play('wood', [e.c.x, e.c.y, e.c.z], { g: 2 }); break;
       case 'siren': this.long('siren', 0.55, { lp: mix(5200, 1500, this.env.inn), wet: 0.2, dir: [0.5, -0.86] }); break; case 'tide': this.long('horn', 0.35, { lp: mix(2600, 900, this.env.inn), dir: [0.9, 0.3], wet: 0.2 }); break;
       case 'end': this.soon(sim, 1.2, () => this.play('bell', null, { g: 0.6, i: 1, bus: 'ui' })); break;
@@ -143,5 +164,5 @@ export class Sound {
   thunder(d, dir) { const n = d < 900 ? pick(['thunder1', 'thunder2']) : pick(['thunder2', 'thunder3', 'thunder4']); this.long(n, mix(1.15, 0.4, clamp(d / 2600)) * mix(1, 0.55, this.env.inn), { at: d / 343, lp: mix(9000, 900, clamp(d / 2600)) * mix(1, 0.3, this.env.inn), dir, wet: 0.25 }); }
   ui(k, g = 0.4, o = {}) { this.play(k, null, { g, wet: 0, bus: 'ui', ...o }); }
   // a new match
-  clear() { this.air = { next: rnd(4, 14), hush: 0 }; this.later.length = 0; this.deaf = 0; this.tired = 0; }
+  clear() { this.hush(); this.air = { next: rnd(4, 14), hush: 0 }; this.later.length = 0; this.deaf = 0; this.tired = 0; }
 }

@@ -211,7 +211,7 @@ The twelve islanders, their clothes, their face shapes and most of their movemen
 
 ## Sound: Freesound.org, all CC0 1.0
 
-Every sound in the game is a recording from one of these files, cut and levelled by `tools/cut_sounds.py`. None of it is made by code.
+Every sound in the game is a recording from one of these files, cut and levelled by `tools/cut_sounds.py`, `tools/cut_ambience.py` and `tools/cut_boats.py`. None of it is made by code.
 
 | Freesound ID | Author | Link |
 |---|---|---|
@@ -382,6 +382,15 @@ Every sound in the game is a recording from one of these files, cut and levelled
 | 215853 | felix.blume | https://freesound.org/s/215853/ |
 | 206030 | Yuval | https://freesound.org/s/206030/ |
 | 331167 | Adielees9 | https://freesound.org/s/331167/ |
+| 454201 | kyles | https://freesound.org/s/454201/ |
+| 637744 | kyles | https://freesound.org/s/637744/ |
+| 481133 | craigsmith | https://freesound.org/s/481133/ |
+| 480838 | craigsmith | https://freesound.org/s/480838/ |
+| 438837 | craigsmith | https://freesound.org/s/438837/ |
+| 758858 | Alex_hears_things | https://freesound.org/s/758858/ |
+| 520684 | Tonik1105 | https://freesound.org/s/520684/ |
+| 789075 | oMzig | https://freesound.org/s/789075/ |
+| 422623 | Aurelon | https://freesound.org/s/422623/ |
 
 ## Code
 

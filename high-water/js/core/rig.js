@@ -1,6 +1,6 @@
 // The skeleton: rotations as flat quaternions, gait clips, arms that reach for things, hands that close round them.
 // Model space: the person stands on the origin and faces +z, their left is +x.
-export const PAR = [-1, 0, 1, 2, 3, 4, 3, 6, 7, 8, 3, 10, 11, 12, 0, 14, 15, 16, 0, 18, 19, 20, 9, 22, 23, 9, 25, 26, 9, 28, 29, 9, 31, 32, 9, 34, 35, 13, 37, 38, 13, 40, 41, 13, 43, 44, 13, 46, 47, 13, 49, 50, 5, 5], NB = 54, FACE = NB * 3, TW = FACE + 2; // two eyes at the end; a row of the bone table: 3 texels a bone, then eight face weights
+export const PAR = [-1, 0, 1, 2, 3, 4, 3, 6, 7, 8, 3, 10, 11, 12, 0, 14, 15, 16, 0, 18, 19, 20, 9, 22, 23, 9, 25, 26, 9, 28, 29, 9, 31, 32, 9, 34, 35, 13, 37, 38, 13, 40, 41, 13, 43, 44, 13, 46, 47, 13, 49, 50, 5, 5], NB = 54, FACE = NB * 3, TW = FACE + 6; // two eyes at the end; a row of the bone table: 3 texels a bone, eight face weights, how wet someone is and three wounds
 export const B = { pelvis: 0, sp1: 1, sp2: 2, sp3: 3, neck: 4, head: 5, clL: 6, uaL: 7, laL: 8, haL: 9, clR: 10, uaR: 11, laR: 12, haR: 13, thL: 14, caL: 15, foL: 16, baL: 17, thR: 18, caR: 19, foR: 20, baR: 21, fL: 22, fR: 37, eyL: 52, eyR: 53 };
 const { sin, cos, sqrt, abs, min, max, PI, acos, atan2, hypot } = Math;
 export const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t, smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
