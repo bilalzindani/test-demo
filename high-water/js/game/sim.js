@@ -30,7 +30,7 @@ export class Soldier {
 
 export class Sim {
   constructor({ world, space, nav, seed = 1, bots = 31, skill = 'normal', person = 0, name = 'You', spectate = false }) {
-    this.T = world.T; this.B = world.B; this.sites = world.SITES; this.sp = space; this.nav = nav; this.rng = new Rng(seed); this.t = 0; this.events = []; this.bullets = []; this.nades = []; this.clouds = []; this.items = []; this.iid = 1; this.over = false; this.skill = SKILL[skill]; this.noises = []; this.frame = 0;
+    this.T = world.T; this.B = world.B; this.sites = world.SITES; this.sp = space; this.nav = nav; nav.queue.length = 0; this.rng = new Rng(seed); this.t = 0; this.events = []; this.bullets = []; this.nades = []; this.clouds = []; this.items = []; this.iid = 1; this.over = false; this.skill = SKILL[skill]; this.noises = []; this.frame = 0;
     space.unpost(); this.crates = []; for (const d of space.doors) { d.want = d.a = d.open ? d.open * 1.9 : 0; } for (const p of space.panes) p.broken = false;
     // the hill that stays dry the longest, and a wind that keeps it so
     { const r = this.rng, L = HILLS.filter(h => h.h > 20); const top = (h, w) => h.h - SETUP * (w[0] * h.x + w[1] * h.z); let h, w; for (let k = 0; k < 60; k++) { h = r.pick(L); const l = Math.hypot(h.x, h.z) || 1, a = Math.atan2(-h.z / l, -h.x / l) + r.f(-0.7, 0.7); w = [Math.cos(a), Math.sin(a)]; if (L.every(o => o === h || top(o, w) < top(h, w) - 0.8)) break; } this.hill = h; this.wind = w; space.sea.wx = w[0]; space.sea.wz = w[1]; space.sea.level = 0; this.tide = { stage: 0, rising: false, left: STAGES[0].wait + 40, level: 0, from: 0, to: 0, next: STAGES[0].to }; }
@@ -81,7 +81,7 @@ export class Sim {
 
   // ---------------- one step
   step(dt) {
-    this.t += dt; this.frame++; const sp = this.sp; this.tick_tide(dt); sp.tickDoors(dt); if ((this.frame & 255) === 0) this.tidy(); { const S = this.ship; S.x += S.dx * S.v * dt; S.z += S.dz * S.v * dt; if (S.load && (S.x - S.load.x) * S.dx + (S.z - S.load.z) * S.dz > 0) { const c = { id: this.crates.length, x: S.load.x, z: S.load.z, y: S.y - 6, to: this.sp.floor(S.load.x, S.load.z, 90), v: 3, t: 0, open: 0, land: false, ry: this.rng.f(0, 6.28) }; S.load = null; this.crates.push(c); this.ev('crate', { c }); } }
+    this.t += dt; this.frame++; const sp = this.sp; this.tick_tide(dt); sp.tickDoors(dt); this.nav.tick(); if ((this.frame & 255) === 0) this.tidy(); { const S = this.ship; S.x += S.dx * S.v * dt; S.z += S.dz * S.v * dt; if (S.load && (S.x - S.load.x) * S.dx + (S.z - S.load.z) * S.dz > 0) { const c = { id: this.crates.length, x: S.load.x, z: S.load.z, y: S.y - 6, to: this.sp.floor(S.load.x, S.load.z, 90), v: 3, t: 0, open: 0, land: false, ry: this.rng.f(0, 6.28) }; S.load = null; this.crates.push(c); this.ev('crate', { c }); } }
     for (const c of this.crates) { c.t += dt; if (c.land) continue; c.open = Math.min(1, c.open + dt * 0.9); c.v += (lerp(26, 6.2, c.open) - c.v) * Math.min(1, dt * 2.5); c.y -= c.v * dt; if (c.y <= c.to) this.landed(c); }
     for (const s of this.soldiers) { s.q[0] = s.p[0]; s.q[1] = s.p[1]; s.q[2] = s.p[2]; if (!s.alive) { s.deathT += dt; this.fallDead(s, dt); continue; } if (s.brain) s.brain.think(dt); this.move(s, dt); if (s.alive) this.hands(s, dt); }
     this.fly(dt); this.lob(dt); for (const c of this.clouds) c.t += dt; this.clouds = this.clouds.filter(c => c.t < c.T);

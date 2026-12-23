@@ -31,6 +31,11 @@ export class Actors {
     this.arms(); this.list = []; tick(); return this;
   }
   mesh(geo, mat, scene, row, L, person) { const m = still(new THREE.Mesh(geo, mat)); m.visible = false; m.matrixWorld = new THREE.Matrix4(); m.onBeforeRender = () => { const q = m.userData; if (!q.L) return; const u = m.material.uniforms; u.uRow.value = q.row; u.uBoxMin.value.copy(q.L.lo); u.uBoxSize.value.copy(q.L.size); if (q.tint) u.uTintI.value.set(...q.tint, 1); m.material.uniformsNeedUpdate = true; m.geometry.drawRange.count = q.count ?? Infinity; }; m.userData = { row, L }; scene.add(m); return m; }
+  // one of everything that may turn up later, for the graphics card to get to know: [scene, shape, material]
+  stock() {
+    const { main, sh } = this.sc, R = []; for (const p of this.people) { p.lods.forEach((l, i) => { R.push([main, l.g, i > 2 ? this.gear.mat : p.mat]); }); R.push([sh[0], p.lods[2].g, p.sh], [sh[0], p.lods[6].g, this.gear.sh]); if (p.armG) R.push([main, p.armG, p.fp]); }
+    for (const g of Object.values(this.gun)) g.lods.forEach(l => { R.push([main, l.geo, l.mat], [sh[0], l.geo, l.sh]); if (l.fp) R.push([main, l.geo, l.fp]); }); for (const t of Object.values(this.tool)) for (const p of t.parts) R.push([main, p.g, p.mat], [main, p.g, p.fp]); return R;
+  }
   // a new match: one puppet for everybody
   begin(sim, props) {
     for (const a of this.list) for (const m of a.all) m.parent?.remove(m); this.list = sim.soldiers.map((s, i) => { const p = this.people[s.person], a = { s, p, row: i, pup: new Puppet(p.build, this.clips, this.guns), rag: null, acc: 0, vis: false, all: [], lod: 2 }; const mk = (g, mat, sc) => { const m = this.mesh(g, mat, sc, i, null); a.all.push(m); return m; }; a.body = mk(p.lods[2].g, p.mat, this.sc.main); a.vest = mk(p.lods[4].g, this.gear.mat, this.sc.main); a.pack = mk(p.lods[6].g, this.gear.mat, this.sc.main); a.pack.userData.tint = DYE.pack1; a.sb = [0, 1].map(k => mk(p.lods[2].g, p.sh, this.sc.sh[k])); a.sp = [0, 1].map(k => mk(p.lods[6].g, this.gear.sh, this.sc.sh[k]));
