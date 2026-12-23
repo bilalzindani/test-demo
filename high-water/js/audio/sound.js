@@ -22,7 +22,7 @@ const LOADS = { pistol: [[.10, 'pisout'], [.52, 'pisin'], [.84, 'slide', 1]], m1
 const RISE = Float32Array.from({ length: 33 }, (_, i) => Math.sin(i / 32 * Math.PI / 2)), FALL = Float32Array.from({ length: 33 }, (_, i) => Math.cos(i / 32 * Math.PI / 2));
 
 export class Sound {
-  constructor() { this.buf = {}; this.raw = {}; this.on = false; this.vol = 0.9; this.voices = 0; this.last = {}; this.beds = {}; this.env = { inn: 0, big: 0, sea: 0, wood: 0, baths: 0 }; this.tick = 0; this.later = []; this.eye = [0, 0, 0]; this.t = 0; this.bag = {}; this.air = { next: 6, hush: 0 }; }
+  constructor() { this.buf = {}; this.raw = {}; this.on = false; this.vol = 0.9; this.voices = 0; this.last = {}; this.beds = {}; this.env = { inn: 0, big: 0, sea: 0, wood: 0, baths: 0 }; this.tick = 0; this.later = []; this.eye = [0, 0, 0]; this.t = 0; this.bag = {}; this.air = { next: 6, hush: 0 }; this.slow = 1; }
   get running() { return this.on && (this.ctx.state === 'running' || this.offline); }
   async load(base, tick = () => {}) {
     this.meta = await (await fetch(base + '/sfx.json')).json(); const names = [...Object.keys(this.meta.sheets), ...Object.keys(this.meta.loops)];
@@ -40,13 +40,15 @@ export class Sound {
   }
   halls() { const cut = (k, i) => { const [sh, L] = this.meta.clips[k], b = this.buf[sh], [t, l] = L[i], n = l * b.sampleRate | 0, o = this.ctx.createBuffer(1, n, b.sampleRate); o.copyToChannel(b.getChannelData(0).subarray((t + b.shift) * b.sampleRate | 0, ((t + b.shift) * b.sampleRate | 0) + n), 0); return o; }; this.send.room.c.buffer = cut('ir_room', 0); this.send.hall.c.buffer = cut('ir_hall', 1); this.send.out.c.buffer = cut('ir_out', 0); }
   volume(v) { this.vol = v; if (this.master) this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.05); }
+  // the world falls quiet while somebody takes its picture
+  still(p) { if (!this.on) return; const t = this.ctx.currentTime; for (const [k, v] of [['world', 0], ['own', 0], ['amb', 0.45]]) { const g = this.bus[k].gain; g.cancelScheduledValues(t); g.setTargetAtTime(p ? v : 1, t, 0.12); } }
   pause(p) { if (!this.ctx) return; p ? this.ctx.suspend() : this.ctx.resume(); }
 
   // ---- one-shots. p: where it is (none = in the listener's head)
   play(k, p, o = {}) {
     const C = this.ctx, c = this.meta?.clips[k]; if (!this.running || !c) return null; const b = this.buf[c[0]]; if (!b) return null; const { g = 1, ref = 2, lag = true, rate = rnd(0.96, 1.04), at = 0, lp = 0, wet = 0.35, i = -1, max = 220, bus = p ? 'world' : 'own', roll = 1 } = o;
     let gain = g, d = 0, low = lp || 20000, delay = at; if (p) { const e = this.eye; d = Math.hypot(p[0] - e[0], p[1] - e[1], p[2] - e[2]); if (d > max) return null; gain *= Math.pow(ref / (ref + Math.max(0, d - ref)), roll); if (lag) delay += d / 343; low = Math.min(low, 20000 / (1 + (d / 70) ** 1.5)); if (d > 1 && d < 140 && !o.clear && this.space) { const hid = this.hidden(p); gain *= 1 - 0.45 * hid; low = mix(low, Math.min(low, 1400), hid); } }
-    if (gain < 0.004 || this.voices > 46 && gain < 0.12) return null; const L = c[1]; const j = i >= 0 ? i : this.draw(k, L.length); const [t, l] = L[j], s = C.createBufferSource(); s.buffer = b; s.playbackRate.value = rate; const G = C.createGain(); G.gain.value = gain; let n = s; if (low < 16000) { const f = C.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = Math.max(180, low); f.Q.value = 0.3; n.connect(f); n = f; } n.connect(G); n = G;
+    if (gain < 0.004 || this.voices > 46 && gain < 0.12) return null; const L = c[1]; const j = i >= 0 ? i : this.draw(k, L.length); const [t, l] = L[j], s = C.createBufferSource(); s.buffer = b; s.playbackRate.value = rate * (bus === 'world' ? this.slow : 1); const G = C.createGain(); G.gain.value = gain; let n = s; if (low < 16000) { const f = C.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = Math.max(180, low); f.Q.value = 0.3; n.connect(f); n = f; } n.connect(G); n = G;
     if (p) { const q = C.createPanner(); q.panningModel = d < 45 && this.voices < 22 ? 'HRTF' : 'equalpower'; q.distanceModel = 'linear'; q.rolloffFactor = 0; this.put(q, p); n.connect(q); n = q; } n.connect(this.bus[bus]); if (wet > 0 && bus !== 'ui') { const w = C.createGain(); w.gain.value = wet; G.connect(w); w.connect(this.wet); }
     const T = C.currentTime + delay + 0.001; s.start(T, Math.max(0, t + b.shift), l); this.voices++; s.onended = () => { this.voices--; }; return s;
   }
@@ -137,11 +139,13 @@ export class Sound {
       case 'glass': this.play('glass', e.g.p, { g: 0.9, ref: 3.5, max: 120 }); break; case 'splash': if (e.big >= 1) this.play('splash', v3, { g: 0.85, ref: 4, max: 120 }); else this.play(e.big ? 'plip' : 'water', v3, { g: 0.65, ref: 3, max: 90 }); break;
       case 'door': { const m = /iron|metal|steel/.test(e.d.style || ''), p = [e.d.p[0], e.d.p[1] + 1, e.d.p[2]]; this.play('latch', p, { g: 0.4, ref: 2, max: 40 }); this.play((e.open ? 'dooro' : 'doorc') + (m ? '_m' : ''), p, { g: 0.6, ref: 2.4, max: 55, at: e.open ? 0.06 : 0.3 }); break; }
       case 'step': this.step(e, own); break;
+      case 'slide': { const f = STEP[SURF[e.surf]] || 'st_dirt', q = { ref: 2.2, max: 40 }; this.play('cloth', P(0.6), { ...q, g: own ? 0.5 : 0.45, rate: 0.85 }); this.play('st_debris', P(0.05), { ...q, g: own ? 0.34 : 0.5, rate: 0.72, lp: 5200 }); for (const [t, r] of [[0, 0.62], [0.13, 0.55], [0.29, 0.5]]) this.play(f, P(0.05), { ...q, g: (own ? 0.42 : 0.55) * (1 - t), at: t, rate: r }); break; }
       case 'jump': case 'vault': this.play('cloth', P(1), { g: own ? 0.35 : 0.3, max: 25 }); break;
       case 'land': if (e.chute) { this.play('cloth', P(0.5), { g: 0.6, max: 50 }); this.play('chute', P(1), { g: 0.4, max: 60, rate: 0.8 }); } this.play('fall', P(0.1), { g: clamp((e.v - 3) / 7, 0.15, 0.9) * (own ? 0.6 : 0.8), i: 1, max: 50 }); this.play(STEP[SURF[e.s.surf]] || 'st_concrete', P(0.1), { g: own ? 0.5 : 0.7, max: 45, ref: 2.2 }); break;
       case 'chute': this.play('chute', P(4), { g: own ? 0.9 : 0.9, ref: 5, max: 160 }); break; case 'leap': this.play('cloth', P(1), { g: 0.5, max: 60 }); break;
       case 'pick': { if (!own && !(me && Math.hypot(e.s.p[0] - me.p[0], e.s.p[2] - me.p[2]) < 14)) break; const k = GUNS[e.k] ? 'gunup' : /^\d|^\./.test(e.k) || e.k === '12 bore' ? 'ammo' : e.k === 'medbox' || e.k === 'bandage' ? 'pills' : /vest|pack|helmet/.test(e.k) ? 'zip' : 'cloth'; this.play(k, P(0.8), { g: own ? 0.45 : 0.35, max: 14 }); break; }
       case 'use': { const a = e.s.act; if (!a) break; if (e.k === 'medbox') this.play('pills', P(1), { g: 0.5, max: 16 }); this.play('zip', P(1), { g: 0.4, max: 16 }); for (let u = 0.7; u < a.T - 0.5; u += rnd(0.55, 0.9)) this.soon(sim, u, () => this.play(Math.random() < 0.5 ? 'tape' : 'cloth', this.at(e.s), { g: 0.5, max: 16 }), () => e.s.act === a); break; }
+      case 'clank': this.play(e.v > 2.2 ? 'metal' : 'tink', v3, { g: Math.min(0.75, 0.16 + e.v * 0.13), ref: 2.2, max: 45, rate: rnd(0.8, 1.0), i: e.v > 2.2 ? 0 : -1 }); break;
       case 'armour': this.play('metal', P(1.4), { g: 0.7, i: 0, max: 60 }); break;
       case 'hurt': if (e.z === 'cold' || e.d < 4) break; { const w = WOMEN.has(e.s.person); if (this.t - (e.s._cry || -9) > 0.55 && e.s.hp > 0) { e.s._cry = this.t; this.play(w ? 'painf' : 'painm', P(1.5), { g: own ? 0.5 : 0.75, ref: 2.4, max: 60, rate: this.pitch(e.s) }); } } break;
       case 'kill': { const w = WOMEN.has(e.s.person); if (e.z !== 'head') this.play(w ? 'dief' : 'diem', P(1.3), { g: own ? 0.55 : 0.85, ref: 2.8, max: 70, rate: this.pitch(e.s) }); this.soon(sim, 0.55, () => this.play('fall', [e.s.p[0], e.s.p[1] + 0.1, e.s.p[2]], { g: 0.7, ref: 2.4, max: 45, i: pick([0, 2]) })); if (e.by === me && me) this.play('bell', null, { g: 0.10, wet: 0, bus: 'ui', rate: 1.9, i: 0 }); break; }

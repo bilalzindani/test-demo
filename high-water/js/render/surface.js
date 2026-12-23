@@ -350,7 +350,10 @@ void main() {
     float pud = rn * step(0.93, Ng.y) * smoothstep(0.50, 0.62, n1.g * 0.6 + n2.g * 0.45); rough = mix(rough, 0.05, pud); N = normalize(mix(N, Ng, pud * 0.95));
     #endif
   }
-  alb = clamp(alb, 0.0, 0.92);
+#ifdef SLUG
+  { float s = texture(tNoise, vLoc.xy * 90.0 + vLoc.z * 70.0).r; metal = 1.0; alb = vCol.rgb * (0.86 + 0.26 * s); rough = 0.17 + 0.20 * s * s + 0.30 * step(dot(vCol.rgb, vec3(0.333)), 0.32); N = Ng; cav = 1.0; }
+#endif
+  alb = clamp(alb, 0.0, 0.96);
 #ifdef CROWN
   rough = 0.9;
 #endif
