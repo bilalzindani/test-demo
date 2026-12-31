@@ -8,7 +8,10 @@ matrix=bt601; ffprobe -v error -select_streams v -show_entries stream=color_spac
 glow="[0:v]scale=in_color_matrix=${matrix}:out_range=pc,format=gbrp,split[a][b];[b]scale=iw/4:-2:flags=area,colorlevels=rimin=0.62:gimin=0.62:bimin=0.62,gblur=sigma=9,scale=1080:1920:flags=bilinear[g];[a][g]blend=all_mode=screen:all_opacity=0.32,noise=alls=3:allf=t,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]"
 enc=(-c:v libx264 -preset medium -crf 18 -maxrate 20M -bufsize 40M -profile:v high -pix_fmt yuv420p -movflags +faststart -color_primaries bt709 -color_trc bt709 -colorspace bt709)
 if [ -n "$music" ]; then
-  ffmpeg -v error -y -i "$in" -i "$music" -filter_complex "$glow;[1:a]alimiter=limit=0.76:level=false:attack=2:release=60[m]" -map "[v]" -map "[m]" "${enc[@]}" -c:a aac -b:a 256k -shortest "$out"
+  # hold the peaks at four times the sample rate, into a file of its own, so they stay under -1 dB after AAC
+  held=$(mktemp --suffix=.wav); trap 'rm -f "$held"' EXIT
+  ffmpeg -v error -y -i "$music" -af "aresample=192000,alimiter=limit=0.76:level=false:attack=2:release=60,aresample=48000" -c:a pcm_s16le "$held"
+  ffmpeg -v error -y -i "$in" -i "$held" -filter_complex "$glow" -map "[v]" -map 1:a "${enc[@]}" -c:a aac -b:a 256k -shortest "$out"
 else
   ffmpeg -v error -y -i "$in" -filter_complex "$glow" -map "[v]" -an "${enc[@]}" "$out"
 fi
