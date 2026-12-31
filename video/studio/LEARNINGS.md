@@ -190,9 +190,11 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
 - **Look behind the product.** A brand's phone clips catch other brands: a courier company's logo sat behind the
   box sheets in Signature Combo's footage. Watch every clip at 10 fps before naming a shot, then crop it out
   (`zoom` + `y`) or keep the shot short; a burst frame counts too.
-- **The segmenter does not see product boxes.** UperNet's `box` class found nothing in a wall of white boxes, so the
-  pops never fired (the render shows no error, just no pop). On product footage, use a shake, a flash or a zoom
+- **The segmenter does not see product boxes.** UperNet read a wall of white boxes as shelf and signboard (under 1% of
+  the pixels were `box`), so no pop showed, and the render gives no error. On product footage, use a shake, a flash or a zoom
   cut instead, or check a full-size frame of each pop.
+- **A cue at `shot:N` moves when a shot is added.** One new shot early in the reel left the burst's glitch a beat
+  before the burst. After adding or removing a shot, check every `shot:N` cue against the new plan.
 - **A brand look starts from its packaging.** Gold on black with cream (the box, the film) became `gold-noir`; the
   green factory belt went to grey so it would not fight the gold, and the holographic foil kept its colour, because
   bright colour is kept and only dark greens are pulled.
