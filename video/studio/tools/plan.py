@@ -584,18 +584,20 @@ def plan(slug: str) -> dict:
             return shots[int(x[5:])]["start"]
         return 0.0
 
-    def add_words(words_str: str, a: float, b: float, kind: str, accent, per: str, why: str, y=None, size=None):
+    def add_words(words_str: str, a: float, b: float, kind: str, accent, per: str, why: str, y=None, size=None, font=None, color=None):
         ws = words_str.split()
         if kind == "slam" and per == "beat" and len(ws) > 1:
             n = len(ws)
             for j, w in enumerate(ws):
                 ta = a + (b - a) * j / n
                 tb = a + (b - a) * (j + 1) / n
-                text.append({"start": round(ta, 4), "end": round(tb, 4), "words": w, "kind": kind, "accent": accent, "why": why, "y": y, "size": size})
+                text.append({"start": round(ta, 4), "end": round(tb, 4), "words": w, "kind": kind, "accent": accent, "why": why, "y": y, "size": size,
+                             **({"font": font} if font else {}), **({"color": color} if color else {})})
                 if st["sfx"].get("slam"):
                     sfx.append({"key": st["sfx"]["slam"], "t": ta, "align": "peak", "gain": SFX_GAIN.get(st["sfx"]["slam"], -16), "why": "slammed word"})
         else:
-            text.append({"start": round(a, 4), "end": round(b, 4), "words": words_str, "kind": kind, "accent": accent, "why": why, "y": y, "size": size})
+            text.append({"start": round(a, 4), "end": round(b, 4), "words": words_str, "kind": kind, "accent": accent, "why": why, "y": y, "size": size,
+                         **({"font": font} if font else {}), **({"color": color} if color else {})})
             if kind == "sticker" and st["sfx"].get("sticker"):
                 sfx.append({"key": st["sfx"]["sticker"], "t": a, "align": "onset", "gain": SFX_GAIN.get(st["sfx"]["sticker"], -12), "why": "sticker"})
 
@@ -714,7 +716,8 @@ def plan(slug: str) -> dict:
         if c.get("kind", tdef["kind"]) in ROOM:
             room_text(c, a, b, c.get("kind", tdef["kind"]), any(k in c for k in ("until", "dur", "beats")))
             continue
-        add_words(c["words"], a, b, c.get("kind", tdef["kind"]), c.get("accent", []), c.get("per", "beat"), "text cue", c.get("y"), c.get("size"))
+        add_words(c["words"], a, b, c.get("kind", tdef["kind"]), c.get("accent", []), c.get("per", "beat"), "text cue", c.get("y"), c.get("size"),
+                  c.get("font"), c.get("color"))
     if spec.get("captions") and words:
         cap = st["captions"]
         groups, cur = [], []

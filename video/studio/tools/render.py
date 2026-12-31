@@ -422,7 +422,7 @@ class Picture:
                 continue
             if c["start"] - 1e-6 <= t < c["end"] - 1e-6:
                 kind = c["kind"]
-                font_name = tx.DEFAULT_FONT.get(kind) if kind != ts["kind"] else ts.get("font", tx.DEFAULT_FONT.get(kind))
+                font_name = c.get("font") or (tx.DEFAULT_FONT.get(kind) if kind != ts["kind"] else ts.get("font", tx.DEFAULT_FONT.get(kind)))
                 size = c.get("size") or (ts["size"] if kind == ts["kind"] else {"slam": 0.15, "caption": 0.045, "serif": 0.055,
                                                                                 "sticker": 0.07, "title": 0.05, "label": 0.022}[kind])
                 pal = tl.get("palette") or [tl["accent"]]
@@ -431,6 +431,7 @@ class Picture:
                     ts.get("color", "#FFFFFF") if kind == ts["kind"] else ts.get("other_color", ts.get("color", "#FFFFFF")))
                 if kind == "sticker" and fg != "#141414":
                     fg = "#FFFFFF"
+                fg = c.get("color") or fg
                 patch = tx.render(c["words"], kind, W, H, size, fg, tl["accent"] if kind != "sticker" else fg, tuple(c.get("accent") or []),
                                   font_name, ts.get("weight") if kind == ts["kind"] else (800 if kind == "sticker" else (700 if kind == "caption" else None)),
                                   ts.get("case", "as-is") if kind == ts["kind"] else ("upper" if kind in ("slam", "label") else "as-is"), fill)

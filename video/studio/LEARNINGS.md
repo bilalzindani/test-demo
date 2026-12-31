@@ -185,6 +185,18 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
 - **Our own render is the control.** Whenever a tool's reading of the library looks surprising, run it on a studio
   render, where the truth is known (timeline.json lists every cut and every cue).
 
+## Client footage
+
+- **Look behind the product.** A brand's phone clips catch other brands: a courier company's logo sat behind the
+  box sheets in Signature Combo's footage. Watch every clip at 10 fps before naming a shot, then crop it out
+  (`zoom` + `y`) or keep the shot short; a burst frame counts too.
+- **The segmenter does not see product boxes.** UperNet's `box` class found nothing in a wall of white boxes, so the
+  pops never fired (the render shows no error, just no pop). On product footage, use a shake, a flash or a zoom
+  cut instead, or check a full-size frame of each pop.
+- **A brand look starts from its packaging.** Gold on black with cream (the box, the film) became `gold-noir`; the
+  green factory belt went to grey so it would not fight the gold, and the holographic foil kept its colour, because
+  bright colour is kept and only dark greens are pulled.
+
 ## Posting
 
 - **A slammed line makes a bad cover at the wrong frame.** A cover picked by sharpness alone caught "THE" from

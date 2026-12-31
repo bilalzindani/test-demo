@@ -14,6 +14,9 @@ Each look is a function on RGB floats in 0–1. It is baked once into a 128×128
     golden-night   orange city light on crushed black (@lohitvisuals 'some nights glow differently')
     vivid          bright daylight: a deeper blue sky, warm sun, real reds, firm contrast (@callumajreid's city days:
                    measured saturation 0.44)
+    gold-noir      a luxury product look: deep blacks, warm gold highlights, firm contrast, and dark greens (a factory
+                   belt, office light) pulled to grey, so gold, black and cream lead; bright colours (holographic foil)
+                   are kept
 """
 from __future__ import annotations
 
@@ -110,8 +113,19 @@ def vivid(c):
     return _levels(_scurve(c, 0.3), 0.0, 0.99)
 
 
+def gold_noir(c):
+    r, g, b = c[:, 0], c[:, 1], c[:, 2]
+    y = c @ LUMA
+    # dark greens only: a belt or a fluorescent cast. Bright greens (foil, a logo) keep their colour.
+    green = np.clip((g - np.maximum(r, b) * 1.08) / 0.12, 0, 1) * np.clip((0.55 - y) / 0.2, 0, 1)
+    c = c * (1 - 0.75 * green[:, None]) + y[:, None] * 0.75 * green[:, None]
+    c = _split(c, [-0.008, -0.006, 0.0], [0.05, 0.026, -0.035])
+    c = _sat(c, 1.06)
+    return _levels(_scurve(_scurve(c, 0.5), 0.35), -0.05, 0.99)
+
+
 LOOKS = {"neutral": neutral, "mono-accent": mono_accent, "warm-natural": warm_natural, "pop": pop, "archive-film": archive_film,
-         "teal-amber": teal_amber, "teal-orange": teal_orange, "golden-night": golden_night, "vivid": vivid}
+         "teal-amber": teal_amber, "teal-orange": teal_orange, "golden-night": golden_night, "vivid": vivid, "gold-noir": gold_noir}
 _CACHE: dict[str, np.ndarray] = {}
 
 

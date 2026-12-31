@@ -1,0 +1,365 @@
+{
+ "_how": "Signature Combo launch: music-led hype cut (the kinetic style, re-coloured gold on black for the brand). Hook on the holographic box flats, the factory line with the packaging's own feature words, a burst of 3-frame shots into a black beat, the drop on the screen wearing the Signature film, then half-beat cuts and a gold end card. The music is a recorded library track picked by the planner; nothing is generated.",
+ "slug": "signature-launch",
+ "title": "Signature Combo launch",
+ "format": "9:16",
+ "fps": 30,
+ "style": "kinetic",
+ "style_overrides": {
+  "grade": "gold-noir",
+  "accent": "#E2B85C",
+  "text": {
+   "kind": "slam",
+   "font": "anton",
+   "case": "upper",
+   "size": 0.13,
+   "color": "#FFFFFF",
+   "y": 0.5,
+   "other_color": "#E2B85C"
+  },
+  "grain": 0.03
+ },
+ "clips": {
+  "a": "footage/a.mp4",
+  "b": "footage/b.mp4",
+  "c": "footage/c.mp4"
+ },
+ "music": {
+  "drop_beat": 24,
+  "_how": "a recorded CC library track, picked by the planner for the style; one of its drops lands on beat 24 (the screen in the Signature film)"
+ },
+ "shots": [
+  {
+   "clip": "a",
+   "in": 0.0,
+   "beats": 4,
+   "_shot": "hook: the holographic box flats"
+  },
+  {
+   "clip": "b",
+   "in": 0.0,
+   "beats": 1,
+   "zoom": 1.45,
+   "y": 0.82,
+   "x": 0.45,
+   "_shot": "the box sheets flipped; cropped low so the courier's logo above them stays out"
+  },
+  {
+   "clip": "c",
+   "in": 23.6,
+   "beats": 1,
+   "cut": "whip",
+   "_shot": "a panel with its flex, held up over the boxes"
+  },
+  {
+   "clip": "c",
+   "in": 0.6,
+   "beats": 2,
+   "_shot": "hands on the line"
+  },
+  {
+   "clip": "c",
+   "in": 5.2,
+   "beats": 2,
+   "_shot": "panels on the belt",
+   "cut": "whip"
+  },
+  {
+   "clip": "c",
+   "in": 7.2,
+   "beats": 2
+  },
+  {
+   "clip": "c",
+   "in": 14.2,
+   "beats": 2,
+   "_shot": "packing"
+  },
+  {
+   "clip": "c",
+   "in": 28.6,
+   "beats": 2,
+   "_shot": "labelling the stacks",
+   "cut": "glitch"
+  },
+  {
+   "clip": "c",
+   "in": 21.0,
+   "beats": 2,
+   "_shot": "a black panel over the boxes"
+  },
+  {
+   "clip": "c",
+   "in": 36.0,
+   "beats": 1,
+   "_shot": "rows of boxes",
+   "cut": "whip"
+  },
+  {
+   "clip": "c",
+   "in": 41.0,
+   "beats": 1,
+   "_shot": "into the carton"
+  },
+  {
+   "clip": "c",
+   "in": 9.3,
+   "beats": 1
+  },
+  {
+   "burst": [
+    {
+     "clip": "c",
+     "in": 6.0
+    },
+    {
+     "clip": "c",
+     "in": 12.6
+    },
+    {
+     "clip": "a",
+     "in": 0.6
+    },
+    {
+     "clip": "c",
+     "in": 18.2
+    },
+    {
+     "clip": "c",
+     "in": 24.4
+    },
+    {
+     "clip": "c",
+     "in": 36.5
+    },
+    {
+     "clip": "c",
+     "in": 49.0
+    },
+    {
+     "clip": "c",
+     "in": 42.5
+    },
+    {
+     "clip": "c",
+     "in": 26.5
+    }
+   ],
+   "beats": 2,
+   "frames": 3,
+   "_shot": "the burst into the stop"
+  },
+  {
+   "clip": "c",
+   "in": 12.0,
+   "beats": 2,
+   "speed": "ramp",
+   "_shot": "THE DROP: the screen in the Signature film"
+  },
+  {
+   "clip": "c",
+   "in": 46.3,
+   "beats": 1,
+   "_shot": "the foil logo grid",
+   "cut": "whip"
+  },
+  {
+   "clip": "c",
+   "in": 48.3,
+   "beats": 0.5,
+   "cut": "glitch"
+  },
+  {
+   "clip": "c",
+   "in": 49.4,
+   "beats": 0.5
+  },
+  {
+   "clip": "c",
+   "in": 17.5,
+   "beats": 2,
+   "_shot": "the stacks, boxes lighting up",
+   "cut": "zoom",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "clip": "c",
+   "in": 26.2,
+   "beats": 1,
+   "_shot": "the film panel in hand",
+   "cut": "whip"
+  },
+  {
+   "clip": "a",
+   "in": 0.9,
+   "beats": 0.5,
+   "cut": "flash"
+  },
+  {
+   "clip": "c",
+   "in": 50.1,
+   "beats": 0.5,
+   "cut": "glitch"
+  },
+  {
+   "clip": "c",
+   "in": 22.0,
+   "beats": 1,
+   "cut": "whip",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "clip": "c",
+   "in": 43.2,
+   "beats": 1,
+   "_shot": "the carton wrapped, flipped gold",
+   "cut": "zoom"
+  },
+  {
+   "clip": "c",
+   "in": 12.35,
+   "beats": 3,
+   "_shot": "the hero again, held on the Signature film",
+   "cut": "flash"
+  },
+  {
+   "kind": "card",
+   "color": "#0A0A0A",
+   "beats": 6,
+   "_shot": "end card",
+   "cut": "flash"
+  }
+ ],
+ "text": [
+  {
+   "at": "beat:0",
+   "words": "THE WAIT",
+   "beats": 2
+  },
+  {
+   "at": "beat:2",
+   "words": "IS OVER",
+   "beats": 2,
+   "accent": [
+    "OVER"
+   ]
+  },
+  {
+   "at": "beat:6",
+   "words": "PREMIUM QUALITY",
+   "beats": 2,
+   "accent": [
+    "QUALITY"
+   ]
+  },
+  {
+   "at": "beat:10",
+   "words": "PERFECT FIT",
+   "beats": 2,
+   "accent": [
+    "FIT"
+   ]
+  },
+  {
+   "at": "beat:14",
+   "words": "CRYSTAL CLEAR",
+   "beats": 2,
+   "accent": [
+    "CLEAR"
+   ]
+  },
+  {
+   "at": "beat:18",
+   "words": "SMOOTH TOUCH",
+   "beats": 2,
+   "accent": [
+    "TOUCH"
+   ]
+  },
+  {
+   "at": "beat:26",
+   "words": "SIGNATURE",
+   "beats": 1,
+   "accent": [
+    "SIGNATURE"
+   ]
+  },
+  {
+   "at": "beat:27",
+   "words": "COMBO",
+   "beats": 1,
+   "accent": [
+    "COMBO"
+   ]
+  },
+  {
+   "at": "shot:-1",
+   "words": "MOBILE LCD & TOUCH PANELS",
+   "kind": "label",
+   "per": "all",
+   "dur": 9,
+   "y": 0.56,
+   "size": 0.02
+  },
+  {
+   "at": "beat:40",
+   "words": "NOW LAUNCHING",
+   "kind": "slam",
+   "per": "all",
+   "dur": 4,
+   "y": 0.67,
+   "size": 0.07,
+   "accent": [
+    "NOW"
+   ]
+  },
+  {
+   "at": "shot:-1",
+   "words": "SIGNATURE",
+   "kind": "title",
+   "per": "all",
+   "dur": 9,
+   "y": 0.425,
+   "size": 0.085,
+   "font": "instrument-serif"
+  },
+  {
+   "at": "shot:-1",
+   "words": "Combo",
+   "kind": "title",
+   "per": "all",
+   "dur": 9,
+   "y": 0.497,
+   "size": 0.07,
+   "font": "great-vibes",
+   "color": "#FFFFFF"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "beat:20",
+   "key": "riser_short",
+   "align": "end",
+   "why": "the build into the burst"
+  },
+  {
+   "at": "shot:11",
+   "key": "glitch",
+   "why": "the burst starts"
+  },
+  {
+   "at": "shot:-1",
+   "key": "boom_cinematic",
+   "why": "the end card lands"
+  },
+  {
+   "at": "shot:-1",
+   "key": "sparkle_gem",
+   "why": "gold shine on the logo"
+  }
+ ]
+}

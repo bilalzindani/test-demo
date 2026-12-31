@@ -72,6 +72,9 @@ The numbers each style is held to (the library's medians and middle halves) are 
   "fps": 30,
   "style": "kinetic",             // kinetic · essay · joy · archive · founder · cinematic · daylife · room
   "style_overrides": {},          // any field of the style, e.g. {"grade": "golden-night", "cuts": {"drop": "zoom"}}
+                                  // looks (tools/grade.py): neutral, mono-accent, warm-natural, pop, archive-film,
+                                  // teal-amber, teal-orange, golden-night, vivid, gold-noir (a product launch: deep
+                                  // blacks, gold highs, dark greens to grey, foil colours kept)
   "clips": {"a": "footage/a.mp4"},// name → path (relative to the project, or absolute)
   "music": {},                                    // leave it empty: the library track that fits the style, or
   "music": {"track": "lewis-and-dekalb", "from": 48.2},   // a library track (studio.py tracks), from a point, or
@@ -102,6 +105,9 @@ The numbers each style is held to (the library's medians and middle halves) are 
     {"at": "drop", "words": "FIGHT BACK", "kind": "slam"},
     {"at": "say:two billion", "words": "$2 billion", "accent": ["$2"]},   // on screen while the phrase is said
     {"at": "shot:14", "words": "Tears of Steel", "kind": "title", "dur": 3, "y": 0.46, "size": 0.075},
+    {"at": "shot:-1", "words": "Combo", "kind": "title", "font": "great-vibes", "color": "#FFFFFF", "per": "all", "dur": 9},
+    //  "font" and "color" set one cue's face and colour (a font from assets/fonts, by its short name: anton,
+    //  instrument-serif, great-vibes, …); "per": "all" holds a slam's words together instead of one per beat
     {"kind": "place", "words": "London", "over": "A day in", "at": 0.3, "dur": 3.1, "on": ["sky"], "flash": "beat:5"},
     {"kind": "lyric", "words": "the city *never* stops", "at": "drop", "x": 0.7},  // or "at": "say:the city never stops"
     // the room style's cues (see The room style); "at": "say" = when the cue's own words are said
@@ -346,6 +352,15 @@ and `python3 studio.py render <slug>`.
 | `steel-talk` | room, 9:16, 18.1 s, on *Twisting* (Kevin MacLeod, CC BY) from 64.5 s, picked by the planner for the room fingerprint, 16 dB under: the film's own dialogue (25.1–42.3 s) cut as six shots in sync with it; room lines behind Thom's and Celia's heads, swap words, a ring, two photo cards from the film, a search bar, a shake, the grey room, two white flashes on the open | −14.0 LUFS, LRA 3.5 LU, 1.1 sound hits a second (the channel: −14, 1.1), the voice 16.0 dB over the music; no room benchmark to hold the picture to (the channel's frames are packages) |
 
 The story's voice is a scratch voice (Piper, above) and is not committed; regenerate it from `projects/steel-story/vo.txt`.
+
+## Client work
+
+The same kit on a brand's own footage. The footage and the render stay out of the repo (gitignored); the edit,
+brief and post plan are committed.
+
+| project | what it is | result |
+|---|---|---|
+| `signature-launch` | the launch reel for Signature Combo (mobile LCD & touch panels), 9:16, 18.3 s, from three phone clips of the factory and the boxes; kinetic re-coloured gold on black (`gold-noir`, gold accent): the packaging's own words slammed on the beat, a burst of nine 3-frame shots, a black beat, the drop (flash, shake, ramp) on the screen in the Signature film, whips, glitches and zooms after it, an end card in the logo's serif and script, on *Lewis and Dekalb* (Kevin MacLeod, CC BY) from 96.3 s, picked by the planner | −14.2 LUFS, LRA 5.4 LU, a cut every 0.54 s; more whips (5.5 per 10 s) and flashes (2.2) than the library's kinetic reels, on purpose; contrast 0.85, just under their 0.86–0.95, from the bright cream boxes |
 
 ## Files
 
