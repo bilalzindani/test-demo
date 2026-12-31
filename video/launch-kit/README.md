@@ -107,7 +107,7 @@ Overridable values: `enter` blur · light · mask · slam · type · pop; `accen
 double · scramble · select (a design-tool selection frame with corner handles); `cut` blur · expand · wipe · stamp ·
 glitch · push · slide · pixel (a staircase of square tiles) · dots (a halftone of growing discs); `mark` orb · tile · disc · stamp ·
 reticle · ring; `card` glass · raised · flat · key · bracket · paper; `score` bright · night · motorik · lofi · synth ·
-pop · keys (the scores are in `tools/audio.py`). A look's `remix` lists the alternatives the director may choose.
+pop · keys · luxe (the scores are in `tools/audio.py`). A look's `remix` lists the alternatives the director may choose.
 
 ### Scenes and their data
 
@@ -207,6 +207,24 @@ pop · keys (the scores are in `tools/audio.py`). A look's `remix` lists the alt
 | `src/components/Words.tsx`, `Mark.tsx` | Word-timed type with every entrance and accent treatment; the product mark in every look |
 | `src/scenes/` | The scene templates: `Type.tsx` (problem, statement, contrast, triple, payoff), `Brand.tsx` (reveal, cta), `Product.tsx`, `Insight.tsx` |
 | `assets/sfx/` | CC0 sound effects and their sources (`CREDITS.md`, `sources.json`) |
+
+## Product reels
+
+A physical product with its own footage gets a bespoke composition in `src/reels/` instead of the spec planner:
+vertical, cut on the same 120 BPM grid, with the soundtrack built by the same engine from a hand-written sound plan.
+The brand's footage and the render stay out of git (`public/projects/`, `render/`).
+
+`SignatureReel` (Signature Combo, mobile LCD and touch panels) is the first. Its line footage plays inside a
+phone-panel frame with a foil-gold rim. The type is foil gold with a holographic sweep, after the brand's boxes. The
+score is `luxe`: half-time trap drums, an 808 sub and glassy bells.
+
+```bash
+reels/signature-combo/prep.sh <factory.mp4> <foil.mp4>   # cut, steady (vidstab), grade, upscale → public/projects/signature-combo/clips
+python3 reels/signature-combo/timeline.py                 # sections and sound cues → projects/signature-combo/build/timeline.json
+python3 tools/audio.py signature-combo                    # → public/projects/signature-combo/mix.wav
+node tools/stills.mjs - render/signature-combo/stills 3 9 15.5 20 --comp=SignatureReel --sheet
+npx remotion render SignatureReel render/signature-combo/signature-combo.mp4 --crf=18 --browser-executable=/opt/pw-browsers/chromium
+```
 
 ## Test projects
 

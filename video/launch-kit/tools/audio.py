@@ -96,6 +96,10 @@ SYNTH = [("kick", "x...x...x...x...", -2, 0, 0, "*", -2), ("clap", "....x.......
 POP = [("kick", "x...x...x...x...", -2, 0, 0, "*", -2), ("clap", "....x.......x...", -8, 0, 0.18, "*", -2),
        ("snare", "....x.......x...", -14, 0, 0.1, "*", -2), ("clap", "...........x....", -17, 0.2, 0.1, "B", 0),
        ("hat", "..x...x...x...x.", -15, 0.2, 0, "*", 0), ("shaker", "xxXxxxXxxxXxxxXx", -23, -0.35, 0, "AB", 0)]
+TRAP = [("kick", "x......x..x.....", -2, 0, 0, "*", -2), ("clap", "........x.......", -7, 0, 0.2, "*", -2),
+        ("snare", "........x.......", -13, 0, 0.12, "*", -2), ("hat", "x.x.x.x.x.x.xXx.", -18, 0.2, 0, "*", 0),
+        ("hat", ".............x.x", -23, -0.25, 0, "B", 0), ("open", "......x.......x.", -22, -0.15, 0, "B", 0),
+        ("rim", "...x......x.....", -21, 0.3, 0.1, "AB", 0)]
 BRUSH = [("kick_soft", "x.......x.......", -6, 0, 0, "*", -2), ("rim", "....x.......x...", -16, 0.15, 0.25, "*", -2),
          ("shaker", "x.xXx.xXx.xXx.xX", -24, -0.3, 0.05, "*", 0), ("hat", "..x...x...x...x.", -25, 0.25, 0, "B", 0)]
 
@@ -158,6 +162,17 @@ SCORES: dict[str, dict] = {
         lead={"voice": "bell", "motif": [(0, 2, 2), (2, 3, 2), (4, 2, 2), (6, 1, 2), (8, 3, 4), (12, 2, 2), (14, 1, 2)], "oct": 24, "level": -14},
         dream={"voice": "bell3", "oct": 24, "level": -15}, run={"voice": "pluckhi"}, bells={"voice": "bellend"},
         tick="clock", drums=POP, crash=0),
+    "luxe": dict(
+        about="Dark luxury, for black-and-gold product reels: D minor i–VI–iv–V, glassy bells over a long 808 sub, half-time trap drums (kick, clap on three, sixteenth hats), a watch ticking in the intro.",
+        chords={"Dm9": ([53, 57, 60, 64], 38), "Bbmaj7": ([53, 57, 58, 62], 34), "Gm9": ([50, 53, 57, 58], 43), "Asus": ([52, 57, 62, 64], 33),
+                "A": ([49, 52, 57, 64], 33), "Dm": ([50, 53, 57, 62], 38)},
+        tension="Dm", pickup=["Bbmaj7", "Asus", "A"], loop=["Dm9", "Bbmaj7", "Gm9", "A"], low=["Gm9", "Asus"], final=["Dm9", "Bbmaj7"], end="Dm9",
+        pad={"level": -5, "A": 1600, "B": 2300}, bass={"pattern": [(0, 6, 0, 1.0), (7, 1.5, 0, 0.8), (10, 5.5, 0, 0.92)], "lp": 230, "level": -1},
+        arp={"voice": "bell", "d": 0.25, "oct": 12, "pattern": [[(0, 0), (3, 1), (6, 2), (8, 3), (11, 2), (14, 1)], [(0, 3), (3, 2), (6, 1), (8, 0), (11, 1), (14, 2)]], "level": -12},
+        lead={"voice": "bell", "motif": [(0, 3, 4), (6, 2, 2), (8, 1, 6)], "oct": 24, "level": -16},
+        dream={"voice": "bell3", "oct": 24, "level": -15}, run={"voice": "pluckhi", "notes": [62, 65, 69, 74, 77, 81, 86]},
+        bells={"voice": "bellend", "notes": [62, 69, 74, 77]},
+        tick="clock", drums=TRAP, crash=0),
     "keys": dict(
         about="Felt keys, for the editorial look: a felt piano on warm seventh chords, a soft sub, brushes (shaker, rim, a soft kick), a piano line after the breakdown.",
         chords={"Dm9": ([53, 57, 60, 64], 38), "Fmaj9": ([52, 55, 57, 60], 41), "Am7": ([52, 55, 60, 64], 33), "Bbmaj9": ([53, 57, 60, 62], 34),

@@ -176,6 +176,12 @@ Nearly every launch reel follows it. Each step is one or more beats in the spec,
   all-dark stage. The planner keeps a spec's floor only when the look has that kind of floor.
 - **Start each scene with something on screen.** Every scene shows something on its cut frame. An empty floor for
   0.3 s reads as a dropped frame.
+- **Layered text needs the same box on every layer.** Foil type is a gradient clipped to the glyphs, with a holographic
+  layer and a glint layer stacked on top. Padding on the outer box shifts the absolutely placed layers off the glyphs,
+  and the word looks doubled. Put the padding on every layer.
+- **Phone footage wants steadying, a grade and a frame.** A brand's handheld clips (576 px wide, 20 fps) hold up when
+  they are steadied (vidstab), graded warm and upscaled once in prep, then shown inside a frame (a phone panel) over a
+  blurred, darkened copy of themselves. Full-bleed, they show their softness; framed, they read as a product shot.
 
 ## Using the library while writing a spec
 
