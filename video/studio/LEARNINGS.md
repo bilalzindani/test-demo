@@ -219,7 +219,7 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
   file each, a licence for every clip) is a good place to find more: filter on CC0 and leave out titles that say synth,
   design or cinematic.
 - **Leave a hole before the drop.** 80 ms of nothing before the panel lands does more than a louder hit. Set the level
-  with one fixed gain: loudnorm in one pass lifted the quiet part and flattened the drop (LRA 2.9 against 12.5 LU).
+  with one fixed gain: loudnorm in one pass lifted the quiet part and flattened the drop (LRA 3.3 against 5.1 LU).
 
 ## Posting
 

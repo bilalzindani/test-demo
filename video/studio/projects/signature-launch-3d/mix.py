@@ -88,7 +88,7 @@ def save(p,x):
     w=wave.open(p,"wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x,-1,1)*32767).astype("<i2").tobytes()); w.close()
 pk=np.abs(out).max(); save(f"{W}/raw.wav",out/pk*.98); save(f"{W}/fx.wav",fx/np.abs(fx).max()*.9)
 def lufs(f):
-    r=subprocess.run(["ffmpeg","-hide_banner","-nostats","-i",f,"-af","ebur128=peak=true:framelog=quiet","-f","null","-"],capture_output=True,text=True).stderr; g=lambda k:[l for l in r.splitlines() if l.strip().startswith(k)][-1].split(":")[1].split()[0]; return tuple(float(g(k)) for k in("I","LRA","Peak"))
+    r=subprocess.run(["ffmpeg","-hide_banner","-nostats","-i",f,"-af","ebur128=peak=true:framelog=quiet","-f","null","-"],capture_output=True,text=True).stderr; g=lambda k:[l for l in r.splitlines() if l.strip().startswith(k+":")][-1].split(":")[1].split()[0]; return tuple(float(g(k)) for k in("I","LRA","Peak"))
 g=0.0   # one fixed gain, so the quiet before the drop stays quiet; the limiter only touches the biggest hits
 for _ in range(4):
     subprocess.run(["ffmpeg","-v","error","-y","-i",f"{W}/raw.wav","-af",f"volume={g}dB,alimiter=limit=.80:attack=3:release=60:level=false,aresample=48000",f"{W}/mix.wav"],check=True); L=lufs(f"{W}/mix.wav")
