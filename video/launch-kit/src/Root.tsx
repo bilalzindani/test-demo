@@ -28,7 +28,8 @@ export const RemotionRoot: React.FC = () => (
     width={1080}
     height={1920}
     durationInFrames={SIG_DURATION * FPS}
-    defaultProps={{ audio: "projects/signature-combo/mix.wav" as string | null }}
+    defaultProps={{ audio: "projects/signature-combo/music.wav" as string | null, dpr: 1, fps: FPS as number }}
+    calculateMetadata={({ props }) => ({ fps: props.fps ?? FPS, durationInFrames: SIG_DURATION * (props.fps ?? FPS) })}
   />
   </>
 );

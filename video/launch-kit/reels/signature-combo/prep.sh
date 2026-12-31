@@ -2,7 +2,8 @@
 # Cut, steady, grade and upscale the brand's phone footage into the reel's clips.
 #   reels/signature-combo/prep.sh <factory.mp4> <foil.mp4>
 # factory.mp4: the 64 s line-to-shipping video · foil.mp4: the 6 s holographic box print video.
-# Writes public/projects/signature-combo/clips/*.mp4 (1080×1920, 30 fps, silent). The media stays out of git.
+# Writes public/projects/signature-combo/clips/*.mp4 (1080×1920, 30 fps, silent), and half-size copies in small/ for
+# the screens in the 3D wall. The media stays out of git.
 set -euo pipefail
 FACTORY=$1; FOIL=$2
 cd "$(dirname "$0")/../.."
@@ -34,3 +35,5 @@ clip holo   "$FACTORY" 46.0 5.5
 clip foil   "$FOIL"    0.0  1.9
 clip foil2  "$FOIL"    3.2  1.4
 rm -rf "$TMP"
+mkdir -p "$OUT/../small"
+ls "$OUT"/*.mp4 | xargs -P 3 -I{} sh -c 'ffmpeg -v error -y -i "$1" -vf "scale=540:960:flags=lanczos,eq=contrast=1.05:saturation=1.08" -an -c:v libx264 -crf 16 -pix_fmt yuv420p "$2/$(basename "$1")"' _ {} "$OUT/../small"

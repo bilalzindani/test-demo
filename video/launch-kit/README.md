@@ -211,19 +211,33 @@ pop · keys · luxe (the scores are in `tools/audio.py`). A look's `remix` lists
 ## Product reels
 
 A physical product with its own footage gets a bespoke composition in `src/reels/` instead of the spec planner:
-vertical, cut on the same 120 BPM grid, with the soundtrack built by the same engine from a hand-written sound plan.
-The brand's footage and the render stay out of git (`public/projects/`, `render/`).
+vertical, and cut to the grid of a real track. The brand's photos, footage, music and renders stay out of git
+(`public/projects/`, `render/`).
 
-`SignatureReel` (Signature Combo, mobile LCD and touch panels) is the first. Its line footage plays inside a
-phone-panel frame with a foil-gold rim. The type is foil gold with a holographic sweep, after the brand's boxes. The
-score is `luxe`: half-time trap drums, an 808 sub and glassy bells.
+`SignatureReel` (Signature Combo, mobile LCD and touch panels) is the first: 23 s of real 3D (`@remotion/three`). A
+cracked phone bursts and the new panel spins in, hundreds of them form a wall, one comes apart into its layers, the
+film's four promises each get a shot, the factory's footage plays on a wall of panels, boxes land on the beat, and the
+brand's crowned S closes it. There are no sound effects and no generated music.
+
+| File | What it does |
+| --- | --- |
+| `reels/signature-combo/art.py` | Turns the brand's photos into artwork: flattens the box, traces the logo into outlines to extrude, redraws the film's print, and makes the foil maps |
+| `reels/signature-combo/prep.sh` | Cuts, steadies, grades and upscales the footage |
+| `reels/signature-combo/music.sh` | Fetches the licensed track and cuts it so the drop lands on the grid |
+| `reels/signature-combo/finish.sh` | Motion blur (60 fps blended to 30), glow, grain and the music on the finished render |
+| `src/reels/signature/kit3d.tsx` | The studio lights, materials, panel, box, shards and extruded logo |
+| `src/reels/signature/fx.tsx` | Shaders on the glass: the lit screen, fingerprint, ripples, bubbles |
+| `src/reels/signature/scenes3d.tsx` | The scenes and cameras, timed in bars and beats |
+| `src/reels/SignatureReel.tsx` | The page behind the canvas, the type and labels in front |
 
 ```bash
-reels/signature-combo/prep.sh <factory.mp4> <foil.mp4>   # cut, steady (vidstab), grade, upscale → public/projects/signature-combo/clips
-python3 reels/signature-combo/timeline.py                 # sections and sound cues → projects/signature-combo/build/timeline.json
-python3 tools/audio.py signature-combo                    # → public/projects/signature-combo/mix.wav
-node tools/stills.mjs - render/signature-combo/stills 3 9 15.5 20 --comp=SignatureReel --sheet
-npx remotion render SignatureReel render/signature-combo/signature-combo.mp4 --crf=18 --browser-executable=/opt/pw-browsers/chromium
+python3 -I reels/signature-combo/art.py <box.jpg> <box-print.jpg> <film-mockup.jpg> <montserrat.ttf>
+reels/signature-combo/prep.sh <factory.mp4> <foil.mp4>
+reels/signature-combo/music.sh
+node tools/stills.mjs - render/signature-combo/stills 0 4.3 8.3 21 --comp=SignatureReel --scale=0.4 --sheet
+npx remotion render SignatureReel render/signature-combo/draft.mp4 --scale=0.5 --muted --props='{"dpr":0.5}'   # quick look at the motion
+npx remotion render SignatureReel render/signature-combo/raw.mp4 --crf=11 --muted --props='{"fps":60}'   # blended to 30 fps by finish.sh
+reels/signature-combo/finish.sh render/signature-combo/raw.mp4 render/signature-combo/signature-combo.mp4 public/projects/signature-combo/music.wav
 ```
 
 ## Test projects

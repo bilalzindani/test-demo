@@ -176,9 +176,19 @@ Nearly every launch reel follows it. Each step is one or more beats in the spec,
   all-dark stage. The planner keeps a spec's floor only when the look has that kind of floor.
 - **Start each scene with something on screen.** Every scene shows something on its cut frame. An empty floor for
   0.3 s reads as a dropped frame.
-- **Layered text needs the same box on every layer.** Foil type is a gradient clipped to the glyphs, with a holographic
-  layer and a glint layer stacked on top. Padding on the outer box shifts the absolutely placed layers off the glyphs,
-  and the word looks doubled. Put the padding on every layer.
+- **A product film shows the product, not type about it.** The first Signature reel was gold type on black with footage
+  in a small frame, and it fell flat. The second puts the product in every shot, in real 3D, with a
+  story (broken screen → new one) and a new colour behind each section.
+- **Trace the brand's own logo.** A look-alike font is not their logo. A photo of the box, squared up, gives outlines
+  clean enough to extrude; where foil glare breaks a letter, take it from another photo.
+- **Gold and glass are only as good as what they reflect.** Build a studio of strip lights, turn it during the shot, and
+  keep a low wash in front, or flat gold facing the camera goes black.
+- **Ask what sound they want before scoring.** Synthesised beds and whooshes can put a client off the whole film. A
+  licensed track by a musician, with every cut on its grid, needs no effects.
+- **In `@remotion/three`, draw again after async textures arrive.** The canvas draws once per frame, before the video
+  frames load. Hold the frame, load them, call `advance()`, then release it.
+- **Seed tunnels with noise, not the golden ratio twice.** Golden-angle rotation with golden-ratio depth lines up into
+  one spiral arm.
 - **Phone footage wants steadying, a grade and a frame.** A brand's handheld clips (576 px wide, 20 fps) hold up when
   they are steadied (vidstab), graded warm and upscaled once in prep, then shown inside a frame (a phone panel) over a
   blurred, darkened copy of themselves. Full-bleed, they show their softness; framed, they read as a product shot.
