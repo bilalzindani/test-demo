@@ -228,7 +228,7 @@ const Front: React.FC<{ t: number }> = ({ t }) => {
       <Caps y={858} size={39} track={0.13} weight={700} color="#FFF3D2" o={tw(t, [at(11, 2), at(11, 2) + 0.4])}>
         Mobile LCD &amp; touch panels
       </Caps>
-      <Slam t={t} a={at(12)} b={99} y={1610} text="YOUR BEST CHOICE" w={900} max={200} gold />
+      <Slam t={t} a={at(12)} b={99} y={1640} text="YOUR BEST CHOICE" w={900} max={200} gold />
     </>
   );
 };
@@ -270,7 +270,7 @@ const Flash: React.FC<{ t: number }> = ({ t }) => {
 export type SignatureProps = { audio: string | null; dpr?: number; fps?: number };
 
 export const SignatureReel: React.FC<SignatureProps> = ({ audio, dpr = 1 }) => {
-  const t = useCurrentFrame() / useVideoConfig().fps; // any frame rate: the final is drawn at 60 and blended to 30
+  const t = useCurrentFrame() / useVideoConfig().fps; // any frame rate: the final is 60
   const end = tw(t, [SIG_DURATION - 0.35, SIG_DURATION - 0.05], [0, 1], ease.inOut);
   return (
     <AbsoluteFill style={{ background: "#050406", color: CREAM }}>

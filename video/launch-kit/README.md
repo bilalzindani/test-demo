@@ -224,7 +224,7 @@ brand's crowned S closes it. There are no sound effects and no generated music.
 | `reels/signature-combo/art.py` | Turns the brand's photos into artwork: flattens the box, traces the logo into outlines to extrude, redraws the film's print, and makes the foil maps |
 | `reels/signature-combo/prep.sh` | Cuts, steadies, grades and upscales the footage |
 | `reels/signature-combo/music.sh` | Fetches the licensed track and cuts it so the drop lands on the grid |
-| `reels/signature-combo/finish.sh` | Motion blur (60 fps blended to 30), glow, grain and the music on the finished render |
+| `reels/signature-combo/finish.sh` | Glow, grain and the music on the finished render |
 | `src/reels/signature/kit3d.tsx` | The studio lights, materials, panel, box, shards and extruded logo |
 | `src/reels/signature/fx.tsx` | Shaders on the glass: the lit screen, fingerprint, ripples, bubbles |
 | `src/reels/signature/scenes3d.tsx` | The scenes and cameras, timed in bars and beats |
@@ -236,7 +236,7 @@ reels/signature-combo/prep.sh <factory.mp4> <foil.mp4>
 reels/signature-combo/music.sh
 node tools/stills.mjs - render/signature-combo/stills 0 4.3 8.3 21 --comp=SignatureReel --scale=0.4 --sheet
 npx remotion render SignatureReel render/signature-combo/draft.mp4 --scale=0.5 --muted --props='{"dpr":0.5}'   # quick look at the motion
-npx remotion render SignatureReel render/signature-combo/raw.mp4 --crf=11 --muted --props='{"fps":60}'   # blended to 30 fps by finish.sh
+npx remotion render SignatureReel render/signature-combo/raw.mp4 --crf=11 --muted --props='{"fps":60}'   # 60 fps: smooth, with every frame sharp
 reels/signature-combo/finish.sh render/signature-combo/raw.mp4 render/signature-combo/signature-combo.mp4 public/projects/signature-combo/music.wav
 ```
 

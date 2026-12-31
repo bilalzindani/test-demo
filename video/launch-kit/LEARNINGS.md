@@ -187,6 +187,10 @@ Nearly every launch reel follows it. Each step is one or more beats in the spec,
   licensed track by a musician, with every cut on its grid, needs no effects.
 - **In `@remotion/three`, draw again after async textures arrive.** The canvas draws once per frame, before the video
   frames load. Hold the frame, load them, call `advance()`, then release it.
+- **Two blended frames are a double image, not motion blur.** Averaging 60 fps down to 30 doubles the type on every fast
+  move. Deliver 60 fps, or render many sub-frames per frame.
+- **Test a grid of angles against the lights.** Foil and gloss change completely with a few degrees. One still with eight
+  copies at eight angles, at the start, middle and end of the shot, settles it in seconds.
 - **Seed tunnels with noise, not the golden ratio twice.** Golden-angle rotation with golden-ratio depth lines up into
   one spiral arm.
 - **Phone footage wants steadying, a grade and a frame.** A brand's handheld clips (576 px wide, 20 fps) hold up when

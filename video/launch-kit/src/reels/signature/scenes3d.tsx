@@ -46,7 +46,7 @@ const Shards: React.FC<{ t: number }> = ({ t }) => {
   const { shards, mat, geo } = useKit();
   const lift = tw(t, [at(1) - 0.1, at(2)], [0, 1], ease.inOut);
   const e = Math.max(0, t - CUT.drop);
-  if (e > 1.5) return null;
+  if (e > 0.8) return null;
   // the screen flickers, then dies as the pieces lift
   const flick = t < at(0, 2) ? 1 : 0.72 + 0.28 * Math.sign(Math.sin(t * 61) + 0.45);
   mat.lit.emissiveIntensity = 0.92 * flick * (1 - tw(t, [at(1) - 0.05, at(1, 1)], [0, 1], ease.inOut));
@@ -75,7 +75,8 @@ const Shards: React.FC<{ t: number }> = ({ t }) => {
             key={i}
             geometry={s.geo}
             material={[mat.lit, mat.glassEdge]}
-            position={[s.c.x + Math.cos(dir) * out, s.c.y + Math.sin(dir) * out, z]}
+            position={[s.c.x + Math.cos(dir) * out, s.c.y + Math.sin(dir) * out - 2.2 * e * e, z]}
+            scale={1 - tw(e, [0.28 + 0.16 * a, 0.52 + 0.24 * a], [0, 1], ease.in)}
             rotation={[(a - 0.5) * 2 * w + lift * (a - 0.5) * 0.9 + e * (a - 0.5) * 13, (b - 0.5) * 2 * w + lift * (b - 0.5) * 0.9 + e * (b - 0.5) * 13, lift * (c - 0.5) * 0.3 + e * (c - 0.5) * 6]}
           />
         );
@@ -514,9 +515,10 @@ const Finale: React.FC<{ t: number }> = ({ t }) => {
       <group position={[0, 1.0, 0]} rotation={[0, 0.16 * Math.sin(u * 0.9 + 0.4), 0]}>
         <Logo3D s={s} crown={tw(t, [at(11, 1) - 0.24, at(11, 1)], [0, 1], ease.in)} letter={(i) => tw(t, [L + 0.03 + i * 0.03, L + 0.36 + i * 0.03], [0, 1], ease.out)} combo={tw(t, [at(11, 1) + 0.06, at(11, 1) + 0.42], [0, 1], ease.out)} />
       </group>
-      <group position={[0, -0.66 - 2.9 * (1 - up), 0]}>
-        <Carton position={[0.24, -0.02, -0.55]} rotation={[-0.08, -0.38 + 0.1 * Math.sin(u * 0.8) - (1 - up) * 1.2, 0.03]} scale={0.76} />
-        <Panel position={[-0.5, 0.03, 0.12]} rotation={[-0.05, 0.2 + 0.1 * Math.sin(u * 0.8 + 1) + (1 - up) * 2.2, 0.06]} scale={0.57} flex={false} />
+      {/* these angles keep the film black and its gold bright while the lights turn */}
+      <group position={[0, -0.62 - 2.9 * (1 - up), 0]}>
+        <Carton position={[0.24, -0.02, -0.55]} rotation={[-0.08, 0.03 + 0.05 * Math.sin(u * 0.8) - (1 - up) * 1.2, 0.03]} scale={0.74} />
+        <Panel position={[-0.5, 0.03, 0.12]} rotation={[-0.05, 0.45 + 0.05 * Math.sin(u * 0.8 + 1) + (1 - up) * 2.2, 0.05]} scale={0.54} flex={false} />
       </group>
     </>
   );
