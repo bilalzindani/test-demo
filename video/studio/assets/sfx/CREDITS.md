@@ -41,3 +41,28 @@ Which sound plays on which edit moment is set in `tools/sfx.json`.
 | `remotion_shutter` | DSLR Shutter fast 006.wav by ristooooo1 (freesound.org/s/539136) | ristooooo1 | Remotion | [remotion.media/shutter-modern.wav](https://remotion.media/shutter-modern.wav) | CC0-1.0 |
 | `record_scratch` | Scratch3.wav | klangkonserve | Freesound via Openverse | [freesound.org/people/klangkonserve/sounds/205982](https://freesound.org/people/klangkonserve/sounds/205982) | CC0-1.0 |
 | `glitch` | Stutter Vox | adh.dreaming | Freesound via Openverse | [freesound.org/people/adh.dreaming/sounds/617144](https://freesound.org/people/adh.dreaming/sounds/617144) | CC0-1.0 |
+
+## Real objects (added for the 3D launch reel)
+
+A user heard the designed whooshes above as computer-made. These are plain recordings of things: a bamboo stick, a drum,
+broken glass, a door. The files come from the FSD50K dataset (Fonseca et al., 2020), which keeps each clip's Freesound
+page and licence; only CC0 clips were taken.
+
+| Key | Title | Author | Library | Source | Licence |
+|---|---|---|---|---|---|
+| `whoosh_bamboo_air` | Swosh / Whoosh / Air Cut | qubodup | Freesound, via the FSD50K dataset | [freesound.org/s/60030](https://freesound.org/s/60030/) | CC0-1.0 |
+| `whoosh_bamboo_loud` | Loud Swosh 16 | qubodup | Freesound, via the FSD50K dataset | [freesound.org/s/60003](https://freesound.org/s/60003/) | CC0-1.0 |
+| `whoosh_bamboo_quick` | Sharp Swosh 18 | qubodup | Freesound, via the FSD50K dataset | [freesound.org/s/60005](https://freesound.org/s/60005/) | CC0-1.0 |
+| `whoosh_bamboo_swipe` | Swipe Whoosh | qubodup | Freesound, via the FSD50K dataset | [freesound.org/s/60007](https://freesound.org/s/60007/) | CC0-1.0 |
+| `whoosh_bamboo_slow` | windy movement 29 | qubodup | Freesound, via the FSD50K dataset | [freesound.org/s/60016](https://freesound.org/s/60016/) | CC0-1.0 |
+| `arrow_flyby` | Arrow Loose and Flyby | saturdaysoundguy | Freesound, via the FSD50K dataset | [freesound.org/s/394180](https://freesound.org/s/394180/) | CC0-1.0 |
+| `drum_mallet` | 1.WAV | stomachache | Freesound, via the FSD50K dataset | [freesound.org/s/136413](https://freesound.org/s/136413/) | CC0-1.0 |
+| `glass_window_smash` | IMPACT_GLASS_BIG_WINDOW_PANE_SMASH_HAMMER_LOUD_NTG3_H4N_20120513.wav | samueljustice00 | Freesound, via the FSD50K dataset | [freesound.org/s/155620](https://freesound.org/s/155620/) | CC0-1.0 |
+| `glass_tumbler_break` | Breaking Glass.wav | Unopiate | Freesound, via the FSD50K dataset | [freesound.org/s/189575](https://freesound.org/s/189575/) | CC0-1.0 |
+| `door_metal_slam` | Metal Door Slam_SoundSmith.wav | Lunardrive | Freesound, via the FSD50K dataset | [freesound.org/s/48980](https://freesound.org/s/48980/) | CC0-1.0 |
+| `knife_unsheath` | Metal sound 9 (knife unsheathed) | giddster | Freesound, via the FSD50K dataset | [freesound.org/s/387957](https://freesound.org/s/387957/) | CC0-1.0 |
+| `anvil_hit` | Anvil - Lokomo A 100 kg - Forging hot steel 1 time | ldezem | Freesound, via the FSD50K dataset | [freesound.org/s/386116](https://freesound.org/s/386116/) | CC0-1.0 |
+| `coins_floor` | Coins on the floor | akisloukas | Freesound, via the FSD50K dataset | [freesound.org/s/360908](https://freesound.org/s/360908/) | CC0-1.0 |
+| `cardboard_box_drop` | CardboardBoxes_03.wav | JoeNovice | Freesound, via the FSD50K dataset | [freesound.org/s/215473](https://freesound.org/s/215473/) | CC0-1.0 |
+| `desk_thud` | Desk Thud.wav | JWMalahy | Freesound, via the FSD50K dataset | [freesound.org/s/146977](https://freesound.org/s/146977/) | CC0-1.0 |
+| `thunder_clap` | TEPC_THUNDERCLAP_v1_14082014.mp3 | pabloepc | Freesound, via the FSD50K dataset | [freesound.org/s/244693](https://freesound.org/s/244693/) | CC0-1.0 |

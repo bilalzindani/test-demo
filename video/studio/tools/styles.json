@@ -37,17 +37,17 @@
    "max_words": 1
   },
   "sfx": {
-   "whip": "whoosh_passby",
+   "whip": "whoosh_bamboo_loud",
    "flash": "impact",
    "glitch": "glitch",
-   "zoom": "whoosh_transition",
+   "zoom": "whoosh_bamboo_air",
    "black": "reverse_swell",
    "drop": [
     "impact_design",
     "sub_drop"
    ],
    "build": "riser_short",
-   "slam": "swipe_fast",
+   "slam": "whoosh_bamboo_quick",
    "stop": "silence"
   },
   "music_under_voice_db": -14
@@ -146,7 +146,7 @@
    "max_words": 2
   },
   "sfx": {
-   "zoom": "whoosh_light",
+   "zoom": "whoosh_bamboo_swipe",
    "sticker": "pop_best_bubble",
    "sparkle": "sparkle_gem",
    "drop": [
@@ -287,7 +287,7 @@
    "max_words": 3
   },
   "sfx": {
-   "whip": "whoosh_passby",
+   "whip": "whoosh_bamboo_loud",
    "flash": "impact",
    "black": "reverse_swell",
    "drop": [
@@ -348,7 +348,7 @@
   "burst_frames": 3,
   "sfx": {
    "title": [
-    "whoosh_light",
+    "whoosh_bamboo_swipe",
     "kenney_impact_soft"
    ],
    "letters": "pop_ui_bubble",
@@ -418,12 +418,12 @@
   "open_ghost": true,
   "mono_bg": true,
   "sfx": {
-   "room_fly": "swipe_fast",
+   "room_fly": "whoosh_bamboo_quick",
    "room_land": "kenney_impact_soft",
    "room_out": "swoosh_soft_c",
    "swap": "kenney_tick_002",
    "swap_key": "pop_ui_bubble",
-   "ring": "whoosh_light",
+   "ring": "whoosh_bamboo_swipe",
    "card": "pop_ui_bubble",
    "card_photo": "remotion_shutter",
    "card_chat": "bloop_popup_open",

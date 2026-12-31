@@ -16,5 +16,149 @@
   "creator": "adh.dreaming",
   "source": "https://freesound.org/people/adh.dreaming/sounds/617144",
   "license": "CC0-1.0"
+ },
+ "whoosh_bamboo_air": {
+  "align": "peak",
+  "over": 1.0,
+  "words": "a bamboo stick swung hard, close to the microphone",
+  "title": "Swosh / Whoosh / Air Cut",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/60030",
+  "license": "CC0-1.0"
+ },
+ "whoosh_bamboo_loud": {
+  "align": "peak",
+  "over": 2.0,
+  "words": "a loud bamboo stick swing",
+  "title": "Loud Swosh 16",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/60003",
+  "license": "CC0-1.0"
+ },
+ "whoosh_bamboo_quick": {
+  "align": "peak",
+  "over": -1.0,
+  "words": "a quick sharp bamboo stick swing",
+  "title": "Sharp Swosh 18",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/60005",
+  "license": "CC0-1.0"
+ },
+ "whoosh_bamboo_swipe": {
+  "align": "peak",
+  "over": 0.0,
+  "words": "a clean bamboo stick swipe",
+  "title": "Swipe Whoosh",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/60007",
+  "license": "CC0-1.0"
+ },
+ "whoosh_bamboo_slow": {
+  "align": "peak",
+  "over": 0.0,
+  "words": "a slow heavy bamboo stick swing",
+  "title": "windy movement 29",
+  "creator": "qubodup",
+  "source": "https://freesound.org/people/qubodup/sounds/60016",
+  "license": "CC0-1.0"
+ },
+ "arrow_flyby": {
+  "align": "peak",
+  "over": -2.0,
+  "words": "an arrow let go and going past",
+  "title": "Arrow Loose and Flyby",
+  "creator": "saturdaysoundguy",
+  "source": "https://freesound.org/people/saturdaysoundguy/sounds/394180",
+  "license": "CC0-1.0"
+ },
+ "drum_mallet": {
+  "align": "onset",
+  "over": 2.0,
+  "words": "one big bass drum hit with a mallet",
+  "title": "1.WAV",
+  "creator": "stomachache",
+  "source": "https://freesound.org/people/stomachache/sounds/136413",
+  "license": "CC0-1.0"
+ },
+ "glass_window_smash": {
+  "align": "peak",
+  "over": 1.0,
+  "words": "a window pane smashed with a hammer",
+  "title": "IMPACT_GLASS_BIG_WINDOW_PANE_SMASH_HAMMER_LOUD_NTG3_H4N_20120513.wav",
+  "creator": "samueljustice00",
+  "source": "https://freesound.org/people/samueljustice00/sounds/155620",
+  "license": "CC0-1.0"
+ },
+ "glass_tumbler_break": {
+  "align": "onset",
+  "over": 0.0,
+  "words": "a tumbler breaking on a floor",
+  "title": "Breaking Glass.wav",
+  "creator": "Unopiate",
+  "source": "https://freesound.org/people/Unopiate/sounds/189575",
+  "license": "CC0-1.0"
+ },
+ "door_metal_slam": {
+  "align": "peak",
+  "over": 1.0,
+  "words": "an industrial metal door slammed",
+  "title": "Metal Door Slam_SoundSmith.wav",
+  "creator": "Lunardrive",
+  "source": "https://freesound.org/people/Lunardrive/sounds/48980",
+  "license": "CC0-1.0"
+ },
+ "knife_unsheath": {
+  "align": "onset",
+  "over": -4.0,
+  "words": "a knife drawn out of its block",
+  "title": "Metal sound 9 (knife unsheathed)",
+  "creator": "giddster",
+  "source": "https://freesound.org/people/giddster/sounds/387957",
+  "license": "CC0-1.0"
+ },
+ "anvil_hit": {
+  "align": "onset",
+  "over": -1.0,
+  "words": "a hammer on a 100 kg anvil",
+  "title": "Anvil - Lokomo A 100 kg - Forging hot steel 1 time",
+  "creator": "ldezem",
+  "source": "https://freesound.org/people/ldezem/sounds/386116",
+  "license": "CC0-1.0"
+ },
+ "coins_floor": {
+  "align": "onset",
+  "over": -4.0,
+  "words": "coins falling on a floor",
+  "title": "Coins on the floor",
+  "creator": "akisloukas",
+  "source": "https://freesound.org/people/akisloukas/sounds/360908",
+  "license": "CC0-1.0"
+ },
+ "cardboard_box_drop": {
+  "align": "onset",
+  "over": -1.0,
+  "words": "a big cardboard box landing",
+  "title": "CardboardBoxes_03.wav",
+  "creator": "JoeNovice",
+  "source": "https://freesound.org/people/JoeNovice/sounds/215473",
+  "license": "CC0-1.0"
+ },
+ "desk_thud": {
+  "align": "peak",
+  "over": 0.0,
+  "words": "a desk dropped a few centimetres",
+  "title": "Desk Thud.wav",
+  "creator": "JWMalahy",
+  "source": "https://freesound.org/people/JWMalahy/sounds/146977",
+  "license": "CC0-1.0"
+ },
+ "thunder_clap": {
+  "align": "peak",
+  "over": -1.0,
+  "words": "one thunderclap, from a window",
+  "title": "TEPC_THUNDERCLAP_v1_14082014.mp3",
+  "creator": "pabloepc",
+  "source": "https://freesound.org/people/pabloepc/sounds/244693",
+  "license": "CC0-1.0"
  }
 }

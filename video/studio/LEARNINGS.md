@@ -199,6 +199,28 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
   green factory belt went to grey so it would not fight the gold, and the holographic foil kept its colour, because
   bright colour is kept and only dark greens are pulled.
 
+## When a brand says "crazier"
+
+- **A faster cut of the same clips is not crazier.** The first Signature Combo reel cut the phone clips every 0.54 s,
+  with whips, glitches and flashes. The client turned it down whole. What they meant was a thing nobody had seen: the
+  second reel starts from a story (your screen smashes, time runs back, the pieces come home as our panel) and builds it.
+- **Start from the customer's bad day.** The brand sells replacement screens, so the hook is a screen breaking at 0.45 s.
+- **Real 3D runs without a GPU.** Blender installs with pip (`bpy`), and Cycles at 810×1440 with 10 samples and the
+  denoiser takes 5 to 10 s a frame on two cores. Look at the whole film at 270×480 and 4 samples first (about 5 minutes):
+  every fault that mattered showed there.
+- **Trace the logo; don't retype it.** Outlines traced from the client's own photos can be extruded, bevelled and lit
+  as metal. Smooth them first, or the bevel shows every pixel step.
+- **Metal and black gloss need something to reflect.** The gold letters came out black until a large light stood behind
+  the camera.
+- **Type hung on the camera stays readable** through any move, and can still stand behind the action (glass, boxes).
+- **People hear a designed whoosh as "code".** Synth-layered whooshes, risers and sub drops read as computer-made even
+  when they are library files. Use a thing moving: a bamboo stick, an arrow, a door, a drum. `assets/sfx/CREDITS.md` has
+  a list of them, and the styles' default whooshes are now the bamboo ones. FSD50K (51,000 labelled Freesound clips, one
+  file each, a licence for every clip) is a good place to find more: filter on CC0 and leave out titles that say synth,
+  design or cinematic.
+- **Leave a hole before the drop.** 80 ms of nothing before the panel lands does more than a louder hit. Set the level
+  with one fixed gain: loudnorm in one pass lifted the quiet part and flattened the drop (LRA 2.9 against 12.5 LU).
+
 ## Posting
 
 - **A slammed line makes a bad cover at the wrong frame.** A cover picked by sharpness alone caught "THE" from

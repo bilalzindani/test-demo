@@ -1,5 +1,7 @@
 # signature-launch: brief
 
+> Turned down by the client ("make it even more crazy"). The reel that replaced it is `../signature-launch-3d`.
+
 Style **kinetic**, re-coloured for the brand (`gold-noir` look, gold `#E2B85C` accent) · format **9:16** · 18.3 s ·
 music-led.
 
