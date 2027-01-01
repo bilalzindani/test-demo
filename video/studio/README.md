@@ -59,6 +59,7 @@ under `style_overrides`):
 | **cinematic** | @lohitvisuals' mood pieces | music | 4 / 2 / 1 beat | drift, letterbox, ramps into slow motion, dips to black, flash on the drop | `teal-orange` | a small serif title | a spacious ambient or piano track; boom, sub drop, reverse swell | 9:16 |
 | **room** | @eightsenses.media | voice | one take, or a cut only where the talk moves on | a slow push; the speaker flashes white on frames 1–2 and as the first big word lands | the room black and white, the person in colour (`mono_bg`) | one huge blue key word per phrase behind the head, the other words swapping in front; a ring, cards and photos (see The room style) | a dreamy drill or phonk track 16 dB under; a sound on every move: whoosh + soft thump as a word lands, a swish as a line smears out, a tick per swap word, a pop per card, typing, a bell when a bar fills, a glitch on the white flash | 9:16 |
 | **daylife** | @callumajreid | music | 2 / 1 / 1 beat, a burst of 3-frame shots | hard cuts; white pops on the beat, the next shot's person as a white silhouette, a colour flip (see Picture devices) | `vivid` | a heavy red place name behind the foreground with a small script line; lyric words, small bold and huge script | a bouncy hip hop track; whoosh + punch on the title, pops, a bloop, a click per burst frame, impact on the drop | 4:3 |
+| **collage** | @earn.edits | voice | one scene per sentence (`"kind": "scene"`, see The collage style) | the camera swings in tilted and settles, never stops, swings out; a page slides up, a circle opens, a page peels off; negative frames and a grey world with one red thing on the big lines | paper, cloth, wood, blueprint or map behind everything, drawn on twos, light grain | heavy slab lines, typewriter, one word a page, italic words in depth; 2-word captions on a small dark plate, hidden where the scene already shows the words | a tense drill, trap or lofi beat 14 dB under; paper, tape, marker, scissors, typewriter, shutter | 9:16 |
 
 The numbers each style is held to (the library's medians and middle halves) are in
 `../edit-inspiration/catalog.json` → `benchmarks.by_style`. `studio.py refs <style>` prints them.
@@ -193,6 +194,78 @@ in colour (`mono_bg`), and the white flash of the speaker on frames 1–2 and as
   photo placed where the person stands is hidden behind them, and a ring set too high crosses their face.
 - **Shoot for it.** One locked-off take, the person in the middle with room above the head and to one side; a
   background with texture (it shows through the big words); every phrase built round one word that can be drawn.
+
+## The collage style
+
+From @earn.edits; the openings and turns of its best reels were read at every frame (breakdowns DhXxC38INW1.md,
+DgH9MT_ICph.md, DgXIJ0oovdS.md).
+A story told on a table of paper. Each sentence gets its own small stage, drawn by `tools/collage.py`: a backdrop, a few
+things on it, and one camera over all of it. It needs very little footage. One clip or photo can be a cut-out, a taped
+photo, a newspaper picture, a grid of copies and the programme on an old TV.
+
+```json
+{"kind": "scene", "say": "a small team in Amsterdam",
+ "bg": {"map": {"center": [5.5, 51.6], "span": 20, "highlight": {"Netherlands": "#FFD21F"}}},
+ "layers": [{"kind": "pin", "place": ["AMSTERDAM", 4.9, 52.37], "at": "say:Amsterdam-0.5"}]}
+```
+
+**Choosing the stage.** Read each sentence for the thing it is about, and never use one stage twice in a row:
+
+| the sentence has | stage | layers |
+|---|---|---|
+| a person or a product to meet | `green` or `velvet` curtain, `sky` | `cutout` (`halo` or `rings` on the big moment) + `title` |
+| a year, "ten years later" | `sky`, `grid` | `calendar`, or a typed `title` with a hand-drawn `mark` round it |
+| a place, a journey | `{"map": …}` | `pin`; `map` for a route, or several routes from one place |
+| a claim, a headline, what people said | `wood`, `red` | `news`, the marker on the words the voice stresses |
+| two or three examples | `kraft`, `paper` | taped `photo`s, one per word; a `mark` circle on the last |
+| an amount | `red`, `plain` | `count` with a picture: that many real things, not only a figure |
+| a comparison | `grid` | `bars`, two to five, with real numbers |
+| how it works, what it has | `blueprint` | `cutout` with `outline` + `tag`s with lines to the parts |
+| "but", "nobody", the turn | `board` / `yellow` | `flip`: one word a page |
+| the line to remember | curtain, `board` | `scatter`: the words hanging at different depths |
+| the sign-off | `yellow`, `velvet` | `tv` with the film on it + the name |
+
+**The scene.** `bg`: `paper`, `grid`, `kraft`, `plain`, `board`, `blueprint`, `wood`, `curtain`, any of them tinted
+(`"curtain:#12915A"`), the ready colours `red yellow green velvet navy emerald sky orange`, a clip or picture
+(`{"clip": "c", "in": 36, "live": true, "dim": 0.3, "blur": 4}`), or a map. `layers` are drawn in order. `cut` is how the scene
+arrives: `swing` (the default: the last one leaves tilted, this one comes in tilted the other way), `sheet` (it slides up like
+a page), `iris` (a circle opens), `peel` (the last page falls off), `cut`. `camera`: `enter` swing / drop / rise / zoom /
+none, `exit` swing / fall / none, `drift` push / pull / none, `jump` `[{"at": "b2", "x": 0.5, "y": 0.34, "zoom": 1.2}]`
+(a fast push to a detail). `neg`: times for the 0.2 s colour flash (cyan, then negative). `turn`: `{"at": "say:…", "color":
+"#E11B2C"}`: the world goes grey there, and the layer marked `"hot": true` goes flat red.
+
+**Times** are on the scene's clock: seconds, `"b2"` (beats in), `"say:the phrase"` with an offset if you want one
+(`"say:Amsterdam-0.5"`), `"drop"`, `"end-0.5"`. Every layer takes `at` and `until`, `x`, `y` (0–1, its centre), `w` (in frame widths)
+and `p` (its depth: above 1 nearer, moves more). The first layer of a scene that swings in is already on its way at the cut,
+so no stage is ever seen empty.
+
+| layer | fields |
+|---|---|
+| `cutout` | `clip` + `in` or `shot`, or `image` (the project, its `footage/` or `build/`); `enter` left / right / top / bottom / pop / slam / fade / none; `rot`, `float`, `outline` (a white sticker edge), `hot`, `halo` `"#FF5FA2"` (a glowing disc behind the head, sized to the cut-out; `{"color", "r", "dx", "dy"}` to set it), `rings` `{"colors": […]}` (stripes that follow its outline out to the frame), `swap` `[{"image": …, "at": …, "sfx": …}]` (it changes under a hit), `bright`, `contrast`, `mono`, `tint`; `quad` (four corners 0–1: a flat thing laid straight), `matte: false` (the whole picture), `keep` (one thing of several) |
+| `photo` | a print with a border: `aspect` (height / width), `live`, `speed`, `tape`, `caption` + `foot` (3 = a polaroid), `mono`, `border` |
+| `title` | `words` with `\|` between lines; `colors` per line, `bars` (a colour bar behind each line), `reveal` words / letters (out of order, from a blur) / type / none, `every` or `times`, `face` slab / serif / elite …, `w`, `max_h`, `glow`, `shadow` |
+| `mark` | `shape` circle / underline / cross / arrow (`x`, `y`, `w`, `h`), `color`, `dur`, `marker` (see-through) |
+| `tag` | a small label: `words`, `to` `[x, y]` (a line to the part), `fill`, `color`, `size` |
+| `calendar` | `from`, `to`, `tear` (when the page goes), `head` |
+| `news` | `words` (the headline), `mark` + `mark_at` (the phrase for the marker), `redact`, `sub`, `body`, `paper_name`, `edition`, `price`, and a picture (`clip` / `image`, `fx`, `fy`) |
+| `scatter` | `words`, `*key*` words big and in `accent`; `size`, `h` (the height they spread over), `every` / `times` |
+| `flip` | `words`, `bgs` and `colors` to alternate, `size`, `every` / `times` |
+| `count` | `from`, `to`, `prefix`, `suffix`, `decimals`, `over`, `under`; with a picture: `copies`, `cols`, `grid_w`, `grid_y`, `number: false` |
+| `bars` | `values` `[["One", 40.8, "#1F57D6"], …]`, `unit` `"%"` (puts the figure in the label), `h`, `base` |
+| `pin`, `map` | on a map: `place` `[name, lon, lat]`; `from`, `to` (one place or a list), `bend`, `dur`; a picture to ride along in place of the plane |
+| `tv` | an old set: a clip or `words` on its screen, `fx`, `fy` (the crop), `on` (when it lights up) |
+
+- **Every move has a sound**, set by the style and placed by the planner: paper, tape, scissors, marker, typewriter, shutter, drum, all
+  recorded. `"sfx": false` on a layer mutes it, `"sfx": "key"` or a list replaces it.
+- **Captions** (`"captions": true`) are spelled from `voice.script`, skip what the scene already shows, and move to a free height when a title
+  or a photo stands in their place. `"captions": false` on a scene turns them off there.
+- **Two or three strong moments in a film.** `neg`, `turn`, `rings` and the iris lose their force when every scene has one.
+- **Cut-outs** take about 14 s a frame the first time (CPU) and are cached in `build/cutouts/`, so a `live` one is slow: use a still, or a
+  `photo` for moving pictures. Choose a moment with the whole head or object inside the frame, or the cut-out gets a flat edge. When
+  nothing stands out the render says so and shows the whole picture. Look at each one: on a busy picture the model may drop a dark corner. Then use `quad` or `matte: false`.
+- **Made-up paper.** A newspaper here is a prop. Put the brand's own words or a fact from the script in the headline, never a
+  real paper's name, and never a quote nobody said.
+- **Backdrops and props** are photographed CC0 textures (`assets/collage/CREDITS.md`).
 
 ## How the edit is made
 
@@ -337,7 +410,7 @@ The render's voice-safe levels and the mono check come from Real SFX's `--voice-
 
 ## Demos
 
-All three are cut from *Tears of Steel* (Blender Foundation, mango.blender.org), licensed CC-BY 3.0, with the
+All of them are cut from *Tears of Steel* (Blender Foundation, mango.blender.org), licensed CC-BY 3.0, with the
 credit on screen (the end card, or a label on the last shot). The footage is not in the repo: download the 1080p
 film from mango.blender.org into `cache/stock/tears_of_steel_1080p.mov`, then `python3 studio.py footage <slug>`
 (or copy `projects/steel-demo/build/footage.json` into the other projects' `build/`: the same film, the same log)
@@ -348,10 +421,11 @@ and `python3 studio.py render <slug>`.
 | `steel-demo` | kinetic, 9:16, 32.1 s, on *Lewis and Dekalb* (Kevin MacLeod, CC BY), picked by the planner and counted at 144 BPM; 60 shots on the beat grid, its +9.7 dB drop on beat 32, a black beat before it, a flash + shake + ramp on it, slammed words, a title card | −14.1 LUFS, LRA 4.6 LU, a cut every 0.56 s (faster than the library's kinetic reels, which measure says), B&W with one red; listen hears trap, energetic and dark |
 | `steel-story` | archive, 4:5, 23.6 s, on *Twisting* (Kevin MacLeod, CC BY), a steady stretch picked for under the voice; a voice-led story of the footage itself: every shot starts on its phrase (Whisper word timings), key words in red serif at `say:` cues | −14.0 LUFS, the voice 8.1 dB over the music, 194 wpm; listen hears lofi and jazz, tense |
 | `steel-daylife` | daylife, 4:3, 12.0 s, "A day in AMSTERDAM", on *Vicious* (Kevin MacLeod, CC BY), a swung rap beat counted at 161 BPM: the title on the sky behind the church tower, the tower and the windows popping white, the three walkers as white silhouettes before the cut to them, a burst of 3-frame shots into the drop on beat 24, a lyric line, a red-pink-blue flip | −14.3 LUFS; against callum's two reels: average shot 0.57 s (0.66), median shot 0.37 s (0.4), cuts on a hit 44% (35%), the same contrast and warmth; saturation 0.51 (0.44); listen hears trap, energetic |
-
 | `steel-talk` | room, 9:16, 18.1 s, on *Twisting* (Kevin MacLeod, CC BY) from 64.5 s, picked by the planner for the room fingerprint, 16 dB under: the film's own dialogue (25.1–42.3 s) cut as six shots in sync with it; room lines behind Thom's and Celia's heads, swap words, a ring, two photo cards from the film, a search bar, a shake, the grey room, two white flashes on the open | −14.0 LUFS, LRA 3.5 LU, 1.1 sound hits a second (the channel: −14, 1.1), the voice 16.0 dB over the music; no room benchmark to hold the picture to (the channel's frames are packages) |
+| `steel-collage` | collage, 9:16, 23.4 s: the voice and facts of `steel-story` told on eleven stages (a calendar, a map with a pin, an old TV, three taped photos, a blueprint, word pages, routes round the world, a grid of copies, a newspaper, a typed line, the TV again), captions from the script, a library track picked for the style | planned from the same `say` phrases; it uses five shots of the film where `steel-story` uses eighteen |
 
-The story's voice is a scratch voice (Piper, above) and is not committed; regenerate it from `projects/steel-story/vo.txt`.
+The stories' voice is a scratch voice (Piper, above) and is not committed; regenerate it from `projects/steel-story/vo.txt`
+(`steel-collage/footage/voice.wav` is the same file).
 
 ## Client work
 
@@ -373,9 +447,11 @@ tools/footage.py          log the clips                        tools/grade.py   
 tools/music.py            a song's grid                        tools/text.py     the words on screen
 tools/find_music.py       pick, find and keep a track          tools/measure.py  against the library
 tools/dsp.py              the mix's tools (limiter, loudness)  tools/room.py     the room style's words, ring and cards
-tools/styles.json         the eight styles                     tools/post.py     covers
+tools/collage.py          the collage style's scenes
+tools/styles.json         the nine styles                      tools/post.py     covers
 tools/find_sfx.py         find, rank and keep a CC0 sound      tools/masks.py    what is in a frame (sky, people, windows)
 assets/fonts, assets/sfx  OFL fonts; CC0 sound effects (CREDITS.md; added.json: sounds kept with find_sfx)
+assets/collage            the collage style's paper, cloth, wood, TV and country borders (CREDITS.md)
 assets/music              CC0 and CC BY tracks; library.json (beats, drops, fit), fingerprints.json, CREDITS.md
 projects/<slug>/          brief, script, shot list, post, edit.json; footage/ and build/ stay local
 render/<slug>/            renders, sheets, measure.md, listen/ (local)

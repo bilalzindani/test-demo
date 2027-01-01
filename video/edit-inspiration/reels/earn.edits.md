@@ -6,7 +6,7 @@ Medians of the studied reels (18): 42 s long, a cut every 3.69 s, 3.8 whips per 
 
 ### "A PLANE TOOK OFF": a vanished flight told on printed maps
 
-[DhXxC38INW1](https://www.instagram.com/reel/DhXxC38INW1/) · 2026-12-25 · 9:16 · 47 s · 114K plays · 3241 likes · relevance 5/5
+[DhXxC38INW1](https://www.instagram.com/reel/DhXxC38INW1/) · 2026-12-25 · 9:16 · 47 s · 114K plays · 3241 likes · relevance 5/5 · **[shot-by-shot breakdown](../breakdowns/DhXxC38INW1.md)**
 
 A 47 s story whose main stage is a dark printed map. The country flickers on in yellow, the title falls into place letter by letter, a white plane rides a dashed arc. Then a cream page with "12 Years Later" typed while a red ellipse is drawn round it, a photo in a cloth ring, countries in flat blue and red, a seat map coloured by passenger group, a tape recorder with the last radio words typed in red, words floating in black space, a newspaper under the marker, and the plug-in demo.
 
@@ -75,7 +75,7 @@ A 43 s story in a documentary-graphics style, with the plug-in demo at the end: 
 | Type | One word per card, the card itself flipping yellow/black; yellow marker labels; typed dates |
 | Transitions | About one change a second (10.4 per 10 s), most of them things arriving, not cuts |
 | Sound | One voice (130 wpm) over a beat at 123 BPM |
-| Hooks | 222 comments for 85K plays; the two showcase reels that end on "comment EARN" get three to ten times the comments of the plain stories. |
+| Hooks | 222 comments for 85K plays; the two stories that end on "comment EARN" (this one and DhXxC38INW1, 200) get about six times the comments of the median story on the page (33). |
 
 **Worth taking:**
 
@@ -89,7 +89,7 @@ A 43 s story in a documentary-graphics style, with the plug-in demo at the end: 
 
 ### "Sold for just $7.2 billion": the fall of the biggest phone maker
 
-[DgH9MT_ICph](https://www.instagram.com/reel/DgH9MT_ICph/) · 2026-11-24 · 9:16 · 48 s · 75K plays · 2344 likes · relevance 5/5
+[DgH9MT_ICph](https://www.instagram.com/reel/DgH9MT_ICph/) · 2026-11-24 · 9:16 · 48 s · 75K plays · 2344 likes · relevance 5/5 · **[shot-by-shot breakdown](../breakdowns/DgH9MT_ICph.md)**
 
 A 48 s company story. Half a second of empty sky, then the camera drops, tilted, onto the headquarters. A white flash and the world is black and white with the building flat red. Two cut-out businessmen with pink glowing circles behind them shake hands; the camera pushes past them to the price. A sheet of grid paper slides up with the year, a bar chart with brand flags, a circle of graph paper opens over the frame, a hand marks the row in a table, and it ends on "HAD FALLEN" and an old TV.
 
@@ -173,7 +173,7 @@ A 38 s product story. A shop full of today's phones and the newspaper about them
 
 ### "The first touchscreen was not made for a phone"
 
-[DgXIJ0oovdS](https://www.instagram.com/reel/DgXIJ0oovdS/) · 2026-11-30 · 9:16 · 37 s · 19K plays · 579 likes · relevance 5/5
+[DgXIJ0oovdS](https://www.instagram.com/reel/DgXIJ0oovdS/) · 2026-11-30 · 9:16 · 37 s · 19K plays · 579 likes · relevance 5/5 · **[shot-by-shot breakdown](../breakdowns/DgXIJ0oovdS.md)**
 
 A 37 s history of the touch screen. Electric cracks grow over an old radar screen behind THE / FIRST / TOUCHSCREEN; a hand holds a phone on a green curtain, the picture shakes, the lights dip and the phone comes back with a broken screen; a hand tears 1964 off a wall calendar to show 1965; the inventor at his desk with a name tag; a blueprint; a phone dropping into a jeans pocket.
 

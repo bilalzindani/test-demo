@@ -1,6 +1,6 @@
 # Playbook: what the library teaches about editing
 
-Distilled from 217 reels of nine channels, each watched frame by frame and measured (INDEX.md, reels/*.md,
+Distilled from 257 reels of ten channels, each watched frame by frame and measured (INDEX.md, reels/*.md,
 HOOKS.md). The numbers are medians of the reels that teach each style (relevance 3+, originals only, clean footage;
 catalog.json → benchmarks). Each rule names the reel it came from, so it can be checked by watching.
 
@@ -13,6 +13,7 @@ catalog.json → benchmarks). Each rule names the reel it came from, so it can b
 | [@founded](reels/founded.md) | founder money stories, moody B-roll, red cards | 9:16 | 78 s | 0.93 s | 183 wpm |
 | [@eightsenses.media](reels/eightsenses.media.md) | single-take talking heads with words and cards in the room, a sound on every move | 9:16 | 13 s | one take (a move every 0.2–0.5 s) | 174 wpm |
 | [@firsthourmedia](reels/firsthourmedia.md) | one launch film: tinted archive, matched shapes, a script that ends on the brand's name | 16:9 inside 9:16 | 58 s | about 1 s, after 27 pictures in the first 3 s (by eye) | 116 wpm |
+| [@earn.edits](reels/earn.edits.md) | 40 s true stories told on paper, cloth and maps, with almost no footage | 9:16 | 42 s | 3.6 s, with something moving in every frame | 145 wpm |
 
 ## 1. The hook is a sentence and a frame
 
@@ -63,6 +64,7 @@ catalog.json → benchmarks). Each rule names the reel it came from, so it can b
 | cinematic | establishing wide → slow drifts → ramp into slow motion on the hit → dip to black → small title | lohit mood pieces |
 | room | one take of a person talking. Each phrase gets one huge key word behind the head and its other words swapped in front, one at a time; a bar, a chat card, a search bar or photos when the words name them; the line smears out as the next one flies in. Open on two white flashes of the speaker | eightsenses rooftop realtor, lime founder, two realtors |
 | daylife | the city title behind the foreground → details and portraits on the beat, each lit up white on a hit → the next subject previewed as a white silhouette → a music stop → a burst of 3-frame shots into the drop → one held frame | callum "A day in LONDON", the lyric edit |
+| collage | one stage per sentence: the event in 3 s (a two-line title, white over red or yellow) → a date on paper → who and where (photos, a map) → the claim under the marker → the turn: one word a page, or words alone in the dark → the payoff → the sign-off inside an old TV | earn.edits DhXxC38INW1, DgH9MT_ICph, DgXIJ0oovdS |
 
 The turn lands about a third of the way in, in all the voice-led reels: "But there was a problem." / "Until…" /
 "Then the FBI showed up."
@@ -103,6 +105,7 @@ black → the answer in three beats → one line to quote → the brand's name a
 | cinematic | teal-orange or golden night | 0.39 | 0.77 | 83% | some | small serif title, wide tracking |
 | room | the room in black and white, the person in full colour (`mono_bg`) | – | – | – | – | a heavy rounded sans (Poppins ExtraBold): the key word huge, blue, filled with the room; the rest small white or outlined |
 | daylife | vivid daylight, blue sky, real reds (`vivid`) | 0.44 | 0.76 | 50% | – | heavy red grotesk title with a small script line; lyric words in small bold sans with huge script key words |
+| collage | photographed paper, cloth and wood, each in one flat colour; the world goes grey with one red thing on the big line (`neutral`) | 0.31 | 0.79 | – | – | heavy rounded slab capitals in two lines, two colours; typewriter for dates and quotes; italic serif words hanging in depth |
 
 - **One accent colour, used for one thing:**
   - lohit's red marks the word that matters
@@ -151,6 +154,17 @@ black → the answer in three beats → one line to quote → the brand's name a
   - *one of many*: the finished shot shrinks to one orange tile in a black-and-white wall of about 25
   - *three words with their own treatment* (an outline that fills, paper cut-outs, a bulb sign); every other title is
     the same lower-case serif
+
+- **A table of paper** (earn.edits, openings and turns read at every frame, breakdowns/DhXxC38INW1.md, DgH9MT_ICph.md,
+  DgXIJ0oovdS.md):
+  - *one stage per sentence*: a year is a calendar with a page torn off, a place is a map with one country lit, a claim is a newspaper under the
+    marker, an amount is that many cups. Nothing is shown twice in the same way.
+  - *the camera carries the cut*: a scene leaves tilted, the next comes in about 15° the other way and settles in under a second. Or
+    the next page slides up over it, or a circle of paper opens.
+  - *on twos*: at 30 fps the whole picture changes every second frame, type and camera included, so it feels handmade (the 25 fps
+    reels move on every frame)
+  - *two cyan and two negative frames* on the hit; *a grey world with one red thing* on the fact of the story
+  - *an empty start*: up to half a second of sky or paper, then the title and the boom
 
 ## 5. Frame format
 
@@ -240,6 +254,10 @@ Measured with tools/listen.py on six of the most played reels:
   - most of these sit under the voice, where listen.py drops them as possible voice; the onset ticks on the
     every-frame sheets (`library.py fbf`) show them
 
+- **Sounds belong to the objects** (earn.edits). Paper, tape, marker, typewriter and short scratchy hits follow what moves inside the scene. On the
+  four reels listened to, few of the effects fall on a picture cut (2 of 26 in DhXxC38INW1). The bed is a tense drill beat at 118–152 BPM,
+  and it drops out for 0.14–0.5 s before the lines that matter, seven times in DgH9MT_ICph.
+
 ## 7. Posting
 
 - **Re-post the same edit with a new hook** instead of making a new edit. The story channels do it every week.
@@ -248,6 +266,8 @@ Measured with tools/listen.py on six of the most played reels:
   breakdown").
 - **Ask for any word.** "Comment Anything for Guide" stayed on screen for a whole reel and the comments matched the
   likes: 2,252 and 2,245 on 106K plays after about nine hours (DhnwY8cTmQj). Only promise a guide you will really send.
+- **One word unlocks it.** earn.edits' plain stories get 33 comments (median); the two that end on "comment EARN" got 200 and 222, and a
+  partner's promo with the same word 482 on 18K plays. It works when the thing sent is really free.
 - **A follow-up reel** that answers an earlier one keeps a story running (daizy: 90 followers → 1,000).
 - **Brand collaborations** are cut in the channel's own style, so the ad does not look like an ad:
   - daizy's shoes sponsorship (88K) makes the product giant and puts her in the sky with it

@@ -160,5 +160,122 @@
   "creator": "pabloepc",
   "source": "https://freesound.org/people/pabloepc/sounds/244693",
   "license": "CC0-1.0"
+ },
+ "paper_rip": {
+  "align": "onset",
+  "over": -1.0,
+  "words": "a sheet of paper torn slowly across",
+  "title": "Slow Paper Rip",
+  "creator": "sgrowe",
+  "source": "https://freesound.org/people/sgrowe/sounds/342540",
+  "license": "CC0-1.0"
+ },
+ "paper_rip_quick": {
+  "align": "peak",
+  "over": 0.0,
+  "words": "paper torn in one quick pull",
+  "title": "Ripping_Paper.wav",
+  "creator": "lzmraul",
+  "source": "https://freesound.org/people/lzmraul/sounds/389465",
+  "license": "CC0-1.0"
+ },
+ "paper_crumple": {
+  "align": "onset",
+  "over": -2.0,
+  "words": "a hand crumpling a sheet of paper",
+  "title": "Paper Crumple 1",
+  "creator": "Sethroph",
+  "source": "https://freesound.org/people/Sethroph/sounds/334201",
+  "license": "CC0-1.0"
+ },
+ "marker_stroke": {
+  "align": "onset",
+  "over": -2.0,
+  "words": "one quick line with a marker on paper",
+  "title": "quick lines with marker on paper.wav",
+  "creator": "123jorre456",
+  "source": "https://freesound.org/people/123jorre456/sounds/46629",
+  "license": "CC0-1.0"
+ },
+ "marker_tap": {
+  "align": "onset",
+  "over": -4.0,
+  "words": "a marker put down on a whiteboard",
+  "title": "marker-whiteboard-oneshot02",
+  "creator": "newagesoup",
+  "source": "https://freesound.org/people/newagesoup/sounds/335931",
+  "license": "CC0-1.0"
+ },
+ "tape_rip": {
+  "align": "onset",
+  "over": -2.0,
+  "words": "duct tape torn off the roll",
+  "title": "duct tape tear rip",
+  "creator": "AlaskaRobotics",
+  "source": "https://freesound.org/people/AlaskaRobotics/sounds/245198",
+  "license": "CC0-1.0"
+ },
+ "typewriter_keys": {
+  "align": "onset",
+  "over": -3.0,
+  "words": "fast typing on an old typewriter",
+  "title": "Typewriter keys_fast_near_mono.wav",
+  "creator": "_stubb",
+  "source": "https://freesound.org/people/_stubb/sounds/406242",
+  "license": "CC0-1.0"
+ },
+ "typewriter_key": {
+  "align": "onset",
+  "over": -2.0,
+  "words": "one typewriter key",
+  "title": "Typewriter Button SLIDE 2A.wav",
+  "creator": "mincedbeats",
+  "source": "https://freesound.org/people/mincedbeats/sounds/433598",
+  "license": "CC0-1.0"
+ },
+ "typewriter_bell": {
+  "align": "onset",
+  "over": -4.0,
+  "words": "the bell at the end of a typewriter's line",
+  "title": "Typewriter Bell.wav",
+  "creator": "ramsamba",
+  "source": "https://freesound.org/people/ramsamba/sounds/318687",
+  "license": "CC0-1.0"
+ },
+ "shutter_slr": {
+  "align": "onset",
+  "over": -1.0,
+  "words": "the shutter of a film camera",
+  "title": "pentax me - shutter 02.wav",
+  "creator": "Anthousai",
+  "source": "https://freesound.org/people/Anthousai/sounds/337231",
+  "license": "CC0-1.0"
+ },
+ "scissors_cut": {
+  "align": "onset",
+  "over": -3.0,
+  "words": "scissors cutting paper",
+  "title": "Scissors cutting paper 2",
+  "creator": "swordofkings128",
+  "source": "https://freesound.org/people/swordofkings128/sounds/397609",
+  "license": "CC0-1.0"
+ },
+ "curtain_slide": {
+  "align": "peak",
+  "over": 0.0,
+  "words": "a curtain pulled along its rail",
+  "title": "SHOWER CURTAIN SLIDING.wav",
+  "creator": "metrostock99",
+  "source": "https://freesound.org/people/metrostock99/sounds/345102",
+  "license": "CC0-1.0"
+ },
+ "ratchet_run": {
+  "align": "onset",
+  "over": -4.0,
+  "words": "a ratchet turned fast",
+  "title": "Ratchet - Stahlwille - Tighten 1 short",
+  "creator": "ldezem",
+  "source": "https://freesound.org/people/ldezem/sounds/386207",
+  "license": "CC0-1.0"
  }
 }

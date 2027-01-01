@@ -435,5 +435,88 @@
    "flash": "remotion_shutter"
   },
   "music_under_voice_db": -16
+ },
+ "collage": {
+  "_from": "@earn.edits' story reels, read frame by frame: every sentence is its own stage of paper, cloth, wood or map, with cut-outs, photos, a newspaper under the marker and one line of heavy type; the picture changes on twos; the camera swings in tilted and never stops; on the word that matters the world goes black and white and one thing turns red; two frames of negative on the hits. Words, cards and moves are layers of \"scene\" shots (tools/collage.py).",
+  "lead": "voice",
+  "music": "tense or curious beat under a story, drill or lofi, 70-150 BPM (earn.edits runs 90-140)",
+  "pace": {
+   "low": 4,
+   "mid": 3,
+   "high": 2
+  },
+  "grade": "neutral",
+  "accent": "#E11B2C",
+  "grain": 0.02,
+  "vignette": 0.22,
+  "letterbox": 0,
+  "zoom": "push",
+  "shake_on_drop": false,
+  "ramp_on_drop": false,
+  "cuts": {
+   "default": "swing",
+   "downbeat": "swing",
+   "drop": "swing",
+   "section": "swing",
+   "stop": "cut"
+  },
+  "text": {
+   "kind": "caption",
+   "font": "inter-tight",
+   "case": "as-is",
+   "size": 0.03,
+   "weight": 700,
+   "color": "#FFFFFF",
+   "y": 0.74,
+      "pill": "#141414CC"
+  },
+  "captions": {
+   "kind": "caption",
+   "max_words": 2
+  },
+  "sfx": {
+   "swing": "whoosh_bamboo_air",
+   "sheet": [
+        "paper_rip_quick",
+        "whoosh_bamboo_swipe"
+      ],
+   "iris": "whoosh_bamboo_swipe",
+   "peel": [
+    "paper_rip_quick",
+    "whoosh_bamboo_slow"
+   ],
+   "whip": "whoosh_bamboo_loud",
+   "flash": "shutter_slr",
+   "slide": "whoosh_bamboo_quick",
+      "tape": "tape_rip",
+   "cutout": "whoosh_bamboo_quick",
+   "pop": "pop_ui_bubble",
+   "slam": "desk_thud",
+   "hit": "glass_tumbler_break",
+   "rings": "drum_mallet",
+   "word": "marker_tap",
+   "word_key": "drum_mallet",
+   "letters": "scissors_cut",
+   "type": "typewriter_keys",
+   "float": "marker_tap",
+   "flip": "typewriter_key",
+   "mark": "marker_stroke",
+   "marker": "marker_stroke",
+   "tag": "tape_rip",
+   "tear": "paper_rip",
+   "paper": "paper_crumple",
+   "turn": [
+    "shutter_slr",
+    "drum_mallet"
+   ],
+   "neg": "glitch",
+   "count": "ratchet_run",
+   "count_end": "typewriter_bell",
+   "bars": "marker_stroke",
+   "travel": "arrow_flyby",
+   "tv": "remotion_mouse_click",
+   "jump": "whoosh_bamboo_quick"
+  },
+  "music_under_voice_db": -14
  }
 }

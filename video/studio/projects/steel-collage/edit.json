@@ -1,0 +1,406 @@
+{
+ "_doc": "The same voice and facts as steel-story, told in the collage style (@earn.edits): every sentence gets its own stage. Shows what plain footage and a voice become with no extra pictures. The voice is a scratch voice made from vo.txt (python3 -m piper, see README.md) and is not committed.",
+ "slug": "steel-collage",
+ "title": "Steel collage",
+ "format": "9:16",
+ "fps": 30,
+ "style": "collage",
+ "clips": {
+  "steel": "../../cache/stock/tears_of_steel_1080p.mov"
+ },
+ "voice": {
+  "file": "footage/voice.wav",
+  "script": "In 2012, a small team in Amsterdam made a science fiction film. Robots. A ruined city. A love story. Every effect was made with free software. Then they did what no studio does. They gave it all away. The film. The raw footage. Every single file. Anyone can cut it, remix it, even sell it. They ask for one line. Credit the Blender Foundation. So I just did."
+ },
+ "music": {
+  "_how": "a library track, picked for the collage style"
+ },
+ "tail": 2.4,
+ "shots": [
+  {
+   "kind": "scene",
+   "say": "In 2012",
+   "bg": "sky",
+   "layers": [
+    {
+     "kind": "calendar",
+     "from": "2011",
+     "to": "2012",
+     "at": 0,
+     "enter": "none",
+     "tear": 0.12,
+     "y": 0.5,
+     "w": 0.74
+    }
+   ],
+   "captions": false
+  },
+  {
+   "kind": "scene",
+   "say": "a small team in Amsterdam",
+   "bg": {
+    "map": {
+     "center": [
+      5.5,
+      51.6
+     ],
+     "span": 20,
+     "highlight": {
+      "Netherlands": "#FFD21F"
+     }
+    }
+   },
+   "camera": {
+    "push": 0.1
+   },
+   "layers": [
+    {
+     "kind": "pin",
+     "place": [
+      "AMSTERDAM",
+      4.9,
+      52.37
+     ],
+     "at": "say:Amsterdam-0.55"
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "made a science fiction film",
+   "bg": "plain:#E0A92A",
+   "layers": [
+    {
+     "kind": "tv",
+     "clip": "steel",
+     "shot": 41,
+     "live": true,
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.96,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "Robots",
+   "bg": "kraft",
+   "layers": [
+    {
+     "kind": "photo",
+     "clip": "steel",
+     "shot": 50,
+     "live": true,
+     "at": "say:Robots",
+     "enter": "left",
+     "x": 0.36,
+     "y": 0.22,
+     "w": 0.78,
+     "aspect": 0.72,
+     "rot": -6,
+     "tape": true,
+     "foot": 3,
+     "caption": "robots",
+     "fx": 0.5
+    },
+    {
+     "kind": "photo",
+     "clip": "steel",
+     "shot": 14,
+     "live": true,
+     "at": "say:A ruined city",
+     "enter": "right",
+     "x": 0.63,
+     "y": 0.46,
+     "w": 0.78,
+     "aspect": 0.72,
+     "rot": 5,
+     "tape": true,
+     "foot": 3,
+     "caption": "a ruined city"
+    },
+    {
+     "kind": "photo",
+     "clip": "steel",
+     "shot": 5,
+     "live": true,
+     "at": "say:A love story",
+     "enter": "left",
+     "x": 0.38,
+     "y": 0.68,
+     "w": 0.78,
+     "aspect": 0.72,
+     "rot": -3,
+     "tape": true,
+     "foot": 3,
+     "caption": "a love story"
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "Every effect was made",
+   "bg": "blueprint",
+   "neg": "say:free",
+   "layers": [
+    {
+     "kind": "photo",
+     "clip": "steel",
+     "shot": 97,
+     "live": true,
+     "at": 0,
+     "x": 0.5,
+     "y": 0.42,
+     "w": 0.9,
+     "aspect": 0.62,
+     "rot": -3,
+     "tape": true
+    },
+    {
+     "kind": "title",
+     "words": "FREE | SOFTWARE",
+     "at": "say:free software",
+     "y": 0.74,
+     "w": 0.8,
+     "colors": [
+      "#FFFFFF",
+      "#FFD21F"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "Then they did what no studio does",
+   "bg": "board",
+   "cut": "cut",
+   "camera": {
+    "enter": "none",
+    "exit": "none"
+   },
+   "layers": [
+    {
+     "kind": "flip",
+     "words": "Then they did what no studio does.",
+     "at": "say:Then they did",
+     "bgs": [
+      "board",
+      "yellow"
+     ],
+     "size": 0.2,
+     "w": 0.84
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "They gave it all away",
+   "cut": "iris",
+   "bg": {
+    "map": {
+     "center": [
+      20,
+      22
+     ],
+     "span": 230
+    }
+   },
+   "layers": [
+    {
+     "kind": "map",
+     "from": [
+      "",
+      4.9,
+      52.37
+     ],
+     "to": [
+      [
+       "",
+       -74,
+       40.7
+      ],
+      [
+       "",
+       -46.6,
+       -23.5
+      ],
+      [
+       "",
+       77.2,
+       28.6
+      ],
+      [
+       "",
+       139.7,
+       35.7
+      ],
+      [
+       "",
+       36.8,
+       -1.3
+      ],
+      [
+       "",
+       151.2,
+       -33.9
+      ]
+     ],
+     "at": "say:They gave",
+     "dur": 1.0,
+     "wait": 0.1,
+     "w": 0.1
+    },
+    {
+     "kind": "title",
+     "words": "ALL AWAY",
+     "at": "say:all away",
+     "y": 0.2,
+     "w": 0.8,
+     "colors": [
+      "#FFFFFF"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "The film",
+   "cut": "sheet",
+   "bg": "red",
+   "layers": [
+    {
+     "kind": "count",
+     "from": 1,
+     "to": 24,
+     "clip": "steel",
+     "shot": 41,
+     "copies": 24,
+     "cols": 4,
+     "grid_w": 0.96,
+     "grid_y": 0.6,
+     "number": false,
+     "at": "say:The film",
+     "dur": 1.6,
+     "y": 0.14,
+     "matte": false
+    },
+    {
+     "kind": "title",
+     "words": "EVERY | SINGLE FILE.",
+     "at": "say:Every single file",
+     "y": 0.17,
+     "w": 0.8,
+     "colors": [
+      "#FFFFFF",
+      "#FFD21F"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "Anyone can cut it",
+   "bg": "wood",
+   "layers": [
+    {
+     "kind": "news",
+     "words": "Anyone can cut it, remix it, even sell it",
+     "mark": "even sell it",
+     "mark_at": "say:even sell it",
+     "clip": "steel",
+     "shot": 14,
+     "paper_name": "The Open Reel",
+     "sub": "Every file is free to download",
+     "at": 0,
+     "y": 0.5,
+     "w": 0.94,
+     "rot": -3,
+     "body": "The film, the raw footage and every project file were put online for anyone to use. The licence asks for one thing in return: a line that says who made it."
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "They ask for one line",
+   "bg": "grid",
+   "layers": [
+    {
+     "kind": "title",
+     "words": "one line:",
+     "reveal": "type",
+     "face": "special-elite",
+     "at": "say:one line-0.1",
+     "y": 0.36,
+     "w": 0.5,
+     "colors": [
+      "#141414"
+     ],
+     "shadow": 0
+    },
+    {
+     "kind": "title",
+     "words": "Credit the | Blender Foundation.",
+     "reveal": "type",
+     "every": 0.03,
+     "face": "special-elite",
+     "at": "say:Credit-0.05",
+     "y": 0.5,
+     "w": 0.86,
+     "colors": [
+      "#141414",
+      "#C9152A"
+     ],
+     "shadow": 0
+    },
+    {
+     "kind": "mark",
+     "shape": "underline",
+     "at": "say:Foundation+0.25",
+     "x": 0.5,
+     "y": 0.565,
+     "w": 0.8
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "So I just did",
+   "cut": "peel",
+   "bg": "plain:#8E1B22",
+   "layers": [
+    {
+     "kind": "tv",
+     "clip": "steel",
+     "shot": 14,
+     "live": true,
+     "x": 0.5,
+     "y": 0.44,
+     "w": 0.96,
+     "at": 0
+    },
+    {
+     "kind": "title",
+     "words": "TEARS | OF STEEL",
+     "at": "say:just did",
+     "y": 0.77,
+     "w": 0.66,
+     "colors": [
+      "#FFFFFF",
+      "#FFD21F"
+     ]
+    }
+   ]
+  }
+ ],
+ "text": [
+  {
+   "at": "say:So I just did",
+   "words": "Footage: Blender Foundation · mango.blender.org · CC-BY",
+   "kind": "label",
+   "dur": 3.2,
+   "y": 0.9
+  }
+ ],
+ "captions": true
+}

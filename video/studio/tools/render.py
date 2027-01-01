@@ -34,6 +34,7 @@ import soundfile as sf
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
+import collage as cg  # noqa: E402
 import dsp  # noqa: E402
 import grade  # noqa: E402
 import masks as mk  # noqa: E402
@@ -197,6 +198,7 @@ class Picture:
         self.scale = scale
         self.fps = tl["fps"]
         self.readers: dict[int, Reader] = {}
+        self.scenes: dict[int, cg.Scene] = {}
         self.maps: dict[int, tuple[np.ndarray, float]] = {}
         self.trans = {round(t["at"], 4): t for t in tl["transitions"]}
         self.vig = grade.vignette_mask(self.W, self.H, tl["vignette"]) if tl["vignette"] > 0 else None
@@ -211,6 +213,8 @@ class Picture:
                 pre = max(pre, d / 2 if t["kind"] != "dissolve" else d)
             if t["kind"] in ("whip", "dissolve", "zoom") and abs(t["at"] - sh["end"]) < 1e-3:
                 post = max(post, d / 2)
+            if t["kind"] in cg.COVERS and abs(t["at"] - sh["end"]) < 1e-3:  # it is still there while the page comes over it
+                post = max(post, d)
         return pre, post
 
     def src_time(self, sh: dict, t: float) -> float:
@@ -246,8 +250,19 @@ class Picture:
         return place(np.ascontiguousarray(lab), self.W, self.H, z, sh.get("x", 0.5), sh.get("y", 0.5), dx + sdx, sdy, rot,
                      sh.get("frame", "fill"), nearest=True, border=255)
 
+    def scene(self, sh: dict) -> "cg.Scene":
+        if sh["i"] not in self.scenes:
+            self.scenes[sh["i"]] = cg.Scene(sh, self.W, self.H, self.fps, self.proj / "build" / "cutouts")
+        return self.scenes[sh["i"]]
+
     def shot_frame(self, sh: dict, t: float, extra_zoom: float = 1.0, dx: float = 0.0) -> np.ndarray:
         W, H = self.W, self.H
+        if sh["kind"] == "scene":
+            img = self.scene(sh).frame(t - sh["start"])
+            sdx, sdy, rot = shake_at(self.tl["fx"], t, H)
+            if extra_zoom == 1.0 and not (dx or sdx or sdy or rot):
+                return img
+            return place(img, W, H, extra_zoom * (1.05 if sdx or sdy or rot else 1.0), 0.5, 0.5, dx + sdx, sdy, rot)
         if sh["kind"] != "clip":
             img = np.zeros((H, W, 3), np.uint8)
             img[:] = tx.hex_rgb(sh.get("color", "#000000"))
@@ -279,6 +294,9 @@ class Picture:
             sh = self.tl["shots"][i]
             if sh["end"] + 0.5 < t:
                 self.readers.pop(i).close()
+        for i in list(self.scenes):
+            if self.tl["shots"][i]["end"] + 0.8 < t:
+                self.scenes.pop(i)
 
     def frame(self, t: float) -> np.ndarray:
         tl, W, H = self.tl, self.W, self.H
@@ -289,6 +307,13 @@ class Picture:
         # transitions around a cut
         for at, tr in self.trans.items():
             d = tr.get("dur", 0)
+            if tr["kind"] in cg.COVERS and at - 1e-6 <= t < at + d:
+                nxt = next((s for s in shots if abs(s["start"] - at) < 1e-3), None)
+                prv = next((s for s in shots if abs(s["end"] - at) < 1e-3), None)
+                if nxt and prv:
+                    u = np.floor((t - at) * self.fps / cg.STEP + 1e-6) * cg.STEP / self.fps / d
+                    img = cg.cover(tr["kind"], self.shot_frame(prv, t), self.shot_frame(nxt, t), float(u), nxt["i"])
+                    break
             if tr["kind"] not in ("whip", "zoom", "dissolve") or not (at - d / 2 - 1e-6 <= t < at + d / 2 + (d / 2 if tr["kind"] == "dissolve" else 0)):
                 continue
             nxt = next((s for s in shots if abs(s["start"] - at) < 1e-3), None)
@@ -325,6 +350,10 @@ class Picture:
             break
         if img is None:
             img = self.shot_frame(cur, t)
+            if cur["kind"] == "clip":  # a clip swings in and out with the collage camera too
+                a_, b_ = self.trans.get(round(cur["start"], 4)), self.trans.get(round(cur["end"], 4))
+                img = cg.swing(img, t - cur["start"] if a_ and a_["kind"] == "swing" else None,
+                               cur["end"] - t if b_ and b_["kind"] == "swing" else None, cur["i"], self.fps)
         # glitch: RGB split and slices
         for f in tl["fx"]:
             if f["kind"] == "rgb" and f["at"] <= t < f["at"] + f["dur"]:
@@ -352,10 +381,10 @@ class Picture:
             if bh > 0:
                 img[:bh] = 0
                 img[H - bh:] = 0
-        if self.vig is not None and cur["kind"] == "clip":
+        if self.vig is not None and cur["kind"] in ("clip", "scene"):
             img = ((img.astype(np.uint16) * self.vig) >> 8).astype(np.uint8)
-        if self.grain is not None and cur["kind"] == "clip":
-            g = self.grain[int(t * self.fps) % len(self.grain)]
+        if self.grain is not None and cur["kind"] in ("clip", "scene"):
+            g = self.grain[int(t * self.fps / (cg.STEP if cur["kind"] == "scene" else 1)) % len(self.grain)]
             img = np.clip(img.astype(np.int16) + g, 0, 255).astype(np.uint8)
         lb = tl.get("letterbox") or 0
         if lb > 0:
@@ -435,6 +464,8 @@ class Picture:
                 patch = tx.render(c["words"], kind, W, H, size, fg, tl["accent"] if kind != "sticker" else fg, tuple(c.get("accent") or []),
                                   font_name, ts.get("weight") if kind == ts["kind"] else (800 if kind == "sticker" else (700 if kind == "caption" else None)),
                                   ts.get("case", "as-is") if kind == ts["kind"] else ("upper" if kind in ("slam", "label") else "as-is"), fill)
+                if kind == "caption" and ts.get("pill"):
+                    patch = tx.pill(patch, ts["pill"])
                 s, a, ddx, ddy = tx.animate(kind, t - c["start"], c["end"] - t, self.fps)
                 y = c.get("y") if c.get("y") is not None else (ts.get("y", 0.5) if kind == ts["kind"] else {"label": 0.1, "sticker": 0.22}.get(kind, 0.5))
                 tx.composite(img, patch, W / 2 + ddx * self.scale, y * H + ddy * self.scale, s, a)

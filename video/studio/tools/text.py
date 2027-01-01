@@ -27,7 +27,9 @@ FONTS = Path(__file__).resolve().parent.parent / "assets" / "fonts"
 FILES = {"anton": "anton.ttf", "bricolage": "bricolage-var.ttf", "inter-tight": "inter-tight-var.ttf",
          "instrument-serif": "instrument-serif.ttf", "instrument-serif-italic": "instrument-serif-italic.ttf",
          "geist-mono": "geist-mono-var.ttf", "dm-serif-italic": "dm-serif-display-italic.ttf",
-         "great-vibes": "great-vibes.ttf", "archivo-black": "archivo-black.ttf"}
+         "great-vibes": "great-vibes.ttf", "archivo-black": "archivo-black.ttf",
+         "bowlby-one": "bowlby-one.ttf", "playfair-black": "playfair-display-black.ttf", "unifraktur": "unifraktur-cook.ttf",
+         "special-elite": "special-elite.ttf", "courier-prime-italic": "courier-prime-bold-italic.ttf"}
 DEFAULT_FONT = {"slam": "anton", "caption": "inter-tight", "serif": "instrument-serif-italic", "sticker": "bricolage",
                 "title": "instrument-serif", "label": "geist-mono", "place": "archivo-black", "lyric": "inter-tight"}
 
@@ -129,6 +131,23 @@ def render(words: str, kind: str, W: int, H: int, size: float, color: str, accen
         img = img.rotate(-4 if hash(words) % 2 else 4, resample=Image.BICUBIC, expand=True)
         img = _shadowed(img, max(3, px // 8), 0.35)
     return np.array(img)
+
+
+def pill(img: np.ndarray, color: str) -> np.ndarray:
+    """Words on a small dark plate (#RRGGBBAA): how captions stay readable on paper, cloth and film alike."""
+    a = np.array(img)[..., 3] > 150
+    ys, xs = np.where(a.any(1))[0], np.where(a.any(0))[0]
+    if not len(ys):
+        return img
+    em = ys[-1] - ys[0] + 1
+    px, py = int(em * 0.62), int(em * 0.5)
+    w, h = xs[-1] - xs[0] + 1 + 2 * px, em + 2 * py
+    k = 3
+    plate = Image.new("RGBA", (w * k, h * k), hex_rgb(color[:7]) + (0,))
+    ImageDraw.Draw(plate).rounded_rectangle([0, 0, w * k - 1, h * k - 1], int(em * 0.34) * k, fill=hex_rgb(color[:7]) + (int(color[7:9] or "cc", 16),))
+    plate = plate.resize((w, h), Image.LANCZOS)
+    word = Image.fromarray(img).crop((xs[0] - px, ys[0] - py, xs[0] - px + w, ys[0] - py + h))
+    return np.array(Image.alpha_composite(plate, word))
 
 
 def ease_out(p):

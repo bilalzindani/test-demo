@@ -66,3 +66,24 @@ page and licence; only CC0 clips were taken.
 | `cardboard_box_drop` | CardboardBoxes_03.wav | JoeNovice | Freesound, via the FSD50K dataset | [freesound.org/s/215473](https://freesound.org/s/215473/) | CC0-1.0 |
 | `desk_thud` | Desk Thud.wav | JWMalahy | Freesound, via the FSD50K dataset | [freesound.org/s/146977](https://freesound.org/s/146977/) | CC0-1.0 |
 | `thunder_clap` | TEPC_THUNDERCLAP_v1_14082014.mp3 | pabloepc | Freesound, via the FSD50K dataset | [freesound.org/s/244693](https://freesound.org/s/244693/) | CC0-1.0 |
+
+## Paper, pens and machines (added for the collage style)
+
+Plain recordings again, each cut to the one moment that is used: paper torn and crumpled, a marker, tape, a typewriter,
+scissors, a film camera. From the FSD50K dataset; only CC0 clips.
+
+| Key | Title | Author | Library | Source | Licence |
+|---|---|---|---|---|---|
+| `paper_rip` | Slow Paper Rip | sgrowe | Freesound, via the FSD50K dataset | [freesound.org/s/342540](https://freesound.org/s/342540/) | CC0-1.0 |
+| `paper_rip_quick` | Ripping_Paper.wav | lzmraul | Freesound, via the FSD50K dataset | [freesound.org/s/389465](https://freesound.org/s/389465/) | CC0-1.0 |
+| `paper_crumple` | Paper Crumple 1 | Sethroph | Freesound, via the FSD50K dataset | [freesound.org/s/334201](https://freesound.org/s/334201/) | CC0-1.0 |
+| `marker_stroke` | quick lines with marker on paper.wav | 123jorre456 | Freesound, via the FSD50K dataset | [freesound.org/s/46629](https://freesound.org/s/46629/) | CC0-1.0 |
+| `marker_tap` | marker-whiteboard-oneshot02 | newagesoup | Freesound, via the FSD50K dataset | [freesound.org/s/335931](https://freesound.org/s/335931/) | CC0-1.0 |
+| `tape_rip` | duct tape tear rip | AlaskaRobotics | Freesound, via the FSD50K dataset | [freesound.org/s/245198](https://freesound.org/s/245198/) | CC0-1.0 |
+| `typewriter_keys` | Typewriter keys_fast_near_mono.wav | _stubb | Freesound, via the FSD50K dataset | [freesound.org/s/406242](https://freesound.org/s/406242/) | CC0-1.0 |
+| `typewriter_key` | Typewriter Button SLIDE 2A.wav | mincedbeats | Freesound, via the FSD50K dataset | [freesound.org/s/433598](https://freesound.org/s/433598/) | CC0-1.0 |
+| `typewriter_bell` | Typewriter Bell.wav | ramsamba | Freesound, via the FSD50K dataset | [freesound.org/s/318687](https://freesound.org/s/318687/) | CC0-1.0 |
+| `shutter_slr` | pentax me - shutter 02.wav | Anthousai | Freesound, via the FSD50K dataset | [freesound.org/s/337231](https://freesound.org/s/337231/) | CC0-1.0 |
+| `scissors_cut` | Scissors cutting paper 2 | swordofkings128 | Freesound, via the FSD50K dataset | [freesound.org/s/397609](https://freesound.org/s/397609/) | CC0-1.0 |
+| `curtain_slide` | SHOWER CURTAIN SLIDING.wav | metrostock99 | Freesound, via the FSD50K dataset | [freesound.org/s/345102](https://freesound.org/s/345102/) | CC0-1.0 |
+| `ratchet_run` | Ratchet - Stahlwille - Tighten 1 short | ldezem | Freesound, via the FSD50K dataset | [freesound.org/s/386207](https://freesound.org/s/386207/) | CC0-1.0 |

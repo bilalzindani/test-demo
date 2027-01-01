@@ -32,11 +32,17 @@ The planner makes the timing decisions an editor makes, by the rules of the edit
       shot (`"silhouette"`), a colour flip on the half beats (`"tint"`), a burst of 3-frame shots (`"burst"`). Each
       gets the style's sound. The masks they need are computed here (tools/masks.py) and cached in build/masks/.
 
+  scenes (collage)
+      a shot with "kind": "scene" is a stage of paper, cut-outs and type under a moving camera (tools/collage.py). Times
+      inside it are seconds, beats ("b2" is two beats after the scene starts), "say:<phrase>", "drop" or "end-0.5"; every
+      move of every layer gets the style's sound. The scene swings, slides up like a page, or opens in a circle.
+
 Every decision is written to the timeline with the reason, so a review can trace any frame back to a rule.
 """
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import subprocess
@@ -173,7 +179,7 @@ def voice_words(spec: dict, proj: Path) -> tuple[list[dict], dict | None]:
     f = (proj / v["file"]).resolve()
     out = proj / "build" / "voice_words.json"
     if out.exists() and json.loads(out.read_text()).get("_file") == f"{f}:{f.stat().st_mtime}":
-        return json.loads(out.read_text())["words"], {"file": str(f), "from": 0.0, "gain": v.get("gain", 0.0)}
+        return respell(json.loads(out.read_text())["words"], v.get("script")), {"file": str(f), "from": 0.0, "gain": v.get("gain", 0.0)}
     from faster_whisper import WhisperModel
 
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
@@ -182,7 +188,50 @@ def voice_words(spec: dict, proj: Path) -> tuple[list[dict], dict | None]:
                                initial_prompt=v.get("script"))
     words = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in (s.words or [])]
     out.write_text(json.dumps({"_file": f"{f}:{f.stat().st_mtime}", "words": words}, indent=1))
-    return words, {"file": str(f), "from": 0.0, "gain": v.get("gain", 0.0)}
+    return respell(words, v.get("script")), {"file": str(f), "from": 0.0, "gain": v.get("gain", 0.0)}
+
+
+def respell(words: list[dict], script: str | None) -> list[dict]:
+    """The words as the script spells them where the ear misread one (a name, "teen" for "team"); the times stay."""
+    import difflib
+    sc = (script or "").split()
+    if not sc:
+        return words
+    out = [dict(w) for w in words]
+    m = difflib.SequenceMatcher(None, [norm(w["w"]) for w in words], [norm(w) for w in sc], autojunk=False)
+    for op, a0, a1, b0, b1 in m.get_opcodes():
+        if op == "equal" or op == "replace" and a1 - a0 == b1 - b0:
+            for i, j in zip(range(a0, a1), range(b0, b1)):
+                out[i]["w"] = sc[j]
+    return out
+
+
+def band(ly: dict, ar: float) -> tuple[float, float, float, float, float] | None:
+    """About where a collage layer stands: its top and bottom (0-1), from when to when, and how bad it is to write over it."""
+    k, y, w = ly["kind"], ly.get("y"), ly.get("w")
+    if k == "title":
+        n = len(re.split(r"\s*\|\s*", str(ly.get("words", ""))))
+        mid, half, bad = y if y is not None else 0.25, 0.53 * n * ly.get("max_h", 0.085) * (1 + ly.get("leading", 0.1)), 8.0
+    elif k == "photo":
+        mid, half, bad = y if y is not None else 0.5, 0.55 * (w or 0.6) * ly.get("aspect", 0.7) * ar + 0.02 * ly.get("foot", 1.0), 1.0
+    elif k == "tv":
+        mid, half, bad = y if y is not None else 0.5, 0.228 * (w or 0.92) * ar / 0.5625, 1.0
+    elif k == "tag":
+        mid, half, bad = y if y is not None else 0.5, 0.02, 2.0
+    elif k == "scatter":
+        mid, half, bad = y if y is not None else 0.5, ly.get("h", 0.52) / 2 + 0.03, 2.0
+    elif k == "flip":
+        mid, half, bad = y if y is not None else 0.5, 0.08, 3.0
+    elif k == "bars":
+        b = ly.get("base", 0.78)
+        mid, half, bad = b - ly.get("h", 0.46) / 2, ly.get("h", 0.46) / 2 + 0.03, 1.0
+    elif k == "count" and (ly.get("path") or ly.get("clip")):
+        n = max(1, int(ly.get("copies", ly.get("to", 12))))
+        cols = ly.get("cols") or max(1, math.ceil(math.sqrt(n * 0.62)))
+        mid, half, bad = ly.get("grid_y", 0.62), 0.5 * math.ceil(n / cols) * ly.get("grid_w", 0.84) / cols * 0.5 * ar, 1.0
+    else:  # a cut-out, a map, a newspaper: captions may lie on them, as on footage
+        return None
+    return mid - half, mid + half, float(ly.get("at") or 0.0), float(ly["until"]) if ly.get("until") is not None else 1e9, bad
 
 
 def norm(w: str) -> str:
@@ -434,6 +483,9 @@ def plan(slug: str) -> dict:
             continue
         sh = shots_in[si]
         si += 1
+        if sh.get("kind") == "scene":  # filled in below, once every time in it can be resolved
+            shots.append({"i": len(shots), "start": a, "end": b, "why": why, "spec": si, "kind": "scene"})
+            continue
         if sh.get("kind") in ("black", "card", "color"):
             shots.append({"i": len(shots), "start": a, "end": b, "why": why, "spec": si, "kind": sh["kind"],
                           "color": sh.get("color", "#000000" if sh["kind"] == "black" else st["accent"])})
@@ -482,15 +534,17 @@ def plan(slug: str) -> dict:
         if kind in ("cut", "black", "card"):
             trans.append({"at": t, "kind": "cut", "why": why})
         else:
-            d = {"whip": 0.16, "zoom": 0.2, "flash": 0.22, "glitch": 0.12, "dissolve": 0.4}.get(kind, 0.15)
+            d = {"whip": 0.16, "zoom": 0.2, "flash": 0.22, "glitch": 0.12, "dissolve": 0.4, "swing": 0.27, "sheet": 0.5, "iris": 0.5,
+                 "peel": 0.5}.get(kind, 0.15)
             trans.append({"at": t, "kind": kind, "dur": d, "dir": -1 if k % 2 else 1, "why": why})
         key = st["sfx"].get("burst") if why == "burst" else st["sfx"].get(kind)
         if why == "the stop":
             key = None  # the swell into the drop is placed with the drop's sounds below
         if kind == "flash" and why == "the drop":
             key = None  # the drop's own sounds below
-        if key and key != "silence":
-            sfx.append({"key": key, "t": t, "align": SFX_ALIGN.get(key, "onset"), "gain": SFX_GAIN.get(key, -10), "why": f"{kind} ({why})"})
+        if key and key != "silence" and not (sh_spec.get("cut_sfx") is False):
+            for k_ in [key] if isinstance(key, str) else key:
+                sfx.append({"key": k_, "t": t, "align": SFX_ALIGN.get(k_, "onset"), "gain": SFX_GAIN.get(k_, -10), "why": f"{kind} ({why})"})
     if drop is not None and drop < total:
         for key in st["sfx"].get("drop", []):
             sfx.append({"key": key, "t": drop, "align": "onset", "gain": SFX_GAIN.get(key, -8), "why": "the drop"})
@@ -574,8 +628,9 @@ def plan(slug: str) -> dict:
         if isinstance(x, (int, float)):
             return float(x)
         if isinstance(x, str) and x.startswith("say:"):
-            se = said(x[4:])
-            return se[0] if se else 0.0
+            m_ = re.fullmatch(r"(.*?)([+-][0-9.]+)?", x[4:])  # "say:Amsterdam-0.3": a little before the word
+            se = said(m_[1])
+            return max(0.0, se[0] + float(m_[2] or 0)) if se else 0.0
         if x == "drop":
             return float(drop or 0)
         if isinstance(x, str) and x.startswith("beat:"):
@@ -583,6 +638,177 @@ def plan(slug: str) -> dict:
         if isinstance(x, str) and x.startswith("shot:"):
             return shots[int(x[5:])]["start"]
         return 0.0
+
+    def source_of(c: dict) -> dict:
+        """A layer's picture: a clip of the footage log ("clip", "in") or an image of the project ("image") → its path."""
+        out = {k: v for k, v in c.items() if k not in ("clip", "image")}
+        if c.get("clip"):
+            if c["clip"] not in fl:
+                sys.exit(f"scene: clip '{c['clip']}' is not in the footage log (run footage first)")
+            out["path"] = fl[c["clip"]]["path"]
+            if c.get("shot") is not None:  # a shot of the log: from just after its start
+                one = next((x for x in fl[c["clip"]]["shots"] if x["id"] == c["shot"]), None)
+                if one is None:
+                    sys.exit(f"scene: clip '{c['clip']}' has no shot {c['shot']} in the footage log")
+                out["in"] = c["in"] = round(one["start"] + min(0.3, (one["end"] - one["start"]) * 0.2) + float(c.get("in") or 0), 3)
+                out.pop("shot")
+            if not 0 <= float(c.get("in", 0)) <= fl[c["clip"]]["duration"]:
+                notes.append(f"scene: {c['clip']} has no second {c['in']} (it lasts {fl[c['clip']]['duration']:.1f} s)")
+        elif c.get("image"):
+            f = next((q for q in (proj / c["image"], proj / "footage" / c["image"], proj / "build" / c["image"]) if q.exists()), None)
+            if f is None:
+                sys.exit(f"scene: no picture {c['image']} in projects/{slug}, its footage/ or its build/")
+            out["path"] = str(f.resolve())
+        return out
+
+    def scene(s: dict, sh: dict):
+        """A collage scene (tools/collage.py): its times in seconds from its start, and a sound for every move."""
+        a, dur = s["start"], s["end"] - s["start"]
+
+        def rel(x, dflt: float = 0.0) -> float:
+            if x is None:
+                return dflt
+            if isinstance(x, (int, float)):
+                return float(x)
+            if re.fullmatch(r"b-?[0-9.]+", x):  # beats after the scene's start, on the music's grid
+                return round(snap(a + float(x[1:]) * beat, grid_pts) - a if lead == "music" and float(x[1:]) * 2 % 1 == 0 else float(x[1:]) * beat, 4)
+            if x.startswith("end"):
+                return dur + float(x[3:] or 0)
+            return round(at_of(x) - a, 4)
+
+        def every(c: dict, n: int, dflt: float, at: float) -> list[float]:
+            """When each word of a layer lands, from the scene's start."""
+            if c.get("times"):
+                return [rel(x) for x in c["times"]]
+            if isinstance(c.get("at"), str) and c["at"].startswith("say:") and words and not c.get("every"):
+                i = find_phrase(words, c["at"][4:], 0)
+                if i is not None and i + n <= len(words):
+                    return [round(words[i + j]["s"] - a, 4) for j in range(n)]
+            e_ = c.get("every")
+            step = float(e_[1:]) * beat if isinstance(e_, str) else float(e_ or dflt)
+            return [round(at + j * step, 4) for j in range(n)]
+
+        def sound(c: dict, key_name: str | None, t_: float, why: str):
+            if c.get("sfx") is False or not -0.6 <= t_ <= dur + 0.05:
+                return
+            t_ = max(t_, 0.03)  # something already arriving when the scene cuts in is heard at the cut
+            snd(key_name, a + t_, why) if not c.get("sfx") else snd_keys(c["sfx"], a + t_, why)
+
+        bg = sh.get("bg", "paper")
+        s["bg"] = source_of(dict(bg)) if isinstance(bg, dict) else bg
+        s["camera"] = dict(sh.get("camera") or {})
+        for j in s["camera"].get("jump") or []:
+            j["at"] = rel(j["at"])
+            sound(j, "jump", j["at"] + 0.06, "the camera pushes in")
+        if sh.get("turn"):
+            tn = sh["turn"] if isinstance(sh["turn"], dict) else {"at": sh["turn"]}
+            s["turn"] = {**tn, "at": rel(tn["at"])}
+            s["turn"].setdefault("color", st["accent"])
+            sound(tn, "turn", s["turn"]["at"], "the world goes black and white")
+        negs = sh.get("neg")
+        s["neg"] = [rel(x) for x in (negs if isinstance(negs, list) else [negs] if negs is not None else [])]
+        for x in s["neg"]:
+            sound({}, "neg", x, "negative frames")
+        if sh.get("print") is not None:
+            s["print"] = sh["print"]
+        out = []
+        for c in sh.get("layers", []):
+            kind = c["kind"]
+            r = source_of(dict(c))
+            # the first thing of a scene is already on its way in when the camera swings there, so no stage is seen empty
+            r["at"] = at = rel(c.get("at"), -0.25 if not out and s["camera"].get("enter", "swing") == "swing" else 0.0)
+            if "until" in c:
+                r["until"] = rel(c["until"])
+            r.pop("sfx", None)
+            n = len(re.sub(r"[|]", " ", str(c.get("words", ""))).split())
+            if kind in ("cutout", "photo"):
+                how = c.get("enter", {"cutout": "bottom", "photo": "right"}[kind] if not c.get("aligned") else "none")
+                if how in ("left", "right", "top", "bottom"):
+                    sound(c, "slide" if kind == "photo" else "cutout", at + 0.1, f"a {kind} slides in")
+                    if c.get("tape") and c.get("sfx") is None:
+                        sound({}, "tape", at + 0.34, "the tape holds it")
+                elif how in ("pop", "slam"):
+                    sound(c, how, at + (0.16 if how == "slam" else 0.04), f"a {kind} lands")
+                if c.get("swap"):
+                    r["swap"] = [{**source_of(dict(w)), "at": rel(w["at"])} for w in c["swap"]]
+                    for w, w0 in zip(r["swap"], c["swap"]):
+                        w.pop("sfx", None)
+                        sound(w0, "hit", w["at"], "the picture changes under a hit")
+                if c.get("rings"):
+                    sound({}, "rings", at + 0.15, "the rings spread")
+            elif kind == "title":
+                how = c.get("reveal", "words")
+                if how == "words":
+                    ts_ = every(c, n, 0.16, at)
+                    r["at"] = at = ts_[0]
+                    r["times"] = [round(x - at, 4) for x in ts_]
+                    if c.get("sfx") is not False:
+                        for x in ts_:
+                            sound(c, "word", x, "a word lands")
+                elif how == "letters":
+                    sound(c, "letters", at, "the letters fall into place")
+                elif how == "type":
+                    sound(c, "type", at, "the line is typed")
+            elif kind in ("scatter", "flip"):
+                r["times"] = every(c, n, 0.3, at)
+                for j, x in enumerate(r["times"]):
+                    key_ = c["words"].split()[j].startswith("*")
+                    sound(c, "flip" if kind == "flip" else "word_key" if key_ else "float", x, "a word arrives")
+            elif kind == "mark":
+                sound(c, "mark", at, "the marker draws")
+            elif kind == "tag":
+                sound(c, "tag", at, "a label pops on")
+            elif kind == "calendar":
+                r["tear"] = rel(c.get("tear"), 0.15)
+                if c.get("from"):
+                    sound(c, "tear", at + r["tear"], "the page is torn off")
+            elif kind == "news":
+                r["mark_at"] = round(rel(c["mark_at"]) - at, 4) if "mark_at" in c else 0.7  # given on the scene's clock, kept on the page's
+                if c.get("enter", "top") != "none":
+                    sound(c, "paper", at + 0.12, "the newspaper lands")
+                if c.get("mark"):
+                    sound({}, "marker", at + r["mark_at"], "the marker runs over the headline")
+            elif kind == "count":
+                sound(c, "count", at, "the number runs up")
+                sound({}, "count_end", at + float(c.get("dur", 1.1)) * 0.75, "the number lands")
+            elif kind == "bars":
+                sound(c, "bars", at, "the bars grow")
+            elif kind == "pin":
+                sound(c, "tag", at, "a place is marked")
+            elif kind == "map":
+                sound(c, "travel", at + float(c.get("wait", 0.35)) + 0.2, "off along the route")
+            elif kind == "tv":
+                sound(c, "tv", at + float(c.get("on", 0.25)), "the set comes on")
+                if c.get("times"):
+                    r["times"] = [rel(x) for x in c["times"]]
+            else:
+                sys.exit(f"scene: no layer kind “{kind}”")
+            out.append(r)
+        s["layers"] = out
+
+    def snd_keys(keys, t_: float, why: str):
+        for key in [keys] if isinstance(keys, str) else keys:
+            sfx.append({"key": key, "t": round(t_, 4), "align": SFX_ALIGN.get(key, "onset"), "gain": SFX_GAIN.get(key, -12), "why": why})
+
+    def snd(key_name: str, t_: float, why: str, align: str | None = None):
+        """The style's sound for one move ("sfx" in styles.json): a key or a list of keys."""
+        keys = st["sfx"].get(key_name)
+        for key in ([keys] if isinstance(keys, str) else keys or []):
+            sfx.append({"key": key, "t": round(t_, 4), "align": align or SFX_ALIGN.get(key, "onset"),
+                        "gain": SFX_GAIN.get(key, -12), "why": why})
+
+    for s in shots:
+        if s["kind"] == "scene":
+            scene(s, shots_in[s["spec"] - 1])
+    for tr in trans:  # a page or a circle covers a scene that stays where it is; only the swing throws it out
+        prv = next((s for s in shots if abs(s["end"] - tr["at"]) < 1e-3), None)
+        nxt = next((s for s in shots if abs(s["start"] - tr["at"]) < 1e-3), None)
+        if tr["kind"] != "swing" and prv and prv["kind"] == "scene":
+            prv["camera"].setdefault("exit", "none")
+        if nxt and nxt["kind"] == "scene" and tr["kind"] in ("sheet", "iris", "peel", "flash", "zoom", "dissolve"):
+            nxt["camera"].setdefault("enter", "zoom" if tr["kind"] == "flash" else "none")
+    if shots and shots[-1]["kind"] == "scene":
+        shots[-1]["camera"].setdefault("exit", "none")
 
     def add_words(words_str: str, a: float, b: float, kind: str, accent, per: str, why: str, y=None, size=None, font=None, color=None):
         ws = words_str.split()
@@ -641,13 +867,6 @@ def plan(slug: str) -> dict:
 
     ROOM = ("room", "swap", "ring", "card")
     rs = st.get("room") or {}
-
-    def snd(key_name: str, t_: float, why: str, align: str | None = None):
-        """The style's sound for one move ("sfx" in styles.json): a key or a list of keys."""
-        keys = st["sfx"].get(key_name)
-        for key in ([keys] if isinstance(keys, str) else keys or []):
-            sfx.append({"key": key, "t": round(t_, 4), "align": align or SFX_ALIGN.get(key, "onset"),
-                        "gain": SFX_GAIN.get(key, -12), "why": why})
 
     def room_text(c: dict, a: float, b: float, kind: str, explicit_end: bool):
         """The room style's words and cards (tools/room.py): every word on its syllable, every move with its sound."""
@@ -730,7 +949,42 @@ def plan(slug: str) -> dict:
         if cur:
             groups.append(cur)
         acc = {norm(x) for x in spec.get("accent_words", [])}
+
+        def shown(t_: float, g_: list) -> bool:
+            """A collage scene that already shows these words (its title, headline or word cards), or asks for no captions."""
+            s_ = next((x for x in shots if x["start"] <= t_ + 0.05 < x["end"]), None)
+            if not s_ or s_["kind"] != "scene":
+                return False
+            if shots_in[s_["spec"] - 1].get("captions") is False:
+                return True
+            on = {norm(w_) for ly in s_["layers"] if ly["kind"] not in ("tag", "pin") for w_ in f"{ly.get('words', '')} {ly.get('caption', '')}".split()}
+            return all(norm(x["w"]) in on for x in g_)
+
+        def clear_of_scenes() -> None:
+            """Captions keep out of a collage scene's own words and pictures: one free height per scene, the usual one if it is free."""
+            for s_ in shots:
+                mine = [x for x in text if x["why"] == "caption" and s_["start"] - 1e-3 <= x["start"] < s_["end"]]
+                if s_["kind"] != "scene" or not mine:
+                    continue
+                boxes = [b_ for ly in s_["layers"] if (b_ := band(ly, W / H))]
+                before = next((x for x in shots if x["kind"] == "scene" and abs(x["end"] - s_["start"]) < 1e-3), None)
+                for ly in before["layers"] if before else []:  # the last scene is still there while this one arrives
+                    b_, gap = band(ly, W / H), s_["start"] - before["start"]
+                    if b_ and b_[3] > gap - 0.1:
+                        boxes.append((b_[0], b_[1], -9.0, 0.45, b_[4]))
+
+                def hit(y_: float) -> float:
+                    return sum(k_ * max(0.0, min(b_, y_ + 0.045) - max(a_, y_ - 0.045))
+                               * max(0.0, min(s_["start"] + off_, x["end"]) - max(s_["start"] + on_, x["start"])) for x in mine for a_, b_, on_, off_, k_ in boxes)
+
+                usual = st["text"].get("y", 0.74)
+                best = min([usual, 0.8, 0.68, 0.62, 0.14, 0.56, 0.5, 0.2], key=lambda y_: round(hit(y_), 4))
+                for x in mine if best != usual else []:
+                    x["y"] = best
+
         for j, g in enumerate(groups):
+            if shown(g[0]["s"], g):
+                continue
             a = g[0]["s"]
             b = groups[j + 1][0]["s"] if j + 1 < len(groups) else g[-1]["e"] + 0.3
             ws = " ".join(x["w"] for x in g).strip()
@@ -743,6 +997,7 @@ def plan(slug: str) -> dict:
                 ws = re.sub(r"[.,;:]+(\s|$)", r"\1", ws)
             text.append({"start": round(a, 4), "end": round(min(b, g[-1]["e"] + 0.6), 4), "words": ws, "kind": cap["kind"],
                          "accent": [x["w"] for x in g if norm(x["w"]) in acc], "why": "caption"})
+        clear_of_scenes()
     # room lines without an end hold until the next line of their kind starts (the channel's words never overlap)
     for kind in ROOM:
         rows = sorted([x for x in text if x["kind"] == kind and "last" in x], key=lambda x: x["start"])

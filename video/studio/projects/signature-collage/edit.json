@@ -1,0 +1,443 @@
+{
+ "_how": "Signature Combo as a collage story (the style of @earn.edits): one drop cracks a screen, the newspaper asks what now, and the answer is the brand's own panel, its factory and its boxes. Every claim is printed on the box or the film. The newspaper is a prop.",
+ "slug": "signature-collage",
+ "title": "One Drop · Signature Combo",
+ "format": "9:16",
+ "fps": 30,
+ "style": "collage",
+ "style_overrides": {
+  "lead": "music"
+ },
+ "clips": {
+  "c": "footage/c.mp4",
+  "a": "footage/a.mp4",
+  "film": "footage/film.mp4"
+ },
+ "music": {
+  "track": "hard-trap-beat",
+  "drop_beat": 12,
+  "_how": "dark trap at 99 BPM with a 10 dB drop, the library track closest to this style's drill that the other Signature films do not use; the drop lands on the whole phone"
+ },
+ "shots": [
+  {
+   "kind": "scene",
+   "beats": 4,
+   "_shot": "hook: a phone falls into a green curtain and cracks",
+   "bg": "green",
+   "camera": {
+    "enter": "none"
+   },
+   "neg": [
+    "b1.5"
+   ],
+   "turn": {
+    "at": "b2",
+    "color": "#E11B2C"
+   },
+   "layers": [
+    {
+     "kind": "title",
+     "words": "ONE | DROP.",
+     "at": "b0",
+     "times": [
+      "b0",
+      "b0.5"
+     ],
+     "y": 0.19,
+     "w": 0.66,
+     "colors": [
+      "#FFFFFF",
+      "#FFFFFF"
+     ]
+    },
+    {
+     "kind": "cutout",
+     "image": "phone_ok.png",
+     "at": -0.13,
+     "enter": "top",
+     "enter_s": 0.6,
+     "x": 0.5,
+     "y": 0.63,
+     "w": 0.48,
+     "rot": 9,
+     "hot": true,
+     "swap": [
+      {
+       "image": "phone_cracked.png",
+       "at": "b1.5",
+       "sfx": [
+        "glass_window_smash",
+        "drum_mallet"
+       ]
+      }
+     ],
+     "float": true
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "beats": 5,
+   "_shot": "the newspaper: now what?",
+   "bg": "wood",
+   "camera": {
+    "enter": "swing",
+    "jump": [
+     {
+      "at": "b1.5",
+      "x": 0.5,
+      "y": 0.42,
+      "zoom": 1.12
+     }
+    ]
+   },
+   "layers": [
+    {
+     "kind": "news",
+     "words": "Broken screen. Now what?",
+     "mark": "now what",
+     "mark_at": "b1.5",
+     "image": "phone_cracked.png",
+     "fy": 0.3,
+     "paper_name": "The Daily Screen",
+     "edition": "Late edition",
+     "price": "No. 1159",
+     "sub": "It fell once. Once was enough.",
+     "y": 0.52,
+     "w": 0.94,
+     "rot": -3,
+     "body": "It was a short fall. A pocket, a hand, a hard floor. The picture is still there, somewhere behind the lines, and the thumb keeps finding the crack. Nobody wants a whole new phone. They want their own phone back, the one that knows them, with a clear face and a smooth touch."
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "beats": 3,
+   "_shot": "one word at a time",
+   "bg": "board",
+   "cut": "cut",
+   "camera": {
+    "enter": "none",
+    "exit": "none"
+   },
+   "layers": [
+    {
+     "kind": "flip",
+     "words": "You don't need a new phone.",
+     "at": 0,
+     "every": "b0.5",
+     "bgs": [
+      "board",
+      "yellow"
+     ],
+     "size": 0.2,
+     "w": 0.84
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "beats": 5,
+   "cut": "iris",
+   "_shot": "the drop: the phone whole again, rings spreading from its outline",
+   "bg": "navy",
+   "camera": {
+    "enter": "none"
+   },
+   "neg": [
+    "b0.5"
+   ],
+   "layers": [
+    {
+     "kind": "cutout",
+     "x": 0.5,
+     "y": 0.66,
+     "w": 0.54,
+     "enter": "slam",
+     "at": 0.05,
+     "sfx": "drum_mallet",
+     "rings": {
+      "colors": [
+       "#E2A52B",
+       "#FFF8EA"
+      ]
+     },
+     "image": "phone_ok.png",
+     "rot": 7
+    },
+    {
+     "kind": "title",
+     "words": "YOU NEED | A NEW SCREEN.",
+     "at": "b1",
+     "every": "b0.5",
+     "y": 0.19,
+     "w": 0.8,
+     "bars": [
+      "#111111",
+      "#C9152A"
+     ],
+     "colors": [
+      "#FFFFFF",
+      "#FFFFFF"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "beats": 6,
+   "_shot": "the blueprint: what the film says",
+   "bg": "blueprint",
+   "layers": [
+    {
+     "kind": "cutout",
+     "image": "panel_3d.png",
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.56,
+     "enter": "bottom",
+     "rot": -4,
+     "outline": true
+    },
+    {
+     "kind": "tag",
+     "words": "Scratch Resistant",
+     "at": "b1",
+     "x": 0.245,
+     "y": 0.478,
+     "to": [
+      0.4,
+      0.508
+     ],
+     "size": 0.0215
+    },
+    {
+     "kind": "tag",
+     "words": "Anti Fingerprint",
+     "at": "b2",
+     "x": 0.76,
+     "y": 0.517,
+     "to": [
+      0.63,
+      0.537
+     ],
+     "size": 0.0215
+    },
+    {
+     "kind": "tag",
+     "words": "Smooth Touch",
+     "at": "b3",
+     "x": 0.22,
+     "y": 0.603,
+     "to": [
+      0.4,
+      0.566
+     ],
+     "size": 0.0215
+    },
+    {
+     "kind": "tag",
+     "words": "Bubble Free",
+     "at": "b4",
+     "x": 0.775,
+     "y": 0.648,
+     "to": [
+      0.6,
+      0.596
+     ],
+     "size": 0.0215
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "beats": 6,
+   "cut": "sheet",
+   "_shot": "the factory as three taped photos",
+   "bg": "kraft",
+   "layers": [
+    {
+     "kind": "photo",
+     "clip": "c",
+     "in": 1.0,
+     "live": true,
+     "caption": "the line",
+     "at": 0,
+     "enter": "left",
+     "x": 0.35,
+     "y": 0.215,
+     "w": 0.56,
+     "aspect": 0.98,
+     "rot": -7,
+     "tape": true,
+     "foot": 3.2
+    },
+    {
+     "kind": "photo",
+     "clip": "c",
+     "in": 12.0,
+     "live": true,
+     "caption": "the panel",
+     "at": "b1.5",
+     "enter": "right",
+     "x": 0.65,
+     "y": 0.49,
+     "w": 0.56,
+     "aspect": 0.98,
+     "rot": 6,
+     "tape": true,
+     "foot": 3.2,
+     "speed": 0.35
+    },
+    {
+     "kind": "photo",
+     "clip": "c",
+     "in": 46.0,
+     "live": true,
+     "caption": "the box",
+     "at": "b3",
+     "enter": "left",
+     "x": 0.36,
+     "y": 0.765,
+     "w": 0.56,
+     "aspect": 0.98,
+     "rot": -4,
+     "tape": true,
+     "foot": 3.2
+    },
+    {
+     "kind": "mark",
+     "shape": "circle",
+     "at": "b4",
+     "x": 0.36,
+     "y": 0.74,
+     "w": 0.47,
+     "h": 0.5
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "beats": 3,
+   "_shot": "one box, then a grid of them",
+   "bg": "red",
+   "layers": [
+    {
+     "kind": "count",
+     "from": 1,
+     "to": 24,
+     "image": "box_3d.png",
+     "copies": 24,
+     "cols": 3,
+     "grid_w": 0.8,
+     "grid_y": 0.58,
+     "prefix": "×",
+     "at": -0.1,
+     "dur": 1.0,
+     "y": 0.15,
+     "size": 0.12,
+     "color": "#FFFFFF",
+     "bright": 1.25,
+     "contrast": 1.1
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "beats": 4,
+   "cut": "sheet",
+   "_shot": "the real floor of boxes",
+   "bg": {
+    "clip": "c",
+    "in": 36.0,
+    "live": true,
+    "contrast": 1.12
+   },
+   "neg": [
+    "b1"
+   ],
+   "turn": {
+    "at": "b2",
+    "color": "#E11B2C"
+   },
+   "layers": [
+    {
+     "kind": "title",
+     "words": "MAKE THAT | A WHOLE FLOOR.",
+     "at": "b0.5",
+     "every": "b0.5",
+     "y": 0.24,
+     "w": 0.84,
+     "colors": [
+      "#FFFFFF",
+      "#FFD21F"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "beats": 5,
+   "_shot": "the box's own promise, words in depth",
+   "bg": "green",
+   "layers": [
+    {
+     "kind": "cutout",
+     "image": "box_3d.png",
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.74,
+     "enter": "pop",
+     "float": true,
+     "rot": -4,
+     "bright": 1.12
+    },
+    {
+     "kind": "scatter",
+     "words": "Your *trust.* Our *priority.*",
+     "at": "b0.5",
+     "every": "b0.75",
+     "size": 0.058,
+     "h": 1.16,
+     "y": 0.5,
+     "color": "#FFFFFF",
+     "accent": "#FFD21F"
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "beats": 7,
+   "cut": "peel",
+   "_shot": "the film on an old television",
+   "bg": "plain:#E0A92A",
+   "layers": [
+    {
+     "kind": "tv",
+     "clip": "film",
+     "in": 14.25,
+     "live": true,
+     "x": 0.5,
+     "y": 0.44,
+     "w": 0.96,
+     "at": 0,
+     "fy": 0.28,
+     "speed": 0.6
+    },
+    {
+     "kind": "title",
+     "words": "NOW | LAUNCHING",
+     "at": "b2",
+     "every": "b1",
+     "y": 0.77,
+     "w": 0.7,
+     "colors": [
+      "#141414",
+      "#B3121F"
+     ],
+     "shadow": 0.25
+    }
+   ]
+  }
+ ]
+}

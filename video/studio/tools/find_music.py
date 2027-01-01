@@ -22,7 +22,7 @@ song the user brings. This tool fills that library and chooses from it.
                  for the size of the drop when the edit needs one on a set beat.
     refit        re-scores every library track against the current fingerprints (--analyse: and re-reads its grid).
 
-    python3 tools/find_music.py fingerprint
+    python3 tools/find_music.py fingerprint [--styles collage]
     python3 tools/find_music.py search --style kinetic ["dark trap beat"] [--source incompetech,freepd,openverse]
     python3 tools/find_music.py take 3 lewis-and-dekalb [--styles kinetic,archive]
     python3 tools/find_music.py list [--style joy]
@@ -86,6 +86,8 @@ HINTS = {
                   "folders": ["epic", "romantic", "scoring"], "words": "cinematic ambient, emotional and spacious"},
     "room":      {"feel": ["Mysterious", "Grooving", "Relaxed", "Calming"], "genre": ["Urban", "Electronica", "Unclassifiable"],
                   "folders": ["electronic", "misc"], "words": "dreamy drill beat, soft and atmospheric, under a voice"},
+    "collage":   {"feel": ["Driving", "Mysterious", "Dark", "Intense", "Suspenseful"], "genre": ["Urban", "Electronica", "Unclassifiable", "Soundtrack"],
+                  "folders": ["scoring", "electronic"], "words": "tense drill beat, dark and mysterious, under a story"},
 }
 
 # the genres each style's music is, in listen.py's CLAP vocabulary, weighted: what the library reels run on (listen.py
@@ -100,6 +102,7 @@ GENRES = {
     "essay":     {"lofi": 0.55, "drill": 0.2, "phonk": 0.15, "hip hop": 0.1},
     "cinematic": {"cinematic": 0.35, "ambient": 0.25, "piano": 0.2, "trailer": 0.2},
     "room":      {"drill": 0.5, "phonk": 0.3, "slowed reverb": 0.1, "rnb": 0.1},  # eightsenses: drill/phonk, mood dreamy
+    "collage":   {"drill": 0.55, "trap": 0.15, "lofi": 0.15, "trailer": 0.15},  # earn.edits: drill .25-.91, mood tense
 }
 
 
@@ -252,6 +255,10 @@ def cmd_fingerprint(a) -> None:
                     "of the music under the most played library reels of that style. Their music stems when a voice "
                     "talks over them. Numbers only: no audio of theirs is kept here. Written by tools/find_music.py fingerprint."),
            "model": listen.CLAP_MODEL, "styles": {}}
+    if a.styles:  # only these: the others keep the fingerprint they have (their reels may not be in the cache)
+        if FPJSON.exists():
+            out["styles"] = json.loads(FPJSON.read_text())["styles"]
+        styles = [s for s in styles if s in a.styles.split(",")]
     reel_vec: dict[str, np.ndarray] = {}
     for style in styles:
         reels = [r for r in cat["reels"] if style in ((r.get("notes") or {}).get("styles") or [])]
@@ -837,6 +844,7 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("fingerprint")
     p.add_argument("--per-style", type=int, default=8)
+    p.add_argument("--styles", help="only these styles, comma separated; the others keep theirs")
     p.set_defaults(fn=cmd_fingerprint)
     p = sub.add_parser("search")
     p.add_argument("words", nargs="*")

@@ -32,6 +32,9 @@ Read first, once per session:
    | a mood, a city, a trip | `cinematic` | @lohitvisuals' mood pieces |
    | a day somewhere, a city diary, a lyric montage | `daylife` (4:3) | @callumajreid |
    | one person talking to camera, one take: a pitch, an intro, a tip, a listing | `room` | @eightsenses.media |
+   | a story, an explainer or a product with little or plain footage (photos, packshots, a few phone clips) | `collage` | @earn.edits |
+
+   When the user sends footage and no style, see "Footage and no instructions" below.
 
 2. `python3 video/studio/studio.py new <slug> --style <style>` makes `projects/<slug>/` from the templates.
 3. Fill in `brief.md`:
@@ -41,12 +44,32 @@ Read first, once per session:
    - the shape with seconds, and the references
 4. The hook is the most important line in the project. Write it last, after the payoff is clear.
 
+### Footage and no instructions
+
+"Edit this", with clips and nothing else, is a request to choose. Log the clips, look at every sheet, and decide from what is there:
+
+| what came in | take | why |
+|---|---|---|
+| a voice-over or a person talking, and plain clips or photos | `collage` | the words carry it; every sentence gets its own stage |
+| one good take of a person to camera | `room` | the words live round them, no cutaways needed |
+| a lot of movement, people, places, and no voice | `kinetic` or `daylife` | the beat carries it |
+| packshots, a product, boxes, a factory | `collage`, or 3D as in `projects/signature-launch-3d` when "crazy" is asked for | plain clips cut fast stay plain clips |
+| slow, beautiful shots | `cinematic` | leave them long |
+
+Then, before writing edit.json:
+
+1. **Find the story in the footage**: who has the problem, what changes, what is left at the end. One line in `brief.md`.
+2. **Find the one picture nobody expects** (a phone that cracks on the word, a wall of 24 boxes that becomes a floor). Build up to it.
+3. **Take moves from at least three library reels** (`studio.py refs <style>`, then their breakdowns) and name them in the brief. Never the
+   same move twice in a row.
+4. **Use only facts that are in the footage, on the packaging, or from the user.** No invented numbers, prices, quotes or claims.
+
 ## 2. Script
 
 Fill in `script.md`:
 
-- **Voice-led (essay, archive, founder):**
-  - 180–200 words a minute, one line per picture
+- **Voice-led (essay, archive, founder, collage):**
+  - 180–200 words a minute (collage 130–160), one line per picture
   - a specific hook (a person, a number, a contradiction)
   - the turn at a third
   - end on the viewer, or loop back to the first line
@@ -89,6 +112,11 @@ Fill in `shotlist.md` so that someone else could film it:
      `audition.wav` (or have the user listen), then `take <#> <key>`. CC0 only; the credit is written for you
    - big hits (boom, impact) in the pauses: over speech every effect is held 6 dB under the voice, and the render
      names any that end up buried
+   - **collage**: one scene per sentence. Ask of each sentence "what is it about?" and take the stage from the table in README.md → The collage
+     style: a year → calendar, a place → map, a claim → newspaper, an amount → that many copies, parts → blueprint with tags, a turn →
+     one word a page, the line to remember → words in depth. Start from `templates/edit/collage.json` and delete what the story does not need.
+     Put `voice.script` in, so captions are spelled right. Two or three strong moments (`neg`, `turn`, `rings`) in the whole film
+   - a cut-out needs a moment where the whole head or object is inside the frame and sharp. When nothing stands out the render says so
    - picture devices on a shot (README.md → Picture devices): `pops` (a building, the sky, a person or the windows
      flash flat colour for 3 frames), `silhouette`, `tint`, a `burst` of one-frame shots, a `place` title that drops
      in behind the buildings, `lyric` words on the song's syllables. A device gets a sound; a lyric gets none

@@ -1,0 +1,282 @@
+{
+ "_how": "A story told as a collage (the library's @earn.edits reels: 37-48 s, 130-165 words a minute). One sentence = one scene: a backdrop, one or two things on it, one line of type. Give each sentence the stage that shows it (a year → calendar, a place → map, a claim → newspaper under the marker, an amount → that many copies, parts → blueprint with tags, a turn → words alone on the curtain) and never use the same stage twice in a row. Two or three hits in the whole film get the strong moves: \"neg\" on a word, \"turn\" (the world grey, one thing red) on the line that matters. Needs little footage: any clip or photo becomes a cut-out, a taped photo, a newspaper picture or a TV programme. Fill in after the shoot; delete the scenes you do not need. No voice: put \"style_overrides\": {\"lead\": \"music\"}, give each scene \"beats\" instead of \"say\", and use \"b2\" times. Fields: video/studio/README.md (The collage style).",
+ "fps": 30,
+ "style": "collage",
+ "clips": {
+  "a": "footage/a.mp4"
+ },
+ "voice": {
+  "file": "footage/voice.wav",
+  "script": "the script: it also corrects the spelling of the captions"
+ },
+ "music": {
+  "_how": "Recorded music only. Leave \"track\" out and the planner picks the library track closest to this style's reels (a tense drill, trap or lofi beat), under the voice."
+ },
+ "captions": true,
+ "tail": 1.5,
+ "shots": [
+  {
+   "kind": "scene",
+   "say": "the first words",
+   "_shot": "S1 the hook: the subject cut out on cloth, the two lines that stop the thumb; the change on the key word",
+   "bg": "green",
+   "neg": [
+    "say:key word"
+   ],
+   "turn": {
+    "at": "say:key word+0.3"
+   },
+   "layers": [
+    {
+     "kind": "cutout",
+     "clip": "a",
+     "in": 1.0,
+     "enter": "top",
+     "x": 0.5,
+     "y": 0.63,
+     "w": 0.7,
+     "hot": true
+    },
+    {
+     "kind": "title",
+     "words": "FIRST LINE | SECOND LINE",
+     "at": "say:first words",
+     "y": 0.19,
+     "w": 0.72,
+     "colors": [
+      "#FFFFFF",
+      "#FFD21F"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "the year",
+   "_shot": "S2 when: the old page is torn off",
+   "bg": "sky",
+   "layers": [
+    {
+     "kind": "calendar",
+     "from": "2011",
+     "to": "2012",
+     "tear": "say:the year"
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "the place",
+   "_shot": "S3 where: the country in yellow, a pin on the city",
+   "bg": {
+    "map": {
+     "center": [
+      69,
+      30
+     ],
+     "span": 22,
+     "highlight": {
+      "Pakistan": "#FFD21F"
+     }
+    }
+   },
+   "layers": [
+    {
+     "kind": "pin",
+     "place": [
+      "KARACHI",
+      67.0,
+      24.86
+     ],
+     "at": "say:the place"
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "what they said",
+   "_shot": "S4 the claim as a front page; the marker runs over the words the voice stresses",
+   "bg": "wood",
+   "layers": [
+    {
+     "kind": "news",
+     "words": "The headline in eight words or fewer",
+     "mark": "eight words",
+     "mark_at": "say:stressed words",
+     "paper_name": "The Daily Something",
+     "clip": "a",
+     "in": 3.0
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "three things",
+   "_shot": "S5 three pictures, each on its word, the last one circled",
+   "bg": "kraft",
+   "cut": "sheet",
+   "layers": [
+    {
+     "kind": "photo",
+     "clip": "a",
+     "in": 5.0,
+     "live": true,
+     "tape": true,
+     "foot": 3,
+     "caption": "one",
+     "at": "say:one",
+     "enter": "left",
+     "x": 0.35,
+     "y": 0.22,
+     "w": 0.56,
+     "rot": -6,
+     "aspect": 0.98
+    },
+    {
+     "kind": "photo",
+     "clip": "a",
+     "in": 8.0,
+     "live": true,
+     "tape": true,
+     "foot": 3,
+     "caption": "two",
+     "at": "say:two",
+     "x": 0.65,
+     "y": 0.49,
+     "w": 0.56,
+     "rot": 5,
+     "aspect": 0.98
+    },
+    {
+     "kind": "photo",
+     "clip": "a",
+     "in": 11.0,
+     "live": true,
+     "tape": true,
+     "foot": 3,
+     "caption": "three",
+     "at": "say:three",
+     "enter": "left",
+     "x": 0.36,
+     "y": 0.76,
+     "w": 0.56,
+     "rot": -4,
+     "aspect": 0.98
+    },
+    {
+     "kind": "mark",
+     "shape": "circle",
+     "at": "say:three+0.6",
+     "x": 0.36,
+     "y": 0.75,
+     "w": 0.47,
+     "h": 0.5
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "but nobody saw it",
+   "_shot": "S6 the turn: one word a page, the room's colour flipping",
+   "bg": "board",
+   "cut": "cut",
+   "camera": {
+    "enter": "none",
+    "exit": "none"
+   },
+   "layers": [
+    {
+     "kind": "flip",
+     "words": "but nobody saw it",
+     "at": "say:but nobody",
+     "bgs": [
+      "board",
+      "yellow"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "how it works",
+   "_shot": "S7 the thing on a blueprint, its parts named one by one",
+   "bg": "blueprint",
+   "cut": "iris",
+   "layers": [
+    {
+     "kind": "cutout",
+     "clip": "a",
+     "in": 14.0,
+     "outline": true,
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.6
+    },
+    {
+     "kind": "tag",
+     "words": "part one",
+     "at": "say:part one",
+     "x": 0.24,
+     "y": 0.42,
+     "to": [
+      0.42,
+      0.47
+     ]
+    },
+    {
+     "kind": "tag",
+     "words": "part two",
+     "at": "say:part two",
+     "x": 0.77,
+     "y": 0.58,
+     "to": [
+      0.58,
+      0.55
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "the payoff",
+   "_shot": "S8 the pay-off line, words hanging in depth",
+   "bg": "velvet",
+   "layers": [
+    {
+     "kind": "scatter",
+     "words": "the line they *remember*",
+     "at": "say:the payoff"
+    }
+   ]
+  },
+  {
+   "kind": "scene",
+   "say": "your name",
+   "_shot": "S9 the sign-off inside an old television, the name under it",
+   "bg": "plain:#E0A92A",
+   "cut": "peel",
+   "layers": [
+    {
+     "kind": "tv",
+     "clip": "a",
+     "in": 1.0,
+     "live": true,
+     "y": 0.44,
+     "w": 0.96
+    },
+    {
+     "kind": "title",
+     "words": "YOUR NAME",
+     "at": "say:your name",
+     "y": 0.78,
+     "w": 0.7,
+     "colors": [
+      "#141414"
+     ],
+     "shadow": 0.25
+    }
+   ]
+  }
+ ],
+ "text": []
+}

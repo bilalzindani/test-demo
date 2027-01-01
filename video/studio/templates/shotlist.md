@@ -65,6 +65,9 @@ Delete the ones that do not apply.
   slow and dark; archive interviews framed small on black.
 - **cinematic** (@lohitvisuals' mood pieces): golden hour or night city light, long smooth moves (gimbal or a slow
   walk), one or two 120 fps hero moments for the ramps; leave room top and bottom for the letterbox.
+- **collage** (@earn.edits, 9:16): very few shots, each of one thing. The product or person against a plain wall, sharp, with
+  light from one side (it will be cut out); the same thing from straight above; a hand using it; one wide of the place;
+  close, still photos of papers, labels and dates that are real. Shoot stills at full size as well as video.
 
 ## Checklist before leaving the location
 

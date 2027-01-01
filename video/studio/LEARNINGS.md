@@ -221,6 +221,25 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
 - **Leave a hole before the drop.** 80 ms of nothing before the panel lands does more than a louder hit. Set the level
   with one fixed gain: loudnorm in one pass lifted the quiet part and flattened the drop (LRA 3.3 against 5.1 LU).
 
+## Collage scenes
+
+- **A stage per sentence beats more footage.** earn.edits tells a 40 s story with a handful of photos. The Signature collage has ten scenes from
+  one factory clip, photos of the box and the panel, a 3D phone and the last film.
+- **Draw on twos.** At 30 fps every second frame is a new picture, camera and type included. Smooth motion on paper textures looks like
+  a slideshow template.
+- **An empty stage reads as a mistake.** The first layer of a scene that swings in starts 0.25 s before the cut. At the cut it is
+  already on its way.
+- **Spell captions from the script.** Whisper wrote "teen" for "team". With `voice.script` the planner keeps Whisper's times and the
+  script's words.
+- **Captions get out of the way.** They disappear when the scene already shows the words, and move to a free height when a title or a photo
+  stands where they would be. The first draft had "just did" printed across the film's title.
+- **A cut-out can come back empty.** On a wide, dark city nothing stands out, and the model returns nothing. The render now shows the whole
+  picture and says so.
+- **Make the sounds belong to the objects**: tape on a taped photo, a marker on paper, paper for a page. The default photo whoosh was
+  buried in the music until each object got its own.
+- **Test every layer you build, not only the ones the demo uses.** The bars' labels sat beside their bars and the halo was hidden behind the
+  cut-out until both were put in a throwaway project.
+
 ## Posting
 
 - **A slammed line makes a bad cover at the wrong frame.** A cover picked by sharpness alone caught "THE" from
