@@ -6,11 +6,12 @@
   "callumajreid",
   "daizyywho",
   "eightsenses.media",
+  "firsthourmedia",
   "founded",
   "lohitvisuals",
   "versionzeromedia"
  ],
- "count": 216,
+ "count": 217,
  "benchmarks": {
   "all": {
    "n": 105,
@@ -563,6 +564,9 @@
     "cut_on_drop_share": 0.29
    },
    "eightsenses.media": {
+    "n": 0
+   },
+   "firsthourmedia": {
     "n": 0
    },
    "founded": {
@@ -1947,6 +1951,65 @@
   }
  },
  "ours": {
+  "studio_signature-launch": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 30.0,
+   "duration_s": 18.32,
+   "hard_cuts": 20,
+   "avg_shot_s": 0.87,
+   "median_shot_s": 0.83,
+   "shot_p10_s": 0.2,
+   "shot_p90_s": 1.67,
+   "rapid_share": 0.381,
+   "first_half_shot_s": 0.83,
+   "second_half_shot_s": 0.68,
+   "visual_changes_per_10s": 16.38,
+   "avg_change_s": 0.59,
+   "motion_mean": 12.216,
+   "hold_share": 0.121,
+   "dark_share": 0.153,
+   "light_share": 0.153,
+   "flashes_per_10s": 2.18,
+   "dips_to_black": 1,
+   "whips_per_10s": 5.46,
+   "ramps": 5,
+   "letterbox_share": 0.0,
+   "saturation": 0.264,
+   "contrast": 0.85,
+   "warmth": 0.072,
+   "teal_orange": false,
+   "crushed_blacks": true,
+   "palette_dominant": [
+    "#090B0B",
+    "#BBB9A4",
+    "#B09B82",
+    "#DFD3B9",
+    "#020806"
+   ],
+   "palette_accents": [
+    "#434F44",
+    "#9A5231",
+    "#E1B25C",
+    "#8C8255"
+   ],
+   "tempo_bpm": 143.6,
+   "onsets_per_s": 4.09,
+   "hits_per_s": 1.36,
+   "changes_on_hit": 0.2,
+   "chance_on_hit": 0.273,
+   "drop_at": 10.29,
+   "cut_on_drop": true,
+   "audio_in_download": true,
+   "lufs": -14.2,
+   "true_peak_dbfs": -1.5,
+   "lra": 5.4,
+   "voiceover": false,
+   "speech_share": 0.0,
+   "vo_words": 0,
+   "vo_wpm": null,
+   "hook": null
+  },
   "studio_steel-daylife": {
    "width": 1440,
    "height": 1080,
@@ -2168,9 +2231,9 @@
    ],
    "tempo_bpm": 143.6,
    "onsets_per_s": 4.86,
-   "hits_per_s": 1.05,
+   "hits_per_s": 1.1,
    "changes_on_hit": 0.375,
-   "chance_on_hit": 0.21,
+   "chance_on_hit": 0.221,
    "drop_at": 12.59,
    "cut_on_drop": false,
    "audio_in_download": true,
@@ -3953,6 +4016,146 @@
     ]
    },
    "breakdown": null
+  },
+  {
+   "code": "DhnwY8cTmQj",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/DhnwY8cTmQj/",
+   "creator": "firsthourmedia",
+   "owner": "firsthourmedia",
+   "date": "2026-12-31",
+   "aspect": "9:16",
+   "plays": 105954,
+   "likes": 2245,
+   "comments": 2252,
+   "music": "original audio",
+   "mentions": [],
+   "caption": "[…] is getting insanely good. Comment Anything for the full guide.",
+   "metrics": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30.0,
+    "duration_s": 58.19,
+    "hard_cuts": 5,
+    "avg_shot_s": 9.7,
+    "median_shot_s": 10.2,
+    "shot_p10_s": 0.85,
+    "shot_p90_s": 18.05,
+    "rapid_share": 0.167,
+    "first_half_shot_s": 10.2,
+    "second_half_shot_s": 9.21,
+    "visual_changes_per_10s": 4.3,
+    "avg_change_s": 2.24,
+    "motion_mean": 2.282,
+    "hold_share": 0.038,
+    "dark_share": 0.988,
+    "light_share": 0.0,
+    "flashes_per_10s": 0.0,
+    "dips_to_black": 0,
+    "whips_per_10s": 6.7,
+    "ramps": 3,
+    "letterbox_share": 0.722,
+    "saturation": 0.163,
+    "contrast": 0.723,
+    "warmth": 0.028,
+    "teal_orange": false,
+    "crushed_blacks": true,
+    "palette_dominant": [
+     "#000000",
+     "#090A0F",
+     "#695141",
+     "#301D18",
+     "#A0A2A0"
+    ],
+    "palette_accents": [
+     "#A44F17",
+     "#641F10",
+     "#A62305",
+     "#DD8936"
+    ],
+    "tempo_bpm": 112.3,
+    "onsets_per_s": 3.98,
+    "hits_per_s": 1.17,
+    "changes_on_hit": 0.32,
+    "chance_on_hit": 0.234,
+    "drop_at": 2.72,
+    "cut_on_drop": false,
+    "audio_in_download": true,
+    "lufs": -14.4,
+    "true_peak_dbfs": 1.6,
+    "lra": 4.4,
+    "voiceover": true,
+    "speech_share": 0.975,
+    "vo_words": 110,
+    "vo_wpm": 116.4,
+    "hook": "for most of history, building is the hard part."
+   },
+   "sound": {
+    "genre": [
+     [
+      "drill",
+      0.33
+     ],
+     [
+      "classical",
+      0.32
+     ],
+     [
+      "edm",
+      0.14
+     ]
+    ],
+    "mood": [
+     [
+      "tense",
+      0.54
+     ],
+     [
+      "dreamy",
+      0.27
+     ],
+     [
+      "dark",
+      0.1
+     ]
+    ],
+    "key": "G# minor",
+    "sfx_per_10s": 21.87,
+    "sfx_kinds": {
+     "record scratch": 76,
+     "glitch": 11,
+     "pop": 9,
+     "tape stop": 6,
+     "camera flash": 6,
+     "snare": 6
+    }
+   },
+   "notes": {
+    "title": "\"…cooked in a hour!\": an agency launch film in tinted archive, one circle carried through a dozen pictures",
+    "category": "agency-ad",
+    "relevance": 5,
+    "styles": [
+     "archive",
+     "kinetic"
+    ],
+    "summary": "A 53 s film for FirstHour Media, shown playing in an AI chat on a laptop and filmed by phone. It opens on about 27 pictures in 3 s, most of them round and all in the same place (a brain scan, the moon, a dial, a diving helmet, a bulb, a watch, a ring). A small white figure then bursts into light, becomes the sun and sets over a city, with no cut for 5 s. After that, old films, rockets and founders tell one argument: building was hard, now anyone can build, so attention is what counts.",
+    "structure": "The film inside the chat (2 s) → circle montage → figure to sun to city → \"building was the hard part\" in three shrinking examples (generations, a factory, a team and a year) → \"then it changed\" on an old TV → an idea on Monday, a product by Friday → \"so did everyone else\" → the question \"who has the edge?\" → 1.1 s of black → see, talk about, remember → \"Attention is the new moat\" → logos and stock-market bells → \"the first hour\", which is the brand's name → logo",
+    "look": "Every shot has one tint, and the tints mark the chapters. The past changes tint on every shot (orange, blue, red, cold grey). The present, from the TV to the laptop, is black and white. The payoff, from the stock-market bells to the last post, is all orange. By measure: about half black and white, more than a third orange on black, the rest cold blue and deep red. Old film, keynotes and stock clips read as one film because of it. Dust, scratches and a soft glow on the highlights.",
+    "type": "A tight, heavy, condensed serif in lower case, cream with a thin glow (black on white pictures), only 1–4 key words, placed in the empty part of the picture. Three words get their own treatment: BUILT draws as an outline and fills letter by letter, IDEA is cut out of paper, ATTENTION lights up as a bulb sign. The one question is in a plain black sans.",
+    "transitions": "Hard cuts (the one-frame blends are probably the phone camera catching two film frames). The big changes are matched: a girder wipes the frame, the camera flies through the window of a bridge tower into the next city, through a letter on a stage screen, into a laptop screen that turns into the moon, into a TV. Grids flip tile by tile. Two short glitch slices, a few white flashes.",
+    "sound": "One calm voice (116 wpm) over a quiet, tense bed. A click or shutter on nearly every picture of the montage, then a swell under the figure. Afterwards listen.py finds about half as many hits a second (2.1 against 4.6). Something is spoken under the paused screen in the first 2 s; the transcription cannot read it. The sound drops out twice: 0.3 s before \"then it changed\" and 1.1 s after the question (about 17 dB under the lines around it).",
+    "hook_note": "Comments matched likes (2,252 and 2,245 on 106K plays, about nine hours after posting): \"Comment Anything for Guide\" stays on screen for the whole reel, and any word counts.",
+    "metrics_ok": false,
+    "steal": [
+     "Keep one shape in one place and change the picture behind it every 2–4 frames (brain, moon, dial, bulb, watch)",
+     "Give every shot one tint so footage from anywhere becomes one film, and let the tint tell the chapter (the past in many, the present in black and white, the payoff in orange)",
+     "Make the cut out of something in the picture (fly through a window, a letter, a screen; let a girder wipe the frame)",
+     "Ask the question, then hold black and near silence for a second before the answer",
+     "Shrink the examples as the argument goes (generations → a factory → a team and a year → a week)",
+     "End the script on the brand's own name as a normal phrase (\"it starts in the first hour\")"
+    ]
+   },
+   "breakdown": "breakdowns/DhnwY8cTmQj.md"
   },
   {
    "code": "DeeUr6PvlBS",

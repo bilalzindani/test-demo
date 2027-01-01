@@ -1,6 +1,6 @@
 # Playbook: what the library teaches about editing
 
-Distilled from 216 reels of eight channels, each watched frame by frame and measured (INDEX.md, reels/*.md,
+Distilled from 217 reels of nine channels, each watched frame by frame and measured (INDEX.md, reels/*.md,
 HOOKS.md). The numbers are medians of the reels that teach each style (relevance 3+, originals only, clean footage;
 catalog.json → benchmarks). Each rule names the reel it came from, so it can be checked by watching.
 
@@ -12,6 +12,7 @@ catalog.json → benchmarks). Each rule names the reel it came from, so it can b
 | [@versionzeromedia](reels/versionzeromedia.md) | business stories over archive, the best scripts | **4:5**, 16:9, 1:1 | 67 s | 0.90 s | 179 wpm |
 | [@founded](reels/founded.md) | founder money stories, moody B-roll, red cards | 9:16 | 78 s | 0.93 s | 183 wpm |
 | [@eightsenses.media](reels/eightsenses.media.md) | single-take talking heads with words and cards in the room, a sound on every move | 9:16 | 13 s | one take (a move every 0.2–0.5 s) | 174 wpm |
+| [@firsthourmedia](reels/firsthourmedia.md) | one launch film: tinted archive, matched shapes, a script that ends on the brand's name | 16:9 inside 9:16 | 58 s | about 1 s, after 27 pictures in the first 3 s (by eye) | 116 wpm |
 
 ## 1. The hook is a sentence and a frame
 
@@ -65,6 +66,10 @@ catalog.json → benchmarks). Each rule names the reel it came from, so it can b
 
 The turn lands about a third of the way in, in all the voice-led reels: "But there was a problem." / "Until…" /
 "Then the FBI showed up."
+
+The launch film (DhnwY8cTmQj) gives a fourth shape, for a brand with something to say: a rule that used to be true,
+in three examples that shrink → "then it changed" → the viewer's own week → the bad news → a question and a second of
+black → the answer in three beats → one line to quote → the brand's name as the last words of the argument.
 
 ## 3. Pace
 
@@ -134,6 +139,18 @@ The turn lands about a third of the way in, in all the voice-led reels: "But the
     letter a frame, a chat card with the prompt, photos tilted in 3D floating round the head, a row of phone cards
     popping 2 frames apart
   - *the white open*: the speaker flashes white on frames 1–2 and again as the first big word lands
+
+- **Tinted archive** (firsthour's launch film, read at every frame, breakdowns/DhnwY8cTmQj.md):
+  - *one tint per shot*: everything goes black and white first, then orange, red or cold blue. The tints
+    mark the chapters: the past changes tint on every shot, the present is black and white, the payoff is all orange.
+    Footage from any decade reads as one film.
+  - *one shape in one place*: a brain scan, the moon, a dial, a helmet, a bulb and a watch change every 2–4 frames
+    inside the same circle. The eye stays still while the picture races.
+  - *cuts made of the picture*: through the window of a bridge tower, through a letter on a stage screen, into a
+    white laptop page that turns out to be the moon, a dark girder that wipes the frame
+  - *one of many*: the finished shot shrinks to one orange tile in a black-and-white wall of about 25
+  - *three words with their own treatment* (an outline that fills, paper cut-outs, a bulb sign); every other title is
+    the same lower-case serif
 
 ## 5. Frame format
 
@@ -209,6 +226,10 @@ Measured with tools/listen.py on six of the most played reels:
   The lyric edit adds no effects at all: its words land on the sung syllables, not on the drums, so only 17% of
   its changes are on a hit (chance 22%). The song is the sound design.
 
+- **Silence after the question.** The launch film goes to black for 1.1 s after "who has the edge?", about 17 dB under
+  the lines around it, and takes 0.3 s of near silence before "then it changed". The hits
+  crowd into the opening montage, where nearly every picture gets a click or a shutter (DhnwY8cTmQj).
+
 - **A sound on every move** (eightsenses). About 1.1 sound hits a second across the 40 reels (0.6–1.4), all at
   −14 LUFS, on a quiet dreamy drill or phonk bed:
   - a thump as the first big word lands (Dguoof_v8GZ 0.43 s)
@@ -225,6 +246,8 @@ Measured with tools/listen.py on six of the most played reels:
 - **Captions.** The first line is the hook or the question back to the viewer ("so, did you pass the test?").
   Then the story in 2–4 lines with its numbers, then a comment keyword for a DM ("comment 'salad' for the full
   breakdown").
+- **Ask for any word.** "Comment Anything for Guide" stayed on screen for a whole reel and the comments matched the
+  likes: 2,252 and 2,245 on 106K plays after about nine hours (DhnwY8cTmQj). Only promise a guide you will really send.
 - **A follow-up reel** that answers an earlier one keeps a story running (daizy: 90 followers → 1,000).
 - **Brand collaborations** are cut in the channel's own style, so the ad does not look like an ad:
   - daizy's shoes sponsorship (88K) makes the product giant and puts her in the sky with it
