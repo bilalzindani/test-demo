@@ -20,16 +20,23 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 5 | [DdBsE5cu0Gu](https://www.instagram.com/reel/DdBsE5cu0Gu/) | lohitvisuals | "Who is Lohit" → "This is Lohit", the one-year recap (his most played) | kinetic, cinematic | 61 | 1.44 s | 162 | 145 | 156K | [shots](breakdowns/DdBsE5cu0Gu.md) |
 | 5 | [Dc_0o-nIKYF](https://www.instagram.com/reel/Dc_0o-nIKYF/) | _campstudios | "A bet" - the Wabi case study that made the boss shave his head | essay | 73 | 1.16 s | 123 | 204 | 142K |  |
 | 5 | [Dgd6-DiIQZg](https://www.instagram.com/reel/Dgd6-DiIQZg/) | founded | Kellogg's paid him $600M to stop (141K) | founder | 83 | 0.78 s | 123 | 187 | 141K |  |
+| 5 | [DhXxC38INW1](https://www.instagram.com/reel/DhXxC38INW1/) | earn.edits | "A PLANE TOOK OFF": a vanished flight told on printed maps | collage, archive, essay | 47 | 3.59 s | 144 | 139 | 114K |  |
 | 5 | [DhnwY8cTmQj](https://www.instagram.com/reel/DhnwY8cTmQj/) | firsthourmedia | "…cooked in a hour!": an agency launch film in tinted archive, one circle carried through a dozen pictures | archive, kinetic | 58 | 9.70 s | 112 | 116 | 106K | [shots](breakdowns/DhnwY8cTmQj.md) |
+| 5 | [DgKaZmro7dQ](https://www.instagram.com/reel/DgKaZmro7dQ/) | earn.edits | "One teenager, a hotel TV": the game leak as a VHS story | collage, archive | 46 | 7.67 s | 144 | 135 | 104K |  |
 | 5 | [DeeUr6PvlBS](https://www.instagram.com/reel/DeeUr6PvlBS/) | daizyywho | Shoes sponsorship, "Let's see where they take her" (88K) | joy | 25 | 4.25 s | 112 | 146 | 88K |  |
+| 5 | [DhfXhSQuWc5](https://www.instagram.com/reel/DhfXhSQuWc5/) | earn.edits | "This is what Vox-style storytelling looks like" (the showcase) | collage, essay, archive | 43 | 3.60 s | 123 | 130 | 85K |  |
+| 5 | [DgH9MT_ICph](https://www.instagram.com/reel/DgH9MT_ICph/) | earn.edits | "Sold for just $7.2 billion": the fall of the biggest phone maker | collage, founder, archive | 48 | 5.95 s | 129 | 131 | 75K |  |
 | 5 | [Dguoof_v8GZ](https://www.instagram.com/reel/Dguoof_v8GZ/) | eightsenses.media | "send THIS to your editor": a realtor on a rooftop, the big words behind her head | room | 7 | 7.44 s | 96 | 203 | 63K | [shots](breakdowns/Dguoof_v8GZ.md) |
 | 5 | [DbLu_pAoUi3](https://www.instagram.com/reel/DbLu_pAoUi3/) | _campstudios | "9 months ago I quit my job" - a message from the past (60K) | essay, founder | 57 | 1.06 s | 118 | 198 | 60K |  |
 | 5 | [Dg7u4ENggMe](https://www.instagram.com/reel/Dg7u4ENggMe/) | eightsenses.media | "Claude edits are complete garbage": a desk talker, the words running round the frame | room | 18 | 18.15 s | 118 | 197 | 57K |  |
 | 5 | [DftxaeXPRk9](https://www.instagram.com/reel/DftxaeXPRk9/) | daizyywho | Noise earbuds, "Based on a true story" (56K) | joy | 38 | 2.89 s | 112 | 136 | 56K |  |
+| 5 | [DhDGyiqSMKD](https://www.instagram.com/reel/DhDGyiqSMKD/) | earn.edits | "One night, a man ignored a computer": the 1983 false alarm | collage, archive, essay | 40 | 1.52 s | 129 | 145 | 56K |  |
 | 5 | [Dg4ggH3P-hl](https://www.instagram.com/reel/Dg4ggH3P-hl/) | eightsenses.media | "No way AI edited this": a villa tour with a search bar that types the address | room | 12 | 12.01 s | 129 | 158 | 42K |  |
 | 5 | [DcEsQDjo1yp](https://www.instagram.com/reel/DcEsQDjo1yp/) | _campstudios | Swiss Creator Village, "12 days to build a film festival" (26K) | essay, archive | 54 | 0.79 s | 162 | 209 | 26K |  |
+| 5 | [DfzRruFIcYP](https://www.instagram.com/reel/DfzRruFIcYP/) | earn.edits | "A forgotten company had already built one": the first smartphone | collage, archive, founder | 38 | 2.95 s | 112 | 164 | 25K |  |
 | 5 | [DgxGwVsvkrl](https://www.instagram.com/reel/DgxGwVsvkrl/) | eightsenses.media | "Every AI reel looks the same": the big word with small words at all four corners, a row of reels on her lap | room | 13 | 13.42 s | 123 | 163 | 21K |  |
 | 5 | [Dg5y2jSAH-T](https://www.instagram.com/reel/Dg5y2jSAH-T/) | eightsenses.media | "I tried AI once. Worst edit I've ever seen.": two realtors, their words on a ring round their heads | room | 9 | 4.41 s | 118 | 174 | 19K |  |
+| 5 | [DgXIJ0oovdS](https://www.instagram.com/reel/DgXIJ0oovdS/) | earn.edits | "The first touchscreen was not made for a phone" | collage, founder | 37 | 2.82 s | 136 | 156 | 19K |  |
 | 5 | [DQt5Tt8Ei_V](https://www.instagram.com/reel/DQt5Tt8Ei_V/) | lohitvisuals | FightClub 04 promo, black and white with red | kinetic | 28 | 0.79 s | 172 | 186 | 12K |  |
 | 5 | [DcuBpulP86S](https://www.instagram.com/reel/DcuBpulP86S/) | _campstudios | "What food is your algorithm?" - the algorithm explained with food (11K) | essay | 66 | 1.05 s | 118 | 180 | 11K |  |
 | 5 | [Dd6Wj-gsUud](https://www.instagram.com/reel/Dd6Wj-gsUud/) | lohitvisuals | "I never won a watch", a story told in red kinetic type | kinetic | 68 | 1.12 s | 144 | 152 | 11K |  |
@@ -46,9 +53,15 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 4 | [DfhhdADEYs_](https://www.instagram.com/reel/DfhhdADEYs_/) | eightsenses.media | ↻ "ALL OF THIS": four speakers, four brand styles, one prompt | room | 10 | 10.11 s | 118 | – | 86K |  |
 | 4 | [DPbRwYWjmX9](https://www.instagram.com/reel/DPbRwYWjmX9/) | lohitvisuals | Day 5/10, "Steal like an artist" (collage explainer) | kinetic | 20 | 0.88 s | 103 | 171 | 54K |  |
 | 4 | [DgNh0KDRH-_](https://www.instagram.com/reel/DgNh0KDRH-_/) | founded | Druski - Netflix, Amazon and Hulu said no (45K) | founder | 75 | 0.79 s | 92 | 188 | 45K |  |
+| 4 | [DfrlDtXuiwP](https://www.instagram.com/reel/DfrlDtXuiwP/) | earn.edits | "A dead pope was put on trial" | collage, archive | 39 | 4.93 s | 108 | 159 | 45K |  |
 | 4 | [Dg8cCIYutP0](https://www.instagram.com/reel/Dg8cCIYutP0/) | eightsenses.media | "Claude can't edit videos": a podcast talker in the editor-window package | room | 16 | 15.70 s | 112 | 197 | 45K |  |
+| 4 | [Dg2JFOSIKPd](https://www.instagram.com/reel/Dg2JFOSIKPd/) | earn.edits | "The ocean was silent": the ghost ship | collage, archive | 42 | 3.81 s | 96 | 144 | 45K |  |
+| 4 | [Dgm-Q8youTK](https://www.instagram.com/reel/Dgm-Q8youTK/) | earn.edits | "He sent letters to the newspapers": the unsolved killer | collage, archive | 48 | 6.83 s | 123 | 136 | 44K |  |
+| 4 | [DhSwpH1oXzC](https://www.instagram.com/reel/DhSwpH1oXzC/) | earn.edits | "He is a video editor, not a motion designer": the plug-in as a small character story | collage, essay | 49 | 2.87 s | 123 | 162 | 41K |  |
 | 4 | [Dfceb2buXfk](https://www.instagram.com/reel/Dfceb2buXfk/) | founded | Dwayne Johnson and $7 (39K) | founder | 81 | 0.81 s | 123 | 179 | 39K |  |
+| 4 | [Df7Zz75uOGL](https://www.instagram.com/reel/Df7Zz75uOGL/) | earn.edits | "The strangest fuel ever used in a car" | collage, archive, joy | 42 | 8.37 s | 129 | 144 | 37K |  |
 | 4 | [DfAKySUqtvj](https://www.instagram.com/reel/DfAKySUqtvj/) | versionzeromedia | PayPal let the Russian mob steal $12M a month (36K) | archive | 82 | 1.06 s | 112 | 192 | 36K |  |
+| 4 | [DhLB70KIpkV](https://www.instagram.com/reel/DhLB70KIpkV/) | earn.edits | "Then the waiting began": ten years of a game that did not come | collage, archive | 43 | 2.52 s | 129 | 151 | 35K |  |
 | 4 | [DfH6JYPqNjk](https://www.instagram.com/reel/DfH6JYPqNjk/) | versionzeromedia | Alexandr Wang and Scale AI (35K) | archive | 75 | 0.90 s | 123 | 172 | 35K |  |
 | 4 | [Dgfn0eMiZZh](https://www.instagram.com/reel/Dgfn0eMiZZh/) | callumajreid | "They told me to get a proper job": a 10 s montage cut to the lyrics | daylife | 10 | 0.79 s | 136 | – | 31K | [shots](breakdowns/Dgfn0eMiZZh.md) |
 | 4 | [Dd3vhTBvAeF](https://www.instagram.com/reel/Dd3vhTBvAeF/) | daizyywho | "From 90 to 1000", the thank-you sequel (29K) | joy, essay | 29 | 2.66 s | 108 | 171 | 29K |  |
@@ -56,6 +69,7 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 4 | [DgGWaDZRkwD](https://www.instagram.com/reel/DgGWaDZRkwD/) | founded | Grandmother's soap to a $1.6B Unilever sale (28K) | founder | 78 | 0.98 s | 108 | 191 | 28K |  |
 | 4 | [DgXYZ6XA_2T](https://www.instagram.com/reel/DgXYZ6XA_2T/) | daizyywho | "What the F*CK is 100% Polyester?" - suzani jacket (25K) | joy | 11 | 1.20 s | 136 | – | 25K |  |
 | 4 | [DdVrnp8vEkj](https://www.instagram.com/reel/DdVrnp8vEkj/) | daizyywho | "Kolkata, but make it a memory" (24K) | joy, cinematic | 11 | 1.00 s | 172 | – | 24K |  |
+| 4 | [DgujeppoY3a](https://www.instagram.com/reel/DgujeppoY3a/) | earn.edits | "Before all this there was one website" | collage, archive | 38 | 2.53 s | 112 | 160 | 21K |  |
 | 4 | [DcyIr8YvEnT](https://www.instagram.com/reel/DcyIr8YvEnT/) | daizyywho | Everyday Desi ep. 3, red kurti in the rain (18K) | joy | 17 | 1.12 s | 112 | – | 18K |  |
 | 4 | [DemKDTCvwDR](https://www.instagram.com/reel/DemKDTCvwDR/) | daizyywho | "1 jorts, 4 outfits" (16K) | joy | 8 | 8.43 s | 199 | 203 | 16K |  |
 | 4 | [DgLsl-oOTR_](https://www.instagram.com/reel/DgLsl-oOTR_/) | versionzeromedia | "We wanted flying cars" - Founders Fund (15K) | archive | 93 | 0.84 s | 92 | 183 | 15K |  |
@@ -81,6 +95,7 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 3 | [Dgr4uCnBw2I](https://www.instagram.com/reel/Dgr4uCnBw2I/) | eightsenses.media | "Editors, are we cooked?": a Vox-style paper collage from a pencil sketch |  | 15 | 15.02 s | 162 | 146 | 94K |  |
 | 3 | [DgzmPz2tuI1](https://www.instagram.com/reel/DgzmPz2tuI1/) | eightsenses.media | "Claude can't edit. It's garbage.": a Vox collage of Switzerland |  | 13 | 12.80 s | 118 | 172 | 90K |  |
 | 3 | [DfpiReJKFLO](https://www.instagram.com/reel/DfpiReJKFLO/) | versionzeromedia | Nvidia's CEO, a honey-pot story (85K) | archive | 90 | 0.81 s | 129 | 169 | 85K |  |
+| 3 | [DgxHQ25I-ZE](https://www.instagram.com/reel/DgxHQ25I-ZE/) | earn.edits | "Why do some animations feel smooth?": the animation principles in old desktop windows | collage, essay | 76 | 3.97 s | 99 | 147 | 84K |  |
 | 3 | [DgV3rk8Ra_f](https://www.instagram.com/reel/DgV3rk8Ra_f/) | founded | Daniela Amodei, from English literature to $15.5B (62K) | founder | 63 | 0.96 s | 129 | 195 | 62K |  |
 | 3 | [Dfu_THjRctJ](https://www.instagram.com/reel/Dfu_THjRctJ/) | founded | Rent-a-Human - AI agents hire people (55K) | founder | 73 | 1.02 s | 123 | 188 | 55K |  |
 | 3 | [DfNbCZRuFKj](https://www.instagram.com/reel/DfNbCZRuFKj/) | founded | A Pakistani maths olympian, acquired by SpaceX (54K) | founder | 78 | 0.75 s | 96 | 181 | 54K |  |
@@ -92,6 +107,7 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 3 | [Dg3bD6Kh0RT](https://www.instagram.com/reel/Dg3bD6Kh0RT/) | eightsenses.media | "Claude can't edit. It's garbage.": Van Gogh as a collage ("Starry") |  | 16 | 15.51 s | 152 | 165 | 41K |  |
 | 3 | [DfKxQTAOs8e](https://www.instagram.com/reel/DfKxQTAOs8e/) | founded | John Morgan and the largest injury law firm (38K) | founder | 74 | 1.01 s | 144 | 201 | 38K |  |
 | 3 | [DeZI9jQOES3](https://www.instagram.com/reel/DeZI9jQOES3/) | founded | Scooter Braun bet on a 12-year-old (35K) | founder | 82 | 0.91 s | 129 | 191 | 35K |  |
+| 3 | [DhIQx3QRPie](https://www.instagram.com/reel/DhIQx3QRPie/) | earn.edits | A drag-and-drop plug-in, shown on a TV in a sunlit room (partner post) |  | 26 | 5.12 s | 92 | 209 | 34K |  |
 | 3 | [DfU_-8zuHDk](https://www.instagram.com/reel/DfU_-8zuHDk/) | founded | Strive Masiyiwa fought his government for a mobile network (31K) | founder | 63 | 0.77 s | 108 | 200 | 31K |  |
 | 3 | [DgIHE21u9dl](https://www.instagram.com/reel/DgIHE21u9dl/) | founded | Bridgit Mendler, Disney star to a $2B space company (27K) | founder | 74 | 1.27 s | 92 | 168 | 27K |  |
 | 3 | [Dd1MYKSvflB](https://www.instagram.com/reel/Dd1MYKSvflB/) | daizyywho | Dancing cartoon dogs in the mountains (26K) | joy | 13 | 6.29 s | 96 | – | 26K |  |
@@ -103,10 +119,12 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 3 | [DcANVZpAe1l](https://www.instagram.com/reel/DcANVZpAe1l/) | _campstudios | ↻ Swiss Creator Village, "a remote town" hook with a "Why?" card (19.6K) | essay | 55 | 0.83 s | 152 | 193 | 20K |  |
 | 3 | [Dgk1A90NqqW](https://www.instagram.com/reel/Dgk1A90NqqW/) | founded | Ashton Kutcher turned $30M into $250M (16K) | founder | 71 | 1.31 s | 112 | 184 | 16K |  |
 | 3 | [DfPuglkK-d0](https://www.instagram.com/reel/DfPuglkK-d0/) | versionzeromedia | Palmer Luckey, fired by Facebook (16K) | archive | 50 | 0.89 s | 99 | 177 | 16K |  |
+| 3 | [DgPj78nIKhK](https://www.instagram.com/reel/DgPj78nIKhK/) | earn.edits | "A camera that sees behind a wall" | collage, essay | 38 | 3.78 s | 123 | 154 | 15K |  |
 | 3 | [DfXMlaJOu_i](https://www.instagram.com/reel/DfXMlaJOu_i/) | founded | Three coders in an Airbnb, $2B in five months (14K) | founder | 58 | 0.91 s | 136 | 173 | 14K |  |
 | 3 | [De4H3IAvc-z](https://www.instagram.com/reel/De4H3IAvc-z/) | daizyywho | Fit checks with the dancing character (13K) | joy | 10 | 2.56 s | 96 | – | 13K |  |
 | 3 | [Dg41j6wB2OA](https://www.instagram.com/reel/Dg41j6wB2OA/) | eightsenses.media | "AI can't be creative": a portrait talker in the editor window | room | 20 | 6.76 s | 89 | 188 | 12K |  |
 | 3 | [DdEHjFpvTDs](https://www.instagram.com/reel/DdEHjFpvTDs/) | daizyywho | Matching pyjamas haul (12K) | joy | 26 | 13.09 s | 129 | 205 | 12K |  |
+| 3 | [Dhmu4AuPqlQ](https://www.instagram.com/reel/Dhmu4AuPqlQ/) | earn.edits | The year in 14 seconds of scenes | kinetic, collage | 14 | 0.36 s | 129 | – | 12K |  |
 | 3 | [Dg8lYaztHXz](https://www.instagram.com/reel/Dg8lYaztHXz/) | eightsenses.media | "Claude can't edit. It's garbage.": an AI presenter clip, words and a ring | room | 11 | 11.01 s | 136 | 165 | 12K |  |
 | 3 | [DgQF2fKy-B3](https://www.instagram.com/reel/DgQF2fKy-B3/) | versionzeromedia | Oracle's first customer was the CIA (12K) | archive | 86 | 0.84 s | 144 | 170 | 12K |  |
 | 3 | [DefZhSEKITq](https://www.instagram.com/reel/DefZhSEKITq/) | versionzeromedia | Melanie Perkins and Canva, rejected by 100 investors (11K) | archive | 67 | 1.27 s | 96 | 185 | 11K |  |
@@ -150,9 +168,17 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 2 | [Dg5miA1BVhn](https://www.instagram.com/reel/Dg5miA1BVhn/) | artem.novitckii | "3 GitHub tools that turn Claude into a sound engineer" (sent for its sound tools) | founder | 45 | 3.43 s | 118 | 211 | 42K |  |
 | 2 | [Dc-8-odPbPW](https://www.instagram.com/reel/Dc-8-odPbPW/) | daizyywho | Janmashtami, dancing during bhajans (33K) | joy | 13 | 13.12 s | 152 | – | 33K |  |
 | 2 | [Dg7IM6gBOEw](https://www.instagram.com/reel/Dg7IM6gBOEw/) | eightsenses.media | ↻ "people keep telling me Claude edits are garbage": the Van Gogh film on an iMac |  | 15 | 15.40 s | 152 | 165 | 28K |  |
+| 2 | [DhArirfINPF](https://www.instagram.com/reel/DhArirfINPF/) | earn.edits | "Great edits should not cost a whole night" | collage | 19 | 3.12 s | 129 | 141 | 25K |  |
+| 2 | [DghRT8-IvFo](https://www.instagram.com/reel/DghRT8-IvFo/) | earn.edits | "Frame War": an editing tournament, announced |  | 19 | 9.71 s | 136 | 144 | 24K |  |
+| 2 | [DfwyywOoSW7](https://www.instagram.com/reel/DfwyywOoSW7/) | earn.edits | The editors' community in pixel art |  | 44 | 4.44 s | 112 | 159 | 23K |  |
 | 2 | [DeUaNiLupka](https://www.instagram.com/reel/DeUaNiLupka/) | founded | Jeff Skoll, pumping gas to eBay to Hollywood (23K) | founder | 91 | 0.94 s | 123 | 167 | 23K |  |
 | 2 | [DeZIK-3OrJa](https://www.instagram.com/reel/DeZIK-3OrJa/) | founded | A refugee with $2.50 to $5B (19K) | founder | 85 | 1.10 s | 152 | 162 | 19K |  |
 | 2 | [DeZIjmWuz3a](https://www.instagram.com/reel/DeZIjmWuz3a/) | founded | Sold for $550M, then took on SpaceX (19K) | founder | 88 | 1.29 s | 92 | 159 | 19K |  |
+| 2 | [DhA8J_QvHbW](https://www.instagram.com/reel/DhA8J_QvHbW/) | earn.edits | The plug-in promo in neon (partner post) |  | 19 | 4.85 s | 108 | 170 | 18K |  |
+| 2 | [DhFlZygodQ9](https://www.instagram.com/reel/DhFlZygodQ9/) | earn.edits | "By tonight": a client message and a deadline |  | 21 | 4.24 s | 136 | 148 | 18K |  |
+| 2 | [DhnqQDfONHi](https://www.instagram.com/reel/DhnqQDfONHi/) | earn.edits | "Still downloading whole packs for one scene?" (partner post) |  | 31 | 10.35 s | 92 | 188 | 16K |  |
+| 2 | [DhfjL78CYnw](https://www.instagram.com/reel/DhfjL78CYnw/) | earn.edits | "The client wants it as soon as possible": a promo on cream with a chat (partner post) |  | 39 | 6.51 s | 112 | – | 13K |  |
+| 2 | [Dhkc7nsTDhh](https://www.instagram.com/reel/Dhkc7nsTDhh/) | earn.edits | A viral interface animation, rebuilt step by step (partner post) |  | 22 | 11.20 s | 136 | 167 | 12K |  |
 | 2 | [DgV3o7RR1pa](https://www.instagram.com/reel/DgV3o7RR1pa/) | founded | Thai Lee bought a failing business for under $1M (12K) | founder | 74 | 1.14 s | 96 | 187 | 12K |  |
 | 2 | [DeACNnyPPG2](https://www.instagram.com/reel/DeACNnyPPG2/) | daizyywho | "What am I without my urge to take pictures" - photo dump (11K) | joy | 6 | 5.50 s | 162 | – | 11K |  |
 | 2 | [DeO1iMjPOJ8](https://www.instagram.com/reel/DeO1iMjPOJ8/) | daizyywho | "Plot twist: the goal was never the point" (10K) | joy | 6 | 6.38 s | 162 | 159 | 10K |  |
@@ -194,6 +220,19 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 2 | [DchaIb6ggNU](https://www.instagram.com/reel/DchaIb6ggNU/) | _campstudios | ↻ Algorithm with food, "Your videos get no views" hook (159) | essay | 67 | 1.12 s | 123 | 188 | 159 |  |
 | 2 | [DeiU0xjMyFz](https://www.instagram.com/reel/DeiU0xjMyFz/) | versionzeromedia | Lululemon, $11B with almost no advertising (150) | archive | 39 | 1.11 s | 129 | 225 | 150 |  |
 | 2 | [Degv3ojKiVN](https://www.instagram.com/reel/Degv3ojKiVN/) | versionzeromedia | ↻ The gym experiment, earlier cut (139) | archive | 62 | 2.94 s | 103 | 174 | 139 |  |
+| 1 | [DhIPlcRCtaY](https://www.instagram.com/reel/DhIPlcRCtaY/) | earn.edits | The plug-in used in a real timeline (partner screen recording) |  | 13 | 3.28 s | 144 | – | 27K |  |
+| 1 | [DgC40B3oLXu](https://www.instagram.com/reel/DgC40B3oLXu/) | earn.edits | "Every great video begins with an idea" |  | 23 | 11.30 s | 118 | 161 | 27K |  |
+| 1 | [Dg-GH8RIkAk](https://www.instagram.com/reel/Dg-GH8RIkAk/) | earn.edits | "Stop downloading a whole file for one scene" |  | 26 | 2.85 s | 136 | – | 22K |  |
+| 1 | [DhQKtigoKus](https://www.instagram.com/reel/DhQKtigoKus/) | earn.edits | "Scenes you have already made": the plug-in in lime rings |  | 22 | 4.39 s | 103 | 141 | 22K |  |
+| 1 | [DhC_3zvieIL](https://www.instagram.com/reel/DhC_3zvieIL/) | earn.edits | The plug-in used in a real timeline, second post (partner screen recording) |  | 22 | 4.38 s | 118 | – | 21K |  |
+| 1 | [DhDrgS4BABh](https://www.instagram.com/reel/DhDrgS4BABh/) | earn.edits | A talking head over the plug-in's window, in Portuguese (partner post) |  | 27 | 2.24 s | 108 | – | 18K |  |
+| 1 | [DgiHKKwIZo9](https://www.instagram.com/reel/DgiHKKwIZo9/) | earn.edits | An ad for a video generator, with a cartoon |  | 24 | 24.17 s | 118 | – | 16K |  |
+| 1 | [DhNSN_nIzvN](https://www.instagram.com/reel/DhNSN_nIzvN/) | earn.edits | The plug-in introduced in green on black |  | 19 | 3.75 s | 136 | 148 | 16K |  |
+| 1 | [DhIi6E3oDp4](https://www.instagram.com/reel/DhIi6E3oDp4/) | earn.edits | The plug-in introduced, darker version |  | 22 | 22.08 s | 136 | 144 | 15K |  |
+| 1 | [DhaW4zLO43r](https://www.instagram.com/reel/DhaW4zLO43r/) | earn.edits | "Hours hunting for an idea": the promo on cream and laptop |  | 27 | 2.96 s | 108 | 172 | 15K |  |
+| 1 | [Dgpzi7tIH8M](https://www.instagram.com/reel/Dgpzi7tIH8M/) | earn.edits | A video generator's feature list over generated film scenes |  | 45 | 7.49 s | 92 | 42 | 14K |  |
+| 1 | [DgsmmxNooWO](https://www.instagram.com/reel/DgsmmxNooWO/) | earn.edits | A video generator's feature list over a generated fight |  | 45 | 5.64 s | 118 | – | 12K |  |
+| 1 | [DhiAnGwO63R](https://www.instagram.com/reel/DhiAnGwO63R/) | earn.edits | "After hours of scrolling": the promo in orange |  | 25 | 3.52 s | 136 | 155 | 9883 |  |
 | 1 | [DU0ZxkVjxHS](https://www.instagram.com/reel/DU0ZxkVjxHS/) | lohitvisuals | Recreation of a motion edit (globe, "Across Europe") |  | 21 | 5.16 s | 123 | – | 7359 |  |
 | 1 | [DUqHgApjw0G](https://www.instagram.com/reel/DUqHgApjw0G/) | lohitvisuals | Recreation of a SaaS animation (light UI) |  | 18 | 18.28 s | 118 | 146 | 6998 |  |
 | 1 | [DUvNmNYD2_k](https://www.instagram.com/reel/DUvNmNYD2_k/) | lohitvisuals | Recreation of a SaaS animation (lilac "Quick notes") |  | 23 | 22.97 s | 136 | 60 | 5723 |  |
@@ -220,4 +259,5 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 1 | [DbL2jtUoecZ](https://www.instagram.com/reel/DbL2jtUoecZ/) | _campstudios | ↻ "9 months ago, I quite my job…" (re-post, 138) | essay | 54 | 1.00 s | 118 | 207 | 138 |  |
 | 1 | [DbL2yFmIurq](https://www.instagram.com/reel/DbL2yFmIurq/) | _campstudios | ↻ "9 months ago, I quit my job with one goal." (re-post, 133) | essay | 51 | 0.96 s | 118 | 214 | 133 |  |
 | 1 | [DehaV1ER2jt](https://www.instagram.com/reel/DehaV1ER2jt/) | versionzeromedia | ↻ Kodak, Sasson-first caption (128) | archive | 74 | 1.04 s | 162 | 175 | 128 |  |
+| 1 | [DhVz2fRoxKF](https://www.instagram.com/reel/DhVz2fRoxKF/) | earn.edits | "Editing can be a lonely process": the pixel community, posted as a test |  | 39 | 3.59 s | 89 | 159 | 123 |  |
 | 1 | [DeebnhJKWNG](https://www.instagram.com/reel/DeebnhJKWNG/) | versionzeromedia | ↻ Kodak (re-post, 120) | archive | 79 | 0.96 s | 108 | 176 | 120 |  |
