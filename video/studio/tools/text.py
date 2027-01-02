@@ -391,7 +391,8 @@ def draw_decode(img: np.ndarray, c: dict, t: float, fps: float, size: float, col
         x += lw + sp
     asc, desc = f.getmetrics()
     lh = int((asc + desc) * 1.02)
-    lay = np.zeros((lh * len(rows) + px, W), np.float32)
+    pad = int(px * 1.6)  # room for the soft shadow above and below
+    lay = np.zeros((lh * len(rows) + 2 * pad, W), np.float32)
     for r, row in enumerate(rows):
         i_, x_ = row[-1]
         x0 = (c.get("x", 0.5) or 0.5) * W - (x_ + f.getlength(words[i_])) / 2
@@ -400,16 +401,21 @@ def draw_decode(img: np.ndarray, c: dict, t: float, fps: float, size: float, col
             if k < 0:
                 continue
             m = blocks(_word_mask(words[i], px, weight, font_name), k, px, i * 31 + len(words[i]))
-            a, b = int(round(x0 + dx)) - 2, r * lh + px // 2
+            a, b = int(round(x0 + dx)) - 2, r * lh + pad
             xa, xb = max(0, a), min(W, a + m.shape[1])
             if xb > xa:
                 lay[b:b + m.shape[0], xa:xb] = np.maximum(lay[b:b + m.shape[0], xa:xb], m[:, xa - a:xb - a])
     y0 = int(y * H - lay.shape[0] / 2)
     ya, yb = max(0, y0), min(H, y0 + lay.shape[0])
     lay = lay[ya - y0:yb - y0, :, None] / 255
-    sh = cv2.GaussianBlur(lay, (0, 0), max(1.0, px * 0.16))[..., None] * 0.55
-    roi = img[ya:yb].astype(np.float32) * (1 - sh)
-    img[ya:yb] = (roi * (1 - lay) + np.array(hex_rgb(color), np.float32) * lay).astype(np.uint8)
+    roi = img[ya:yb].astype(np.float32)
+    ink = np.array(hex_rgb(color), np.float32)
+    if ink.mean() > 110:  # light words: a soft shadow, as strong as the picture behind them is bright
+        halo = np.clip(cv2.GaussianBlur(lay, (0, 0), max(1.5, px * 0.42)) * 2.4, 0, 1)
+        behind = cv2.GaussianBlur(roi.mean(2), (0, 0), max(2.0, px * 0.8)) / 255
+        edge = cv2.GaussianBlur(lay, (0, 0), max(1.0, px * 0.16)) * 0.45
+        roi *= 1 - np.maximum(halo * np.clip(behind * 1.15 - 0.08, 0, 0.66), edge)[..., None]
+    img[ya:yb] = (roi * (1 - lay) + ink * lay).astype(np.uint8)
 
 
 # ---------------------------------------------------------------- tower and invert

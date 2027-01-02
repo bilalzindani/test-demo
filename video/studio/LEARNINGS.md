@@ -251,6 +251,9 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
   could find. Time two or three settings on one frame before a long render.
 - **Gold needs a light to travel over it.** Letters that only glow look like plastic. A narrow strip of light moving past the faces makes them metal.
 - **A coloured light from above turns up in every glossy back.** Put it behind the thing it is for.
+- **Whisper hears the first word after a pause late**, here by 0.02-0.56 s. The cards turned after their words, and the silence sat on the name
+  it was meant to come before. The planner now starts a word where the voice itself starts again (`to_voice` in plan.py; `"snap": false` under `voice` turns it
+  off, as the three older voice demos do to keep their timing). Compare the mix's voice track with the cue times before a long render.
 - **Words have to be there on the first frame.** A 4-frame fade is nice on a caption that stays two seconds. With one word at a time, half of them
   never reached full white. Spread captions snap.
 

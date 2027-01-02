@@ -9,7 +9,8 @@
   "steel": "../../cache/stock/tears_of_steel_1080p.mov"
  },
  "voice": {
-  "file": "footage/voice.wav"
+  "file": "footage/voice.wav",
+  "snap": false
  },
  "music": {
   "_how": "a library track picked for the room style, under the dialogue"

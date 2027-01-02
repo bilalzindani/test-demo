@@ -182,17 +182,52 @@ def voice_words(spec: dict, proj: Path) -> tuple[list[dict], dict | None]:
         return song_words(spec, proj), None
     f = (proj / v["file"]).resolve()
     out = proj / "build" / "voice_words.json"
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
+    snap = (lambda w: to_voice(w, np.frombuffer(raw, np.float32))) if v.get("snap", True) else (lambda w: w)
     if out.exists() and json.loads(out.read_text()).get("_file") == f"{f}:{f.stat().st_mtime}":
-        return respell(json.loads(out.read_text())["words"], v.get("script")), {"file": str(f), "from": 0.0, "gain": v.get("gain", 0.0)}
+        return respell(snap(json.loads(out.read_text())["words"]), v.get("script")), {"file": str(f), "from": 0.0, "gain": v.get("gain", 0.0)}
     from faster_whisper import WhisperModel
 
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
     model = WhisperModel(v.get("asr_model", "small.en"), device="cpu", compute_type="int8")
     segs, _ = model.transcribe(np.frombuffer(raw, np.float32).copy(), word_timestamps=True, language=v.get("language", "en"),
                                initial_prompt=v.get("script"))
     words = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in (s.words or [])]
     out.write_text(json.dumps({"_file": f"{f}:{f.stat().st_mtime}", "words": words}, indent=1))
-    return respell(words, v.get("script")), {"file": str(f), "from": 0.0, "gain": v.get("gain", 0.0)}
+    return respell(snap(words), v.get("script")), {"file": str(f), "from": 0.0, "gain": v.get("gain", 0.0)}
+
+
+def to_voice(words: list[dict], y: np.ndarray, sr: int = 16000) -> list[dict]:
+    """Whisper hears the first word after a pause late (0.1-0.6 s). Where the voice starts again after a silence, the word
+    starts there; where it stops, the word ends. Words inside a phrase keep Whisper's times."""
+    h = sr // 100
+    e = np.sqrt((y[: len(y) // h * h].reshape(-1, h) ** 2).mean(1)) if len(y) > h else np.zeros(1)
+    on = e > max(np.percentile(e, 95) * 0.03, np.percentile(e, 5) * 2.5)
+    runs, i = [], 0
+    while i < len(on):
+        if not on[i]:
+            i += 1
+            continue
+        j, gap = i, 0
+        while j < len(on) and gap < 12:  # shorter than 0.12 s is a consonant, not a pause
+            gap = 0 if on[j] else gap + 1
+            j += 1
+        if (j - gap - i) >= 8:
+            runs.append((i / 100, (j - gap) / 100))
+        i = j
+    out = [dict(w) for w in words]
+    for a, b in runs:
+        mids = [(w["s"] + max(w["e"], w["s"] + 0.1)) / 2 for w in words]
+        mine = [k for k, m in enumerate(mids) if a - 0.05 <= m < b + 0.02]
+        nxt = min([r_[0] for r_ in runs if r_[0] > b], default=1e9)
+        if not mine:  # its only word was heard in the silence after it
+            mine = [k for k, m in enumerate(mids) if b <= m < nxt][:1]
+        if mine:
+            first, last = out[mine[0]], out[mine[-1]]
+            first["s"] = round(a, 3)
+            last["e"] = round(max(b, last["s"] + 0.05), 3)
+    for w, x in zip(out, out[1:]):
+        w["e"] = round(min(w["e"], x["s"]), 3) if w["s"] < x["s"] else w["e"]
+    return out
 
 
 def respell(words: list[dict], script: str | None) -> list[dict]:

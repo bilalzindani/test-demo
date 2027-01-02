@@ -84,7 +84,7 @@ The numbers each style is held to (the library's medians and middle halves) are 
   "music": {"drop_beat": 24},                     // the window where one of the track's drops lands on beat 24, or
   "music": {"file": "song.mp3", "from": 31.5, "length": 30, "gain": 0},           // a song you bring: its grid is read
   "music": {"file": "song.mp3", "lyrics": true},  // …and its sung words (Whisper), for say: cues and lyric captions
-  "voice": {"file": "footage/voice.wav", "script": "the script, to help Whisper"},  // voice-led styles
+  "voice": {"file": "footage/voice.wav", "script": "the script, to help Whisper"},  // voice-led styles; words after a pause snap to the real voice ("snap": false: Whisper's own times)
   "captions": true,               // captions from the voiceover, grouped the style's way
   "accent_words": ["billion"],    // caption words in the accent colour
   "length": 30,                   // music-led: stop here; "tail": seconds after the last word (voice-led)
