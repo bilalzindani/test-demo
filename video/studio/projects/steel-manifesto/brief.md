@@ -1,7 +1,7 @@
 # steel-manifesto: brief
 
 A short test of the **manifesto** style (from @versionzeromedia's DhqMBV-yqkB) on *Tears of Steel* (Blender Foundation, CC BY 3.0, credited on screen): 16:9 ·
-13.8 s · 24 fps · voice-led.
+14.0 s · 24 fps · voice-led.
 
 > Everybody has the same camera now. Everybody has the same apps. So what's left? Your eye. Your taste. Your story.
 > Go and make the one only you could make.
