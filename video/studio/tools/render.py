@@ -39,6 +39,7 @@ import dsp  # noqa: E402
 import grade  # noqa: E402
 import masks as mk  # noqa: E402
 import room as rm  # noqa: E402
+import tabletop as tt  # noqa: E402
 import text as tx  # noqa: E402
 
 SR = dsp.SR
@@ -199,6 +200,7 @@ class Picture:
         self.fps = tl["fps"]
         self.readers: dict[int, Reader] = {}
         self.scenes: dict[int, cg.Scene] = {}
+        self.tables = tt.prepare(tl, build, scale < 1) if build is not None and any(s["kind"] == "table" for s in tl["shots"]) else {}
         self.maps: dict[int, tuple[np.ndarray, float]] = {}
         self.trans = {round(t["at"], 4): t for t in tl["transitions"]}
         self.vig = grade.vignette_mask(self.W, self.H, tl["vignette"]) if tl["vignette"] > 0 else None
@@ -263,6 +265,9 @@ class Picture:
             if extra_zoom == 1.0 and not (dx or sdx or sdy or rot):
                 return img
             return place(img, W, H, extra_zoom * (1.05 if sdx or sdy or rot else 1.0), 0.5, 0.5, dx + sdx, sdy, rot)
+        if sh["kind"] == "table":  # the camera's shake is in the set already
+            img = self.tables[sh["i"]].read(t - sh["start"], (W, H))
+            return img if extra_zoom == 1.0 and not dx else place(img, W, H, extra_zoom, 0.5, 0.5, dx, 0, 0, "fill")
         if sh["kind"] != "clip":
             img = np.zeros((H, W, 3), np.uint8)
             img[:] = tx.hex_rgb(sh.get("color", "#000000"))
@@ -371,6 +376,8 @@ class Picture:
         if cur["kind"] == "clip" or img is not None:
             if cur["kind"] == "clip":
                 img = grade.apply(img, tl["grade"])
+        if tl.get("finish") and cur["kind"] in ("clip", "table"):
+            img = grade.finish(img, tl["finish"], t)
         for f in tl["fx"]:
             if f["kind"] == "tint" and f["at"] - 1e-6 <= t < f["at"] + f["dur"] - 1e-6:
                 img = tint(img, f["color"])
@@ -381,9 +388,9 @@ class Picture:
             if bh > 0:
                 img[:bh] = 0
                 img[H - bh:] = 0
-        if self.vig is not None and cur["kind"] in ("clip", "scene"):
+        if self.vig is not None and cur["kind"] in ("clip", "scene", "table"):
             img = ((img.astype(np.uint16) * self.vig) >> 8).astype(np.uint8)
-        if self.grain is not None and cur["kind"] in ("clip", "scene"):
+        if self.grain is not None and cur["kind"] in ("clip", "scene", "table"):
             g = self.grain[int(t * self.fps / (cg.STEP if cur["kind"] == "scene" else 1)) % len(self.grain)]
             img = np.clip(img.astype(np.int16) + g, 0, 255).astype(np.uint8)
         lb = tl.get("letterbox") or 0
@@ -430,6 +437,8 @@ class Picture:
                         img = fill_flat(img, m, f.get("color", "#FFFFFF"), max(2, int(0.004 * H)))
         # flashes
         for f in tl["fx"]:
+            if f["kind"] == "neg" and f["at"] - 1e-6 <= t < f["at"] + f["dur"] - 1e-6:
+                img = 255 - img
             if f["kind"] == "flash":
                 q = t - f["at"]
                 a = 0.0
@@ -449,11 +458,21 @@ class Picture:
             if c["start"] - 1e-6 <= t < c["end"] - 1e-6 and c["kind"] in ROOM_KINDS:
                 img = self.room_cue(img, c, t, cur)
                 continue
+            if c["start"] - 1e-6 <= t < c["end"] - 1e-6 and c["kind"] in ("decode", "tower", "invert"):
+                mine = ts["kind"] == c["kind"]
+                if c["kind"] == "decode":
+                    tx.draw_decode(img, c, t, self.fps, c.get("size") or (ts["size"] if mine else 0.026), c.get("color") or (ts.get("color", "#FFFFFF") if mine else "#FFFFFF"),
+                                   c["y"] if c.get("y") is not None else ts.get("y", 0.8) if mine else 0.8, ts.get("weight", 500) if mine else 500)
+                elif c["kind"] == "tower":
+                    tx.draw_tower(img, c, t, self.fps, c.get("color") or tl["accent"], c.get("size") or 0.66, c.get("font") or "anton")
+                else:
+                    tx.draw_invert(img, c, t, c.get("size") or 0.055)
+                continue
             if c["start"] - 1e-6 <= t < c["end"] - 1e-6:
                 kind = c["kind"]
                 font_name = c.get("font") or (tx.DEFAULT_FONT.get(kind) if kind != ts["kind"] else ts.get("font", tx.DEFAULT_FONT.get(kind)))
                 size = c.get("size") or (ts["size"] if kind == ts["kind"] else {"slam": 0.15, "caption": 0.045, "serif": 0.055,
-                                                                                "sticker": 0.07, "title": 0.05, "label": 0.022}[kind])
+                                                                                "sticker": 0.07, "title": 0.05, "label": 0.022}.get(kind, 0.045))
                 pal = tl.get("palette") or [tl["accent"]]
                 fill = pal[int(c["start"] * 7) % len(pal)] if kind == "sticker" else None
                 fg = "#141414" if kind == "sticker" and fill in ("#FFD23F", "#7CE577", "#FFFFFF", "#2EC4F1") else (
@@ -467,8 +486,10 @@ class Picture:
                 if kind == "caption" and ts.get("pill"):
                     patch = tx.pill(patch, ts["pill"])
                 s, a, ddx, ddy = tx.animate(kind, t - c["start"], c["end"] - t, self.fps)
+                if c.get("snap"):  # one word at a time on the voice: there, then gone
+                    s, a, ddx, ddy = 1.0, 1.0, 0, 0
                 y = c.get("y") if c.get("y") is not None else (ts.get("y", 0.5) if kind == ts["kind"] else {"label": 0.1, "sticker": 0.22}.get(kind, 0.5))
-                tx.composite(img, patch, W / 2 + ddx * self.scale, y * H + ddy * self.scale, s, a)
+                tx.composite(img, patch, (c.get("x") or 0.5) * W + ddx * self.scale, y * H + ddy * self.scale, s, a)
         for f in tl["fx"]:
             if f["kind"] == "sparkles" and f["at"] <= t < f["at"] + f["dur"]:
                 p = (t - f["at"]) / f["dur"]
@@ -649,6 +670,12 @@ def mix(tl: dict, out: Path) -> dict:
             duck_regions.append([sh["start"], sh["end"]])
     if duck_regions:
         mus *= envelope(duck_regions, n, VOICE_DUCK_DB if tl.get("voice") else -9)[:, None]
+    for x, y in tl.get("hush") or []:  # the music drops out: gone within 60 ms, back at once on the word that matters
+        g = np.ones(n)
+        i, j, k = dsp.N(x), min(n, dsp.N(y)), dsp.N(0.06)
+        g[i:j] = 0.0
+        g[max(0, i - k):i] = np.linspace(1, 0, k)[-len(g[max(0, i - k):i]):] if i > 0 else 1
+        mus *= g[:, None]
     bed = mus + voice + clip
     bt, bl = short_levels(bed, 0.05, 0.01)
     floor = float(np.percentile(bl, 60)) - 6  # a cue in the silence of a stop is set against the usual bed, not the silence

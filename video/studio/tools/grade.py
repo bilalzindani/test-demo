@@ -17,6 +17,11 @@ Each look is a function on RGB floats in 0–1. It is baked once into a 128×128
     gold-noir      a luxury product look: deep blacks, warm gold highlights, firm contrast, and dark greens (a factory
                    belt, office light) pulled to grey, so gold, black and cream lead; bright colours (holographic foil)
                    are kept
+    cream-film     old stock under a projector lamp: blacks crushed to ink, whites a warm cream that never reach paper
+                   white, greens and blues a little drained (@versionzeromedia's manifesto for founders)
+
+finish() adds what a lens and film do after the colours: light bleeding out of the highlights, red and cyan edges away
+from the middle, and dust hanging in a lamp's light.
 """
 from __future__ import annotations
 
@@ -124,7 +129,16 @@ def gold_noir(c):
     return _levels(_scurve(_scurve(c, 0.5), 0.35), -0.05, 0.99)
 
 
-LOOKS = {"neutral": neutral, "mono-accent": mono_accent, "warm-natural": warm_natural, "pop": pop, "archive-film": archive_film,
+def cream_film(c):
+    c = _sat(c, 0.86)
+    c = _scurve(_scurve(c, 0.5), 0.35)
+    c = np.clip((c - 0.035) / 0.965, 0, 1)
+    y = (c @ LUMA)[:, None]
+    c = c * (1 - 0.10 * y) + 0.10 * y * y  # the top of the curve leans over
+    return np.clip(c * (np.array([1.0, 0.965, 0.865], np.float32) * y + np.array([0.97, 1.0, 1.02], np.float32) * (1 - y)), 0, 1)
+
+
+LOOKS = {"cream-film": cream_film, "neutral": neutral, "mono-accent": mono_accent, "warm-natural": warm_natural, "pop": pop, "archive-film": archive_film,
          "teal-amber": teal_amber, "teal-orange": teal_orange, "golden-night": golden_night, "vivid": vivid, "gold-noir": gold_noir}
 _CACHE: dict[str, np.ndarray] = {}
 
@@ -167,3 +181,64 @@ def grain_frames(w: int, h: int, amount: float, n: int = 8, seed: int = 5) -> li
         g = cv2.resize(g, (w, h), interpolation=cv2.INTER_LINEAR)
         out.append(g.astype(np.int16)[..., None])
     return out
+
+
+def glow(img: np.ndarray, amount: float, warm: tuple = (1.0, 0.55, 0.32)) -> np.ndarray:
+    """Halation: the highlights bleed a soft warm light into what is around them."""
+    import cv2
+
+    h, w = img.shape[:2]
+    s = cv2.resize(img, (max(1, w // 6), max(1, h // 6)), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    hi = np.clip((s - 0.62) / 0.38, 0, 1) ** 1.3
+    near = cv2.GaussianBlur(hi, (0, 0), h / 6 * 0.008)
+    wide = cv2.GaussianBlur(hi, (0, 0), h / 6 * 0.035)
+    b = cv2.resize(near * 0.55 + wide * np.array(warm, np.float32), (w, h), interpolation=cv2.INTER_LINEAR) * amount
+    x = img.astype(np.float32) / 255
+    return ((1 - (1 - x) * (1 - np.clip(b, 0, 1))) * 255 + 0.5).astype(np.uint8)
+
+
+_FRINGE: dict = {}
+
+
+def fringe(img: np.ndarray, amount: float) -> np.ndarray:
+    """Red a little larger than the picture, blue a little smaller: the coloured edges of an old lens."""
+    import cv2
+
+    h, w = img.shape[:2]
+    out = img.copy()
+    for ch, k in ((0, 1 + amount), (2, 1 - amount)):
+        if (w, h, k) not in _FRINGE:
+            _FRINGE[(w, h, k)] = np.float32([[k, 0, (1 - k) * w / 2], [0, k, (1 - k) * h / 2]])
+        out[..., ch] = cv2.warpAffine(np.ascontiguousarray(img[..., ch]), _FRINGE[(w, h, k)], (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    return out
+
+
+def dust(img: np.ndarray, t: float, amount: float, n: int = 34) -> np.ndarray:
+    """Specks floating through the lamp's light: most of them small, a few near the lens and out of focus."""
+    import cv2
+
+    h, w = img.shape[:2]
+    r = np.random.default_rng(77)
+    k = 2
+    lay = np.zeros((h // k, w // k), np.float32)
+    for _ in range(n):
+        x, y, near = r.uniform(-0.1, 1.1), r.uniform(-0.1, 1.1), r.random() ** 4
+        vx, vy, ph, sp = r.uniform(-0.012, 0.012), r.uniform(-0.016, 0.004), r.uniform(0, 6.3), r.uniform(0.6, 1.8)
+        px = ((x + vx * (1 + 3 * near) * t + 0.006 * np.sin(sp * t + ph) + 0.1) % 1.2 - 0.1) * w / k
+        py = ((y + vy * (1 + 3 * near) * t + 0.1) % 1.2 - 0.1) * h / k
+        rad = (0.0009 + 0.0075 * near) * h / k
+        a = (0.55 - 0.42 * near) * (0.55 + 0.45 * np.sin(sp * 1.7 * t + ph * 2))
+        cv2.circle(lay, (int(px * 16), int(py * 16)), max(1, int(rad * 16)), float(max(0.0, a)), -1, cv2.LINE_AA, 4)
+    lay = cv2.resize(cv2.GaussianBlur(lay, (0, 0), max(0.6, h / k * 0.0009)), (w, h), interpolation=cv2.INTER_LINEAR)[..., None] * amount
+    return np.clip(img + lay * np.array([255, 226, 180], np.float32), 0, 255).astype(np.uint8)
+
+
+def finish(img: np.ndarray, spec: dict, t: float) -> np.ndarray:
+    """{"glow", "fringe", "dust"}: a style's own, in this order."""
+    if spec.get("dust"):
+        img = dust(img, t, spec["dust"])
+    if spec.get("glow"):
+        img = glow(img, spec["glow"])
+    if spec.get("fringe"):
+        img = fringe(img, spec["fringe"])
+    return img

@@ -1,0 +1,925 @@
+{
+ "_doc": "The Signature Combo told on a table (style tabletop, from @msmedia.production.team's DhkwEIAPfDj). The troubles are dealt as cards, fall as dominoes, and the film is the one left standing; then a good hand answers the bad one, and it ends on the card that was never turned over. Only the brand's own words make claims. The art in footage/ is made from the user's pictures and is not committed; neither is the voice (see brief.md).",
+ "slug": "signature-tabletop",
+ "title": "Signature tabletop",
+ "format": "9:16",
+ "fps": 24,
+ "style": "tabletop",
+ "clips": {},
+ "voice": {
+  "file": "footage/voice.wav",
+  "script": "Every new phone gets dealt a bad hand. Scratches. Fingerprints. Bubbles. Watch them fall. One by one. Until only one is left standing. Signature. Scratch resistant. Anti fingerprint. Smooth touch. Bubble free. Quality. Trust. Always. So go on. Play your best card."
+ },
+ "music": {
+  "hush": [
+   [
+    "say:standing+0.45",
+    "say:Signature"
+   ],
+   [
+    "say:Play your best card",
+    "say:best card"
+   ]
+  ]
+ },
+ "captions": true,
+ "tail": 2.6,
+ "fx": [
+  {
+   "kind": "neg",
+   "at": "say:Scratches"
+  },
+  {
+   "kind": "neg",
+   "at": "say:Signature"
+  }
+ ],
+ "shots": [
+  {
+   "kind": "table",
+   "set": "cards",
+   "say": "Every new phone",
+   "table": "felt",
+   "emblem": "emblem.png",
+   "caption_y": 0.8,
+   "cards": [
+    {
+     "word": "SCRATCHES",
+     "icon": "scratches",
+     "at": -0.3,
+     "flip": "say:Scratches-0.30",
+     "light": "#FF2A1A"
+    },
+    {
+     "word": "FINGERPRINTS",
+     "icon": "fingerprint",
+     "at": 0.1,
+     "from": "left",
+     "flip": "say:Fingerprints-0.30",
+     "light": "#FF2A1A"
+    },
+    {
+     "word": "BUBBLES",
+     "icon": "bubbles",
+     "at": 0.55,
+     "flip": "say:Bubbles-0.30",
+     "light": "#FF2A1A"
+    },
+    {
+     "foil": "card_face.png",
+     "at": 1.0,
+     "from": "left"
+    }
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "from": [
+      -0.8,
+      -0.78,
+      0.66
+     ],
+     "to": [
+      -0.3,
+      0.42,
+      0.0
+     ],
+     "focus": [
+      -0.36,
+      0.4,
+      0
+     ],
+     "f": 0.42
+    },
+    {
+     "at": 1.3,
+     "from": [
+      -0.3,
+      -1.85,
+      0.95
+     ],
+     "to": [
+      0.02,
+      0.02,
+      0.0
+     ],
+     "focus": [
+      0.1,
+      -0.35,
+      0
+     ],
+     "f": 0.34
+    },
+    {
+     "at": "say:Scratches-0.36",
+     "from": [
+      0.1,
+      -2.1,
+      1.5
+     ],
+     "to": [
+      0.02,
+      -0.05,
+      0.0
+     ],
+     "focus": [
+      0.0,
+      0.1,
+      0
+     ]
+    },
+    {
+     "at": "say:Scratches-0.35",
+     "cut": true,
+     "from": [
+      -0.62,
+      -0.85,
+      1.95
+     ],
+     "to": [
+      -0.36,
+      0.44,
+      0.05
+     ],
+     "focus": [
+      -0.36,
+      0.45,
+      0
+     ],
+     "roll": -4
+    },
+    {
+     "at": "say:Fingerprints-0.36",
+     "from": [
+      -0.5,
+      -0.72,
+      1.85
+     ],
+     "to": [
+      -0.36,
+      0.44,
+      0.05
+     ],
+     "focus": [
+      -0.36,
+      0.45,
+      0
+     ],
+     "roll": -2
+    },
+    {
+     "at": "say:Fingerprints-0.35",
+     "cut": true,
+     "from": [
+      0.72,
+      -0.9,
+      1.95
+     ],
+     "to": [
+      0.37,
+      0.4,
+      0.05
+     ],
+     "focus": [
+      0.37,
+      0.42,
+      0
+     ],
+     "roll": 4
+    },
+    {
+     "at": "say:Bubbles-0.36",
+     "from": [
+      0.58,
+      -0.78,
+      1.85
+     ],
+     "to": [
+      0.37,
+      0.4,
+      0.05
+     ],
+     "focus": [
+      0.37,
+      0.42,
+      0
+     ],
+     "roll": 2
+    },
+    {
+     "at": "say:Bubbles-0.35",
+     "cut": true,
+     "from": [
+      -0.55,
+      -1.75,
+      1.95
+     ],
+     "to": [
+      -0.35,
+      -0.55,
+      0.05
+     ],
+     "focus": [
+      -0.37,
+      -0.5,
+      0
+     ],
+     "roll": -3
+    },
+    {
+     "at": "say:Bubbles+0.25",
+     "from": [
+      -0.5,
+      -1.7,
+      1.95
+     ],
+     "to": [
+      -0.33,
+      -0.55,
+      0.03
+     ],
+     "focus": [
+      -0.37,
+      -0.5,
+      0
+     ],
+     "roll": -2
+    },
+    {
+     "at": "end",
+     "from": [
+      0.08,
+      -1.55,
+      4.15
+     ],
+     "to": [
+      0.06,
+      -0.04,
+      0
+     ],
+     "focus": [
+      0,
+      0,
+      0
+     ],
+     "f": 0.45
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "set": "dominoes",
+   "say": "Watch them fall",
+   "table": "wood",
+   "pieces": [
+    {
+     "word": "SCRATCHES",
+     "fall": "say:Watch them fall+0.12"
+    },
+    {
+     "word": "FINGER|PRINTS",
+     "fall": "say:One by one-0.05"
+    },
+    {
+     "word": "BUBBLES",
+     "fall": "say:Until only one+0.15"
+    },
+    {
+     "foil": "film.png",
+     "aspect": 0.4615,
+     "scale": 1.28,
+     "light_at": "say:left standing",
+     "glow": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "from": [
+      1.0,
+      -1.75,
+      0.55
+     ],
+     "to": [
+      -0.02,
+      0.2,
+      0.52
+     ],
+     "focus": [
+      0,
+      -0.05,
+      0.7
+     ],
+     "lens": 46,
+     "f": 0.24
+    },
+    {
+     "at": "say:One by one",
+     "from": [
+      0.95,
+      -2.0,
+      1.25
+     ],
+     "to": [
+      0.0,
+      0.5,
+      0.5
+     ],
+     "focus": [
+      0,
+      0.35,
+      0.6
+     ],
+     "lens": 48,
+     "f": 0.26
+    },
+    {
+     "at": "say:Until only one+0.6",
+     "from": [
+      0.72,
+      -1.75,
+      1.35
+     ],
+     "to": [
+      0.0,
+      0.95,
+      0.52
+     ],
+     "focus": [
+      0,
+      1.0,
+      0.55
+     ],
+     "lens": 50,
+     "f": 0.28
+    },
+    {
+     "at": "end",
+     "from": [
+      0.2,
+      -1.25,
+      0.8
+     ],
+     "to": [
+      0.0,
+      1.26,
+      0.64
+     ],
+     "focus": [
+      0,
+      1.24,
+      0.7
+     ],
+     "lens": 50,
+     "f": 0.3
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "set": "letters",
+   "say": "Signature",
+   "table": "gloss",
+   "width": 1.06,
+   "words": [
+    {
+     "word": "SIGNATURE",
+     "font": "playfair-display-black.ttf",
+     "gold": true,
+     "color": "#FFB347",
+     "at": "say:Signature+0.02",
+     "size": 0.36,
+     "y": -0.32
+    }
+   ],
+   "hero": {
+    "foil": "film.png",
+    "height": 1.72,
+    "y": 0.5,
+    "spin": [
+     -34,
+     10
+    ]
+   }
+  },
+  {
+   "kind": "table",
+   "set": "cards",
+   "say": "Scratch resistant",
+   "table": "navy",
+   "emblem": "emblem.png",
+   "cards": [
+    {
+     "word": "SCRATCH|RESISTANT",
+     "icon": "no:scratches",
+     "gold": true,
+     "at": -0.34,
+     "flip": "say:Scratch resistant-0.16"
+    },
+    {
+     "word": "ANTI|FINGERPRINT",
+     "icon": "no:fingerprint",
+     "gold": true,
+     "at": -0.26,
+     "from": "left",
+     "flip": "say:Anti fingerprint-0.24"
+    },
+    {
+     "word": "SMOOTH|TOUCH",
+     "icon": "touch",
+     "gold": true,
+     "at": -0.18,
+     "flip": "say:Smooth touch-0.24"
+    },
+    {
+     "word": "BUBBLE|FREE",
+     "icon": "no:bubbles",
+     "gold": true,
+     "at": -0.1,
+     "from": "left",
+     "flip": "say:Bubble free-0.24"
+    }
+   ],
+   "glints": [
+    {
+     "at": "say:Bubble free+0.75",
+     "power": 80
+    }
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "from": [
+      -0.05,
+      -1.35,
+      1.55
+     ],
+     "to": [
+      -0.2,
+      0.05,
+      0
+     ],
+     "focus": [
+      -0.36,
+      0.35,
+      0
+     ],
+     "f": 0.34
+    },
+    {
+     "at": "say:Scratch resistant+0.10",
+     "from": [
+      -0.56,
+      -0.72,
+      1.72
+     ],
+     "to": [
+      -0.35,
+      0.47,
+      0.04
+     ],
+     "focus": [
+      -0.36,
+      0.5,
+      0
+     ],
+     "f": 0.36,
+     "roll": 4
+    },
+    {
+     "at": "say:Anti fingerprint-0.36",
+     "from": [
+      -0.48,
+      -0.6,
+      1.66
+     ],
+     "to": [
+      -0.35,
+      0.48,
+      0.03
+     ],
+     "focus": [
+      -0.36,
+      0.5,
+      0
+     ],
+     "f": 0.36,
+     "roll": 2
+    },
+    {
+     "at": "say:Anti fingerprint-0.02",
+     "from": [
+      0.57,
+      -0.76,
+      1.72
+     ],
+     "to": [
+      0.36,
+      0.43,
+      0.04
+     ],
+     "focus": [
+      0.37,
+      0.46,
+      0
+     ],
+     "f": 0.36,
+     "roll": -4
+    },
+    {
+     "at": "say:Smooth touch-0.36",
+     "from": [
+      0.49,
+      -0.64,
+      1.66
+     ],
+     "to": [
+      0.36,
+      0.44,
+      0.03
+     ],
+     "focus": [
+      0.37,
+      0.46,
+      0
+     ],
+     "f": 0.36,
+     "roll": -2
+    },
+    {
+     "at": "say:Smooth touch-0.02",
+     "from": [
+      -0.57,
+      -1.72,
+      1.72
+     ],
+     "to": [
+      -0.36,
+      -0.53,
+      0.04
+     ],
+     "focus": [
+      -0.37,
+      -0.5,
+      0
+     ],
+     "f": 0.36,
+     "roll": 4
+    },
+    {
+     "at": "say:Bubble free-0.36",
+     "from": [
+      -0.49,
+      -1.6,
+      1.66
+     ],
+     "to": [
+      -0.36,
+      -0.52,
+      0.03
+     ],
+     "focus": [
+      -0.37,
+      -0.5,
+      0
+     ],
+     "f": 0.36,
+     "roll": 2
+    },
+    {
+     "at": "say:Bubble free-0.02",
+     "from": [
+      0.57,
+      -1.74,
+      1.72
+     ],
+     "to": [
+      0.36,
+      -0.55,
+      0.04
+     ],
+     "focus": [
+      0.37,
+      -0.52,
+      0
+     ],
+     "f": 0.36,
+     "roll": -4
+    },
+    {
+     "at": "say:Bubble free+0.62",
+     "from": [
+      0.45,
+      -1.62,
+      1.66
+     ],
+     "to": [
+      0.36,
+      -0.54,
+      0.03
+     ],
+     "focus": [
+      0.37,
+      -0.52,
+      0
+     ],
+     "f": 0.36,
+     "roll": -2
+    },
+    {
+     "at": "end",
+     "from": [
+      0.05,
+      -1.45,
+      4.05
+     ],
+     "to": [
+      0.0,
+      -0.03,
+      0
+     ],
+     "focus": [
+      0,
+      0,
+      0
+     ],
+     "f": 0.5,
+     "ease": "out"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "set": "sheet",
+   "say": "Quality",
+   "table": "wood",
+   "rot": -3,
+   "lines": [
+    {
+     "words": "SIGNATURE COMBO",
+     "y": 1.02,
+     "size": 0.16,
+     "x": -0.66
+    },
+    {
+     "words": "Mobile LCD & touch panels",
+     "y": 0.84,
+     "size": 0.085,
+     "x": -0.66
+    }
+   ],
+   "stamps": [
+    {
+     "word": "QUALITY",
+     "y": 0.36,
+     "x": -0.06,
+     "size": 0.54,
+     "rot": 6,
+     "at": "say:Quality",
+     "gold": true
+    },
+    {
+     "word": "TRUST",
+     "y": -0.2,
+     "x": 0.1,
+     "size": 0.56,
+     "rot": -5,
+     "at": "say:Trust",
+     "gold": true
+    },
+    {
+     "word": "ALWAYS",
+     "y": -0.8,
+     "x": -0.02,
+     "size": 0.54,
+     "rot": 3,
+     "at": "say:Always",
+     "gold": true
+    }
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "from": [
+      0.25,
+      -1.75,
+      2.25
+     ],
+     "to": [
+      0.0,
+      0.42,
+      0
+     ],
+     "focus": [
+      -0.05,
+      0.4,
+      0
+     ],
+     "f": 0.34
+    },
+    {
+     "at": "say:Trust-0.1",
+     "from": [
+      -0.22,
+      -2.1,
+      2.45
+     ],
+     "to": [
+      0.03,
+      0.02,
+      0
+     ],
+     "focus": [
+      0.1,
+      -0.12,
+      0
+     ],
+     "f": 0.36
+    },
+    {
+     "at": "say:Always+0.1",
+     "from": [
+      0.1,
+      -2.15,
+      3.1
+     ],
+     "to": [
+      0.0,
+      -0.1,
+      0
+     ],
+     "focus": [
+      0,
+      -0.45,
+      0
+     ],
+     "f": 0.44
+    },
+    {
+     "at": "end",
+     "from": [
+      0.0,
+      -1.95,
+      3.35
+     ],
+     "to": [
+      0.0,
+      -0.1,
+      0
+     ],
+     "focus": [
+      0,
+      -0.2,
+      0
+     ],
+     "f": 0.5
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "set": "cards",
+   "say": "So go on",
+   "table": "felt",
+   "emblem": "emblem.png",
+   "caption_y": 0.84,
+   "cards": [
+    {
+     "word": "SCRATCHES",
+     "icon": "scratches",
+     "up": true,
+     "sweep": "say:go on"
+    },
+    {
+     "word": "FINGERPRINTS",
+     "icon": "fingerprint",
+     "up": true,
+     "sweep": "say:go on+0.04"
+    },
+    {
+     "word": "BUBBLES",
+     "icon": "bubbles",
+     "up": true,
+     "sweep": "say:go on+0.08"
+    },
+    {
+     "foil": "card_face.png",
+     "flip": "say:best card-0.05",
+     "rise": 0.75,
+     "glow": 0.5,
+     "spot": [
+      0.37,
+      -0.52,
+      6
+     ]
+    }
+   ],
+   "glints": [
+    {
+     "at": "say:best card+0.75",
+     "power": 90
+    }
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "from": [
+      0.08,
+      -1.55,
+      4.15
+     ],
+     "to": [
+      0.06,
+      -0.04,
+      0
+     ],
+     "focus": [
+      0,
+      0,
+      0
+     ],
+     "f": 0.45
+    },
+    {
+     "at": "say:go on+0.45",
+     "from": [
+      0.1,
+      -1.95,
+      2.9
+     ],
+     "to": [
+      0.2,
+      -0.35,
+      0
+     ],
+     "focus": [
+      0.37,
+      -0.5,
+      0
+     ],
+     "f": 0.36
+    },
+    {
+     "at": "say:Play your",
+     "from": [
+      0.85,
+      -1.75,
+      0.95
+     ],
+     "to": [
+      0.37,
+      -0.5,
+      0
+     ],
+     "focus": [
+      0.37,
+      -0.55,
+      0
+     ],
+     "f": 0.28
+    },
+    {
+     "at": "say:best card+0.35",
+     "from": [
+      0.6,
+      -1.55,
+      1.75
+     ],
+     "to": [
+      0.37,
+      -0.52,
+      0.02
+     ],
+     "focus": [
+      0.37,
+      -0.52,
+      0
+     ],
+     "f": 0.34,
+     "roll": -3
+    },
+    {
+     "at": "end",
+     "from": [
+      0.43,
+      -1.2,
+      2.05
+     ],
+     "to": [
+      0.37,
+      -0.53,
+      0
+     ],
+     "focus": [
+      0.37,
+      -0.52,
+      0
+     ],
+     "f": 0.42,
+     "roll": -6,
+     "ease": "out"
+    }
+   ]
+  }
+ ]
+}

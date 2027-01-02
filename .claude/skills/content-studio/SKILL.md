@@ -33,6 +33,8 @@ Read first, once per session:
    | a day somewhere, a city diary, a lyric montage | `daylife` (4:3) | @callumajreid |
    | one person talking to camera, one take: a pitch, an intro, a tip, a listing | `room` | @eightsenses.media |
    | a story, an explainer or a product with little or plain footage (photos, packshots, a few phone clips) | `collage` | @earn.edits |
+   | a story, a list, a "problem and answer" or a product, with no footage at all, that should look filmed and expensive | `tabletop` (3D things on a table; 45 minutes to render) | @msmedia.production.team |
+   | an argument, a belief, a message to your audience, over pictures from anywhere | `manifesto` (16:9) | @versionzeromedia's film for founders |
 
    When the user sends footage and no style, see "Footage and no instructions" below.
 
@@ -50,10 +52,11 @@ Read first, once per session:
 
 | what came in | take | why |
 |---|---|---|
+| only an idea, a script or a logo | `tabletop` | every line becomes a real-looking thing on a table; no shoot needed |
 | a voice-over or a person talking, and plain clips or photos | `collage` | the words carry it; every sentence gets its own stage |
 | one good take of a person to camera | `room` | the words live round them, no cutaways needed |
 | a lot of movement, people, places, and no voice | `kinetic` or `daylife` | the beat carries it |
-| packshots, a product, boxes, a factory | `collage`, or 3D as in `projects/signature-launch-3d` when "crazy" is asked for | plain clips cut fast stay plain clips |
+| packshots, a product, boxes, a factory | `tabletop` or `collage`, or 3D as in `projects/signature-launch-3d` when "crazy" is asked for | plain clips cut fast stay plain clips |
 | slow, beautiful shots | `cinematic` | leave them long |
 
 Then, before writing edit.json:
@@ -68,7 +71,7 @@ Then, before writing edit.json:
 
 Fill in `script.md`:
 
-- **Voice-led (essay, archive, founder, collage):**
+- **Voice-led (essay, archive, founder, collage, tabletop, manifesto):**
   - 180–200 words a minute (collage 130–160), one line per picture
   - a specific hook (a person, a number, a contradiction)
   - the turn at a third
@@ -95,7 +98,7 @@ Fill in `shotlist.md` so that someone else could film it:
 ## 4. Footage → edit
 
 1. Clips go in `projects/<slug>/footage/` and the voice in `footage/voice.wav`. With no voice yet, make a scratch
-   voice (README.md → Piper) to time the cut, and say that it is a scratch.
+   voice (`python3 tools/say.py`, README.md → The chain) to time the cut, and say that it is a scratch.
 2. `studio.py footage <slug>` logs the clips. **Look at** `build/footage/*.jpg` before naming any shot in edit.json.
 3. Write edit.json:
    - music-led: `beats` per shot
@@ -112,6 +115,11 @@ Fill in `shotlist.md` so that someone else could film it:
      `audition.wav` (or have the user listen), then `take <#> <key>`. CC0 only; the credit is written for you
    - big hits (boom, impact) in the pauses: over speech every effect is held 6 dB under the voice, and the render
      names any that end up buried
+   - **tabletop**: ask of each line "what would this be if it were lying on a table?" and take the set from the table in README.md → The
+     tabletop style. Show the answer face down in the first seconds and turn it over in the last. Look at stills first
+     (`python3 tools/tabletop.py <slug> --draft --stills …`), then the draft, and only then start the full render, in the background.
+   - **manifesto**: one picture per phrase, the key words in `accent_words`, `neg` once or twice, and `hush` between the question and the
+     answer (README.md → The manifesto style).
    - **collage**: one scene per sentence. Ask of each sentence "what is it about?" and take the stage from the table in README.md → The collage
      style: a year → calendar, a place → map, a claim → newspaper, an amount → that many copies, parts → blueprint with tags, a turn →
      one word a page, the line to remember → words in depth. Start from `templates/edit/collage.json` and delete what the story does not need.

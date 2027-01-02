@@ -468,7 +468,7 @@
    "weight": 700,
    "color": "#FFFFFF",
    "y": 0.74,
-      "pill": "#141414CC"
+   "pill": "#141414CC"
   },
   "captions": {
    "kind": "caption",
@@ -477,9 +477,9 @@
   "sfx": {
    "swing": "whoosh_bamboo_air",
    "sheet": [
-        "paper_rip_quick",
-        "whoosh_bamboo_swipe"
-      ],
+    "paper_rip_quick",
+    "whoosh_bamboo_swipe"
+   ],
    "iris": "whoosh_bamboo_swipe",
    "peel": [
     "paper_rip_quick",
@@ -488,7 +488,7 @@
    "whip": "whoosh_bamboo_loud",
    "flash": "shutter_slr",
    "slide": "whoosh_bamboo_quick",
-      "tape": "tape_rip",
+   "tape": "tape_rip",
    "cutout": "whoosh_bamboo_quick",
    "pop": "pop_ui_bubble",
    "slam": "desk_thud",
@@ -518,5 +518,177 @@
    "jump": "whoosh_bamboo_quick"
   },
   "music_under_voice_db": -14
+ },
+ "tabletop": {
+  "_from": "@msmedia.production.team's story reel DhkwEIAPfDj, read frame by frame: almost every line of the script is a real-looking thing on a table under one warm lamp (cards, dominoes, lit letters, a typed report, a stamp, a pin board, a counter), close, with very little in focus; each thing moves on the word that names it; one colour (red) kept for the bad words; the film ends on the object it opened with. The sets are built by tools/tabletop.py (Blender, CPU).",
+  "lead": "voice",
+  "music": "a dark, slow bed with a low bass and few drums, 70-110 BPM; it drops out before the turn",
+  "pace": {
+   "low": 4,
+   "mid": 3,
+   "high": 2
+  },
+  "grade": "neutral",
+  "accent": "#C8102E",
+  "grain": 0.022,
+  "vignette": 0.26,
+  "letterbox": 0,
+  "zoom": "push",
+  "shake_on_drop": false,
+  "ramp_on_drop": false,
+  "cuts": {
+   "default": "cut",
+   "downbeat": "cut",
+   "drop": "cut",
+   "section": "cut",
+   "stop": "cut"
+  },
+  "finish": {
+   "glow": 0.38,
+   "dust": 0.6
+  },
+  "text": {
+   "kind": "decode",
+   "font": "inter-tight",
+   "case": "as-is",
+   "size": 0.031,
+   "weight": 500,
+   "color": "#FFFFFF",
+   "y": 0.8
+  },
+  "captions": {
+   "kind": "decode",
+   "max_words": 6
+  },
+  "sfx": {
+   "flash": "shutter_slr",
+   "neg": "glitch",
+   "whip": "whoosh_bamboo_loud",
+   "deal": [
+    [
+     "card_deal_a"
+    ],
+    [
+     "card_deal_b"
+    ],
+    [
+     "card_deal_c"
+    ]
+   ],
+   "lift": "card_deal_a",
+   "flip": [
+    [
+     "card_turn"
+    ],
+    [
+     "card_turn_b"
+    ]
+   ],
+   "sweep": [
+    "card_sweep",
+    "whoosh_bamboo_swipe"
+   ],
+   "topple": [
+    [
+     "domino_a",
+     "desk_thud"
+    ],
+    [
+     "domino_b",
+     "desk_thud"
+    ],
+    [
+     "domino_c",
+     "desk_thud"
+    ]
+   ],
+   "lit": "drum_mallet",
+   "burn": "boom_cinematic",
+   "hop": [
+    [
+     "domino_b"
+    ],
+    [
+     "domino_c"
+    ]
+   ],
+   "key": "typewriter_key",
+   "stamp": [
+    "desk_thud",
+    "card_turn"
+   ],
+   "drop_falls": "marker_tap",
+   "pin": [
+    "marker_tap",
+    "card_turn"
+   ],
+   "roll": "ratchet_run",
+   "roll_end": "typewriter_bell",
+   "chip": [
+    [
+     "chip_lay"
+    ],
+    [
+     "chip_stack"
+    ]
+   ]
+  },
+  "music_under_voice_db": -12
+ },
+ "manifesto": {
+  "_from": "@versionzeromedia's new-year film for founders DhqMBV-yqkB, read frame by frame: one argument spoken over footage from everywhere, held together by one print of film (cream whites, ink blacks, light bleeding, red and cyan edges); one word on screen at a time, spread from left to right along the line and as big as it matters, the feeling words in a serif; colour negative for two frames on a turn; one title over the whole frame; the music stops before the answer.",
+  "lead": "voice",
+  "music": "a dark, driving beat, lofi or drill, 95-125 BPM, that can stop dead",
+  "pace": {
+   "low": 3,
+   "mid": 2,
+   "high": 1
+  },
+  "grade": "cream-film",
+  "accent": "#D2201F",
+  "grain": 0.035,
+  "vignette": 0.24,
+  "letterbox": 0,
+  "zoom": "push",
+  "shake_on_drop": false,
+  "ramp_on_drop": false,
+  "cuts": {
+   "default": "cut",
+   "downbeat": "cut",
+   "drop": "cut",
+   "section": "cut",
+   "stop": "cut"
+  },
+  "finish": {
+   "glow": 0.55,
+   "fringe": 0.0035
+  },
+  "text": {
+   "kind": "caption",
+   "font": "inter-tight",
+   "case": "as-is",
+   "size": 0.06,
+   "weight": 700,
+   "color": "#FFFFFF",
+   "y": 0.5
+  },
+  "captions": {
+   "kind": "spread",
+   "max_words": 6,
+   "small": 0.04,
+   "mid": 0.06,
+   "big": 0.155,
+   "wide": 0.46,
+   "serif": "instrument-serif",
+   "y": 0.5
+  },
+  "sfx": {
+   "flash": "shutter_slr",
+   "neg": "glitch",
+   "whip": "whoosh_bamboo_loud",
+   "zoom": "whoosh_bamboo_swipe",
+   "slam": "drum_mallet"
+  },
+  "music_under_voice_db": -11
  }
 }

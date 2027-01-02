@@ -1,0 +1,70 @@
+{
+ "_how": "An argument spoken over pictures from everywhere (the library's @versionzeromedia film for founders: 89 s, a picture every 0.7 s). Say what everybody feels, name what stopped being valuable, ask what is left, stop the music, answer in three words. One picture per phrase, as unlike each other as you like: the style prints them all on the same film. The captions are one word at a time, walking from left to right; list the words that matter in \"accent_words\" and they come large and in a serif. \"neg\" on the word that turns the argument, once or twice. Fields: video/studio/README.md (The manifesto style).",
+ "fps": 24,
+ "style": "manifesto",
+ "clips": {
+  "a": "footage/a.mp4"
+ },
+ "voice": {
+  "file": "footage/voice.wav",
+  "script": "the script"
+ },
+ "music": {
+  "hush": [
+   [
+    "say:what's left+0.3",
+    "say:the answer"
+   ]
+  ]
+ },
+ "captions": true,
+ "accent_words": [
+  "left",
+  "answer"
+ ],
+ "tail": 2.4,
+ "fx": [
+  {
+   "kind": "neg",
+   "at": "say:the answer"
+  }
+ ],
+ "shots": [
+  {
+   "clip": "a",
+   "in": 1.0,
+   "say": "everybody has",
+   "_shot": "S1 the hook: what everybody feels"
+  },
+  {
+   "clip": "a",
+   "in": 4.0,
+   "say": "the same tools",
+   "_shot": "S2"
+  },
+  {
+   "kind": "black",
+   "say": "so what's left"
+  },
+  {
+   "clip": "a",
+   "in": 8.0,
+   "say": "the answer",
+   "_shot": "S3 the answer: one picture, held"
+  },
+  {
+   "clip": "a",
+   "in": 12.0,
+   "say": "go and make",
+   "_shot": "S4 the call, and the big title"
+  }
+ ],
+ "text": [
+  {
+   "at": "say:go and make+1",
+   "words": "MAKE IT",
+   "kind": "tower",
+   "dur": 1.2
+  }
+ ]
+}

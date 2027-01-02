@@ -61,7 +61,8 @@ These are fine to use, but their licence is not MIT. Name the licence in the cre
 | [Breakthrough/PySceneDetect](https://github.com/Breakthrough/PySceneDetect) | BSD-3-Clause (PyPI) | shot detection; the library uses its own cut detector |
 | [facebook/sam2-hiera-tiny](https://huggingface.co/facebook/sam2-hiera-tiny) | Apache-2.0 (HF) | tracks one object's mask through a shot from a single click |
 | [Depth-Anything-V2-Small](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf) | Apache-2.0 (HF) | a depth map: put text at a depth instead of behind a class. The larger Depth Anything models are non-commercial. |
-| [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | Apache-2.0 (HF) | a small offline TTS for scratch voices |
+| [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | Apache-2.0 (HF) | in use: the scratch voice (`studio/tools/say.py`), as [onnx-community/Kokoro-82M-v1.0-ONNX](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) (162 MB with three voices). Its speech may be used commercially |
+| [Blender as a Python module](https://pypi.org/project/bpy/) (`bpy`) | GPL-3.0 (PyPI) | in use: renders the tabletop style's sets and the 3D launch reel in its own environment. What you render with it is yours; our scene scripts run in it, its code is not in this repo |
 | [WyattBlue/auto-editor](https://github.com/WyattBlue/auto-editor) | Unlicense (PyPI) | cuts silences out of talking-head footage |
 
 ## Do not fetch without checking first

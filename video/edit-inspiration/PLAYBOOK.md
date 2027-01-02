@@ -1,6 +1,6 @@
 # Playbook: what the library teaches about editing
 
-Distilled from 257 reels of ten channels, each watched frame by frame and measured (INDEX.md, reels/*.md,
+Distilled from 259 reels of eleven channels, each watched frame by frame and measured (INDEX.md, reels/*.md,
 HOOKS.md). The numbers are medians of the reels that teach each style (relevance 3+, originals only, clean footage;
 catalog.json → benchmarks). Each rule names the reel it came from, so it can be checked by watching.
 
@@ -14,6 +14,7 @@ catalog.json → benchmarks). Each rule names the reel it came from, so it can b
 | [@eightsenses.media](reels/eightsenses.media.md) | single-take talking heads with words and cards in the room, a sound on every move | 9:16 | 13 s | one take (a move every 0.2–0.5 s) | 174 wpm |
 | [@firsthourmedia](reels/firsthourmedia.md) | one launch film: tinted archive, matched shapes, a script that ends on the brand's name | 16:9 inside 9:16 | 58 s | about 1 s, after 27 pictures in the first 3 s (by eye) | 116 wpm |
 | [@earn.edits](reels/earn.edits.md) | 40 s true stories told on paper, cloth and maps, with almost no footage | 9:16 | 42 s | 3.6 s, with something moving in every frame | 145 wpm |
+| [@msmedia.production.team](reels/msmedia.production.team.md) | one story told with things on a table: the word is an object, and it moves when it is said | 16:9 | 84 s | 1.4 s | 166 wpm |
 
 ## 1. The hook is a sentence and a frame
 
@@ -65,6 +66,8 @@ catalog.json → benchmarks). Each rule names the reel it came from, so it can b
 | room | one take of a person talking. Each phrase gets one huge key word behind the head and its other words swapped in front, one at a time; a bar, a chat card, a search bar or photos when the words name them; the line smears out as the next one flies in. Open on two white flashes of the speaker | eightsenses rooftop realtor, lime founder, two realtors |
 | daylife | the city title behind the foreground → details and portraits on the beat, each lit up white on a hit → the next subject previewed as a white silhouette → a music stop → a burst of 3-frame shots into the drop → one held frame | callum "A day in LONDON", the lyric edit |
 | collage | one stage per sentence: the event in 3 s (a two-line title, white over red or yellow) → a date on paper → who and where (photos, a map) → the claim under the marker → the turn: one word a page, or words alone in the dark → the payoff → the sign-off inside an old TV | earn.edits DhXxC38INW1, DgH9MT_ICph, DgXIJ0oovdS |
+| tabletop | two things the viewer knows, dealt as cards → the one they don't, left face down → who, how it went wrong, the turn in red → what it became → the first table again, and the last card turned over | msmedia DhkwEIAPfDj |
+| manifesto | what everybody feels → what stopped being worth anything → black, no music: "what's left?" → three answers, a picture each → someone they trust says the same → the offer | versionzero DhqMBV-yqkB |
 
 The turn lands about a third of the way in, in all the voice-led reels: "But there was a problem." / "Until…" /
 "Then the FBI showed up."
@@ -106,6 +109,8 @@ black → the answer in three beats → one line to quote → the brand's name a
 | room | the room in black and white, the person in full colour (`mono_bg`) | – | – | – | – | a heavy rounded sans (Poppins ExtraBold): the key word huge, blue, filled with the room; the rest small white or outlined |
 | daylife | vivid daylight, blue sky, real reds (`vivid`) | 0.44 | 0.76 | 50% | – | heavy red grotesk title with a small script line; lyric words in small bold sans with huge script key words |
 | collage | photographed paper, cloth and wood, each in one flat colour; the world goes grey with one red thing on the big line (`neutral`) | 0.31 | 0.79 | – | – | heavy rounded slab capitals in two lines, two colours; typewriter for dates and quotes; italic serif words hanging in depth |
+| tabletop | one warm lamp, a macro lens, dust and dark edges; the whole set turns red once (`neutral` + `finish`) | 0.41 | 0.69 | yes | – | the key word is an object in the set; the rest one small thin line, without the words already in the picture |
+| manifesto | one print over everything: cream whites, ink blacks, glow, red and cyan edges (`cream-film` + `finish`) | 0.56 | 0.78 | – | – | one word at a time, as big as it matters, left to right; a serif for the feeling words; one tall red title |
 
 - **One accent colour, used for one thing:**
   - lohit's red marks the word that matters
@@ -165,6 +170,17 @@ black → the answer in three beats → one line to quote → the brand's name a
     reels move on every frame)
   - *two cyan and two negative frames* on the hit; *a grey world with one red thing* on the fact of the story
   - *an empty start*: up to half a second of sky or paper, then the title and the boom
+
+- **Things on a table** (msmedia, breakdowns/DhkwEIAPfDj.md):
+  - *the word is an object*: on a card, on a domino, in lit letters that light the table, under a stamp. It moves on the frame it is said.
+  - *falling forward*: each domino drops toward the camera and shows the next name; the answer is the one left standing
+  - *the face-down card*: shown at 5 s, turned over at 82 s. The end is the beginning with the answer in it.
+  - *one lens, one lamp*: always something blurred in front, a warm key and a cold edge, dust in the light
+
+- **One print, one word** (versionzero's manifesto, breakdowns/DhqMBV-yqkB.md):
+  - *pictures from everywhere, printed on the same film*
+  - *the line walks*: one word per picture, starting left and ending right, so the eye has a path through the cuts
+  - *two to four frames in negative* on the word that turns the argument
 
 ## 5. Frame format
 
@@ -257,6 +273,9 @@ Measured with tools/listen.py on six of the most played reels:
 - **Sounds belong to the objects** (earn.edits). Paper, tape, marker, typewriter and short scratchy hits follow what moves inside the scene. On the
   four reels listened to, few of the effects fall on a picture cut (2 of 26 in DhXxC38INW1). The bed is a tense drill beat at 118–152 BPM,
   and it drops out for 0.14–0.5 s before the lines that matter, seven times in DgH9MT_ICph.
+
+- **Silence before the word.** Both new-year reels stop the music right before the line they are built for: 0.33 s before TRAITOROUS
+  (DhkwEIAPfDj), 0.6 s before "taste" (DhqMBV-yqkB). The studio does it with `"hush"`.
 
 ## 7. Posting
 

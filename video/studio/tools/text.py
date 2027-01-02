@@ -13,6 +13,11 @@
               above with vertical motion blur; its letters can flash white one by one (@callumajreid)
     lyric     the words of a line one at a time, each blurring in on its syllable: the joining words small and bold,
               the word that matters huge in script (*word*) or big and heavy (**word**) (@callumajreid's lyric edit)
+    decode    a small light line that grows word by word as it is said; every word resolves out of white blocks in three
+              frames (@msmedia.production.team)
+    tower     one or two words in tall letters over the whole frame, a letter at a time (@versionzeromedia "IN 2027")
+    invert    a wide-spaced thin word straight across the subject: dark over light, white over dark, letter by letter
+              (@versionzeromedia "ALRIGHT / FOUNDERS")
 """
 from __future__ import annotations
 
@@ -31,7 +36,8 @@ FILES = {"anton": "anton.ttf", "bricolage": "bricolage-var.ttf", "inter-tight": 
          "bowlby-one": "bowlby-one.ttf", "playfair-black": "playfair-display-black.ttf", "unifraktur": "unifraktur-cook.ttf",
          "special-elite": "special-elite.ttf", "courier-prime-italic": "courier-prime-bold-italic.ttf"}
 DEFAULT_FONT = {"slam": "anton", "caption": "inter-tight", "serif": "instrument-serif-italic", "sticker": "bricolage",
-                "title": "instrument-serif", "label": "geist-mono", "place": "archivo-black", "lyric": "inter-tight"}
+                "title": "instrument-serif", "label": "geist-mono", "place": "archivo-black", "lyric": "inter-tight",
+                "decode": "inter-tight", "tower": "anton", "invert": "inter-tight"}
 
 
 def hex_rgb(h: str) -> tuple[int, int, int]:
@@ -337,3 +343,132 @@ def blur_in(patch: np.ndarray, p: float, H: int) -> tuple[np.ndarray, float, flo
         pad = k
         patch = cv2.GaussianBlur(np.pad(patch, ((pad, pad), (pad, pad), (0, 0))), (k, k), s)
     return patch, 1.06 - 0.06 * ease_out(p), min(1.0, 0.25 + p)
+
+
+# ---------------------------------------------------------------- decode: a line that resolves out of blocks
+
+@lru_cache(maxsize=512)
+def _word_mask(word: str, px: int, weight: int, font_name: str) -> np.ndarray:
+    f = font(font_name, px, weight)
+    asc, desc = f.getmetrics()
+    img = Image.new("L", (int(f.getlength(word)) + 4, asc + desc), 0)
+    ImageDraw.Draw(img).text((2, 0), word, font=f, fill=255)
+    return np.array(img)
+
+
+def blocks(mask: np.ndarray, k: int, px: int, seed: int) -> np.ndarray:
+    """The word `k` frames after it is said: 0 loose blocks, 1 coarse, 2 finer, then the word."""
+    if k >= 3:
+        return mask
+    h, w = mask.shape
+    c = max(2, int(px * (0.15, 0.17, 0.085)[k]))
+    gh, gw = max(1, round(h / c)), max(1, round(w / c))
+    g = cv2.resize(mask, (gw, gh), interpolation=cv2.INTER_AREA)
+    if k == 0:
+        r = np.random.default_rng(seed)
+        ys = np.arange(gh) / gh
+        g = np.where((r.random((gh, gw)) < 0.30) & ((ys > 0.42) & (ys < 0.78))[:, None], 255, 0).astype(np.uint8)
+    else:
+        g = np.where(g > 62, 255, 0).astype(np.uint8)
+    return cv2.resize(g, (w, h), interpolation=cv2.INTER_NEAREST)
+
+
+def draw_decode(img: np.ndarray, c: dict, t: float, fps: float, size: float, color: str, y: float, weight: int = 500, font_name: str = "inter-tight",
+                max_w: float = 0.8) -> None:
+    """The line in place from the start, each word shown from its own moment; two lines when one is too wide."""
+    H, W = img.shape[:2]
+    px = max(9, int(size * H))
+    words = c["words"].split()
+    f = font(font_name, px, weight)
+    sp = f.getlength(" ")
+    rows, x = [[]], 0.0
+    for i, w in enumerate(words):
+        lw = f.getlength(w)
+        if rows[-1] and x + lw > max_w * W:
+            rows.append([])
+            x = 0.0
+        rows[-1].append((i, x))
+        x += lw + sp
+    asc, desc = f.getmetrics()
+    lh = int((asc + desc) * 1.02)
+    lay = np.zeros((lh * len(rows) + px, W), np.float32)
+    for r, row in enumerate(rows):
+        i_, x_ = row[-1]
+        x0 = (c.get("x", 0.5) or 0.5) * W - (x_ + f.getlength(words[i_])) / 2
+        for i, dx in row:
+            k = int(np.floor((t - c["times"][i]) * fps + 1e-6))
+            if k < 0:
+                continue
+            m = blocks(_word_mask(words[i], px, weight, font_name), k, px, i * 31 + len(words[i]))
+            a, b = int(round(x0 + dx)) - 2, r * lh + px // 2
+            xa, xb = max(0, a), min(W, a + m.shape[1])
+            if xb > xa:
+                lay[b:b + m.shape[0], xa:xb] = np.maximum(lay[b:b + m.shape[0], xa:xb], m[:, xa - a:xb - a])
+    y0 = int(y * H - lay.shape[0] / 2)
+    ya, yb = max(0, y0), min(H, y0 + lay.shape[0])
+    lay = lay[ya - y0:yb - y0, :, None] / 255
+    sh = cv2.GaussianBlur(lay, (0, 0), max(1.0, px * 0.16))[..., None] * 0.55
+    roi = img[ya:yb].astype(np.float32) * (1 - sh)
+    img[ya:yb] = (roi * (1 - lay) + np.array(hex_rgb(color), np.float32) * lay).astype(np.uint8)
+
+
+# ---------------------------------------------------------------- tower and invert
+
+@lru_cache(maxsize=32)
+def _tower(words: str, W: int, H: int, height: float, font_name: str) -> tuple[np.ndarray, tuple]:
+    """The mask of every line stretched to the frame, and where each letter ends."""
+    lines = words.upper().split("|")
+    lh = int(H * height / len(lines))
+    out, ends = np.zeros((lh * len(lines), W), np.uint8), []
+    for r, ln in enumerate(lines):
+        f = font(font_name, 400)
+        w = int(f.getlength(ln)) + 1
+        im = Image.new("L", (w, 700), 0)
+        ImageDraw.Draw(im).text((0, 60), ln, font=f, fill=255)
+        a = np.array(im)
+        ys = np.where(a.max(1) > 40)[0]
+        a = cv2.resize(a[ys[0]:ys[-1] + 1], (int(W * 0.90), int(lh * 0.93)), interpolation=cv2.INTER_AREA)
+        x0 = (W - a.shape[1]) // 2
+        out[r * lh:r * lh + a.shape[0], x0:x0 + a.shape[1]] = a
+        for j in range(len(ln)):
+            if ln[j] != " ":
+                ends.append((r * lh, (r + 1) * lh, int(x0 + f.getlength(ln[:j + 1]) / w * a.shape[1]) + 2))
+    return out, tuple(ends)
+
+
+def draw_tower(img: np.ndarray, c: dict, t: float, fps: float, color: str, height: float = 0.66, font_name: str = "anton") -> None:
+    H, W = img.shape[:2]
+    m, ends = _tower(c["words"], W, H, height, font_name)
+    step = c.get("every") or min(3 / fps, (c["end"] - c["start"]) * 0.6 / len(ends))
+    n = min(len(ends), int((t - c["start"]) / step + 1e-6) + 1)
+    vis = np.zeros_like(m)
+    for a, b, x in ends[:n]:
+        vis[a:b, :x] = m[a:b, :x]
+    y0 = int((c.get("y") or 0.5) * H - m.shape[0] / 2)
+    ya, yb = max(0, y0), min(H, y0 + m.shape[0])
+    a = vis[ya - y0:yb - y0, :, None].astype(np.float32) / 255
+    img[ya:yb] = (img[ya:yb] * (1 - a) + np.array(hex_rgb(color), np.float32) * a).astype(np.uint8)
+
+
+def draw_invert(img: np.ndarray, c: dict, t: float, size: float, weight: int = 400, font_name: str = "inter-tight") -> None:
+    H, W = img.shape[:2]
+    word, px = c["words"].upper(), int(size * H)
+    while True:
+        f = font(font_name, px, weight)
+        tr = px * 0.34
+        w = sum(f.getlength(ch) + tr for ch in word) - tr
+        if w <= 0.88 * W or px < 12:
+            break
+        px = int(px * 0.95)
+    asc, desc = f.getmetrics()
+    im = Image.new("L", (W, asc + desc), 0)
+    d, x = ImageDraw.Draw(im), (W - w) / 2
+    for ch in word:
+        d.text((x, 0), ch, font=f, fill=255)
+        x += f.getlength(ch) + tr
+    y0 = int((c.get("y") or 0.5) * H - (asc + desc) / 2)
+    roi = img[y0:y0 + asc + desc].astype(np.float32)
+    lum = cv2.GaussianBlur(roi @ np.array([0.2126, 0.7152, 0.0722], np.float32), (0, 0), max(1.0, px * 0.03))
+    ink = np.where(lum > 120, 26.0, 240.0)[..., None]
+    a = np.array(im, np.float32)[:len(roi), :, None] / 255
+    img[y0:y0 + asc + desc] = (roi * (1 - a) + ink * a).astype(np.uint8)

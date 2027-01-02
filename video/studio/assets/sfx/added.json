@@ -277,5 +277,113 @@
   "creator": "ldezem",
   "source": "https://freesound.org/people/ldezem/sounds/386207",
   "license": "CC0-1.0"
+ },
+ "card_deal_a": {
+  "align": "onset",
+  "over": 0.0,
+  "words": "a playing card sliding over felt",
+  "title": "card-slide-1",
+  "creator": "Kenney",
+  "source": "https://kenney.nl/assets/casino-audio",
+  "license": "CC0-1.0"
+ },
+ "card_deal_b": {
+  "align": "onset",
+  "over": 0.0,
+  "words": "a playing card sliding over felt",
+  "title": "card-slide-3",
+  "creator": "Kenney",
+  "source": "https://kenney.nl/assets/casino-audio",
+  "license": "CC0-1.0"
+ },
+ "card_deal_c": {
+  "align": "peak",
+  "over": 0.0,
+  "words": "a playing card sliding over felt",
+  "title": "card-slide-8",
+  "creator": "Kenney",
+  "source": "https://kenney.nl/assets/casino-audio",
+  "license": "CC0-1.0"
+ },
+ "card_turn": {
+  "align": "onset",
+  "over": 0.0,
+  "words": "a card put down",
+  "title": "card-place-1",
+  "creator": "Kenney",
+  "source": "https://kenney.nl/assets/casino-audio",
+  "license": "CC0-1.0"
+ },
+ "card_turn_b": {
+  "align": "peak",
+  "over": 0.0,
+  "words": "a card put down",
+  "title": "card-place-3",
+  "creator": "Kenney",
+  "source": "https://kenney.nl/assets/casino-audio",
+  "license": "CC0-1.0"
+ },
+ "card_sweep": {
+  "align": "peak",
+  "over": 0.0,
+  "words": "cards pushed away over the table",
+  "title": "card-shove-4",
+  "creator": "Kenney",
+  "source": "https://kenney.nl/assets/casino-audio",
+  "license": "CC0-1.0"
+ },
+ "card_fan": {
+  "align": "peak",
+  "over": 0.0,
+  "words": "a deck fanned out",
+  "title": "card-fan-2",
+  "creator": "Kenney",
+  "source": "https://kenney.nl/assets/casino-audio",
+  "license": "CC0-1.0"
+ },
+ "domino_a": {
+  "align": "onset",
+  "over": 0.0,
+  "words": "a solid piece knocking on a table",
+  "title": "die-throw-3",
+  "creator": "Kenney",
+  "source": "https://kenney.nl/assets/casino-audio",
+  "license": "CC0-1.0"
+ },
+ "domino_b": {
+  "align": "onset",
+  "over": 0.0,
+  "words": "a solid piece knocking on a table",
+  "title": "die-throw-1",
+  "creator": "Kenney",
+  "source": "https://kenney.nl/assets/casino-audio",
+  "license": "CC0-1.0"
+ },
+ "domino_c": {
+  "align": "onset",
+  "over": 0.0,
+  "words": "a solid piece knocking on a table",
+  "title": "die-throw-4",
+  "creator": "Kenney",
+  "source": "https://kenney.nl/assets/casino-audio",
+  "license": "CC0-1.0"
+ },
+ "chip_lay": {
+  "align": "onset",
+  "over": 0.0,
+  "words": "a poker chip laid down",
+  "title": "chip-lay-3",
+  "creator": "Kenney",
+  "source": "https://kenney.nl/assets/casino-audio",
+  "license": "CC0-1.0"
+ },
+ "chip_stack": {
+  "align": "onset",
+  "over": 0.0,
+  "words": "poker chips stacked",
+  "title": "chips-stack-3",
+  "creator": "Kenney",
+  "source": "https://kenney.nl/assets/casino-audio",
+  "license": "CC0-1.0"
  }
 }

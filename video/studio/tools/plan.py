@@ -32,6 +32,10 @@ The planner makes the timing decisions an editor makes, by the rules of the edit
       shot (`"silhouette"`), a colour flip on the half beats (`"tint"`), a burst of 3-frame shots (`"burst"`). Each
       gets the style's sound. The masks they need are computed here (tools/masks.py) and cached in build/masks/.
 
+  sets (tabletop)
+      a shot with "kind": "table" is a real-looking set in 3D (tools/tabletop.py): cards, dominoes, lit letters, a typed
+      sheet, a board, a counter, chips. Every move in it sits on a word ("say:<phrase>-0.2") and brings its own recorded
+      sound; the captions leave out the words that stand on the table.
   scenes (collage)
       a shot with "kind": "scene" is a stage of paper, cut-outs and type under a moving camera (tools/collage.py). Times
       inside it are seconds, beats ("b2" is two beats after the scene starts), "say:<phrase>", "drop" or "end-0.5"; every
@@ -486,6 +490,9 @@ def plan(slug: str) -> dict:
         if sh.get("kind") == "scene":  # filled in below, once every time in it can be resolved
             shots.append({"i": len(shots), "start": a, "end": b, "why": why, "spec": si, "kind": "scene"})
             continue
+        if sh.get("kind") == "table":  # a tabletop set, filled in with the scenes
+            shots.append({"i": len(shots), "start": a, "end": b, "why": why, "spec": si, "kind": "table"})
+            continue
         if sh.get("kind") in ("black", "card", "color"):
             shots.append({"i": len(shots), "start": a, "end": b, "why": why, "spec": si, "kind": sh["kind"],
                           "color": sh.get("color", "#000000" if sh["kind"] == "black" else st["accent"])})
@@ -786,6 +793,100 @@ def plan(slug: str) -> dict:
             out.append(r)
         s["layers"] = out
 
+    def table_set(s: dict, sh: dict):
+        """A tabletop set (tools/tabletop.py): every time in it in seconds from the shot's start, its pictures found, and a
+        recorded sound for everything that moves."""
+        a, dur = s["start"], round(s["end"] - s["start"], 4)
+        when = {"at", "flip", "sweep", "fall", "off", "until", "turn", "hop", "string", "light_at", "show"}
+        sets = ("cards", "dominoes", "letters", "sheet", "board", "counter", "chips")
+        if sh.get("set") not in sets:
+            sys.exit(f"table: no set “{sh.get('set')}” ({', '.join(sets)})")
+
+        def rel(x) -> float:
+            if isinstance(x, str) and re.fullmatch(r"b-?[0-9.]+", x):
+                return round(float(x[1:]) * beat, 4)
+            if isinstance(x, str) and x.startswith("end"):
+                return round(dur + float(x[3:] or 0), 4)
+            return round(at_of(x) - a, 4) if isinstance(x, str) else round(float(x), 4)
+
+        def walk(v, name=""):
+            if isinstance(v, dict):
+                return {k_: walk(x, k_) for k_, x in v.items()}
+            if isinstance(v, list):
+                return [walk(x, name) for x in v]
+            if name in when and v is not None and not isinstance(v, bool):
+                return rel(v)
+            if name in ("image", "foil", "emblem") and v:
+                return source_of({"image": v})["path"]
+            return v
+        sc = walk({k_: v for k_, v in sh.items() if k_ not in ("kind", "say", "cut", "cut_sfx", "captions", "caption_y", "caption_color", "sfx", "fx", "beats", "text", "shown")})
+        sc["dur"] = dur
+        s["scene"] = sc
+        turns: dict[str, int] = {}
+
+        def hit(name: str, t_: float, why: str):
+            """The style's sound for the move; of a few recordings, another one each time."""
+            if sh.get("sfx") is False or not -0.3 <= t_ <= dur:
+                return
+            keys = st["sfx"].get(name)
+            if isinstance(keys, list) and keys and isinstance(keys[0], list):
+                turns[name] = turns.get(name, -1) + 1
+                keys = keys[turns[name] % len(keys)]
+            if keys:
+                snd_keys(keys, a + max(t_, 0.02), why)
+        if sc["set"] == "cards":
+            for c in sc["cards"]:
+                if c.get("at", -9) >= -0.2:
+                    hit("deal", c["at"] + 0.02, "a card is dealt")
+                if c.get("flip") is not None:
+                    hit("lift", c["flip"], "a card is picked up")
+                    hit("flip", c["flip"] + 0.30, "the card lands face up")
+            gone = [c["sweep"] for c in sc["cards"] if c.get("sweep") is not None]
+            if gone:
+                hit("sweep", min(gone) + 0.1, "the cards are swept away")
+        elif sc["set"] == "dominoes":
+            for c in sc["pieces"]:
+                if c.get("fall") is not None:
+                    hit("topple", c["fall"] + float(c.get("dur", 0.62)) - 0.02, "a domino lands")
+            if sc["pieces"][-1].get("light_at") is not None:
+                hit("lit", sc["pieces"][-1]["light_at"], "the light comes on")
+        elif sc["set"] == "letters":
+            for c in sc["words"]:
+                hit("lit", c.get("at", 0.0), "the word lights up")
+                if c.get("turn") is not None:
+                    hit("burn", c["turn"], "the word changes colour")
+            if (sc.get("row") or {}).get("hop") is not None:
+                for j in range(int(sc["row"].get("n", 7))):
+                    hit("hop", sc["row"]["hop"] + 0.06 * j + 0.2, "a piece lands")
+        elif sc["set"] == "sheet":
+            for c in sc["lines"]:
+                if c.get("at") is not None:
+                    n_, stp = len(c["words"].replace(" ", "")), float(c.get("step", 0.045))
+                    for j in range(0, n_, max(1, round(0.09 / stp))):  # a key every tenth of a second: the ear hears no more
+                        hit("key", c["at"] + j * stp, "typing")
+            for c in sc.get("stamps", []):
+                hit("stamp", c["at"], "the stamp comes down")
+            for c in sc.get("drops", []):
+                hit("drop_falls", c["at"], "a drop lands")
+        elif sc["set"] == "board":
+            for c in [sc.get("center") or {}] + sc.get("photos", []):
+                if c.get("at") is not None:
+                    hit("pin", c["at"] + 0.12, "pinned to the board")
+        elif sc["set"] == "counter":
+            hit("roll", sc.get("at", 0.1), "the counter rolls")
+            hit("roll_end", sc.get("at", 0.1) + 0.85 * float(sc.get("roll", 1.0)), "the counter stops")
+        else:
+            for c in sc["chips"]:
+                hit("chip", c.get("at", -1), "a chip lands")
+
+    def in_set(s: dict, sh: dict) -> set[str]:
+        """The words that stand in a tabletop set as things: the captions leave them out."""
+        sc, out_ = s["scene"], str(sh.get("shown", ""))
+        for c in sc.get("cards", []) + sc.get("pieces", []) + sc.get("words", []) + sc.get("lines", []) + sc.get("stamps", []) + sc.get("chips", []) + [sc.get("center") or {}]:
+            said = str(c.get("words", c.get("word", "")))
+            out_ += " " + said.replace("|", "") + " " + said.replace("|", " ")
+        return {norm(w_) for w_ in out_.split()}
+
     def snd_keys(keys, t_: float, why: str):
         for key in [keys] if isinstance(keys, str) else keys:
             sfx.append({"key": key, "t": round(t_, 4), "align": SFX_ALIGN.get(key, "onset"), "gain": SFX_GAIN.get(key, -12), "why": why})
@@ -800,6 +901,8 @@ def plan(slug: str) -> dict:
     for s in shots:
         if s["kind"] == "scene":
             scene(s, shots_in[s["spec"] - 1])
+        elif s["kind"] == "table":
+            table_set(s, shots_in[s["spec"] - 1])
     for tr in trans:  # a page or a circle covers a scene that stays where it is; only the swing throws it out
         prv = next((s for s in shots if abs(s["end"] - tr["at"]) < 1e-3), None)
         nxt = next((s for s in shots if abs(s["start"] - tr["at"]) < 1e-3), None)
@@ -938,7 +1041,7 @@ def plan(slug: str) -> dict:
         add_words(c["words"], a, b, c.get("kind", tdef["kind"]), c.get("accent", []), c.get("per", "beat"), "text cue", c.get("y"), c.get("size"),
                   c.get("font"), c.get("color"))
     if spec.get("captions") and words:
-        cap = st["captions"]
+        cap = {**st["captions"], **(spec["captions"] if isinstance(spec["captions"], dict) else {})}
         groups, cur = [], []
         for w in words:
             cur.append(w)
@@ -998,6 +1101,58 @@ def plan(slug: str) -> dict:
             text.append({"start": round(a, 4), "end": round(min(b, g[-1]["e"] + 0.6), 4), "words": ws, "kind": cap["kind"],
                          "accent": [x["w"] for x in g if norm(x["w"]) in acc], "why": "caption"})
         clear_of_scenes()
+        if cap.get("kind") == "decode":  # the line grows as it is said; the words that stand on the table are left out
+            text[:] = [x for x in text if x["why"] != "caption"]
+            rows, cur, home, most = [], [], None, cap.get("max_words", 7)
+
+            def flush():  # a long sentence is cut in even parts, so no word is left alone on a line
+                k_ = max(1, math.ceil(len(cur) / most))
+                for q in range(k_):
+                    part = cur[len(cur) * q // k_: len(cur) * (q + 1) // k_]
+                    if part:
+                        rows.append((part, home))
+                cur.clear()
+            for w in words:
+                s_ = next((x for x in shots if x["start"] - 0.08 <= w["s"] < x["end"] - 0.08), shots[-1])
+                spec_ = shots_in[s_["spec"] - 1] if s_.get("spec") else {}
+                out_ = spec_.get("captions") is False or s_["kind"] == "table" and norm(w["w"]) in in_set(s_, spec_)
+                if cur and (out_ or s_ is not home):
+                    flush()
+                if out_:
+                    continue
+                cur.append(w)
+                home = s_
+                if re.search(r"[.!?;:]$", w["w"]):
+                    flush()
+            flush()
+            for j, (g, s_) in enumerate(rows):
+                b = min(rows[j + 1][0][0]["s"] if j + 1 < len(rows) else 1e9, g[-1]["e"] + 0.9)
+                b = s_["end"] if g[-1]["e"] - 0.05 < s_["end"] < b else b
+                spec_ = shots_in[s_["spec"] - 1] if s_.get("spec") else {}
+                text.append({"start": round(g[0]["s"], 4), "end": round(b, 4), "words": " ".join(re.sub(r"[.,;:]+$", "", x["w"]) for x in g), "kind": "decode",
+                             "times": [round(x["s"], 4) for x in g], "accent": [], "why": "caption", "y": spec_.get("caption_y"), "color": spec_.get("caption_color")})
+        elif cap.get("kind") == "spread":  # one word at a time, each in its own place along the line, as big as it matters
+            text[:] = [x for x in text if x["why"] != "caption"]
+            wide = float(cap.get("wide", 0.44))
+            titles = [x["start"] for x in text if x["kind"] in ("tower", "invert", "title")]
+            i0 = 0
+            while i0 < len(words):
+                n = next((k_ for k_ in range(i0, len(words)) if re.search(r"[.!?,;:]$", words[k_]["w"]) or k_ - i0 >= cap.get("max_words", 6) - 1), len(words) - 1) - i0 + 1
+                for k_ in range(n):
+                    w = words[i0 + k_]
+                    nxt = words[i0 + k_ + 1]["s"] if i0 + k_ + 1 < len(words) else 1e9
+                    big = norm(w["w"]) in acc
+                    s_ = next((x for x in shots if x["start"] - 0.05 <= w["s"] < x["end"]), shots[-1])
+                    if (shots_in[s_["spec"] - 1] if s_.get("spec") else {}).get("captions") is False:
+                        continue
+                    small = len(norm(w["w"])) <= 3
+                    last = min([nxt, w["e"] + (0.7 if big or k_ == n - 1 else 0.3)] + [x for x in titles if x > w["s"]])
+                    last = s_["end"] if w["e"] - 0.12 < s_["end"] < last else last  # a word leaves with its picture
+                    text.append({"start": round(w["s"], 4), "end": round(last, 4), "words": re.sub(r"[.,;:]+$", "", w["w"]),
+                                 "kind": "serif" if big else "caption", "accent": [], "why": "caption", "snap": True, "font": cap.get("serif", "instrument-serif") if big else None,
+                                 "size": cap.get("big", 0.078) if big else cap.get("small", 0.026) if small else cap.get("mid", 0.036),
+                                 "x": round(0.5 + (k_ / (n - 1) - 0.5) * (wide * 0.5 if big else wide), 3) if n > 1 else 0.5, "y": cap.get("y", 0.5)})
+                i0 += n
     # room lines without an end hold until the next line of their kind starts (the channel's words never overlap)
     for kind in ROOM:
         rows = sorted([x for x in text if x["kind"] == kind and "last" in x], key=lambda x: x["start"])
@@ -1016,12 +1171,12 @@ def plan(slug: str) -> dict:
     # effects set by time in the spec: {"kind": "mono" | "ghost" | "shake" | "flash", "at", "dur" | "until"}
     for f in spec.get("fx", []):
         a = at_of(f.get("at", 0))
-        b = at_of(f["until"]) if "until" in f else a + float(f.get("dur", {"ghost": 0.12, "shake": 0.4, "flash": 0.2}.get(f["kind"], 1.0)))
+        b = at_of(f["until"]) if "until" in f else a + float(f.get("dur", {"ghost": 0.12, "shake": 0.4, "flash": 0.2, "neg": 2 / fps}.get(f["kind"], 1.0)))
         rec = {k: v for k, v in f.items() if k not in ("at", "until")}
         rec.update({"at": round(a, 4), "dur": round(max(b - a, 1 / fps), 4), "why": f.get("why", "set in the spec")})
         rec.setdefault("amp", 0.02)
         fx.append(rec)
-        if f["kind"] in ("ghost", "shake", "flash"):
+        if f["kind"] in ("ghost", "shake", "flash", "neg"):
             snd(f["kind"], a, f["kind"])
     # the room style opens on the person flashing white, twice: on frame one and as the first big word lands
     if st.get("open_ghost") and voice:
@@ -1072,7 +1227,8 @@ def plan(slug: str) -> dict:
         "sfx": sorted(sfx, key=lambda x: x["t"]), "music": music, "voice": voice, "duck": duck,
         "music_under_voice_db": st.get("music_under_voice_db", -12), "end": spec.get("end"), "notes": notes,
         "sfx_under_voice_db": spec.get("sfx_under_voice_db", st.get("sfx_under_voice_db", 6.0)),
-        "lyric": st.get("lyric"),
+        "lyric": st.get("lyric"), "finish": spec.get("finish", st.get("finish")),
+        "hush": [[round(at_of(x), 4), round(at_of(y), 4)] for x, y in (spec.get("music") or {}).get("hush", [])],
     }
     (proj / "build" / "timeline.json").write_text(json.dumps(tl, indent=1))
     sys.path.insert(0, str(TOOLS))

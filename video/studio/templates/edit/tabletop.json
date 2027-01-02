@@ -1,0 +1,162 @@
+{
+ "_how": "A story told with things on a table (the library's @msmedia.production.team reel: 84 s, 166 words a minute). One line of the script = one thing that could lie on a table, moving on the word that names it. Two to five sets in a film, each held 2-6 s with the camera cutting or whipping between its things. Put the answer on the table early, face down, and turn it over at the end. One colour for the bad words only. Needs no footage at all. Look at it first: python3 tools/tabletop.py <slug> --draft --stills \"0:0.5,1:2\". Fields: video/studio/README.md (The tabletop style).",
+ "fps": 24,
+ "style": "tabletop",
+ "clips": {},
+ "voice": {
+  "file": "footage/voice.wav",
+  "script": "the script: it also corrects the spelling of the captions"
+ },
+ "music": {
+  "_how": "Recorded music only. Leave \"track\" out and the planner picks. \"hush\": the music stops from one word to another; once or twice in a film.",
+  "hush": [
+   [
+    "say:last word before+0.3",
+    "say:key word"
+   ]
+  ]
+ },
+ "captions": true,
+ "tail": 2.4,
+ "fx": [
+  {
+   "kind": "neg",
+   "at": "say:key word"
+  }
+ ],
+ "shots": [
+  {
+   "kind": "table",
+   "set": "cards",
+   "say": "the first words",
+   "_shot": "S1 the hook: cards dealt, the troubles turned over on their words, one left face down",
+   "table": "felt",
+   "cards": [
+    {
+     "word": "ONE",
+     "icon": "scratches",
+     "at": -0.3,
+     "flip": "say:one-0.3",
+     "light": "#FF2A1A"
+    },
+    {
+     "word": "TWO",
+     "icon": "crack",
+     "at": 0.1,
+     "from": "left",
+     "flip": "say:two-0.3",
+     "light": "#FF2A1A"
+    },
+    {
+     "gold": true,
+     "word": "THE|ANSWER",
+     "at": 0.55
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "set": "dominoes",
+   "say": "they fall",
+   "_shot": "S2 a list: each falls toward the camera and shows the next; the last one stays",
+   "table": "wood",
+   "pieces": [
+    {
+     "word": "ONE",
+     "fall": "say:they fall+0.1"
+    },
+    {
+     "word": "TWO",
+     "fall": "say:one by one"
+    },
+    {
+     "word": "ANSWER",
+     "color": "#141414",
+     "light_at": "say:left"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "set": "letters",
+   "say": "key word",
+   "_shot": "S3 the name in lit letters",
+   "table": "gloss",
+   "words": [
+    {
+     "word": "NAME",
+     "gold": true,
+     "font": "playfair-display-black.ttf",
+     "color": "#FFB347",
+     "at": "say:key word",
+     "size": 0.4
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "set": "sheet",
+   "say": "the proof",
+   "_shot": "S4 the claims typed as they are read, then a stamp",
+   "table": "wood",
+   "lines": [
+    {
+     "words": "THE REPORT",
+     "y": 1.0,
+     "size": 0.16,
+     "x": -0.7
+    },
+    {
+     "words": "first claim",
+     "y": 0.6,
+     "size": 0.13,
+     "x": -0.7,
+     "at": "say:first claim"
+    }
+   ],
+   "stamps": [
+    {
+     "word": "APPROVED",
+     "y": -0.2,
+     "size": 0.5,
+     "rot": 5,
+     "at": "say:approved"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "set": "cards",
+   "say": "the last line",
+   "_shot": "S5 the first table again; the bad cards swept away, the last one turned over",
+   "table": "felt",
+   "cards": [
+    {
+     "word": "ONE",
+     "icon": "scratches",
+     "up": true,
+     "sweep": "say:the last line"
+    },
+    {
+     "word": "TWO",
+     "icon": "crack",
+     "up": true,
+     "sweep": "say:the last line+0.05"
+    },
+    {
+     "gold": true,
+     "word": "THE|ANSWER",
+     "flip": "say:last word",
+     "rise": 0.75
+    }
+   ],
+   "glints": [
+    {
+     "at": "say:last word+0.8",
+     "power": 90
+    }
+   ]
+  }
+ ],
+ "text": []
+}

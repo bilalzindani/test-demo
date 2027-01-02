@@ -88,6 +88,10 @@ HINTS = {
                   "folders": ["electronic", "misc"], "words": "dreamy drill beat, soft and atmospheric, under a voice"},
     "collage":   {"feel": ["Driving", "Mysterious", "Dark", "Intense", "Suspenseful"], "genre": ["Urban", "Electronica", "Unclassifiable", "Soundtrack"],
                   "folders": ["scoring", "electronic"], "words": "tense drill beat, dark and mysterious, under a story"},
+    "tabletop":  {"feel": ["Dark", "Mysterious", "Somber", "Suspenseful"], "genre": ["Unclassifiable", "Electronica", "Soundtrack", "Modern"],
+                  "folders": ["scoring", "electronic", "misc"], "words": "dark slow lofi beat with a deep bass, sad and tense, under a story"},
+    "manifesto": {"feel": ["Driving", "Dark", "Intense", "Mysterious"], "genre": ["Urban", "Electronica", "Unclassifiable", "Soundtrack"],
+                  "folders": ["electronic", "scoring"], "words": "dark energetic lofi drill beat, under a speech"},
 }
 
 # the genres each style's music is, in listen.py's CLAP vocabulary, weighted: what the library reels run on (listen.py
@@ -103,6 +107,8 @@ GENRES = {
     "cinematic": {"cinematic": 0.35, "ambient": 0.25, "piano": 0.2, "trailer": 0.2},
     "room":      {"drill": 0.5, "phonk": 0.3, "slowed reverb": 0.1, "rnb": 0.1},  # eightsenses: drill/phonk, mood dreamy
     "collage":   {"drill": 0.55, "trap": 0.15, "lofi": 0.15, "trailer": 0.15},  # earn.edits: drill .25-.91, mood tense
+    "tabletop":  {"lofi": 0.6, "rnb": 0.1, "cinematic": 0.15, "trailer": 0.15},  # DhkwEIAPfDj: lofi .78, rnb .19, dark and sad
+    "manifesto": {"lofi": 0.5, "drill": 0.35, "hip hop": 0.15},  # DhqMBV-yqkB: lofi .58, drill .26, energetic and dark
 }
 
 

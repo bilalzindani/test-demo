@@ -38,11 +38,11 @@ the chain.
 | 6. checking | `studio.py measure / listen / sheets` | `measure.md`, `listen/soundmap.png`, sheets |
 | 7. posting | `post.md`; `studio.py post` | cover, caption, hook variants to re-post |
 
-No voice actor yet? A scratch voice times the edit before the real one is recorded. Use any offline TTS, e.g. Piper:
-`pip install piper-tts`, `python3 -m piper.download_voices en_US-ryan-high`, then
-`python3 -m piper -m en_US-ryan-high.onnx -i vo.txt -f footage/voice.wav --length-scale 0.88`.
-Check the voice's licence before posting; that one is non-commercial. piper-tts itself is GPL-3.0 now: run it,
-do not copy its code into this repo (`../REPOS.md` lists what the kit can fetch, with licences).
+No voice actor yet? A scratch voice times the edit before the real one is recorded:
+`python3 tools/say.py projects/<slug>/vo.txt projects/<slug>/footage/voice.wav` (one line = one breath, `|420` = 420 ms of silence
+after it). It runs Kokoro-82M (Apache-2.0: its speech may be used commercially) offline; what to download once is at the top of the file. It is
+still a computer's voice: say so, and replace it when a person can read the lines. The older demos used Piper's en_US-ryan-high, which is
+non-commercial. piper-tts itself is GPL-3.0: run it, do not copy its code into this repo (`../REPOS.md`).
 
 ## Styles
 
@@ -60,6 +60,8 @@ under `style_overrides`):
 | **room** | @eightsenses.media | voice | one take, or a cut only where the talk moves on | a slow push; the speaker flashes white on frames 1–2 and as the first big word lands | the room black and white, the person in colour (`mono_bg`) | one huge blue key word per phrase behind the head, the other words swapping in front; a ring, cards and photos (see The room style) | a dreamy drill or phonk track 16 dB under; a sound on every move: whoosh + soft thump as a word lands, a swish as a line smears out, a tick per swap word, a pop per card, typing, a bell when a bar fills, a glitch on the white flash | 9:16 |
 | **daylife** | @callumajreid | music | 2 / 1 / 1 beat, a burst of 3-frame shots | hard cuts; white pops on the beat, the next shot's person as a white silhouette, a colour flip (see Picture devices) | `vivid` | a heavy red place name behind the foreground with a small script line; lyric words, small bold and huge script | a bouncy hip hop track; whoosh + punch on the title, pops, a bloop, a click per burst frame, impact on the drop | 4:3 |
 | **collage** | @earn.edits | voice | one scene per sentence (`"kind": "scene"`, see The collage style) | the camera swings in tilted and settles, never stops, swings out; a page slides up, a circle opens, a page peels off; negative frames and a grey world with one red thing on the big lines | paper, cloth, wood, blueprint or map behind everything, drawn on twos, light grain | heavy slab lines, typewriter, one word a page, italic words in depth; 2-word captions on a small dark plate, hidden where the scene already shows the words | a tense drill, trap or lofi beat 14 dB under; paper, tape, marker, scissors, typewriter, shutter | 9:16 |
+| **tabletop** | @msmedia.production.team | voice | one set per thought (`"kind": "table"`, see The tabletop style), with cuts and whips inside it | things move on the word that names them: dealt, turned, falling, lit, typed, stamped; the last thing is the first one again | one warm lamp, a macro lens, dust, glow, light grain, dark edges | the key words stand on the table; the rest is one small line that builds itself out of white blocks, without the words already in the picture; red for the bad words | a slow dark lofi bed 12 dB under, silent before the turn; each thing's own sound (card, domino, chip, key, stamp) | 16:9, 9:16 |
+| **manifesto** | @versionzeromedia's film for founders | voice | on every phrase | hard cuts, 2 frames in negative on a turn, black before the answer | `cream-film` with glow and red and cyan fringes: one print for footage from everywhere | one word at a time from left to right, as big as it matters, the feeling words in a serif; one red title over the whole frame (`tower`) | a dark driving track 11 dB under that stops dead (`hush`); almost no effects | 16:9 |
 
 The numbers each style is held to (the library's medians and middle halves) are in
 `../edit-inspiration/catalog.json` → `benchmarks.by_style`. `studio.py refs <style>` prints them.
@@ -267,6 +269,57 @@ so no stage is ever seen empty.
   real paper's name, and never a quote nobody said.
 - **Backdrops and props** are photographed CC0 textures (`assets/collage/CREDITS.md`).
 
+## The tabletop style
+
+From @msmedia.production.team's story of the traitorous eight, read at every frame (breakdowns/DhkwEIAPfDj.md). Nearly every line of
+the script becomes a real-looking thing on a table under one lamp, and the thing moves on the word that names it. It needs no footage.
+The sets are built and rendered by `tools/tabletop.py` in Blender (as a Python module, no GPU); a set is a normal shot in edit.json:
+
+```json
+{"kind": "table", "set": "dominoes", "say": "Watch them fall", "table": "wood",
+ "pieces": [{"word": "SCRATCHES", "fall": "say:Watch them fall+0.12"},
+            {"word": "FINGER|PRINTS", "fall": "say:One by one"},
+            {"foil": "film.png", "aspect": 0.4615, "scale": 1.28, "light_at": "say:left standing"}]}
+```
+
+**Choosing the set.** Ask of each line: what would this be if it were lying on a table?
+
+| the line has | set | fields |
+|---|---|---|
+| a choice, luck, a cast of people, a secret | `cards` | `cards`: `word` + `icon` (scratches, fingerprint, bubbles, crack, touch, a suit; `"no:scratches"` strikes it out), `gold: true` (gold on black, `"A\|B"` = two lines), `image` or `foil` (your own white-on-black art in gold); `at` (dealt), `from` left / right, `flip`, `sweep`, `up` (face up from the start), `rise`, `light` (a colour that comes with it), `spot` `[x, y, degrees]`. `emblem`: a mark for the backs. `glints` `[{"at": …, "power": 80}]`: light running over the gold |
+| a list, things that beat each other, the last one left | `dominoes` | `pieces`: `word`, `color`, `fall` (when it starts), `dur`; the last one stays and gets a light at `light_at` |
+| a name, a place, a verdict | `letters` | `words`: `word`, `at`, `off`, `until`, `gold`, `color`, `turn` + `turn_color` (the word burns to another colour), `size`, `font`; `row` `{"n": 8, "shades": true, "hop": …}` (chess pawns in front), `hero` (a thing standing behind) |
+| a claim, a report, proof, approval | `sheet` | `lines`: `words`, `y`, `size`, typed from `at`; `stamps`: `word`, `at`, `rot`, `gold`; `drops`: a drop of ink or blood |
+| who knows whom, a plan, one thing leading to many | `board` | `center`, `photos` (`image`, `name`, `at`, `string`), `notes` (that many numbered slips) |
+| a year, a figure | `counter` | `from`, `to`, `at`, `roll`, `digits` |
+| money, steps, a stack | `chips` | `chips`: `word`, `color`, `at` |
+
+- **Tables**: `felt`, `red-felt`, `navy`, `gloss`, `wood`, `cork`.
+- **Camera**: every set has one of its own. `camera` replaces it with keys: `{"at": "say:…", "from": [x, y, z], "to": [x, y, z], "focus": [x, y, z],
+  "lens": 50, "f": 0.3, "roll": -4, "cut": true, "ease": "out"}`. One unit is 10 cm. Two keys 0.3 s apart are a whip; `cut` jumps.
+- **Times** are `"say:<phrase>"` with an offset, `"b2"`, `"end-0.5"` or seconds from the shot's start. A card turned on a word starts 0.3 s before it.
+- **Sounds** come with the moves (the style's `sfx` map; of a few recordings another one each time). `"sfx": false` on the shot mutes them.
+- **Captions** leave out the words that stand on the table (add more with `"shown": "…"`). `caption_y`, `caption_color`, `"captions": false`.
+- **Look before you render.** `python3 tools/tabletop.py <slug> --draft --stills "0:0.5,1:2.2"` shows single moments in seconds;
+  `studio.py draft` renders the film small at half the frames (3 minutes for 25 s). The full film is 720 lines wide, about 4.5 s a frame on 4 cores:
+  45 minutes for 26 s. Frames are kept in `build/table/`; only a set that changed is rendered again.
+- **Setup, once**: a Python 3.13 environment with Blender in it: `python3.13 -m venv ~/b3d/venv && ~/b3d/venv/bin/pip install bpy pillow numpy
+  opencv-python-headless` (or point `STUDIO_BPY` at another one).
+
+## The manifesto style
+
+From @versionzeromedia's new-year film for founders (breakdowns/DhqMBV-yqkB.md): one argument over pictures that have nothing to do with each
+other, held together by one print and one way of showing words.
+
+- **The print**: the `cream-film` grade, and `finish` `{"glow": 0.55, "fringe": 0.0035}`: light bleeds out of the bright parts, edges split into red
+  and cyan. `finish` works in any style; `"dust"` adds specks in the air.
+- **The words**: `captions` `{"kind": "spread"}`. One word at a time, there on the voice and gone with its picture, walking from left to right over the
+  line. Short words are small, the words in `accent_words` are large and in a serif.
+- **Titles**: `"kind": "tower"` (one or two words as tall as the frame, a letter at a time), `"kind": "invert"` (a thin wide line that turns
+  negative over whatever is behind it).
+- **The turn**: `fx` `{"kind": "neg", "at": "say:…"}` (two frames in negative), a `black` shot for the question, and
+  `"music": {"hush": [["say:left+0.25", "say:Your eye"]]}`: no music from the question to the answer. `hush` works in every style.
+
 ## How the edit is made
 
 - **plan** (`tools/plan.py`): edit.json + the footage log + the music grid (+ the voice's word timings) →
@@ -423,6 +476,7 @@ and `python3 studio.py render <slug>`.
 | `steel-daylife` | daylife, 4:3, 12.0 s, "A day in AMSTERDAM", on *Vicious* (Kevin MacLeod, CC BY), a swung rap beat counted at 161 BPM: the title on the sky behind the church tower, the tower and the windows popping white, the three walkers as white silhouettes before the cut to them, a burst of 3-frame shots into the drop on beat 24, a lyric line, a red-pink-blue flip | −14.3 LUFS; against callum's two reels: average shot 0.57 s (0.66), median shot 0.37 s (0.4), cuts on a hit 44% (35%), the same contrast and warmth; saturation 0.51 (0.44); listen hears trap, energetic |
 | `steel-talk` | room, 9:16, 18.1 s, on *Twisting* (Kevin MacLeod, CC BY) from 64.5 s, picked by the planner for the room fingerprint, 16 dB under: the film's own dialogue (25.1–42.3 s) cut as six shots in sync with it; room lines behind Thom's and Celia's heads, swap words, a ring, two photo cards from the film, a search bar, a shake, the grey room, two white flashes on the open | −14.0 LUFS, LRA 3.5 LU, 1.1 sound hits a second (the channel: −14, 1.1), the voice 16.0 dB over the music; no room benchmark to hold the picture to (the channel's frames are packages) |
 | `steel-collage` | collage, 9:16, 23.4 s: the voice and facts of `steel-story` told on eleven stages (a calendar, a map with a pin, an old TV, three taped photos, a blueprint, word pages, routes round the world, a grid of copies, a newspaper, a typed line, the TV again), captions from the script, a library track picked for the style | −14.0 LUFS, the voice 13.8 dB over the music, no buried effect; planned from the same `say` phrases, it uses five shots of the film where `steel-story` uses eighteen |
+| `steel-manifesto` | manifesto, 16:9, 13.8 s: thirteen pictures of the film printed on one cream stock, one word at a time (*left?*, *eye*, *taste*, *story* in a serif), no music from "left" to "your eye", two frames in negative on a turn, MAKE IT over the whole frame | −14.2 LUFS, the voice 12.0 dB over the music, 169 wpm (the reel: 191), a cut every 0.71 s (median shot; the reel 0.4); one reel teaches the style, so there is no range to hold it to yet |
 
 The stories' voice is a scratch voice (Piper, above) and is not committed; regenerate it from `projects/steel-story/vo.txt`
 (`steel-collage/footage/voice.wav` is the same file).
@@ -435,6 +489,7 @@ brief and post plan are committed.
 | project | what it is | result |
 |---|---|---|
 | `signature-launch-3d` | **the launch reel for Signature Combo**, 9:16, 20.2 s, built in 3D (Blender as a Python module, no GPU): a phone smashes on the lens, the glass hangs, time runs back and the pieces join as the Signature panel; it lands on the drop and cracks the floor in gold, opens into layers, falls as dominoes in an S, flies a tunnel of boxes into a wall of 135 screens playing the real factory, and ends on the logo in solid gold inside a halo of screens. On *Hitman* (Kevin MacLeod, CC BY), with 38 recordings of real things (bamboo stick, arrow, window pane, bass drum, metal door, coins) | scripts, brief, post plan and sound list in the project folder |
+| `signature-tabletop` | **Signature Combo dealt like a hand of cards**, 9:16, 25.9 s, tabletop: a bad hand (SCRATCHES, FINGERPRINTS, BUBBLES) turned over on the words, the same three falling as dominoes until the film is the one left standing, the name in gold letters after a second without music, a good hand with the film's four promises, three gold stamps, and the card nobody turned over in the first shot. Six 3D sets, no footage | rendering; numbers follow |
 | `signature-launch` | the first launch reel, turned down by the client and replaced by the one above; kept for its edit. Signature Combo (mobile LCD & touch panels), 9:16, 18.3 s, from three phone clips of the factory and the boxes; kinetic re-coloured gold on black (`gold-noir`, gold accent): the packaging's own words slammed on the beat, a burst of nine 3-frame shots, a black beat, the drop (flash, shake, ramp) on the screen in the Signature film, whips, glitches and zooms after it, an end card in the logo's serif and script, on *Lewis and Dekalb* (Kevin MacLeod, CC BY) from 96.3 s, picked by the planner | −14.2 LUFS, LRA 5.4 LU, a cut every 0.54 s; more whips (5.5 per 10 s) and flashes (2.2) than the library's kinetic reels, on purpose; contrast 0.85, just under their 0.86–0.95, from the bright cream boxes |
 
 ## Files
@@ -447,8 +502,9 @@ tools/footage.py          log the clips                        tools/grade.py   
 tools/music.py            a song's grid                        tools/text.py     the words on screen
 tools/find_music.py       pick, find and keep a track          tools/measure.py  against the library
 tools/dsp.py              the mix's tools (limiter, loudness)  tools/room.py     the room style's words, ring and cards
-tools/collage.py          the collage style's scenes
-tools/styles.json         the nine styles                      tools/post.py     covers
+tools/collage.py          the collage style's scenes           tools/tabletop.py the tabletop style's sets (runs Blender)
+tools/tabletop_scenes.py  the sets themselves, in Blender      tools/say.py      a scratch voice from vo.txt
+tools/styles.json         the eleven styles                      tools/post.py     covers
 tools/find_sfx.py         find, rank and keep a CC0 sound      tools/masks.py    what is in a frame (sky, people, windows)
 assets/fonts, assets/sfx  OFL fonts; CC0 sound effects (CREDITS.md; added.json: sounds kept with find_sfx)
 assets/collage            the collage style's paper, cloth, wood, TV and country borders (CREDITS.md)

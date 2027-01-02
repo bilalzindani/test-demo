@@ -9,12 +9,13 @@ and measured. The numbers say how fast and how loud. The notes say what the edit
 | [@lohitvisuals](https://www.instagram.com/lohitvisuals) | kinetic type, B&W with one red, sound design, cinematic mood pieces | 29 |
 | [@_campstudios](https://www.instagram.com/_campstudios) | visual essays, 4:3, a new picture on every phrase; the most played reel here (10M) | 24 |
 | [@daizyywho](https://www.instagram.com/daizyywho) | joyful, colourful lifestyle and brand edits: stickers, sparkles, the beat | 40 |
-| [@versionzeromedia](https://www.instagram.com/versionzeromedia) | the best story scripts: business stories over archive, italic serif, red key word | 40 |
+| [@versionzeromedia](https://www.instagram.com/versionzeromedia) | the best story scripts: business stories over archive, italic serif, red key word; and their new-year film for founders, one word at a time over pictures from everywhere | 41 |
 | [@founded](https://www.instagram.com/founded) | founder money stories: moody B-roll, archive on black, red chapter cards | 40 |
 | [@callumajreid](https://www.instagram.com/callumajreid) | two reels: day-in-a-city montages that pop objects white on the beat and put the title behind the foreground; a lyric edit in big script words | 2 |
 | [@eightsenses.media](https://www.instagram.com/eightsenses.media) | the best teacher of single-take talking heads: huge words behind the speaker's head in a black-and-white room, the in-between words swapping in front, cards and photos around them, a sound on every move. Every reel is packaged as a before/after showcase opened on a hater's comment. Read at every frame | 40 |
 | [@firsthourmedia](https://www.instagram.com/reel/DhnwY8cTmQj/) | one reel: an agency's launch film made of tinted archive footage. One circle carried through a dozen pictures, cuts that fly through a window or a letter, a second of black after the question. Read at every frame | 1 |
 | [@earn.edits](https://www.instagram.com/earn.edits) | true stories in 40 s with almost no footage: every sentence is a stage of paper, cloth, wood or map under a camera that swings; also 26 promos for their After Effects scenes. The best openings and turns read at every frame | 40 |
+| [@msmedia.production.team](https://www.instagram.com/reel/DhkwEIAPfDj/) | one reel: the traitorous eight told with real-looking 3D things on a table. Cards, dominoes, lit letters, a typed report, a pin board; the word is always an object. Read at every frame where it counts | 1 |
 | [@artem.novitckii](https://www.instagram.com/reel/Dg5miA1BVhn/) | one reel, sent for the sound tools it shows (Openverse, Earshot, Real SFX); relevance 2, outside the benchmarks | 1 |
 
 Start with:

@@ -10,147 +10,148 @@
   "firsthourmedia",
   "founded",
   "lohitvisuals",
+  "msmedia.production.team",
   "versionzeromedia"
  ],
- "count": 257,
+ "count": 259,
  "benchmarks": {
   "all": {
-   "n": 123,
+   "n": 125,
    "duration_s": {
-    "median": 52.73,
-    "p25": 29.23,
-    "p75": 74.56,
-    "n": 123
+    "median": 54.22,
+    "p25": 29.88,
+    "p75": 74.595,
+    "n": 125
    },
    "avg_shot_s": {
     "median": 1.06,
-    "p25": 0.86,
-    "p75": 2.82,
-    "n": 123
+    "p25": 0.855,
+    "p75": 2.79,
+    "n": 125
    },
    "median_shot_s": {
     "median": 0.83,
     "p25": 0.67,
     "p75": 2.12,
-    "n": 123
+    "n": 125
    },
    "shot_p10_s": {
     "median": 0.33,
     "p25": 0.17,
-    "p75": 0.74,
-    "n": 123
+    "p75": 0.73,
+    "n": 125
    },
    "shot_p90_s": {
     "median": 1.97,
-    "p25": 1.5,
+    "p25": 1.52,
     "p75": 4.86,
-    "n": 123
+    "n": 125
    },
    "rapid_share": {
     "median": 0.2,
-    "p25": 0.071,
-    "p75": 0.316,
-    "n": 123
+    "p25": 0.069,
+    "p75": 0.318,
+    "n": 125
    },
    "first_half_shot_s": {
     "median": 0.83,
     "p25": 0.67,
-    "p75": 2.57,
-    "n": 123
+    "p75": 2.455,
+    "n": 125
    },
    "second_half_shot_s": {
     "median": 0.9,
     "p25": 0.73,
-    "p75": 1.92,
-    "n": 115
+    "p75": 1.9,
+    "n": 117
    },
    "whips_per_10s": {
     "median": 3.11,
-    "p25": 2.17,
-    "p75": 4.59,
-    "n": 123
+    "p25": 2.155,
+    "p75": 4.605,
+    "n": 125
    },
    "flashes_per_10s": {
     "median": 0.12,
     "p25": 0.0,
-    "p75": 0.47,
-    "n": 123
+    "p75": 0.475,
+    "n": 125
    },
    "letterbox_share": {
     "median": 0.0,
     "p25": 0.0,
-    "p75": 0.023,
-    "n": 123
+    "p75": 0.022,
+    "n": 125
    },
    "saturation": {
-    "median": 0.345,
-    "p25": 0.285,
-    "p75": 0.413,
-    "n": 123
+    "median": 0.348,
+    "p25": 0.286,
+    "p75": 0.42,
+    "n": 125
    },
    "contrast": {
-    "median": 0.848,
-    "p25": 0.779,
-    "p75": 0.917,
-    "n": 123
+    "median": 0.847,
+    "p25": 0.777,
+    "p75": 0.916,
+    "n": 125
    },
    "warmth": {
     "median": 0.059,
-    "p25": 0.023,
-    "p75": 0.11,
-    "n": 123
+    "p25": 0.024,
+    "p75": 0.108,
+    "n": 125
    },
    "tempo_bpm": {
     "median": 123.0,
     "p25": 107.7,
     "p75": 136.0,
-    "n": 123
+    "n": 125
    },
    "hits_per_s": {
     "median": 1.14,
     "p25": 1.04,
     "p75": 1.25,
-    "n": 123
+    "n": 125
    },
    "changes_on_hit": {
     "median": 0.262,
-    "p25": 0.207,
-    "p75": 0.311,
-    "n": 120
+    "p25": 0.212,
+    "p75": 0.308,
+    "n": 122
    },
    "chance_on_hit": {
     "median": 0.229,
     "p25": 0.208,
     "p75": 0.251,
-    "n": 123
+    "n": 125
    },
    "lufs": {
     "median": -14.1,
     "p25": -14.3,
     "p75": -14.1,
-    "n": 123
+    "n": 125
    },
    "lra": {
     "median": 2.8,
-    "p25": 1.9,
+    "p25": 1.85,
     "p75": 4.3,
-    "n": 123
+    "n": 125
    },
    "vo_wpm": {
     "median": 176.4,
-    "p25": 154.975,
-    "p75": 186.9,
-    "n": 106
+    "p25": 155.375,
+    "p75": 187.3,
+    "n": 108
    },
    "speech_share": {
     "median": 0.955,
-    "p25": 0.716,
+    "p25": 0.731,
     "p75": 0.993,
-    "n": 123
+    "n": 125
    },
-   "crushed_blacks_share": 0.54,
+   "crushed_blacks_share": 0.55,
    "teal_orange_share": 0.06,
-   "cut_on_drop_share": 0.31
+   "cut_on_drop_share": 0.3
   },
   "by_creator": {
    "_campstudios": {
@@ -984,143 +985,281 @@
     "teal_orange_share": 0.12,
     "cut_on_drop_share": 0.35
    },
-   "versionzeromedia": {
-    "n": 27,
+   "msmedia.production.team": {
+    "n": 1,
     "duration_s": {
-     "median": 67.45,
-     "p25": 52.73,
-     "p75": 86.14,
-     "n": 27
+     "median": 84.0,
+     "p25": null,
+     "p75": null,
+     "n": 1
     },
     "avg_shot_s": {
-     "median": 0.9,
-     "p25": 0.81,
-     "p75": 1.06,
-     "n": 27
+     "median": 1.38,
+     "p25": null,
+     "p75": null,
+     "n": 1
     },
     "median_shot_s": {
-     "median": 0.68,
-     "p25": 0.6,
+     "median": 0.96,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "shot_p10_s": {
+     "median": 0.58,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "shot_p90_s": {
+     "median": 2.75,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "rapid_share": {
+     "median": 0.066,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "first_half_shot_s": {
+     "median": 1.08,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "second_half_shot_s": {
+     "median": 0.92,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "whips_per_10s": {
+     "median": 2.14,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "flashes_per_10s": {
+     "median": 2.02,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "letterbox_share": {
+     "median": 0.001,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "saturation": {
+     "median": 0.41,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "contrast": {
+     "median": 0.685,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "warmth": {
+     "median": 0.096,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "tempo_bpm": {
+     "median": 136.0,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "hits_per_s": {
+     "median": 1.1,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "changes_on_hit": {
+     "median": 0.271,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "chance_on_hit": {
+     "median": 0.219,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "lufs": {
+     "median": -14.1,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "lra": {
+     "median": 1.8,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "vo_wpm": {
+     "median": 166.0,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "speech_share": {
+     "median": 0.99,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "crushed_blacks_share": 1.0,
+    "teal_orange_share": 0.0,
+    "cut_on_drop_share": 0.0
+   },
+   "versionzeromedia": {
+    "n": 28,
+    "duration_s": {
+     "median": 67.65,
+     "p25": 53.275,
+     "p75": 88.405,
+     "n": 28
+    },
+    "avg_shot_s": {
+     "median": 0.895,
+     "p25": 0.81,
+     "p75": 1.052,
+     "n": 28
+    },
+    "median_shot_s": {
+     "median": 0.675,
+     "p25": 0.585,
      "p75": 0.8,
-     "n": 27
+     "n": 28
     },
     "shot_p10_s": {
      "median": 0.24,
      "p25": 0.17,
-     "p75": 0.43,
-     "n": 27
+     "p75": 0.425,
+     "n": 28
     },
     "shot_p90_s": {
-     "median": 1.73,
-     "p25": 1.5,
-     "p75": 1.96,
-     "n": 27
+     "median": 1.7,
+     "p25": 1.518,
+     "p75": 1.945,
+     "n": 28
     },
     "rapid_share": {
-     "median": 0.275,
-     "p25": 0.194,
-     "p75": 0.357,
-     "n": 27
+     "median": 0.277,
+     "p25": 0.198,
+     "p75": 0.372,
+     "n": 28
     },
     "first_half_shot_s": {
-     "median": 0.67,
+     "median": 0.65,
      "p25": 0.57,
      "p75": 0.8,
-     "n": 27
+     "n": 28
     },
     "second_half_shot_s": {
      "median": 0.73,
-     "p25": 0.58,
+     "p25": 0.573,
      "p75": 0.8,
-     "n": 27
+     "n": 28
     },
     "whips_per_10s": {
-     "median": 2.82,
-     "p25": 2.24,
-     "p75": 3.27,
-     "n": 27
+     "median": 2.895,
+     "p25": 2.265,
+     "p75": 3.562,
+     "n": 28
     },
     "flashes_per_10s": {
-     "median": 0.51,
-     "p25": 0.4,
-     "p75": 0.72,
-     "n": 27
+     "median": 0.555,
+     "p25": 0.403,
+     "p75": 0.735,
+     "n": 28
     },
     "letterbox_share": {
      "median": 0.0,
      "p25": 0.0,
-     "p75": 0.016,
-     "n": 27
+     "p75": 0.018,
+     "n": 28
     },
     "saturation": {
-     "median": 0.376,
-     "p25": 0.329,
-     "p75": 0.395,
-     "n": 27
+     "median": 0.377,
+     "p25": 0.33,
+     "p75": 0.397,
+     "n": 28
     },
     "contrast": {
-     "median": 0.845,
-     "p25": 0.78,
+     "median": 0.841,
+     "p25": 0.778,
      "p75": 0.901,
-     "n": 27
+     "n": 28
     },
     "warmth": {
-     "median": 0.066,
-     "p25": 0.049,
+     "median": 0.065,
+     "p25": 0.048,
      "p75": 0.09,
-     "n": 27
+     "n": 28
     },
     "tempo_bpm": {
-     "median": 112.3,
-     "p25": 99.4,
+     "median": 110.0,
+     "p25": 100.4,
      "p75": 129.2,
-     "n": 27
+     "n": 28
     },
     "hits_per_s": {
-     "median": 1.1,
+     "median": 1.105,
      "p25": 1.05,
-     "p75": 1.18,
-     "n": 27
+     "p75": 1.188,
+     "n": 28
     },
     "changes_on_hit": {
-     "median": 0.257,
+     "median": 0.256,
      "p25": 0.241,
      "p75": 0.28,
-     "n": 27
+     "n": 28
     },
     "chance_on_hit": {
-     "median": 0.221,
+     "median": 0.222,
      "p25": 0.209,
-     "p75": 0.236,
-     "n": 27
+     "p75": 0.237,
+     "n": 28
     },
     "lufs": {
      "median": -14.2,
      "p25": -14.2,
      "p75": -14.1,
-     "n": 27
+     "n": 28
     },
     "lra": {
-     "median": 3.0,
+     "median": 3.05,
      "p25": 2.5,
-     "p75": 3.4,
-     "n": 27
+     "p75": 3.55,
+     "n": 28
     },
     "vo_wpm": {
-     "median": 178.7,
-     "p25": 170.2,
-     "p75": 185.0,
-     "n": 27
+     "median": 179.25,
+     "p25": 170.675,
+     "p75": 186.2,
+     "n": 28
     },
     "speech_share": {
      "median": 0.944,
-     "p25": 0.92,
+     "p25": 0.921,
      "p75": 0.955,
-     "n": 27
+     "n": 28
     },
-    "crushed_blacks_share": 0.85,
+    "crushed_blacks_share": 0.86,
     "teal_orange_share": 0.04,
-    "cut_on_drop_share": 0.3
+    "cut_on_drop_share": 0.29
    }
   },
   "by_style": {
@@ -2224,10 +2363,345 @@
     "crushed_blacks_share": 0.06,
     "teal_orange_share": 0.18,
     "cut_on_drop_share": 0.29
+   },
+   "tabletop": {
+    "n": 1,
+    "duration_s": {
+     "median": 84.0,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "avg_shot_s": {
+     "median": 1.38,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "median_shot_s": {
+     "median": 0.96,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "shot_p10_s": {
+     "median": 0.58,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "shot_p90_s": {
+     "median": 2.75,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "rapid_share": {
+     "median": 0.066,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "first_half_shot_s": {
+     "median": 1.08,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "second_half_shot_s": {
+     "median": 0.92,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "whips_per_10s": {
+     "median": 2.14,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "flashes_per_10s": {
+     "median": 2.02,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "letterbox_share": {
+     "median": 0.001,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "saturation": {
+     "median": 0.41,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "contrast": {
+     "median": 0.685,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "warmth": {
+     "median": 0.096,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "tempo_bpm": {
+     "median": 136.0,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "hits_per_s": {
+     "median": 1.1,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "changes_on_hit": {
+     "median": 0.271,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "chance_on_hit": {
+     "median": 0.219,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "lufs": {
+     "median": -14.1,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "lra": {
+     "median": 1.8,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "vo_wpm": {
+     "median": 166.0,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "speech_share": {
+     "median": 0.99,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "crushed_blacks_share": 1.0,
+    "teal_orange_share": 0.0,
+    "cut_on_drop_share": 0.0
+   },
+   "manifesto": {
+    "n": 1,
+    "duration_s": {
+     "median": 89.16,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "avg_shot_s": {
+     "median": 0.74,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "median_shot_s": {
+     "median": 0.4,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "shot_p10_s": {
+     "median": 0.17,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "shot_p90_s": {
+     "median": 1.57,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "rapid_share": {
+     "median": 0.587,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "first_half_shot_s": {
+     "median": 0.33,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "second_half_shot_s": {
+     "median": 0.52,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "whips_per_10s": {
+     "median": 4.93,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "flashes_per_10s": {
+     "median": 1.46,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "letterbox_share": {
+     "median": 0.019,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "saturation": {
+     "median": 0.559,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "contrast": {
+     "median": 0.776,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "warmth": {
+     "median": 0.048,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "tempo_bpm": {
+     "median": 107.7,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "hits_per_s": {
+     "median": 1.2,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "changes_on_hit": {
+     "median": 0.244,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "chance_on_hit": {
+     "median": 0.24,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "lufs": {
+     "median": -14.1,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "lra": {
+     "median": 4.6,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "vo_wpm": {
+     "median": 190.5,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "speech_share": {
+     "median": 0.954,
+     "p25": null,
+     "p75": null,
+     "n": 1
+    },
+    "crushed_blacks_share": 1.0,
+    "teal_orange_share": 0.0,
+    "cut_on_drop_share": 0.0
    }
   }
  },
  "ours": {
+  "studio_signature-collage": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 30.0,
+   "duration_s": 28.79,
+   "hard_cuts": 25,
+   "avg_shot_s": 1.11,
+   "median_shot_s": 0.33,
+   "shot_p10_s": 0.13,
+   "shot_p90_s": 3.1,
+   "rapid_share": 0.615,
+   "first_half_shot_s": 0.3,
+   "second_half_shot_s": 0.97,
+   "visual_changes_per_10s": 12.16,
+   "avg_change_s": 0.8,
+   "motion_mean": 6.352,
+   "hold_share": 0.0,
+   "dark_share": 0.163,
+   "light_share": 0.09,
+   "flashes_per_10s": 1.39,
+   "dips_to_black": 0,
+   "whips_per_10s": 5.21,
+   "ramps": 5,
+   "letterbox_share": 0.0,
+   "saturation": 0.519,
+   "contrast": 0.807,
+   "warmth": 0.127,
+   "teal_orange": false,
+   "crushed_blacks": false,
+   "palette_dominant": [
+    "#BA8C46",
+    "#073A40",
+    "#AFBAA6",
+    "#09121C",
+    "#E7D399"
+   ],
+   "palette_accents": [
+    "#1F3E53",
+    "#918545",
+    "#E5B929",
+    "#9E372C"
+   ],
+   "tempo_bpm": 99.4,
+   "onsets_per_s": 5.52,
+   "hits_per_s": 1.39,
+   "changes_on_hit": 0.314,
+   "chance_on_hit": 0.278,
+   "drop_at": 7.45,
+   "cut_on_drop": true,
+   "audio_in_download": true,
+   "lufs": -14.1,
+   "true_peak_dbfs": -1.2,
+   "lra": 1.1,
+   "voiceover": false,
+   "speech_share": 0.0,
+   "vo_words": 0,
+   "vo_wpm": null,
+   "hook": null
+  },
   "studio_signature-launch": {
    "width": 1080,
    "height": 1920,
@@ -2404,6 +2878,65 @@
    "vo_words": 0,
    "vo_wpm": null,
    "hook": null
+  },
+  "studio_steel-manifesto": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 24.0,
+   "duration_s": 13.88,
+   "hard_cuts": 15,
+   "avg_shot_s": 0.87,
+   "median_shot_s": 0.71,
+   "shot_p10_s": 0.19,
+   "shot_p90_s": 1.4,
+   "rapid_share": 0.312,
+   "first_half_shot_s": 0.71,
+   "second_half_shot_s": 0.71,
+   "visual_changes_per_10s": 9.37,
+   "avg_change_s": 0.99,
+   "motion_mean": 7.929,
+   "hold_share": 0.087,
+   "dark_share": 0.115,
+   "light_share": 0.05,
+   "flashes_per_10s": 2.16,
+   "dips_to_black": 0,
+   "whips_per_10s": 1.44,
+   "ramps": 0,
+   "letterbox_share": 0.0,
+   "saturation": 0.387,
+   "contrast": 0.87,
+   "warmth": 0.097,
+   "teal_orange": false,
+   "crushed_blacks": true,
+   "palette_dominant": [
+    "#000000",
+    "#1D231B",
+    "#E3D5AE",
+    "#54674C",
+    "#947A5C"
+   ],
+   "palette_accents": [
+    "#5D492C",
+    "#7E7641",
+    "#AC3D30",
+    "#CFA262"
+   ],
+   "tempo_bpm": 107.7,
+   "onsets_per_s": 5.84,
+   "hits_per_s": 1.3,
+   "changes_on_hit": 0.154,
+   "chance_on_hit": 0.26,
+   "drop_at": 5.41,
+   "cut_on_drop": true,
+   "audio_in_download": true,
+   "lufs": -14.2,
+   "true_peak_dbfs": -1.5,
+   "lra": 8.7,
+   "voiceover": true,
+   "speech_share": 0.744,
+   "vo_words": 29,
+   "vo_wpm": 168.6,
+   "hook": "Everybody has the same camera now."
   },
   "studio_steel-story": {
    "width": 1080,
@@ -3299,6 +3832,143 @@
    "breakdown": null
   },
   {
+   "code": "DhkwEIAPfDj",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/DhkwEIAPfDj/",
+   "creator": "msmedia.production.team",
+   "owner": "msmedia.production.team",
+   "date": "2026-12-30",
+   "aspect": "16:9",
+   "plays": 453042,
+   "likes": 33293,
+   "comments": 36,
+   "music": "original audio",
+   "mentions": [],
+   "caption": "They got called traitors. Then they built Silicon Valley. In 1957, eight scientists walked out on their Nobel Prize-winning boss. More than 30 companies said no to backing them. One said yes. There was no real contract yet, so they signed…",
+   "metrics": {
+    "width": 1920,
+    "height": 1088,
+    "fps": 24.0,
+    "duration_s": 84.0,
+    "hard_cuts": 60,
+    "avg_shot_s": 1.38,
+    "median_shot_s": 0.96,
+    "shot_p10_s": 0.58,
+    "shot_p90_s": 2.75,
+    "rapid_share": 0.066,
+    "first_half_shot_s": 1.08,
+    "second_half_shot_s": 0.92,
+    "visual_changes_per_10s": 8.33,
+    "avg_change_s": 1.18,
+    "motion_mean": 6.629,
+    "hold_share": 0.014,
+    "dark_share": 0.29,
+    "light_share": 0.012,
+    "flashes_per_10s": 2.02,
+    "dips_to_black": 2,
+    "whips_per_10s": 2.14,
+    "ramps": 15,
+    "letterbox_share": 0.001,
+    "saturation": 0.41,
+    "contrast": 0.685,
+    "warmth": 0.096,
+    "teal_orange": false,
+    "crushed_blacks": true,
+    "palette_dominant": [
+     "#887C63",
+     "#201E16",
+     "#444B3B",
+     "#040201",
+     "#725A40"
+    ],
+    "palette_accents": [
+     "#7C5931",
+     "#62371A",
+     "#A76E44",
+     "#726A40"
+    ],
+    "tempo_bpm": 136.0,
+    "onsets_per_s": 5.7,
+    "hits_per_s": 1.1,
+    "changes_on_hit": 0.271,
+    "chance_on_hit": 0.219,
+    "drop_at": 55.66,
+    "cut_on_drop": false,
+    "audio_in_download": true,
+    "lufs": -14.1,
+    "true_peak_dbfs": -1.3,
+    "lra": 1.8,
+    "voiceover": true,
+    "speech_share": 0.99,
+    "vo_words": 230,
+    "vo_wpm": 166.0,
+    "hook": "You've heard of the PayPal Mafia, you've probably heard of the Palantir Mafia, but neither one comes close to this."
+   },
+   "sound": {
+    "genre": [
+     [
+      "lofi",
+      0.78
+     ],
+     [
+      "rnb",
+      0.19
+     ],
+     [
+      "edm",
+      0.01
+     ]
+    ],
+    "mood": [
+     [
+      "dark",
+      0.39
+     ],
+     [
+      "sad",
+      0.38
+     ],
+     [
+      "tense",
+      0.11
+     ]
+    ],
+    "key": "C minor",
+    "sfx_per_10s": 20.48,
+    "sfx_kinds": {
+     "record scratch": 88,
+     "bass note": 55,
+     "snare": 11,
+     "glitch": 7,
+     "kick drum": 6,
+     "sub drop": 3
+    }
+   },
+   "notes": {
+    "title": "The traitorous eight, told with cards and dominoes on a table",
+    "category": "mini-doc",
+    "relevance": 5,
+    "styles": [
+     "tabletop"
+    ],
+    "summary": "An 84 s history of the eight engineers who walked out on a bad boss and started Silicon Valley. Nearly every line is a 3D object that looks filmed with a macro lens - a dealt hand of cards, chess pawns in sunglasses, dominoes with company names, a magazine page under a red highlighter, a report typed as it is read, a pin board, a mechanical counter, warehouse lamps. Read frame by frame.",
+    "structure": "Two things you know (two hands of cards) → the one you don't (one card left face down) → who they were → the genius who hired them → how he lost them (report, sabotage, lie detector) → the plan on the pin board → the no's piling up → one yes → the walk-out in red → what it became (board, chip, forest, counter, lamps) → the same hand of cards, and this time the last card is turned over",
+    "look": "16:9. One warm lamp, very shallow focus, dust in the air, grain, dark edges; black and white archive tinted to match; red only for the betrayal",
+    "type": "The key word is a thing in the scene (on a card, a domino, lit letters, a stamp). Everything else is one small thin line at the bottom that builds itself out of white pixel blocks, without the words that already stand in the scene",
+    "transitions": "Cuts; 17 short flashes of light; 2 single frames in negative; whip pans on the table; no wipes or templates",
+    "sound": "VO (166 wpm) over a slow dark bed; 102 small dry hits that belong to the objects (cards, dominoes, keys, stamps); one music stop, 0.33 s before the red scene",
+    "steal": [
+     "Turn each line into an object on a table and move it on the word that names it",
+     "Let dominoes fall toward the camera, each one showing the name behind it, and leave the answer standing",
+     "Keep one card face down in the first seconds and turn it over in the last ones",
+     "Leave the words that stand in the scene out of the captions",
+     "One light, one lens and one table make thirty different objects look like one film",
+     "Keep one colour for the villain and turn the whole set that colour once"
+    ]
+   },
+   "breakdown": "breakdowns/DhkwEIAPfDj.md"
+  },
+  {
    "code": "DgSLJJNO95L",
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/DgSLJJNO95L/",
@@ -3794,6 +4464,147 @@
     "metrics_ok": false
    },
    "breakdown": "breakdowns/DfsjIgTj8-9.md"
+  },
+  {
+   "code": "DhqMBV-yqkB",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/DhqMBV-yqkB/",
+   "creator": "versionzeromedia",
+   "owner": "versionzeromedia",
+   "date": "2027-01-01",
+   "aspect": "16:9",
+   "plays": 293643,
+   "likes": 22897,
+   "comments": 76,
+   "music": "original audio",
+   "mentions": [
+    "visualsbyls",
+    "a16z",
+    "ycombinator"
+   ],
+   "caption": "“If you build a great product and no one knows about it, did you even build a product?” Brian Chesky said that and it’s about to hit a lot harder in 2027, because anyone can spin up a company in a weekend now. So what’s left is your…",
+   "metrics": {
+    "width": 1276,
+    "height": 718,
+    "fps": 29.97,
+    "duration_s": 89.16,
+    "hard_cuts": 120,
+    "avg_shot_s": 0.74,
+    "median_shot_s": 0.4,
+    "shot_p10_s": 0.17,
+    "shot_p90_s": 1.57,
+    "rapid_share": 0.587,
+    "first_half_shot_s": 0.33,
+    "second_half_shot_s": 0.52,
+    "visual_changes_per_10s": 14.69,
+    "avg_change_s": 0.68,
+    "motion_mean": 7.492,
+    "hold_share": 0.082,
+    "dark_share": 0.547,
+    "light_share": 0.029,
+    "flashes_per_10s": 1.46,
+    "dips_to_black": 14,
+    "whips_per_10s": 4.93,
+    "ramps": 9,
+    "letterbox_share": 0.019,
+    "saturation": 0.559,
+    "contrast": 0.776,
+    "warmth": 0.048,
+    "teal_orange": false,
+    "crushed_blacks": true,
+    "palette_dominant": [
+     "#020003",
+     "#898372",
+     "#C2C2A9",
+     "#291112",
+     "#2C3642"
+    ],
+    "palette_accents": [
+     "#8F351F",
+     "#34365A",
+     "#D3965B",
+     "#796252"
+    ],
+    "tempo_bpm": 107.7,
+    "onsets_per_s": 4.64,
+    "hits_per_s": 1.2,
+    "changes_on_hit": 0.244,
+    "chance_on_hit": 0.24,
+    "drop_at": 28.42,
+    "cut_on_drop": false,
+    "audio_in_download": true,
+    "lufs": -14.1,
+    "true_peak_dbfs": -0.2,
+    "lra": 4.6,
+    "voiceover": true,
+    "speech_share": 0.954,
+    "vo_words": 270,
+    "vo_wpm": 190.5,
+    "hook": "All right, founders, welcome to 2027."
+   },
+   "sound": {
+    "genre": [
+     [
+      "lofi",
+      0.58
+     ],
+     [
+      "drill",
+      0.26
+     ],
+     [
+      "hip hop",
+      0.05
+     ]
+    ],
+    "mood": [
+     [
+      "energetic",
+      0.46
+     ],
+     [
+      "dark",
+      0.29
+     ],
+     [
+      "tense",
+      0.11
+     ]
+    ],
+    "key": "C minor",
+    "sfx_per_10s": 21.11,
+    "sfx_kinds": {
+     "record scratch": 97,
+     "bass note": 44,
+     "kick drum": 25,
+     "glitch": 6,
+     "sub drop": 6,
+     "tape stop": 4
+    }
+   },
+   "notes": {
+    "title": "The new year's manifesto for founders (made with @harshalbagha)",
+    "category": "agency-ad",
+    "relevance": 5,
+    "styles": [
+     "manifesto"
+    ],
+    "summary": "An 89 s argument that making things is no longer the hard part, so taste, conviction and how people see you are what is left. About 130 pictures from everywhere - robots, planets, old films, chess, eyes, rockets, an interview, a games console - held together by one print of film and by words that appear one at a time. Read frame by frame.",
+    "structure": "A greeting as a title (0-1 s) → the year → \"it is about to change\" one word per picture → what stopped being hard → black, music out, \"what's left?\" → the three answers, one picture each → the same rule seen in old films → a known investor says it in an interview → who pays for it → the offer, as a cartridge going into a console → a joke → \"link in bio\" typed on old screens",
+    "look": "One treatment over everything - cream whites, ink blacks, light bleeding out of the bright parts, red and cyan edges, a little softness. Short blinks to black between thoughts",
+    "type": "One word at a time, as big as it matters, walking from left to right across the frame; a bold sans for the argument, a serif for the feeling words; one tall title over the whole frame (IN 2027, letter by letter)",
+    "transitions": "Cuts on the words; 2-4 frames in negative on a turn; light streaks; a hexagon that spins between two logos; the picture shrinks to a star",
+    "sound": "VO with a driving lofi/drill bed (108 BPM, C minor) that stops 8 times, the longest (0.6 s) just before the word \"taste\"",
+    "steal": [
+     "Give footage from everywhere one print - lifted cream whites, glow, red and cyan fringes - and it becomes one film",
+     "Show one word at a time and size it by how much it matters; let the line walk across the frame",
+     "Cut the music completely for half a second before the word the film is about",
+     "Two frames in negative on the word that turns the argument",
+     "Change the typeface, not the colour, for the feeling words",
+     "Show an offer as an object doing its job (a cartridge goes into a console and the screens light up)"
+    ]
+   },
+   "breakdown": "breakdowns/DhqMBV-yqkB.md"
   },
   {
    "code": "DfFZ1E8ufOG",

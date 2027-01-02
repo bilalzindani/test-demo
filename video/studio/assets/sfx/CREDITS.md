@@ -87,3 +87,22 @@ scissors, a film camera. From the FSD50K dataset; only CC0 clips.
 | `scissors_cut` | Scissors cutting paper 2 | swordofkings128 | Freesound, via the FSD50K dataset | [freesound.org/s/397609](https://freesound.org/s/397609/) | CC0-1.0 |
 | `curtain_slide` | SHOWER CURTAIN SLIDING.wav | metrostock99 | Freesound, via the FSD50K dataset | [freesound.org/s/345102](https://freesound.org/s/345102/) | CC0-1.0 |
 | `ratchet_run` | Ratchet - Stahlwille - Tighten 1 short | ldezem | Freesound, via the FSD50K dataset | [freesound.org/s/386207](https://freesound.org/s/386207/) | CC0-1.0 |
+
+## Cards, dominoes and chips (added for the tabletop style)
+
+Recordings from Kenney's Casino Audio pack. The domino hits are dice thrown on a table.
+
+| key | original | by | where | link | licence |
+|---|---|---|---|---|---|
+| `card_deal_a` | card-slide-1.ogg (Casino Audio 1.1) | Kenney | kenney.nl | [kenney.nl/assets/casino-audio](https://kenney.nl/assets/casino-audio) | CC0-1.0 |
+| `card_deal_b` | card-slide-3.ogg (Casino Audio 1.1) | Kenney | kenney.nl | [kenney.nl/assets/casino-audio](https://kenney.nl/assets/casino-audio) | CC0-1.0 |
+| `card_deal_c` | card-slide-8.ogg (Casino Audio 1.1) | Kenney | kenney.nl | [kenney.nl/assets/casino-audio](https://kenney.nl/assets/casino-audio) | CC0-1.0 |
+| `card_turn` | card-place-1.ogg (Casino Audio 1.1) | Kenney | kenney.nl | [kenney.nl/assets/casino-audio](https://kenney.nl/assets/casino-audio) | CC0-1.0 |
+| `card_turn_b` | card-place-3.ogg (Casino Audio 1.1) | Kenney | kenney.nl | [kenney.nl/assets/casino-audio](https://kenney.nl/assets/casino-audio) | CC0-1.0 |
+| `card_sweep` | card-shove-4.ogg (Casino Audio 1.1) | Kenney | kenney.nl | [kenney.nl/assets/casino-audio](https://kenney.nl/assets/casino-audio) | CC0-1.0 |
+| `card_fan` | card-fan-2.ogg (Casino Audio 1.1) | Kenney | kenney.nl | [kenney.nl/assets/casino-audio](https://kenney.nl/assets/casino-audio) | CC0-1.0 |
+| `domino_a` | die-throw-3.ogg (Casino Audio 1.1) | Kenney | kenney.nl | [kenney.nl/assets/casino-audio](https://kenney.nl/assets/casino-audio) | CC0-1.0 |
+| `domino_b` | die-throw-1.ogg (Casino Audio 1.1) | Kenney | kenney.nl | [kenney.nl/assets/casino-audio](https://kenney.nl/assets/casino-audio) | CC0-1.0 |
+| `domino_c` | die-throw-4.ogg (Casino Audio 1.1) | Kenney | kenney.nl | [kenney.nl/assets/casino-audio](https://kenney.nl/assets/casino-audio) | CC0-1.0 |
+| `chip_lay` | chip-lay-3.ogg (Casino Audio 1.1) | Kenney | kenney.nl | [kenney.nl/assets/casino-audio](https://kenney.nl/assets/casino-audio) | CC0-1.0 |
+| `chip_stack` | chips-stack-3.ogg (Casino Audio 1.1) | Kenney | kenney.nl | [kenney.nl/assets/casino-audio](https://kenney.nl/assets/casino-audio) | CC0-1.0 |

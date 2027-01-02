@@ -1,0 +1,149 @@
+{
+ "_doc": "A short test of the manifesto style (@versionzeromedia with @harshalbagha, DhqMBV-yqkB) on Tears of Steel. The voice is a scratch voice (tools/say.py, vo.txt) and is not committed.",
+ "slug": "steel-manifesto",
+ "title": "Steel manifesto",
+ "format": "16:9",
+ "fps": 24,
+ "style": "manifesto",
+ "clips": {
+  "steel": "../../cache/stock/tears_of_steel_1080p.mov"
+ },
+ "voice": {
+  "file": "footage/voice.wav",
+  "script": "Everybody has the same camera now. Everybody has the same apps. So what's left? Your eye. Your taste. Your story. Go and make the one only you could make."
+ },
+ "music": {
+  "hush": [
+   [
+    "say:left+0.25",
+    "say:Your eye"
+   ]
+  ]
+ },
+ "captions": true,
+ "accent_words": [
+  "left",
+  "eye",
+  "taste",
+  "story",
+  "you",
+  "one"
+ ],
+ "tail": 3.9,
+ "fx": [
+  {
+   "kind": "neg",
+   "at": "say:same apps"
+  },
+  {
+   "kind": "neg",
+   "at": "say:Your eye"
+  },
+  {
+   "kind": "neg",
+   "at": "say:could make+0.85"
+  }
+ ],
+ "shots": [
+  {
+   "clip": "steel",
+   "shot": 60,
+   "say": "Everybody has the same camera",
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 95,
+   "say": "same camera",
+   "x": 0.55
+  },
+  {
+   "clip": "steel",
+   "shot": 62,
+   "say": "camera now",
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 66,
+   "say": "Everybody has the same apps",
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 119,
+   "say": "same apps",
+   "x": 0.4
+  },
+  {
+   "kind": "black",
+   "say": "So what's left"
+  },
+  {
+   "clip": "steel",
+   "shot": 63,
+   "say": "Your eye",
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 85,
+   "say": "Your taste",
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 65,
+   "say": "Your story",
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 99,
+   "say": "Go and make",
+   "x": 0.45
+  },
+  {
+   "clip": "steel",
+   "shot": 103,
+   "say": "the one",
+   "x": 0.5
+  },
+  {
+   "clip": "steel",
+   "shot": 97,
+   "say": "only you",
+   "x": 0.55
+  },
+  {
+   "clip": "steel",
+   "shot": 114,
+   "say": "could make",
+   "x": 0.45
+  }
+ ],
+ "text": [
+  {
+   "at": "say:could make+0.85",
+   "words": "MAKE IT",
+   "kind": "tower",
+   "dur": 1.15
+  },
+  {
+   "at": "say:could make+2.1",
+   "words": "Tears of Steel",
+   "kind": "title",
+   "dur": 2.2,
+   "y": 0.46,
+   "size": 0.06
+  },
+  {
+   "at": "say:could make+2.1",
+   "words": "Footage: Blender Foundation · mango.blender.org · CC-BY",
+   "kind": "label",
+   "dur": 2.2,
+   "y": 0.58
+  }
+ ],
+ "sfx": []
+}

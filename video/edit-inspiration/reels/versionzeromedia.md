@@ -1,8 +1,8 @@
 # @versionzeromedia
 
-40 reels, most useful first. Links open the original post.
+41 reels, most useful first. Links open the original post.
 
-Medians of the studied reels (27): 67 s long, a cut every 0.90 s, 2.8 whips per 10 s, saturation 0.38, 112 BPM, VO 179 wpm, -14.2 LUFS with a loudness range of 3.0 LU.
+Medians of the studied reels (28): 68 s long, a cut every 0.90 s, 2.9 whips per 10 s, saturation 0.38, 110 BPM, VO 179 wpm, -14.2 LUFS with a loudness range of 3.0 LU.
 
 ### Lisa Su took AMD from $2B to $1T (9.8M plays)
 
@@ -122,6 +122,37 @@ A 115 s profile. A flannel shirt with "logo" and "23", architectural drawings, h
 <sub>Measured: a cut every 0.86 s (p10 0.23 s, p90 1.66 s), 2.4 whips and 0.7 flashes per 10 s, saturation 0.32, contrast 0.92, crushed blacks · 99 BPM, 1.04 hits/s, 26% of changes on a hit (chance 21%), drop at 6.9 s with a cut on it, -14.4 LUFS (range 2.7 LU), VO 185 wpm</sub>
 
 <sub>Opening line: “He bought Ralph Lauren shirts for $15, printed his logo instead, and sold them for $550, and that was his first fashion…”</sub>
+
+### The new year's manifesto for founders (made with @harshalbagha)
+
+[DhqMBV-yqkB](https://www.instagram.com/reel/DhqMBV-yqkB/) · 2027-01-01 · 16:9 · 89 s · 294K plays · 23K likes · relevance 5/5 · **[shot-by-shot breakdown](../breakdowns/DhqMBV-yqkB.md)**
+
+An 89 s argument that making things is no longer the hard part, so taste, conviction and how people see you are what is left. About 130 pictures from everywhere - robots, planets, old films, chess, eyes, rockets, an interview, a games console - held together by one print of film and by words that appear one at a time. Read frame by frame.
+
+| | |
+|---|---|
+| Category | agency-ad |
+| Studio style | manifesto |
+| Structure | A greeting as a title (0-1 s) → the year → "it is about to change" one word per picture → what stopped being hard → black, music out, "what's left?" → the three answers, one picture each → the same rule seen in old films → a known investor says it in an interview → who pays for it → the offer, as a cartridge going into a console → a joke → "link in bio" typed on old screens |
+| Look | One treatment over everything - cream whites, ink blacks, light bleeding out of the bright parts, red and cyan edges, a little softness. Short blinks to black between thoughts |
+| Type | One word at a time, as big as it matters, walking from left to right across the frame; a bold sans for the argument, a serif for the feeling words; one tall title over the whole frame (IN 2027, letter by letter) |
+| Transitions | Cuts on the words; 2-4 frames in negative on a turn; light streaks; a hexagon that spins between two logos; the picture shrinks to a star |
+| Sound | VO with a driving lofi/drill bed (108 BPM, C minor) that stops 8 times, the longest (0.6 s) just before the word "taste" |
+
+**Worth taking:**
+
+- Give footage from everywhere one print - lifted cream whites, glow, red and cyan fringes - and it becomes one film
+- Show one word at a time and size it by how much it matters; let the line walk across the frame
+- Cut the music completely for half a second before the word the film is about
+- Two frames in negative on the word that turns the argument
+- Change the typeface, not the colour, for the feeling words
+- Show an offer as an object doing its job (a cartridge goes into a console and the screens light up)
+
+<sub>Measured: a cut every 0.74 s (p10 0.17 s, p90 1.57 s), 4.9 whips and 1.5 flashes per 10 s, saturation 0.56, contrast 0.78, crushed blacks · 108 BPM, 1.20 hits/s, 24% of changes on a hit (chance 24%), drop at 28.4 s, -14.1 LUFS (range 4.6 LU), VO 190 wpm</sub>
+
+<sub>Heard (tools/listen.py): [['lofi', 0.58], ['drill', 0.26], ['hip hop', 0.05]], [['energetic', 0.46], ['dark', 0.29], ['tense', 0.11]], key C minor; 21.11 sound effects per 10 s: record scratch ×97, bass note ×44, kick drum ×25, glitch ×6, sub drop ×6, tape stop ×4</sub>
+
+<sub>Opening line: “All right, founders, welcome to 2027.”</sub>
 
 ### Ashton Kutcher, the "celebrity tourist" who turned $435M into $7B (301K)
 

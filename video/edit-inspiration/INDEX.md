@@ -11,10 +11,12 @@ Every reel in the library, most useful first. `rel` is relevance to video editin
 | 5 | [DfhzVs8q9NH](https://www.instagram.com/reel/DfhzVs8q9NH/) | versionzeromedia | The traitorous eight - a boss so bad his team founded the chip industry (1.5M) | archive | 74 | 0.81 s | 103 | 179 | 1.5M |  |
 | 5 | [DgGimxlsfU8](https://www.instagram.com/reel/DgGimxlsfU8/) | versionzeromedia | Rick Rubin and taste (1.2M) | archive, essay | 89 | 0.79 s | 129 | 187 | 1.2M |  |
 | 5 | [DgbJBIDNXJu](https://www.instagram.com/reel/DgbJBIDNXJu/) | versionzeromedia | Virgil Abloh's 3% rule (893K) | archive | 115 | 0.86 s | 99 | 185 | 893K |  |
+| 5 | [DhkwEIAPfDj](https://www.instagram.com/reel/DhkwEIAPfDj/) | msmedia.production.team | The traitorous eight, told with cards and dominoes on a table | tabletop | 84 | 1.38 s | 136 | 166 | 453K | [shots](breakdowns/DhkwEIAPfDj.md) |
 | 5 | [DgSLJJNO95L](https://www.instagram.com/reel/DgSLJJNO95L/) | founded | Lisa Su, AMD to $1T - "her rival is her cousin" (450K) | founder, archive | 84 | 1.05 s | 144 | 168 | 450K |  |
 | 5 | [DdtZNG9PXkP](https://www.instagram.com/reel/DdtZNG9PXkP/) | daizyywho | "This is Daisy. She's not famous." - the introduction reel (395K) | joy, essay | 34 | 2.43 s | 112 | 162 | 395K | [shots](breakdowns/DdtZNG9PXkP.md) |
 | 5 | [De9ykdsOC_X](https://www.instagram.com/reel/De9ykdsOC_X/) | founded | One birthday photo, $100B in companies (394K) | founder, archive | 87 | 1.12 s | 123 | 193 | 394K |  |
 | 5 | [DfsjIgTj8-9](https://www.instagram.com/reel/DfsjIgTj8-9/) | eightsenses.media | "Wait... CLAUDE edited this?": one speaker, a lime brand world built around her chair | room | 10 | 10.16 s | 108 | 202 | 391K | [shots](breakdowns/DfsjIgTj8-9.md) |
+| 5 | [DhqMBV-yqkB](https://www.instagram.com/reel/DhqMBV-yqkB/) | versionzeromedia | The new year's manifesto for founders (made with @harshalbagha) | manifesto | 89 | 0.74 s | 108 | 190 | 294K | [shots](breakdowns/DhqMBV-yqkB.md) |
 | 5 | [DfFZ1E8ufOG](https://www.instagram.com/reel/DfFZ1E8ufOG/) | founded | Three teenagers, a $1B AI startup (223K) | founder | 71 | 0.92 s | 172 | 181 | 223K |  |
 | 5 | [DezQyS-OF2I](https://www.instagram.com/reel/DezQyS-OF2I/) | founded | The FBI raided him; a year later $2B (158K) | founder, archive | 91 | 0.94 s | 129 | 175 | 158K |  |
 | 5 | [DdBsE5cu0Gu](https://www.instagram.com/reel/DdBsE5cu0Gu/) | lohitvisuals | "Who is Lohit" → "This is Lohit", the one-year recap (his most played) | kinetic, cinematic | 61 | 1.44 s | 162 | 145 | 156K | [shots](breakdowns/DdBsE5cu0Gu.md) |

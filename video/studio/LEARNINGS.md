@@ -240,6 +240,20 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
 - **Test every layer you build, not only the ones the demo uses.** The bars' labels sat beside their bars and the halo was hidden behind the
   cut-out until both were put in a throwaway project.
 
+## The tabletop style
+
+- **Make the second half answer the first.** The first draft typed the four promises on a page for eight seconds, and the film went flat. Dealing
+  them as a second, good hand, card for card against the bad one, says the same thing and needs no explaining.
+- **The product has a shape; use it.** The film for a phone is shaped like a domino, so it can be the one left standing.
+- **Stills first, then a small draft, then the film.** Single moments take seconds, the draft three minutes, the film 45. The crops, the
+  brown gold and the unreadable page were all found in stills.
+- **Most of the render time was the denoiser.** Its fast setting, without the light tree, took a 720 × 1280 frame from 16 to 8.5 s with no difference the eye
+  could find. Time two or three settings on one frame before a long render.
+- **Gold needs a light to travel over it.** Letters that only glow look like plastic. A narrow strip of light moving past the faces makes them metal.
+- **A coloured light from above turns up in every glossy back.** Put it behind the thing it is for.
+- **Words have to be there on the first frame.** A 4-frame fade is nice on a caption that stays two seconds. With one word at a time, half of them
+  never reached full white. Spread captions snap.
+
 ## Posting
 
 - **A slammed line makes a bad cover at the wrong frame.** A cover picked by sharpness alone caught "THE" from
