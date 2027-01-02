@@ -1161,7 +1161,8 @@ def plan(slug: str) -> dict:
                     flush()
             flush()
             for j, (g, s_) in enumerate(rows):
-                b = min(rows[j + 1][0][0]["s"] if j + 1 < len(rows) else 1e9, g[-1]["e"] + 0.9)
+                next_ = next((w["s"] for w in words if w["s"] > g[-1]["s"] + 1e-3), 1e9)  # also a word that stands on the table: the line makes room for it
+                b = min(next_, g[-1]["e"] + 0.9)
                 b = s_["end"] if g[-1]["e"] - 0.05 < s_["end"] < b else b
                 spec_ = shots_in[s_["spec"] - 1] if s_.get("spec") else {}
                 text.append({"start": round(g[0]["s"], 4), "end": round(b, 4), "words": " ".join(re.sub(r"[.,;:]+$", "", x["w"]) for x in g), "kind": "decode",

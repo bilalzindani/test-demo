@@ -21,6 +21,7 @@
 """
 from __future__ import annotations
 
+import math
 from functools import lru_cache
 from pathlib import Path
 
@@ -374,13 +375,16 @@ def blocks(mask: np.ndarray, k: int, px: int, seed: int) -> np.ndarray:
 
 
 def draw_decode(img: np.ndarray, c: dict, t: float, fps: float, size: float, color: str, y: float, weight: int = 500, font_name: str = "inter-tight",
-                max_w: float = 0.8) -> None:
+                max_w: float = 0.86) -> None:
     """The line in place from the start, each word shown from its own moment; two lines when one is too wide."""
     H, W = img.shape[:2]
     px = max(9, int(size * H))
     words = c["words"].split()
     f = font(font_name, px, weight)
     sp = f.getlength(" ")
+    whole = f.getlength(" ".join(words))
+    if whole > max_w * W:  # two even lines, never one word alone
+        max_w = min(max_w, whole / W / math.ceil(whole / (max_w * W)) + max(f.getlength(w) for w in words) / W * 0.5)
     rows, x = [[]], 0.0
     for i, w in enumerate(words):
         lw = f.getlength(w)

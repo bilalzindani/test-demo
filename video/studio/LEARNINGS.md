@@ -254,6 +254,10 @@ What the demos taught, each one a mistake made once. Read it before a new edit.
 - **Whisper hears the first word after a pause late**, here by 0.02-0.56 s. The cards turned after their words, and the silence sat on the name
   it was meant to come before. The planner now starts a word where the voice itself starts again (`to_voice` in plan.py; `"snap": false` under `voice` turns it
   off, as the three older voice demos do to keep their timing). Compare the mix's voice track with the cue times before a long render.
+- **Check focus on a full-size frame, not on a tile.** On the sheet the gold name looked fine; at full size the camera was focused between the letters and
+  the film behind them, and neither was sharp. Focus on the thing being named.
+- **A caption fits at draft size and breaks at full size.** Rounding pushed one word onto a second line only in the final. Long lines now split into even
+  halves, and a line leaves as soon as the next word is said, also when that word is a card on the table.
 - **Words have to be there on the first frame.** A 4-frame fade is nice on a caption that stays two seconds. With one word at a time, half of them
   never reached full white. Spread captions snap.
 

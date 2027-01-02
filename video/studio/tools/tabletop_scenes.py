@@ -776,7 +776,8 @@ def set_letters(s, frames):
             key(li, "location", u * s["dur"], Vector((2.2 - 3.9 * smooth(u), -1.7, 2.1)))
     d = far(float(s.get("width", 1.2)) * 1.25)
     z = 0.62 if s.get("hero") else 0.36
-    return hits, [{"at": 0, "from": (-0.35, -d - 0.3, 0.75), "to": (0, 0.1, z), "focus": (0, -0.1, 0.3)}, {"at": s["dur"], "from": (0.2, -d + 0.15, 0.5), "to": (0, 0.1, z), "focus": (0, 0.1, 0.4), "ease": "out"}]
+    on_it = (0, float(s["words"][0].get("y", 0.0)) - 0.02, 0.10)  # sharp on the word; what stands behind it may be soft
+    return hits, [{"at": 0, "from": (-0.35, -d - 0.3, 0.75), "to": (0, 0.1, z), "focus": on_it, "f": 0.55}, {"at": s["dur"], "from": (0.2, -d + 0.15, 0.5), "to": (0, 0.1, z), "focus": on_it, "f": 0.55, "ease": "out"}]
 
 
 def set_sheet(s, frames):
